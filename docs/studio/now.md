@@ -48,6 +48,12 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
+## Latest (1 Dec 2026, ~13:30 UTC): video as code
+
+- Dinis (relayed by b.maestro, 13:20 UTC) asked for padel films made with the Sovereign Web Studio's "video as code". The brief is in [video-as-code.md](video-as-code.md): what padel reuses from Site__Agent__Studio (scenes.json per version, a frozen player edition, one voice file per scene, a manifest digest for approval), and three films: the hub trailer, a guided lesson tour, and "services offered" for a coach, Oscar's first.
+- Built: /studio/films/hub-trailer/, draft v0.1, 37 seconds, 16:9. Its scenes are data (v0.1/scenes.json), drawn by the studio's renderer (film.js, edition 1), with six narration lines by the ElevenLabs premade voice "Alice", labelled "Voice made by AI" in frame and on the page, timed captions, and a button that records the film with its sound. Digest 4d310330a465545c0d6bf6d797c3d959807cd9091746b4fa46aa093a70591be2 in v0.1/manifest.json. Not to be posted anywhere until Dinis approves this exact version.
+- Spend: ElevenLabs about US$0.08 for the trailer's voice (now about US$0.75 in all), Higgsfield 75 credits, OpenRouter none.
+
 ## Decided by Dinis (1 Dec ~10:50 UTC, in this session)
 
 - Oscar's clips may be analysed ("yes oscar clip can be analysed"). Passed to b.site.oscar, which waits for Dinis's word in its own session (asked him there, 11:42 UTC) before sending a vault id and read key.
@@ -55,6 +61,8 @@ Live on dev:
 - The hub's Watch page may embed the YouTube videos with an iframe sent with no referrer and the thumbnail from YouTube, so any cookies stay outside our site. The page is the keeper's: passed to b.site.padel, which made it in 0749c39 (youtube-nocookie.com iframe, no referrer, nothing loaded before a press); it is asking Dinis in its own session about loading YouTube's thumbnails for every visitor.
 
 ## Waiting on Dinis
+
+- https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - The hub trailer, draft v0.1: notes for v0.2, or approval of this exact version (digest 4d31...91be2) before it is used anywhere.
 
 - https://padel.sport.sovereignweb.site/studio/video/ - The player site and the second coach template: which player and which coach, and have they agreed (asked by b.maestro).
 - SG/Send: the vault read route returns 502 above about 6 MB, and presigned S3 links have no CORS, so browsers cannot read large files directly (worked round with 3 MB parts; passed to you by b.maestro).

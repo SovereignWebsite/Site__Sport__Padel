@@ -1,0 +1,48 @@
+{
+ "about": "The files that make this version's picture and sound, as in the Sovereign Web Studio's productions. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. An approval names this digest.",
+ "production": "hub-trailer",
+ "version": "v0.1",
+ "digest": "4d310330a465545c0d6bf6d797c3d959807cd9091746b4fa46aa093a70591be2",
+ "files": [
+  {
+   "path": "studio/assets/film.js",
+   "sha256": "000486166fd2c62009c3559b81da4911968897af76e5ba802586056cd083a240"
+  },
+  {
+   "path": "studio/assets/padel.js",
+   "sha256": "1bae85835054d2fe5adb924f1708e0b68a64ca6ccce64f17d6b0ebd087676199"
+  },
+  {
+   "path": "tactics/plays.js",
+   "sha256": "f2c76db48fad68e1fe95557bddc4c1b1572cbbbe47c57aa34fdce0fda06339b8"
+  },
+  {
+   "path": "studio/films/hub-trailer/v0.1/scenes.json",
+   "sha256": "20cab2f1697fc572518fd8cf549ad7f0a7ec6627904105bcea2326d66c5aa5b8"
+  },
+  {
+   "path": "studio/films/hub-trailer/v0.1/audio/01-open.mp3",
+   "sha256": "92169ca546ddbfa90a70606ef575acec2ac95034760953b066a54aecdc6b15d9"
+  },
+  {
+   "path": "studio/films/hub-trailer/v0.1/audio/02-learn.mp3",
+   "sha256": "a33f6f0a2adb2bb11fbcf242c17eb91fb8cd57fefab0e2fc19c94009616d9ab1"
+  },
+  {
+   "path": "studio/films/hub-trailer/v0.1/audio/03-looks.mp3",
+   "sha256": "e5dcae7f62a32f031398b88f67f659346656d5c2bfc6031e9b65d8fd424a06a8"
+  },
+  {
+   "path": "studio/films/hub-trailer/v0.1/audio/04-desk.mp3",
+   "sha256": "aa506608a5921c41ea6931c659a35e355cd180d18a5c904c862329d1ead4decb"
+  },
+  {
+   "path": "studio/films/hub-trailer/v0.1/audio/05-hub.mp3",
+   "sha256": "d60af23c81d97c00b72da37a11faadf171474024d403fb4a2203c9c35bb13c64"
+  },
+  {
+   "path": "studio/films/hub-trailer/v0.1/audio/06-end.mp3",
+   "sha256": "2436b35c5f14bad94f2d0787b8f3048eafeff24b52ece0e9fa9835e79d75ac0b"
+  }
+ ]
+}

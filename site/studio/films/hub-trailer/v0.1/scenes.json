@@ -1,0 +1,105 @@
+{
+ "id": "hub-trailer",
+ "version": "v0.1",
+ "status": "draft",
+ "title": "Padel UK hub: the trailer",
+ "format": {
+  "w": 1280,
+  "h": 720
+ },
+ "label": "Voice made by AI",
+ "voice": {
+  "made_by_ai": true,
+  "provider": "ElevenLabs",
+  "model": "eleven_multilingual_v2",
+  "voice": "Alice - Clear, Engaging Educator (a premade voice)"
+ },
+ "from": {
+  "what": "Dinis Cruz, 1 Dec 2026 (relayed by b.maestro, 13:20 UTC): reuse the Studio's video as code for padel films, a trailer first. Brief: docs/studio/video-as-code.md."
+ },
+ "player": "/studio/assets/film.js (edition 1)",
+ "scenes": [
+  {
+   "id": "open",
+   "kind": "title",
+   "on_screen": "Padel",
+   "sub": "Two pairs. A glass box. A ball that keeps coming back.",
+   "narration": "Padel. Two pairs, a court in a glass box, and a ball that keeps coming back.",
+   "audio": "audio/01-open.mp3",
+   "lead": 0.4,
+   "seconds": 6.27
+  },
+  {
+   "id": "learn",
+   "kind": "play",
+   "play": "lob-to-take-net",
+   "theme": "broadcast",
+   "view": "behind",
+   "from": 0.8,
+   "speed": 1.15,
+   "on_screen": "Every play, move by move",
+   "narration": "Learn the game the way coaches draw it: every play, move by move.",
+   "audio": "audio/02-learn.mp3",
+   "lead": 0.4,
+   "seconds": 6.08
+  },
+  {
+   "id": "looks",
+   "kind": "play",
+   "play": "bandeja-and-recovery",
+   "themes": [
+    "chess",
+    "chalk",
+    "print",
+    "arcade",
+    "broadcast"
+   ],
+   "view": "top",
+   "from": 0.5,
+   "speed": 1.2,
+   "on_screen": "Five ways to see a point",
+   "narration": "See a point five ways, from a broadcast replay to a chessboard.",
+   "audio": "audio/03-looks.mp3",
+   "lead": 0.4,
+   "seconds": 5.39
+  },
+  {
+   "id": "desk",
+   "kind": "card",
+   "on_screen": "Your video, on your device",
+   "items": [
+    "The court, found for you",
+    "The players, found for you",
+    "A rally, turned into a play"
+   ],
+   "narration": "Bring your own match. The court and the players are found on your device, and your video never leaves it.",
+   "audio": "audio/04-desk.mp3",
+   "lead": 0.4,
+   "seconds": 7.62
+  },
+  {
+   "id": "hub",
+   "kind": "card",
+   "on_screen": "Padel UK hub",
+   "items": [
+    "Learn \u00b7 News \u00b7 Watch",
+    "What's on \u00b7 Coaches",
+    "Tactics \u00b7 Studio"
+   ],
+   "narration": "News from British padel, what's on, coaches and clubs, all in one place.",
+   "audio": "audio/05-hub.mp3",
+   "lead": 0.4,
+   "seconds": 6.36
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "on_screen": "padel.sport.sovereignweb.site",
+   "sub": "Made in the open. No cookies, no tracking.",
+   "narration": "The Padel UK hub. Made in the open. No cookies, no tracking.",
+   "audio": "audio/06-end.mp3",
+   "lead": 0.4,
+   "seconds": 5.43
+  }
+ ]
+}
