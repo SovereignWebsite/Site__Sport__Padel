@@ -1,0 +1,20 @@
+{
+ "about": "How the Padel Studio's drawing of a play has changed, kept so versions can be compared. The same play (the lob to take the net), seen from behind, recorded once per look by tools/hub/evolution.mjs. Newest first.",
+ "play": "lob-to-take-net",
+ "versions": [
+  {
+   "slug": "2026-12-01-figures",
+   "date": "2026-12-01",
+   "name": "Stick figures with a racket",
+   "what": "The players are drawn as stick figures holding a racket, which stride, split-step and swing to the ball. Made by b.padel.studio (figures.js, commit 6872e20); adopted on the hub's plays at Dinis's ask the same day.",
+   "current": true
+  },
+  {
+   "slug": "2026-12-01-tokens",
+   "date": "2026-12-01",
+   "name": "Tokens",
+   "what": "The first look: each player is a rounded token with a label, sliding to its place. The Studio's own pages still drew this on 1 December 2026.",
+   "current": false
+  }
+ ]
+}

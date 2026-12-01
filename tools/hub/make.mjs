@@ -80,6 +80,7 @@ ${body}
   <a href="/sources/">Sources and feeds</a>
   <a href="/designs/">Five designs</a>
   <a href="/design/maturity/">Design maturity</a>
+  <a href="/design/evolution/">How the plays have evolved</a>
   <a href="/start/">Start here (for the owner)</a>
   <a href="/agents/">Use with your AI</a>
   <a href="/admin/">How this site was made</a>
@@ -89,7 +90,7 @@ ${body}
 <p>A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a> and kept by its own agent. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.</p>
 </footer>
 </div>
-${body.includes('data-padel-play') ? '<script src="/studio/embed.js" defer></script>\n' : ''}${body.includes('data-padel-film=') ? '<script src="/studio/film-embed.js" defer></script>\n' : ''}${body.includes('data-yt=') ? '<script src="/assets/watch.js" defer></script>\n' : ''}</body>
+${body.includes('data-padel-play') && !body.includes('data-frozen') ? '<script src="/studio/embed.js" defer></script>\n' : ''}${body.includes('data-padel-film=') ? '<script src="/studio/film-embed.js" defer></script>\n' : ''}${body.includes('data-yt=') ? '<script src="/assets/watch.js" defer></script>\n' : ''}</body>
 </html>
 `;
 }
@@ -394,4 +395,28 @@ ${findCoach('h2', 'h-coach', '', { title: 'Coaches', how: 'LTA coach finder: fil
 <div class="tablewrap"><table><caption class="lead" style="text-align:left">The evidence, level by level</caption><thead><tr><th scope="col">Level</th><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead><tbody>
 ${rows.map(([l, n, s, e]) => `<tr><th scope="row">${l}</th><td>${n}</td><td>${mark[s]}</td><td>${e}</td></tr>`).join('\n')}
 </tbody></table></div>` }));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// /design/evolution/: the same play in each look the Studio has drawn, kept to compare (Dinis, 1 Dec 2026: "keep
+// the evolution of the style and animations"). Add a version: node tools/hub/evolution.mjs <slug> on|off, then
+// an entry at the top of site/data/evolution.json. Videos play only when pressed (no autoplay, no loop).
+if (existsSync('site/data/evolution.json')) {
+  const EV = J('site/data/evolution.json');
+  write('/design/evolution/', page({ path: '/design/evolution/', title: 'How the plays have evolved', desc: 'The same padel play, drawn in each look the Padel Studio has used, kept side by side to see how the style and the animation have changed.',
+    body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Design</span><h1 id="h1">How the plays have evolved</h1><p>The same play, the lob to take the net, seen from behind, in every look the Padel Studio has drawn. Newest first. Each recording runs once when you press play.</p></div></section>
+<div class="evo">${EV.versions.map((v) => `<section class="evo-v" aria-labelledby="ev-${esc(v.slug)}"><h2 id="ev-${esc(v.slug)}">${esc(v.name)}${v.current ? ' <span class="badge">on the hub now</span>' : ''}</h2><p class="meta">${day(v.date)}</p><p>${esc(v.what)}</p>
+<video controls preload="none" muted playsinline width="800" height="450" poster="/assets/evolution/${esc(v.slug)}.webp"><source src="/assets/evolution/${esc(v.slug)}.webm" type="video/webm"><a href="/assets/evolution/${esc(v.slug)}.webm">Download the recording</a></video>
+<p class="meta">The still above is the opening frame; the recording has no sound. <a href="/assets/evolution/${esc(v.slug)}.webp">Open the still</a>.</p>${existsSync(`site/design/evolution/${v.slug}/manifest.json`) ? `<p><a class="btn ghost" href="/design/evolution/${esc(v.slug)}/">Play it live, from the frozen code</a></p>` : ''}</section>`).join('\n')}</div>
+<p>See the play live, in today's look, in <a href="/studio/play/?id=${esc(EV.play)}">the Studio</a>. Each version keeps two things: a recording, and a frozen copy of the Studio's code at that moment (its manifest names each file's commit), which still runs and can be stepped through.</p>` }));
+  // One live page per frozen version: the play drawn by that version's own copy of the code.
+  for (const v of EV.versions.filter((x) => existsSync(`site/design/evolution/${x.slug}/manifest.json`))) {
+    const M = J(`site/design/evolution/${v.slug}/manifest.json`);
+    write(`/design/evolution/${v.slug}/`, page({ path: `/design/evolution/${v.slug}/`, title: `${v.name}, as it ran`, desc: `The lob to take the net, drawn by the Padel Studio's code as frozen on ${day(v.date)}: ${v.name}.`,
+      body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Evolution</span><h1 id="h1">${esc(v.name)}, as it ran</h1><p>${esc(v.what)}</p></div></section>
+<figure class="play"><div data-padel-play="${esc(EV.play)}" data-theme="studio" data-view="behind"${M.figures ? ' data-figures="on"' : ''} data-frozen="${esc(v.slug)}"></div><figcaption>Drawn by the code frozen on ${day(M.frozen)}, not today's Studio. It starts only when you press play.</figcaption></figure>
+<script src="/design/evolution/${esc(v.slug)}/code/studio/embed.js" defer></script>
+<h2>The frozen files</h2><div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">Commit</th><th scope="col">sha256</th></tr></thead><tbody>${M.files.map((f) => `<tr><td><a href="/design/evolution/${esc(v.slug)}/code/${esc(f.path)}">${esc(f.path)}</a></td><td>${esc(f.commit)}</td><td><code>${esc(f.sha256.slice(0, 16))}</code></td></tr>`).join('')}</tbody></table></div>
+<p><a href="/design/evolution/${esc(v.slug)}/manifest.json">The manifest</a> · <a href="/design/evolution/">Every version</a></p>` }));
+  }
 }

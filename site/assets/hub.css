@@ -81,3 +81,7 @@ a.yt:hover,a.yt:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
 .week li{padding:.5rem 0;border-bottom:1px solid var(--line)}
 .week li .meta{display:block;font-size:.88rem;color:var(--muted)}
 .week h3{margin-top:1rem}
+.evo{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))}
+.evo-v{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.4rem 1.1rem 1rem}
+.evo-v h2{font-size:1.25rem;margin-top:.8rem}
+.evo-v video{width:100%;height:auto;border-radius:10px;background:#0d1418;display:block}

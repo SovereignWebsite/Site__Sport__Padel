@@ -150,6 +150,12 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Learn embeds all six Studio plays, each beside the rule it shows: serve and move to the net (The serve); back-glass defence and the bandeja (The walls); the lob, the chiquita and through the middle (What padel is). Coaches gets "Plays to use in a session": the bandeja and through the middle, with the session sheet.
 - All with the stick figures, view from behind; none starts by itself; axe clean light and dark (now including /coaches/). Home unchanged.
 
+## 1 December 2026, 22:30 UTC: how the plays have evolved (Dinis asked)
+- /design/evolution/ keeps each look of the Studio's plays, the same play (the lob) seen from behind, newest first: today "Stick figures with a racket" and the first look, "Tokens".
+- Each version keeps both the code and a recording. The code: site/design/evolution/<slug>/code/ holds a frozen copy of the Studio's embed.js, padel.js, ui.js, plays.js (and figures.js), with manifest.json naming each file's commit and sha256; /design/evolution/<slug>/ plays it live from that copy. The recording: a still and a short webm in site/assets/evolution/.
+- New version: node tools/hub/freeze.mjs <slug> on|off, node tools/hub/evolution.mjs <slug> on|off, then an entry at the top of site/data/evolution.json.
+- Asked b.padel.studio to move the Studio's own pages (which still draw tokens) to the figures.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.
