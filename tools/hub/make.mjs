@@ -306,7 +306,7 @@ ${up[0] ? `<section class="sb-next" aria-labelledby="h-next"><h2 id="h-next">Nex
 
   // 3. Court Plan: the page drawn as a court from above. Play on one side of the net, follow on the other.
   const box = ([h, t, d]) => `<a class="cp-box" href="${h}"><strong>${t}</strong><span>${esc(d)}</span></a>`;
-  designPage(3, `<section class="cp-head" aria-labelledby="h1"><h1 id="h1">Everything padel, in one place</h1><p>Seen from above: everything for playing on one side of the net, everything to follow on the other. Every fact links to where it came from.</p></section>
+  designPage(3, `<section class="cp-head" aria-labelledby="h1"><h1 id="h1">Everything padel, in one place</h1><p>Seen from above: everything for playing on one side of the net, everything to follow on the other. Every fact links to where it came from.</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></section>
 <div class="cp-court" role="group" aria-label="The hub drawn as a padel court">
 <div class="cp-half cp-play"><p class="cp-side">Play</p>${box(navCards[0])}${box(navCards[6])}${box(navCards[4])}${box(navCards[5])}</div>
 <div class="cp-net" aria-hidden="true"></div>

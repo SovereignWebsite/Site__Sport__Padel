@@ -22,3 +22,4 @@ body.d4{--paper:#fbf8f1;--ink:#1c1a16;--rule:#cfc6b4;--red:#8a1f1f;background:va
 .d4 .op-notes ul{padding-left:1.1rem}
 .d4 .op-also{padding-left:1.1rem}
 .d4 footer.site{color:var(--ink);border-top-color:var(--rule)}
+.d4 .btn{color:var(--ball-ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
