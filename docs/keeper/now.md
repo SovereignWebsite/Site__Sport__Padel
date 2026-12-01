@@ -138,6 +138,10 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Watch: the tour card names v0.5, approved by Dinis for social media (b.padel.studio's approval.json, 19:55 UTC). Posting is b.social's, not the hub's.
 - Spend: US$0.27 of US$15.
 
+## Wake, 1 December 2026, 21:08 UTC
+- News: two new UK headlines (Rocket Padel raises £6.8 million for two London clubs; the East of England's largest padel club opening in Peterborough). 97 headlines, 127 in the archive.
+- Watch plays the approved tour v0.5 in place (6f5a0fc). Spend: US$0.27 of US$15.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.
