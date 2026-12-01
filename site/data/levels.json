@@ -1,0 +1,221 @@
+{
+ "about": "Seven playing levels and a four-question finder, in English and Portuguese, for the hub's level finder (/lib/level-finder.js). From the padel coach template (SovereignWebsite/Site__Template__Sport__Padel-Coach, site/data, commit 9b6833c): general coaching guidance, not any real coach's words.",
+ "levels": [
+  {
+   "name": {
+    "en": "First Steps",
+    "pt": "Primeiros Passos"
+   },
+   "text": {
+    "en": "Learning the rules, basic strokes and safe court movement.",
+    "pt": "A aprender as regras, as pancadas básicas e o movimento seguro no court."
+   }
+  },
+  {
+   "name": {
+    "en": "Developing Beginner",
+    "pt": "Iniciante em Evolução"
+   },
+   "text": {
+    "en": "Rallying at a gentle pace and starting to use the glass.",
+    "pt": "A trocar bolas a ritmo suave e a começar a usar o vidro."
+   }
+  },
+  {
+   "name": {
+    "en": "Improving Player",
+    "pt": "Jogador em Progresso"
+   },
+   "text": {
+    "en": "Sustaining rallies, basic positioning, coming to the net with purpose.",
+    "pt": "A sustentar trocas, posicionamento básico, a subir à rede com intenção."
+   }
+  },
+  {
+   "name": {
+    "en": "Club Intermediate",
+    "pt": "Intermédio de Clube"
+   },
+   "text": {
+    "en": "Using lobs, volleys and simple tactics with growing consistency.",
+    "pt": "A usar lobs, voleios e tácticas simples com consistência crescente."
+   }
+  },
+  {
+   "name": {
+    "en": "Strong Intermediate",
+    "pt": "Intermédio Forte"
+   },
+   "text": {
+    "en": "Controlling tempo, defending with the glass, building points as a pair.",
+    "pt": "A controlar o ritmo, defender com o vidro, construir pontos em dupla."
+   }
+  },
+  {
+   "name": {
+    "en": "Advanced",
+    "pt": "Avançado"
+   },
+   "text": {
+    "en": "Handling pressure, varying attacking shots, exploiting tactical weaknesses.",
+    "pt": "A gerir a pressão, variar pancadas de ataque, explorar fraquezas tácticas."
+   }
+  },
+  {
+   "name": {
+    "en": "Competition",
+    "pt": "Competição"
+   },
+   "text": {
+    "en": "Fast, disciplined padel with advanced technique and reliable match strategy.",
+    "pt": "Padel rápido e disciplinado, com técnica avançada e estratégia de jogo fiável."
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": {
+    "en": "How long have you played padel (or another racket sport)?",
+    "pt": "Há quanto tempo joga padel (ou outro desporto de raquete)?"
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Just starting",
+      "pt": "A começar"
+     },
+     "v": 1
+    },
+    {
+     "label": {
+      "en": "Under a year",
+      "pt": "Menos de um ano"
+     },
+     "v": 2
+    },
+    {
+     "label": {
+      "en": "1 to 3 years",
+      "pt": "1 a 3 anos"
+     },
+     "v": 4
+    },
+    {
+     "label": {
+      "en": "3 years or more",
+      "pt": "3 anos ou mais"
+     },
+     "v": 6
+    }
+   ]
+  },
+  {
+   "q": {
+    "en": "Can you keep a rally going off the back glass?",
+    "pt": "Consegue manter a troca usando o vidro de fundo?"
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Not yet",
+      "pt": "Ainda não"
+     },
+     "v": 1
+    },
+    {
+     "label": {
+      "en": "Sometimes",
+      "pt": "Às vezes"
+     },
+     "v": 3
+    },
+    {
+     "label": {
+      "en": "Most of the time",
+      "pt": "Na maioria das vezes"
+     },
+     "v": 5
+    },
+    {
+     "label": {
+      "en": "Yes, and I attack from it",
+      "pt": "Sim, e ataco a partir dele"
+     },
+     "v": 7
+    }
+   ]
+  },
+  {
+   "q": {
+    "en": "What do you do with a lob over your head at the net?",
+    "pt": "O que faz com um lob por cima da cabeça, na rede?"
+   },
+   "options": [
+    {
+     "label": {
+      "en": "I let it go",
+      "pt": "Deixo passar"
+     },
+     "v": 1
+    },
+    {
+     "label": {
+      "en": "I run back and hope",
+      "pt": "Corro para trás e espero"
+     },
+     "v": 2
+    },
+    {
+     "label": {
+      "en": "A bandeja to keep the net",
+      "pt": "Uma bandeja para manter a rede"
+     },
+     "v": 5
+    },
+    {
+     "label": {
+      "en": "Bandeja or víbora, by choice",
+      "pt": "Bandeja ou víbora, à escolha"
+     },
+     "v": 7
+    }
+   ]
+  },
+  {
+   "q": {
+    "en": "How do you play matches?",
+    "pt": "Como joga os jogos?"
+   },
+   "options": [
+    {
+     "label": {
+      "en": "Not yet",
+      "pt": "Ainda não jogo"
+     },
+     "v": 1
+    },
+    {
+     "label": {
+      "en": "Friendly games",
+      "pt": "Jogos amigáveis"
+     },
+     "v": 3
+    },
+    {
+     "label": {
+      "en": "Regular club matches",
+      "pt": "Jogos regulares de clube"
+     },
+     "v": 5
+    },
+    {
+     "label": {
+      "en": "Leagues or tournaments",
+      "pt": "Ligas ou torneios"
+     },
+     "v": 7
+    }
+   ]
+  }
+ ]
+}

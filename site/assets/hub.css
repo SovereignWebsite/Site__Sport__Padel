@@ -89,3 +89,8 @@ a.yt:hover,a.yt:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
 .playfold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:.4rem 1rem;font-weight:700;font-size:1.05rem}
 .playfold[open]>summary{border-bottom:1px solid var(--line)}
 .playfold>figure.play{margin:.6rem 1rem 1rem}
+.tryrow{grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}
+a.tryc{color:var(--fg);text-decoration:none}a.tryc:hover,a.tryc:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+a.tryc h3{color:var(--accent)}
+.tryrow{grid-template-columns:repeat(2,1fr);gap:.6rem}@media (min-width:44rem){.tryrow{grid-template-columns:repeat(4,1fr)}}
+a.tryc{padding:.7rem .8rem}a.tryc h3{font-size:1rem;margin:0}

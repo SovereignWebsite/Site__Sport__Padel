@@ -1,0 +1,394 @@
+{
+ "about": "Four padel shots for the hub's court lab (/lib/court-lab.js): words in English and Portuguese, and each ball path on the 20 by 10 m court (1 unit = 10 cm; x along the court, net at 100). From the padel coach template (SovereignWebsite/Site__Template__Sport__Padel-Coach, site/data, commit 9b6833c): general coaching guidance, not any real coach's words. Reworded here so the shots speak to the reader, not to the template's fictional coach.",
+ "shots": [
+  {
+   "id": "bandeja",
+   "name": {
+    "en": "Bandeja",
+    "pt": "Bandeja"
+   },
+   "kind": {
+    "en": "Overhead, to keep the net",
+    "pt": "Pancada alta, para manter a rede"
+   },
+   "text": {
+    "en": "The bandeja is a controlled overhead used to keep the net without forcing a winner: a sideways preparation, a calm contact point and a balanced recovery.",
+    "pt": "A bandeja é uma pancada alta controlada, usada para manter a rede sem forçar o ponto. Ensina-se uma preparação de lado, um ponto de contacto calmo e uma recuperação equilibrada."
+   },
+   "route": {
+    "en": "From the opponents' back glass the ball comes up high. At the net, you turn sideways and play a controlled overhead. It lands deep on the opponents' side, rolls off the corner of the back glass and comes back slowly.",
+    "pt": "A partir do vidro de fundo adversário, a bola vem alta. Na rede, põe-se de lado e joga uma pancada alta controlada. Cai ao fundo do campo adversário, sai pelo canto do vidro de fundo e regressa devagar."
+   },
+   "pace": 45,
+   "height": 70,
+   "us": [
+    [
+     70,
+     28
+    ],
+    [
+     70,
+     72
+    ]
+   ],
+   "them": [
+    [
+     178,
+     30
+    ],
+    [
+     178,
+     70
+    ]
+   ],
+   "path": [
+    {
+     "from": [
+      178,
+      30
+     ],
+     "to": [
+      72,
+      26
+     ],
+     "h": 1,
+     "t": 1.1
+    },
+    {
+     "from": [
+      72,
+      26
+     ],
+     "to": [
+      184,
+      82
+     ],
+     "h": 0.45,
+     "t": 1,
+     "bounce": true
+    },
+    {
+     "from": [
+      184,
+      82
+     ],
+     "to": [
+      199,
+      88
+     ],
+     "h": 0.18,
+     "t": 0.45,
+     "glass": true
+    },
+    {
+     "from": [
+      199,
+      88
+     ],
+     "to": [
+      186,
+      80
+     ],
+     "h": 0.12,
+     "t": 0.5
+    }
+   ]
+  },
+  {
+   "id": "vibora",
+   "name": {
+    "en": "Víbora",
+    "pt": "Víbora"
+   },
+   "kind": {
+    "en": "Overhead with side spin",
+    "pt": "Pancada alta com efeito lateral"
+   },
+   "text": {
+    "en": "The víbora adds side spin and speed so the ball stays low after the glass. It comes from relaxed shoulder rotation, clean timing and a finish across the body.",
+    "pt": "A víbora acrescenta efeito lateral e velocidade para a bola ficar baixa depois do vidro. Constrói-se com rotação relaxada do ombro, timing limpo e um final cruzado pelo corpo."
+   },
+   "route": {
+    "en": "A high ball arrives on your side. You play the víbora with side spin: it crosses low, bounces near the side wall, touches the side glass then the back glass, and stays low.",
+    "pt": "Uma bola alta chega ao seu lado. Joga a víbora com efeito lateral: cruza baixa, bate perto da parede lateral, toca no vidro lateral e depois no de fundo, e fica baixa."
+   },
+   "pace": 80,
+   "height": 45,
+   "us": [
+    [
+     68,
+     70
+    ],
+    [
+     68,
+     30
+    ]
+   ],
+   "them": [
+    [
+     176,
+     30
+    ],
+    [
+     176,
+     70
+    ]
+   ],
+   "path": [
+    {
+     "from": [
+      176,
+      70
+     ],
+     "to": [
+      70,
+      74
+     ],
+     "h": 1,
+     "t": 1.1
+    },
+    {
+     "from": [
+      70,
+      74
+     ],
+     "to": [
+      182,
+      14
+     ],
+     "h": 0.3,
+     "t": 0.75,
+     "bounce": true,
+     "curve": -14
+    },
+    {
+     "from": [
+      182,
+      14
+     ],
+     "to": [
+      190,
+      0.5
+     ],
+     "h": 0.08,
+     "t": 0.3,
+     "glass": true
+    },
+    {
+     "from": [
+      190,
+      0.5
+     ],
+     "to": [
+      199.5,
+      6
+     ],
+     "h": 0.05,
+     "t": 0.35,
+     "glass": true
+    },
+    {
+     "from": [
+      199.5,
+      6
+     ],
+     "to": [
+      192,
+      9
+     ],
+     "h": 0.04,
+     "t": 0.4
+    }
+   ]
+  },
+  {
+   "id": "chiquita",
+   "name": {
+    "en": "Chiquita",
+    "pt": "Chiquita"
+   },
+   "kind": {
+    "en": "Soft ball to the feet",
+    "pt": "Bola suave aos pés"
+   },
+   "text": {
+    "en": "The chiquita is a soft, low shot played towards the feet of opponents at the net: disguise it, control the pace and move forward together.",
+    "pt": "A chiquita é uma pancada suave e baixa jogada aos pés dos adversários na rede. Ensina-se a disfarçá-la, controlar o ritmo e avançar em conjunto."
+   },
+   "route": {
+    "en": "The ball comes from the net players. You play a soft, low chiquita towards their feet; it bounces short and slow, and your pair moves forward together to take the net.",
+    "pt": "A bola vem dos jogadores da rede. Joga uma chiquita suave e baixa aos pés deles, ressalta curta e lenta, e a dupla avança em conjunto para tomar a rede."
+   },
+   "pace": 25,
+   "height": 15,
+   "us": [
+    [
+     24,
+     30
+    ],
+    [
+     24,
+     70
+    ]
+   ],
+   "them": [
+    [
+     128,
+     34
+    ],
+    [
+     128,
+     66
+    ]
+   ],
+   "path": [
+    {
+     "from": [
+      128,
+      34
+     ],
+     "to": [
+      26,
+      32
+     ],
+     "h": 0.55,
+     "t": 1,
+     "bounce": true,
+     "bounceAt": 0.82
+    },
+    {
+     "from": [
+      26,
+      32
+     ],
+     "to": [
+      124,
+      52
+     ],
+     "h": 0.14,
+     "t": 1.05,
+     "bounce": true
+    },
+    {
+     "from": [
+      124,
+      52
+     ],
+     "to": [
+      130,
+      54
+     ],
+     "h": 0.03,
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "id": "bajada",
+   "name": {
+    "en": "Bajada de pared",
+    "pt": "Bajada de pared"
+   },
+   "kind": {
+    "en": "Attack off the back glass",
+    "pt": "Ataque após o vidro de fundo"
+   },
+   "text": {
+    "en": "The bajada de pared attacks a high ball after it rebounds from the back glass: early spacing, a high preparation and controlled direction rather than wild power.",
+    "pt": "A bajada de pared ataca uma bola alta depois de ressaltar no vidro de fundo. O foco está no espaçamento antecipado, a preparação alta e a direcção controlada em vez de força descontrolada."
+   },
+   "route": {
+    "en": "A high ball bounces and rebounds off your back glass. You wait, prepare high and attack it down the line, so it bounces deep on the opponents' side and kicks off their back glass.",
+    "pt": "Uma bola alta ressalta e sai do seu vidro de fundo. Espera, prepara alto e ataca-a ao longo da linha, de modo que bate ao fundo do lado adversário e sai pelo vidro de fundo deles."
+   },
+   "pace": 90,
+   "height": 55,
+   "us": [
+    [
+     34,
+     64
+    ],
+    [
+     72,
+     30
+    ]
+   ],
+   "them": [
+    [
+     176,
+     30
+    ],
+    [
+     176,
+     70
+    ]
+   ],
+   "path": [
+    {
+     "from": [
+      176,
+      70
+     ],
+     "to": [
+      28,
+      66
+     ],
+     "h": 1.2,
+     "t": 1.1,
+     "bounce": true
+    },
+    {
+     "from": [
+      28,
+      66
+     ],
+     "to": [
+      0.5,
+      72
+     ],
+     "h": 0.55,
+     "t": 0.45,
+     "glass": true
+    },
+    {
+     "from": [
+      0.5,
+      72
+     ],
+     "to": [
+      32,
+      64
+     ],
+     "h": 0.7,
+     "t": 0.55
+    },
+    {
+     "from": [
+      32,
+      64
+     ],
+     "to": [
+      178,
+      14
+     ],
+     "h": 0.25,
+     "t": 0.55,
+     "bounce": true
+    },
+    {
+     "from": [
+      178,
+      14
+     ],
+     "to": [
+      200,
+      6
+     ],
+     "h": 0.1,
+     "t": 0.35,
+     "glass": true
+    }
+   ]
+  }
+ ]
+}

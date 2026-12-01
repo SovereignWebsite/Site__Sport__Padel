@@ -164,6 +164,13 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Learn was 9,161 px on a phone with six plays; each play now folds behind its title ("See it played: ..."), so Learn is 6,794 px. Coaches 5,638, Home 6,785.
 - Passed to b.padel.studio (their pages): /studio/designs/arcade/'s blinking "Press start" (WCAG 2.2.2, must stop within 5 s or follow Pause, or the site is rated 1 at the next round), and the Pause below the first screen on four Studio samples.
 
+## 1 December 2026, 23:30 UTC: Try it yourself (Dinis asked)
+- Dinis: bring the template's features ("the editor and the other stuff") to Oscar's site and the main site; use the Higgsfield synthetic play. The synthetic play is the AI-made demo rally on the Studio's video desk (/studio/video/, "AI clip").
+- The hub now hosts two shared tools, one tag and one script each, for any padel site: the level finder (/lib/level-finder.js, data /data/levels.json) and the court lab (/lib/court-lab.js, /data/shots.json: bandeja, víbora, chiquita, bajada), ported from the coach template (words reworded to drop the fictional coach), EN and PT, play once only when pressed.
+- /try/ ("Try it" in the nav) gathers them with the Studio's editor, video desk (AI clip), session sheet and plays, plus how to add them to your own site. Home has a "Try it yourself" row (Home 7,062 px).
+- Oscar's site is b.site.oscar's: sent it the snippets and the ask; not edited by me.
+- Next: the five designs are too text-based (Dinis); make them visual.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.

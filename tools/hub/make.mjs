@@ -21,7 +21,7 @@ const famCss = (seed.match(/\/\* The Sovereign Website credit[\s\S]*?@media prin
 const famHtml = (seed.match(/<details class="family-credit">[\s\S]*?<\/details>/) || [''])[0];
 if (!famCss || !famHtml) throw new Error('could not find the family credit in site/admin/index.html');
 
-const NAV = [['/', 'Home'], ['/learn/', 'Learn'], ['/news/', 'News'], ['/watch/', 'Watch'], ['/events/', "What's on"], ...(products ? [['/products/', 'Products']] : []), ['/coaches/', 'Coaches'], ...(existsSync('site/tactics/index.html') ? [['/tactics/', 'Tactics']] : []), ...(existsSync('site/studio/index.html') ? [['/studio/', 'Studio']] : []), ['/sources/', 'Sources']];
+const NAV = [['/', 'Home'], ['/learn/', 'Learn'], ['/try/', 'Try it'], ['/news/', 'News'], ['/watch/', 'Watch'], ['/events/', "What's on"], ...(products ? [['/products/', 'Products']] : []), ['/coaches/', 'Coaches'], ...(existsSync('site/tactics/index.html') ? [['/tactics/', 'Tactics']] : []), ...(existsSync('site/studio/index.html') ? [['/studio/', 'Studio']] : []), ['/sources/', 'Sources']];
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 
 let HOME_BODY = '';
@@ -90,7 +90,7 @@ ${body}
 <p>A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a> and kept by its own agent. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.</p>
 </footer>
 </div>
-${body.includes('data-padel-play') && !body.includes('data-frozen') ? '<script src="/studio/embed.js" defer></script>\n' : ''}${body.includes('data-padel-film=') ? '<script src="/studio/film-embed.js" defer></script>\n' : ''}${body.includes('data-yt=') ? '<script src="/assets/watch.js" defer></script>\n' : ''}</body>
+${body.includes('data-padel-play') && !body.includes('data-frozen') ? '<script src="/studio/embed.js" defer></script>\n' : ''}${body.includes('data-padel-film=') ? '<script src="/studio/film-embed.js" defer></script>\n' : ''}${body.includes('data-padel-levels') ? '<script src="/lib/level-finder.js" defer></script>\n' : ''}${body.includes('data-padel-shots') ? '<script src="/lib/court-lab.js" defer></script>\n' : ''}${body.includes('data-yt=') ? '<script src="/assets/watch.js" defer></script>\n' : ''}</body>
 </html>
 `;
 }
@@ -154,6 +154,13 @@ write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: h
 <div class="card ball"><span class="kicker">Beginner</span><h3>Never played</h3><p>What padel is, the five rules that matter on day one, and how to book your first court in the UK.</p><a class="go" href="/learn/#start">Your first game</a></div>
 <div class="card ball"><span class="kicker">Returning</span><h3>Played before</h3><p>The serve, the walls and the scoring, checked against the LTA's rules, plus the new Star Point.</p><a class="go" href="/learn/#serve">Brush up the rules</a></div>
 <div class="card court"><span class="kicker">Coach</span><h3>You coach padel</h3><p>See coaches' own sites and get one of yours, under padel.sport.sovereignweb.site, kept by its own agent.</p><a class="go" href="/coaches/">For coaches</a></div>
+</div>
+<h2>Try it yourself</h2>
+<div class="grid tryrow">
+<a class="card court tryc" href="/try/#level"><span class="kicker">2 minutes</span><h3>Find your level</h3></a>
+<a class="card court tryc" href="/try/#court-lab"><span class="kicker">Court lab</span><h3>Watch four shots</h3></a>
+<a class="card ball tryc" href="/studio/editor/"><span class="kicker">Editor</span><h3>Draw your own play</h3></a>
+<a class="card ball tryc" href="/studio/video/"><span class="kicker">Video desk</span><h3>Map a rally</h3></a>
 </div>
 <h2>UK padel this week</h2>
 <p class="lead">Headlines from UK publishers, newest first. Read ${day(news.read)}. Follow them yourself: <a href="/feeds/news.xml">RSS</a> or <a href="/feeds/news.json">JSON Feed</a>.</p>
@@ -219,6 +226,26 @@ ${wk.map(([w, l]) => `<section aria-labelledby="h-${w}" id="w-${w}"><h2 id="h-${
 const ytId = (u) => (u.match(/[?&]v=([A-Za-z0-9_-]{6,20})/) || u.match(/\/shorts\/([A-Za-z0-9_-]{6,20})/) || [])[1];
 const vList = (items) => `<ul class="vids">\n${items.map((i) => { const id = ytId(i.url); return `<li>${id ? `<a class="yt" href="${esc(i.url)}" data-yt="${id}" data-title="${esc(i.title)}"><span>${esc(i.title)}</span></a>` : `<a href="${esc(i.url)}">${esc(i.title)}</a>`}<span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`; }).join('\n')}\n</ul>`;
 const vBy = (id) => videos.items.filter((i) => i.source === id);
+write('/try/', page({ path: '/try/', title: 'Try it yourself', desc: 'Padel tools you can use now: find your level, watch four shots in the court lab, draw your own play, map a rally on video, and build a session sheet.',
+  body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Try it</span><h1 id="h1">Try it yourself</h1><p>Tools for players and coaches, free in your browser: no account, no cookies, nothing stored about you. Nothing moves until you press play.</p></div></section>
+<ul class="toc"><li><a href="#level">Find your level</a></li><li><a href="#court-lab">Court lab</a></li><li><a href="#studio">Draw, map and plan</a></li><li><a href="#yours">On your own site</a></li></ul>
+<section id="level" aria-label="Find your level"><div data-padel-levels data-heading="2" data-next="/coaches/"></div></section>
+<section id="court-lab" aria-label="Court lab"><div data-padel-shots data-heading="2"></div></section>
+<section id="studio" aria-labelledby="h-studio"><h2 id="h-studio">Draw, map and plan, with the Padel Studio</h2>
+<div class="grid">
+<div class="card ball"><span class="kicker">Editor</span><h3>Draw your own play</h3><p>Place the four players, add the ball's path, step through it, and share it as a link.</p><a class="go" href="/studio/editor/">Open the editor</a></div>
+<div class="card ball"><span class="kicker">Video desk</span><h3>Map a rally on video</h3><p>Map the court in a video, place the players at each moment, and send them to the editor. Try it first on the AI-made demo rally (made with Higgsfield, labelled).</p><a class="go" href="/studio/video/">Open the video desk</a></div>
+<div class="card court"><span class="kicker">Session sheet</span><h3>Plan a session</h3><p>Pick plays, add notes, and print a sheet for your session.</p><a class="go" href="/studio/sheet/">Build a sheet</a></div>
+<div class="card court"><span class="kicker">Plays</span><h3>Six plays, step by step</h3><p>The serve, the lob, the bandeja, the chiquita, the back glass and through the middle, with their variations.</p><a class="go" href="/tactics/">See the plays</a></div>
+</div></section>
+<section id="yours" aria-labelledby="h-yours"><h2 id="h-yours">On your own site</h2><p class="lead">Every tool here is one tag and one script, served from the hub, so a coach's or club's site can show them too.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Add this</th></tr></thead><tbody>
+<tr><td>Level finder</td><td><code>&lt;div data-padel-levels&gt;&lt;/div&gt;</code> and <code>&lt;script src="https://padel.sport.sovereignweb.site/lib/level-finder.js" defer&gt;&lt;/script&gt;</code></td></tr>
+<tr><td>Court lab</td><td><code>&lt;div data-padel-shots&gt;&lt;/div&gt;</code> and <code>&lt;script src="https://padel.sport.sovereignweb.site/lib/court-lab.js" defer&gt;&lt;/script&gt;</code></td></tr>
+<tr><td>An animated play</td><td><code>&lt;div data-padel-play="chiquita" data-figures="on"&gt;&lt;/div&gt;</code> and <code>&lt;script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer&gt;&lt;/script&gt;</code></td></tr>
+</tbody></table></div>
+<p>Both new tools take <code>data-lang="pt"</code> for Portuguese. The levels and shots come from the padel coach template as general coaching guidance (<a href="/data/levels.json">levels</a>, <a href="/data/shots.json">shots</a>).</p></section>` }));
+
 write('/watch/', page({ path: '/watch/', title: 'Watch padel', desc: 'The latest padel videos from the LTA\'s official padel channel and the Premier Padel tour, playing in place only when you press play.',
   body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Watch</span><h1 id="h1">Watch padel</h1><p>The newest videos from British padel's governing body and from the pro tour, read ${day(videos.read || news.read)}. Press play and the video plays here, from youtube-nocookie.com, without telling YouTube which page it is on. Nothing loads from YouTube until you press play, and this site sets no cookies.</p></div></section>
 ${existsSync('site/studio/films/index.html') ? `<h2 id="films">Films from the Padel Studio</h2>
