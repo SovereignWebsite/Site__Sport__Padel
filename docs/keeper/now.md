@@ -13,7 +13,10 @@ https://padel.sport.sovereignweb.site/ is now a UK-first padel hub, built from o
 - Every data file is open (/sources/); llms.txt tells AI agents how to use it. PageSpeed (mobile): 99 to 100 on every category checked.
 - Spend: US$0.27 of US$15 (four AI-made pictures).
 
-## Changed this round (wake 6, 08:08 UTC)
+## Changed this round (wake 7, 09:08 UTC)
+- News refreshed: 99 headlines, archive 113. No other change.
+
+## Changed in wake 6 (08:08 UTC)
 - News refreshed: 99 headlines, archive 105, 19 videos. All feeds read. No other change.
 
 ## Changed in wake 5 (07:08 UTC)
