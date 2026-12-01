@@ -354,13 +354,16 @@ const common = `<h2>The studio, in this design</h2>
   <li class="card"><h3>Video desk</h3><p>Your own video, analysed on your device.</p><a class="go" href="/studio/video/">Open the video desk</a></li>
   <li class="card"><h3>All five designs</h3><p>Compare this design with the other four.</p><a class="go" href="/studio/designs/">See the designs</a></li>
 </ul>`;
+// a switcher between the five designs and the default look, on every design page (Dinis's rule, 1 Dec: drafts live, with a switcher, default named)
+const switcher = (cur) => `<nav class="d-switch" aria-label="Designs"><span>Design:</span> <a href="/studio/"${cur ? '' : ' aria-current="page"'}>Default (Studio)</a>${DESIGNS.map((x) => ` <a href="/studio/designs/${x.slug}/"${x.slug === cur ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('')}</nav>
+<p class="d-draft">A published draft design. The current default is the Studio's own look; this is one of five options.</p>`;
 for (const d of DESIGNS) out(`/studio/designs/${d.slug}/`, page({ path: `/studio/designs/${d.slug}/`, nav: '/studio/designs/', css: `/studio/designs/${d.slug}/design.css`,
-  title: `${d.name}: a Padel Studio design`, desc: d.short, scripts: [...CORE, '/studio/assets/design.js'], body: d.body(d) + '\n' + common }));
+  title: `${d.name}: a Padel Studio design`, desc: d.short, scripts: [...CORE, '/studio/assets/design.js'], body: switcher(d.slug) + '\n' + d.body(d) + '\n' + common }));
 out('/studio/designs/', page({ path: '/studio/designs/', title: 'Five designs for the Padel Studio',
   desc: 'The Padel Studio in five dramatically different designs: a chessboard, a television broadcast, a clubhouse chalkboard, a print magazine and an arcade game.',
   body: `<div class="mark">Designs</div>
 <h1>Five designs, one studio</h1>
-<p>The same plays, the same notation and the same renderer, dressed five ways. Each design is a whole page with its own type, colour and layout, and its own look for the court. All five stay on the site: pick the one that suits you, and share the one you like.</p>
+<p>The same plays, the same notation and the same renderer, dressed five ways. Each design is a whole page with its own type, colour and layout, and its own look for the court. All five stay on the site as published drafts: pick the one that suits you, and share the one you like. The current default is the Studio's own look (the <a href="/studio/">Studio</a> and <a href="/tactics/">Tactics</a> pages); each design page has a switcher to the others.</p>
 <ul class="cards">
 ${DESIGNS.map((d, i) => `  <li class="card"><img src="/studio/designs/${d.slug}/hero.webp" width="1536" height="860" alt="" style="width:100%;height:auto;border-radius:6px"><span class="meta">Design ${i + 1}</span><h2>${esc(d.name)}</h2><p>${esc(d.short)}</p><a class="go" href="/studio/designs/${d.slug}/">Open ${esc(d.name)}</a></li>`).join('\n')}
 </ul>

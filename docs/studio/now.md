@@ -52,6 +52,7 @@ Live on dev:
 
 - Standing rule from Dinis (via b.maestro, 15:21 UTC): "I shouldn't have to approve the pattern designs. They should go online ... You should always publish it. I should view it on the website." Designs and films are published as labelled drafts; only social media posts and any real person's likeness or voice wait for his yes.
 - Each film page now has "Notes and approval": it checks in the browser that the files being watched are the version's files (the manifest digest), lets the viewer write notes (per scene with "scene-id: note") or approve the exact version, and signs the record with a key kept in that browser (ECDSA P-256, after the Studio's review.js). Nothing is sent; the record is copied or saved and committed by the agent to the version's reviews.json, where the page shows it and checks its signature.
+- Following board/workflow/2026-12-01__publish-designs-live.md (SovereignWebsite__IaC, b.conductor): every design page has a switcher to the other four and to the default look, and says plainly that the Studio's own look is the current default. When b.feedback's shared guidance component lands, the film pages switch to it from the Studio's own review form.
 - /studio/film-embed.js: one element and one script tag show a film on any page. Sent to b.site.padel for the hub's Watch page (Films) and home page.
 
 ## Earlier (1 Dec 2026, 14:47 UTC wake): the second film
