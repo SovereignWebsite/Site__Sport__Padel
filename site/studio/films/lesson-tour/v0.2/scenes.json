@@ -1,0 +1,135 @@
+{
+ "id": "lesson-tour",
+ "version": "v0.2",
+ "status": "draft",
+ "title": "A guided tour of padel",
+ "format": {
+  "w": 1280,
+  "h": 720
+ },
+ "label": "Voice made by AI",
+ "voice": {
+  "made_by_ai": true,
+  "provider": "ElevenLabs",
+  "model": "eleven_multilingual_v2",
+  "voice": "Alice - Clear, Engaging Educator (a premade voice)",
+  "note": "The tactics talks reused, plus one new line for the video desk chapter (ElevenLabs, logged in docs/studio/spend.json)."
+ },
+ "from": {
+  "what": "Brief 2 in docs/studio/video-as-code.md (Dinis via b.maestro, 1 Dec 13:20 UTC). v0.2 adds the middle and a video desk chapter, shown on the AI-made demo rally.",
+  "changes_from": "v0.1"
+ },
+ "player": "/studio/assets/film3.js (edition 3)",
+ "scenes": [
+  {
+   "id": "open",
+   "kind": "title",
+   "seconds": 4.5,
+   "on_screen": "A guided tour of padel",
+   "sub": "Four plays, from the serve to the glass"
+  },
+  {
+   "id": "serve-and-move-in",
+   "kind": "play",
+   "play": "serve-and-move-in",
+   "theme": "studio",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 40.49,
+   "on_screen": "1. Serve and move to the net",
+   "narration": "Serve and move to the net. In padel the serving pair starts with an advantage: the server's partner is already at the net, and the server can join them. The serve is underarm, after a bounce, hit at or below the waist, diagonally into the far service box. Depth and placement matter more than speed. After serving, the server walks forward to the net while the return is on its way, so the pair hold the net together. Coaching points. Aim deep, often to the receiver's glass or their body; move in straight after the serve; split-step as the receiver hits.",
+   "audio": "/tactics/audio/serve-and-move-in.mp3"
+  },
+  {
+   "id": "lob-to-take-net",
+   "kind": "play",
+   "play": "lob-to-take-net",
+   "theme": "broadcast",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 46.6,
+   "on_screen": "2. The lob to take the net",
+   "narration": "The lob to take the net. In padel the pair at the net usually controls the point. From the back of the court you rarely beat them with power: the glass gives them a second chance and the net player has the better angle. The lob changes that. Played high and deep, over the net player's backhand side when you can, it forces them to turn and run back. While the ball is in the air, both of you walk forward together. If the lob is good, they can only send back a defensive ball, and you volley from the net. The roles have swapped. Coaching points. Aim high and deep rather than close to the lines; move as a pair, not one at a time; stop and split-step as they hit.",
+   "audio": "/tactics/audio/lob-to-take-net.mp3"
+  },
+  {
+   "id": "bandeja-and-recovery",
+   "kind": "play",
+   "play": "bandeja-and-recovery",
+   "theme": "chalk",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 44.51,
+   "on_screen": "3. The bandeja and the recovery",
+   "narration": "The bandeja and the recovery. When you hold the net, the other pair will lob you. Smashing every lob is risky: a flat smash bounces high off the back glass and comes back. The bandeja is a controlled overhead played with slice, from the side, at shoulder to head height. It goes deep and stays low off the glass, so the far pair cannot attack it. Its purpose is not to win the point. It buys time: the ball travels slowly enough for you to step back in to the net before they play again. Coaching points. Turn side-on early; keep the ball in front of you; aim deep and to the side glass; recover forward straight after the hit.",
+   "audio": "/tactics/audio/bandeja-and-recovery.mp3"
+  },
+  {
+   "id": "back-glass-defence",
+   "kind": "play",
+   "play": "back-glass-defence",
+   "theme": "chess",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 40.33,
+   "on_screen": "4. Defending off the back glass",
+   "narration": "Defending off the back glass. New players often rush to hit a deep ball before it reaches the glass. In padel you can let it bounce, hit the back glass, and play it as it comes back. The glass takes pace off the ball. Waiting turns a hard attacking ball into a slower, easier one, and gives you time to choose your shot. From there the safe answer is usually a lob, to push the net pair back, or a low ball to the middle. Coaching points. Move back early and side-on; let the ball pass you; take it as it drops, in front of you; do not turn your back on it.",
+   "audio": "/tactics/audio/back-glass-defence.mp3"
+  },
+  {
+   "id": "through-the-middle",
+   "kind": "play",
+   "play": "through-the-middle",
+   "theme": "chess",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 41.18,
+   "on_screen": "5. Through the middle",
+   "narration": "Through the middle. Between the two players of a pair is a space where neither is sure whose ball it is. A ball there often causes hesitation, a late swing or a clash of rackets. Playing through the middle also limits the angles open to the other pair: from the centre it is hard to find the side walls. The pair at the net should close the middle together as the ball goes there, so the return comes back into their hands. Coaching points. Agree with your partner who takes middle balls (often the forehand of the player on the left side, or the player who hit last); when you play the middle, move with the ball.",
+   "audio": "/tactics/audio/through-the-middle.mp3"
+  },
+  {
+   "id": "desk",
+   "kind": "still",
+   "image": "images/desk.webp",
+   "image_label": "AI-made demo clip",
+   "seconds": 19.66,
+   "lead": 0.6,
+   "on_screen": "6. Your own video",
+   "narration": "Your own video. Open a clip on the video desk, and it stays on your device. Map the court from its four corners, let the studio find the players, and each moment becomes a position on the court. Send them to the editor, and a rally becomes a play you can share.",
+   "audio": "audio/desk.mp3"
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "seconds": 5,
+   "on_screen": "Your turn",
+   "sub": "Draw your own in the editor, or try it on your own video: padel.sport.sovereignweb.site/studio"
+  }
+ ]
+}

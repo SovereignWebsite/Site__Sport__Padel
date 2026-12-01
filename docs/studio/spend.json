@@ -43,6 +43,16 @@
    "what": "One replacement narration line for the hub trailer v0.2 (the keeper's corrections: coaches, not clubs; Products added), about 80 characters, labelled as an AI voice.",
    "quote_usd": 0.02,
    "actual_usd": 0.02
+  },
+  {
+   "at": "2026-12-01T15:52Z",
+   "service": "ElevenLabs",
+   "model": "eleven_multilingual_v2",
+   "voice": "Alice - Clear, Engaging Educator (premade)",
+   "what": "One narration line for the lesson tour v0.2 video desk chapter (about 265 characters), labelled as an AI voice. Brief 2 in docs/studio/video-as-code.md.",
+   "quote_usd": 0.05,
+   "actual_usd": 0.05,
+   "actual_credits": 262
   }
  ]
 }

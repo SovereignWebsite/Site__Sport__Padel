@@ -1,0 +1,52 @@
+{
+ "about": "The files that make this version's picture and sound, as in the Sovereign Web Studio's productions. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. An approval names this digest.",
+ "production": "lesson-tour",
+ "version": "v0.2",
+ "digest": "1bf4ea302c99f07261d248e1b07158624671c2f469001a092efc12e66dc2a564",
+ "files": [
+  {
+   "path": "studio/assets/film3.js",
+   "sha256": "f0ebcd8da549f77deb37c36c4b294bd007b0dbe7d6e26a340ea5b006eb05249e"
+  },
+  {
+   "path": "studio/assets/padel.js",
+   "sha256": "1bae85835054d2fe5adb924f1708e0b68a64ca6ccce64f17d6b0ebd087676199"
+  },
+  {
+   "path": "tactics/plays.js",
+   "sha256": "f2c76db48fad68e1fe95557bddc4c1b1572cbbbe47c57aa34fdce0fda06339b8"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.2/scenes.json",
+   "sha256": "03bf59b861d9007b98e3dad95cd3c87aa8d81fd0c5708eb58423116e442b448e"
+  },
+  {
+   "path": "tactics/audio/serve-and-move-in.mp3",
+   "sha256": "9a924480aba78e4729210ee788dba03bc9f1efd0daca229c38038752c2b93c31"
+  },
+  {
+   "path": "tactics/audio/lob-to-take-net.mp3",
+   "sha256": "4eab7bf64208b2a55d62e4a791a748f03cfb9e060e41a40fa51f53d6ec328c6e"
+  },
+  {
+   "path": "tactics/audio/bandeja-and-recovery.mp3",
+   "sha256": "3aa8d903afc6abf8ba8ca9f288e3d09fb45e97e70b5011c7b7838b9fc59297c8"
+  },
+  {
+   "path": "tactics/audio/back-glass-defence.mp3",
+   "sha256": "ab184f085c7fa236be38e02ba5b7cbebbcaa2e9ce3c3fe8a5d34b022760591ee"
+  },
+  {
+   "path": "tactics/audio/through-the-middle.mp3",
+   "sha256": "1b6a5a309fda805788c505e0eabdd2452951743e37fc00707bf88a12fc64b298"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.2/audio/desk.mp3",
+   "sha256": "d09fbad008dd126c9a238dc278dcc3a3cb969f6d2a043f28dde158a8e163dd07"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.2/images/desk.webp",
+   "sha256": "da50352628f763a4c908affef88d3f7ef9435bdd573e1374ac27f0c41bd07a4f"
+  }
+ ]
+}

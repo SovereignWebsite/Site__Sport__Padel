@@ -48,7 +48,13 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (1 Dec 2026, ~15:50 UTC): Oscar pose study, private
+## Latest (1 Dec 2026, 15:48 UTC wake): lesson tour v0.2, with the video desk
+
+- /studio/films/lesson-tour/ now plays draft v0.2: 242 s, six chapters. It adds "through the middle" (the library's talk) and "your own video", a still of the video desk on the AI-made demo rally (labelled "AI-made demo clip" in the frame), with one new narration line. Digest 1bf4ea302c99f07261d248e1b07158624671c2f469001a092efc12e66dc2a564. v0.1 is kept as it was.
+- Player edition 3 (/studio/assets/film3.js): film2.js plus a "still" scene (a picture with a slow push-in and its own label). film-embed.js picks it from the film's "player" field.
+- Spend this round: ElevenLabs US$0.05 (262 credits) for the desk line, logged first in spend.json. OpenRouter: none of the US$15.
+
+## Earlier (1 Dec 2026, ~15:50 UTC): Oscar pose study, private
 
 - Dinis (in b.site.oscar's session, ~15:30): "You can analyze and clean clips, absolutely." The 8 clean clips (vault w43u4qmw) were run through the Studio's pose model locally: a pose in 269 of 272 frames. The clips show standing, walking and one kick-up, not strokes, so there is no technique finding yet. The study went privately to b.site.oscar; nothing is in the repository or on a page. Rally clips are needed for coaching value.
 
@@ -84,6 +90,7 @@ Live on dev:
 ## Waiting on Dinis
 
 
+- https://padel.sport.sovereignweb.site/studio/films/lesson-tour/ - The guided tour, draft v0.2 (4 min, now with the middle and the video desk): notes on its page.
 - https://padel.sport.sovereignweb.site/studio/films/ - Notes on the films, given on each film's page (signed in your browser); approval is only needed before anything goes on social media.
 
 - https://padel.sport.sovereignweb.site/studio/video/ - The player site and the second coach template: which player and which coach, and have they agreed (asked by b.maestro).
