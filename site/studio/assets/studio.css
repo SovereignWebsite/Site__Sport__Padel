@@ -73,3 +73,11 @@ fieldset{border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;marg
 legend{font-size:.85rem;color:var(--muted);padding:0 .3rem}
 table{border-collapse:collapse;font-size:.9rem;margin:.6rem 0 1rem}th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
 .card.current{border-color:var(--accent)}
+/* the session sheet */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem;margin:.6rem 0}
+.sgrid figure{margin:0}.sgrid img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
+.sgrid figcaption{font-size:.85rem;color:var(--muted);margin-top:.2rem}
+.splay{break-inside:avoid;margin-top:1.4rem}.ssource{font-size:.8rem;color:var(--muted)}
+.sheet-paper{background:#fff;color:#111;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:8px}
+.sheet-paper h2{color:#111}.sheet-paper .muted,.sheet-paper figcaption,.sheet-paper .ssource{color:#444}
+@media print{.top,.family-credit,.no-print,footer,.skip,.sws-version{display:none!important}main{padding:0;max-width:none}.sheet-paper{border:0;padding:0}.sgrid{grid-template-columns:repeat(2,1fr)}body{background:#fff}}

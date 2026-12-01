@@ -77,6 +77,7 @@ out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animat
   <li class="card"><span class="meta">Editor</span><h2>Draw your own play</h2><p>Drag the players and the ball, add moments, write notes, and share the play as a link or a file.</p><a class="go" href="/studio/editor/">Open the editor</a></li>
   <li class="card"><span class="meta">Video desk</span><h2>Your own video</h2><p>Open a match video on your device, mark moments, draw on frames and link them to plays. The video never leaves your device.</p><a class="go" href="/studio/video/">Open the video desk</a></li>
   <li class="card"><span class="meta">Designs</span><h2>Five looks</h2><p>The studio as a chessboard, a TV broadcast, a chalkboard, a magazine and an arcade game.</p><a class="go" href="/studio/designs/">See the five designs</a></li>
+  <li class="card"><span class="meta">Session sheet</span><h2>Print a session</h2><p>A few plays as stills at their key moments, with your notes, ready to print.</p><a class="go" href="/studio/sheet/">Make a session sheet</a></li>
   <li class="card"><span class="meta">Embed</span><h2>On your own site</h2><p>Show any play on a coach, club or player site with one line.</p><a class="go" href="/studio/embed/">Get the embed</a></li>
   <li class="card"><span class="meta">Notation</span><h2>Plays as data</h2><p>A small, open JSON format for one padel point, so plays can be written by people and by programs.</p><a class="go" href="/studio/notation/">Read the notation</a></li>
 </ul>
@@ -384,4 +385,35 @@ out('/studio/embed/', page({ path: '/studio/embed/', nav: '/studio/', narrow: tr
 <tr><td><code>data-controls</code></td><td><code>off</code> hides the buttons.</td></tr>
 </tbody></table></div>
 <p class="note">The script loads only the studio's own files, from this site. It sets no cookies and tracks nothing. Every embedded play carries a small credit line linking back to it.</p>
+`}));
+
+// ---- the session sheet
+out('/studio/sheet/', page({ path: '/studio/sheet/', nav: '/studio/', title: 'A printable padel session sheet: Padel Studio',
+  desc: 'Pick a few padel plays and print them as still frames at their key moments, with your notes, for a coaching session.',
+  scripts: ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/sheet.js'], body: `
+<div class="mark no-print">Session sheet</div>
+<h1 class="no-print">A sheet for your session</h1>
+<div class="no-print">
+<p class="muted">Pick the plays for a session. Each one is drawn as still frames at the moments the ball is hit, with its captions and your notes, ready to print or save as a PDF from your browser. The sheet is kept in this page's link, so you can bookmark it or send it.</p>
+<div class="two">
+<section class="panel" aria-labelledby="h-plays"><h2 id="h-plays">Plays</h2>
+<ul id="pick" class="plain" style="list-style:none;padding:0"></ul>
+<label for="links">Your own plays: paste play links from the editor, one per line</label>
+<textarea id="links" rows="3"></textarea>
+</section>
+<section class="panel" aria-labelledby="h-sheet"><h2 id="h-sheet">The sheet</h2>
+<div class="row"><label for="title">Title</label> <input type="text" id="title" style="flex:1"></div>
+<label for="notes">Notes for the session</label>
+<textarea id="notes" rows="4"></textarea>
+<div class="row"><label for="sview">View</label> <select id="sview"><option value="top">From above</option><option value="behind">From behind</option></select>
+<label for="stheme">Look</label> <select id="stheme"><option value="print">Print (black and red)</option><option value="chalk">Chalkboard</option><option value="studio">Studio</option><option value="chess">Chess board</option></select></div>
+<p><button type="button" id="print" class="primary">Print or save as PDF</button></p>
+</section>
+</div>
+</div>
+<div class="sheet-paper">
+<h2 id="stitle" style="font-size:1.6rem;margin-top:0">Session plan</h2>
+<div id="sheet" aria-live="polite"></div>
+<p class="ssource">Made with the Padel Studio, padel.sport.sovereignweb.site/studio/. Library plays are general coaching knowledge, not claims about real players.</p>
+</div>
 `}));

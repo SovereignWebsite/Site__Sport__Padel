@@ -55,6 +55,9 @@ Each round ends with `bash tools/check.sh`, a signed commit and a push to dev, a
 ## Round 4 (done, 1 Dec 2026 ~04:55 UTC)
 - The ball on the video desk: placed by the coach with its event (hit, bounce, glass, net) and shot; heights, the hitter and the arcs are filled in, so a followed rally becomes a whole point in the notation.
 
+## Round 5 (done, 1 Dec 2026 ~05:55 UTC)
+- The printable session sheet (/studio/sheet/): plays as stills at their hits, with notes, kept in the link.
+
 ## In-browser detection: what is feasible (design)
 
 - Pose: MediaPipe Pose Landmarker (Apache 2.0) runs in the browser with WebGL or WebAssembly. Decided by Dinis on 1 Dec: its files (about 21 MB) live in an sgit vault and are read straight from it. Measured on an AI-made 720p clip: on the whole frame it found one false person; on enlarged tiles of the mapped court (about 330 by 260 source pixels each) it found all four players in each of 16 frames, in about 13 s per frame on a headless laptop-class browser without a GPU.
