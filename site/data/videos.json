@@ -1,0 +1,196 @@
+{
+ "about": "Padel videos from public YouTube channels listed in /data/sources.json. Links only: nothing is embedded or copied.",
+ "read": "2026-12-01T03:09:19Z",
+ "items": [
+  {
+   "id": "https://www.youtube.com/watch?v=NnJxNmR-Ab0",
+   "title": "Mexico Premier Padel Major 🇲🇽🎾: Cancha Estadio (🇬🇧)",
+   "url": "https://www.youtube.com/watch?v=NnJxNmR-Ab0",
+   "publisher": "Premier Padel",
+   "source": "yt-premier-padel",
+   "type": "video",
+   "published": "2026-11-30T15:57:30Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=5CEPJ866n-Q",
+   "title": "(Replay) Mexico Premier Padel Major 🇲🇽🎾: Cancha Estadio (🇬🇧) (November 29th)",
+   "url": "https://www.youtube.com/watch?v=5CEPJ866n-Q",
+   "publisher": "Premier Padel",
+   "source": "yt-premier-padel",
+   "type": "video",
+   "published": "2026-11-30T09:22:20Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=Wb6sapJFJhI",
+   "title": "Mexico Premier Padel Major 🇲🇽🎾: Day 4 - Men's Highlights",
+   "url": "https://www.youtube.com/watch?v=Wb6sapJFJhI",
+   "publisher": "Premier Padel",
+   "source": "yt-premier-padel",
+   "type": "video",
+   "published": "2026-11-27T09:43:33Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=K_sLDET1xjU",
+   "title": "Mexico Premier Padel Major 🇲🇽🎾: Day 4 - Women's Highlights",
+   "url": "https://www.youtube.com/watch?v=K_sLDET1xjU",
+   "publisher": "Premier Padel",
+   "source": "yt-premier-padel",
+   "type": "video",
+   "published": "2026-11-27T09:41:05Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=HK6BShGJV7c",
+   "title": "(Replay) Mexico Premier Padel Major 🇲🇽🎾: Cancha Estadio (🇬🇧) (November 26th)",
+   "url": "https://www.youtube.com/watch?v=HK6BShGJV7c",
+   "publisher": "Premier Padel",
+   "source": "yt-premier-padel",
+   "type": "video",
+   "published": "2026-11-27T06:59:13Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=tswNNOVHWzY",
+   "title": "(Replay) Mexico Premier Padel Major 🇲🇽🎾: Cancha 5TA AVENIDA (November 26th)",
+   "url": "https://www.youtube.com/watch?v=tswNNOVHWzY",
+   "publisher": "Premier Padel",
+   "source": "yt-premier-padel",
+   "type": "video",
+   "published": "2026-11-27T06:46:33Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/shorts/U0WXM-SRQtk",
+   "title": "Insane return by Tapia during the Mexico Major",
+   "url": "https://www.youtube.com/shorts/U0WXM-SRQtk",
+   "publisher": "Premier Padel",
+   "source": "yt-premier-padel",
+   "type": "video",
+   "published": "2026-11-27T06:17:31Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=GyQN8Zhd2ig",
+   "title": "(Replay) Mexico Premier Padel Major 🇲🇽🎾: Cancha Mifel (November 26th)",
+   "url": "https://www.youtube.com/watch?v=GyQN8Zhd2ig",
+   "publisher": "Premier Padel",
+   "source": "yt-premier-padel",
+   "type": "video",
+   "published": "2026-11-27T05:50:23Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=cwvPaT_gMvM",
+   "title": "(Replay) Mexico Premier Padel Major 🇲🇽🎾: Cancha Caliente (November 26th)",
+   "url": "https://www.youtube.com/watch?v=cwvPaT_gMvM",
+   "publisher": "Premier Padel",
+   "source": "yt-premier-padel",
+   "type": "video",
+   "published": "2026-11-27T05:04:50Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=0b81FnKnwls",
+   "title": "(Replay) Mexico Premier Padel Major 🇲🇽🎾: Cancha Gemela 2 (November 25th)",
+   "url": "https://www.youtube.com/watch?v=0b81FnKnwls",
+   "publisher": "Premier Padel",
+   "source": "yt-premier-padel",
+   "type": "video",
+   "published": "2026-11-26T10:28:36Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=FhksAhe74pU",
+   "title": "Coming from tennis to PADEL!",
+   "url": "https://www.youtube.com/watch?v=FhksAhe74pU",
+   "publisher": "LTA Padel",
+   "source": "yt-lta-padel",
+   "type": "video",
+   "published": "2020-08-18T09:58:50Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=XWrvrYr1LUc",
+   "title": "Padel Court Positions - Padel Tactics!",
+   "url": "https://www.youtube.com/watch?v=XWrvrYr1LUc",
+   "publisher": "LTA Padel",
+   "source": "yt-lta-padel",
+   "type": "video",
+   "published": "2020-07-13T09:00:16Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=NtdEwVHtCqE",
+   "title": "How to Choose a PADEL BAT - LTA Padel",
+   "url": "https://www.youtube.com/watch?v=NtdEwVHtCqE",
+   "publisher": "LTA Padel",
+   "source": "yt-lta-padel",
+   "type": "video",
+   "published": "2020-06-27T13:41:07Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=yZhbqAeAajY",
+   "title": "TEAM GB CAPTAIN JOHN LEACH ON COURT WITH MARTIN STEW OF THE ITV!",
+   "url": "https://www.youtube.com/watch?v=yZhbqAeAajY",
+   "publisher": "LTA Padel",
+   "source": "yt-lta-padel",
+   "type": "video",
+   "published": "2018-11-20T12:10:30Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=nEiDuuUV-zU",
+   "title": "PADEL COACHING QUALIFICATION (UK)",
+   "url": "https://www.youtube.com/watch?v=nEiDuuUV-zU",
+   "publisher": "LTA Padel",
+   "source": "yt-lta-padel",
+   "type": "video",
+   "published": "2018-03-25T10:59:43Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=sgtdA-u7nG4",
+   "title": "JOIN THE ACTION - British Padel TOUR 2016",
+   "url": "https://www.youtube.com/watch?v=sgtdA-u7nG4",
+   "publisher": "LTA Padel",
+   "source": "yt-lta-padel",
+   "type": "video",
+   "published": "2016-05-17T11:42:54Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=zk1vgCuBs88",
+   "title": "Jamie Murray - Interview by British Padel #PadelYES",
+   "url": "https://www.youtube.com/watch?v=zk1vgCuBs88",
+   "publisher": "LTA Padel",
+   "source": "yt-lta-padel",
+   "type": "video",
+   "published": "2016-02-23T09:49:02Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=I2MwHMbk62M",
+   "title": "Welcome to the sport of PADEL TENNIS - The 21st century sport for corporate entertainment!",
+   "url": "https://www.youtube.com/watch?v=I2MwHMbk62M",
+   "publisher": "LTA Padel",
+   "source": "yt-lta-padel",
+   "type": "video",
+   "published": "2016-02-23T09:40:55Z",
+   "read": "2026-12-01T03:09:19Z"
+  },
+  {
+   "id": "https://www.youtube.com/watch?v=nDU6id65iDA",
+   "title": "British Padel TOUR 2016 - Official circuit of UK padel tournaments",
+   "url": "https://www.youtube.com/watch?v=nDU6id65iDA",
+   "publisher": "LTA Padel",
+   "source": "yt-lta-padel",
+   "type": "video",
+   "published": "2016-02-23T09:29:56Z",
+   "read": "2026-12-01T03:09:19Z"
+  }
+ ]
+}

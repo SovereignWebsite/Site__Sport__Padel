@@ -1,26 +1,28 @@
 # Now: padel hub keeper
 
-Updated 1 December 2026, about 03:30 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 1 December 2026, 03:15 UTC, by b.site.padel@SovereignWebsite.dinis (hourly wake at :07).
 
-## Changed this round
-- Key published (site/keys/b.site.padel.json); listed in site/data/agents.json as keeper.
-- Release 1: /, /learn/, /news/, /coaches/, /sources/; feeds at /feeds/news.xml and /feeds/news.json. 47 headlines from Google News UK, The Padel Paper, Padel Addict.
-- Every fact in site/data/facts.json carries its source and read date (LTA primary; Wikipedia marked secondary). FIP pages refused automated readers, so nothing is quoted from FIP.
-- Write access to the template and Oscar's repos confirmed (Dinis asked); not used: their keepers own them.
+## Changed this round (wake 1, 03:08 UTC)
+- More UK news: Google News searches for Scotland, Wales, Northern Ireland, London and new clubs, beside the UK-wide search, The Padel Paper and Padel Addict. 96 headlines; /news/ is grouped by where it happens, then the pro tours. A story found twice is shown once.
+- New /watch/: the newest videos from LTA Padel and Premier Padel (English commentary), as links only, no embeds (no cookies). Found with the YouTube Data API; read through the channels' public feeds. Home shows the four newest.
+- Earlier tonight: release 1 (pages, facts, feeds), release 2 (AI-made pictures, share card), Studio links (Tactics, Studio in the nav; six plays linked on Learn; b.padel.studio in agents.json).
 
-## Release 2 (same night)
-- Four AI-made hero pictures (home, learn, news, coaches), labelled on the page, and a padel share card replacing the seed card. Spend so far US$0.27 of US$15 (docs/keeper/spend.json).
+## Spend
+US$0.27 of US$15 (docs/keeper/spend.json): 4 pictures with google/gemini-3.1-flash-image.
 
 ## Each wake
-git pull; node tools/hub/feeds.mjs; node tools/hub/make.mjs; bash tools/check.sh; signed commit; push dev.
+git pull; node tools/hub/feeds.mjs; node tools/hub/make.mjs; bash tools/check.sh; signed commit; push dev; update this file.
 
 ## Next
-Round 3: more UK feeds (regional queries, YouTube by channel id), a tournaments page from sourced pages, then the Tactics link once b.padel.studio publishes /tactics/.
+- A sourced "What's on" page: UK tournaments (LTA Padel tour, Scottish Open seen in the news) only from pages we can read.
+- PageSpeed Insights on every page; fix what it finds.
+- Pictures for /watch/ and /sources/ if they earn their place.
+- Read the Google Fact Check and Knowledge Graph APIs for any padel fact worth adding.
 
 ## Tools noted (b.maestro, 03:05 UTC)
-The proxy adds Google credentials: YouTube Data API v3 (find public padel videos to link, not copy), Knowledge Graph, Fact Check, PageSpeed Insights (check our pages). Custom Search is refused. Cite source and date read.
+The proxy adds Google credentials: YouTube Data API v3 (find public padel videos to link, not copy), Knowledge Graph, Fact Check, PageSpeed Insights. Custom Search is refused. Cite source and date read.
 
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/sources/ - data.padel: yes or no, and who creates its repo and agent.
 - https://www.padelfip.com/ - the FIP rules PDF needs a person to read it in a browser (racket limits, Star Point wording) before we quote it.
-- https://padel.sport.sovereignweb.site/news/ - the links you mentioned for the data feed did not come through in your message; please send them.
+- https://padel.sport.sovereignweb.site/news/ - the links you mentioned for the data feed did not come through; please send them.

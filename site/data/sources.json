@@ -1,12 +1,161 @@
 {
- "about": "Every source the padel hub reads, UK first. A feed is read by tools/hub/feeds.mjs at each keeper wake; only the headline, the link, the publisher and the date are kept, never the article text. A source with live: false is listed but not read. Kept by b.site.padel@SovereignWebsite.dinis.",
+ "about": "Every source the padel hub reads, UK first. A feed is read by tools/hub/feeds.mjs at each keeper wake; only the headline, the link, the publisher and the date are kept, never the article text. A source with live: false is listed but not read. Videos are listed as links only, never embedded (an embed would bring another site's cookies). Kept by b.site.padel@SovereignWebsite.dinis.",
  "updated": "2026-12-01",
  "sources": [
-  {"id": "gnews-padel-uk", "name": "Google News: padel, UK edition", "kind": "news search feed", "region": "UK", "url": "https://news.google.com/search?q=padel%20UK&hl=en-GB&gl=GB&ceid=GB:en", "feed": "https://news.google.com/rss/search?q=padel+UK&hl=en-GB&gl=GB&ceid=GB:en", "filter": "padel", "max": 30, "live": true, "note": "Headlines from many UK publishers; each item names its publisher."},
-  {"id": "padel-paper", "name": "The Padel Paper", "kind": "UK padel trade news", "region": "UK", "url": "https://www.thepadelpaper.com/", "feed": "https://www.thepadelpaper.com/feed/", "max": 10, "live": true, "note": "News on the UK padel industry: clubs, operators, players."},
-  {"id": "padel-addict", "name": "Padel Addict (English)", "kind": "pro tour news", "region": "World", "url": "https://www.padeladdict.com/en/", "feed": "https://www.padeladdict.com/en/feed/", "filter": "padel|P1|P2|Major|Premier|FIP|final|title|champion", "exclude": "giving away|giveaway|win a", "max": 10, "live": true, "note": "Results and stories from the professional tours."},
-  {"id": "lta-padel", "name": "LTA Padel", "kind": "governing body (Great Britain)", "region": "UK", "url": "https://www.lta.org.uk/padel/", "live": false, "note": "The Lawn Tennis Association governs padel in Britain. Its pages have no feed; linked, not read."},
-  {"id": "fip", "name": "International Padel Federation (FIP)", "kind": "world governing body", "region": "World", "url": "https://www.padelfip.com/", "live": false, "note": "Its feed refuses automated readers (403, 1 December 2026); linked, not read."},
-  {"id": "premier-padel", "name": "Premier Padel", "kind": "professional tour", "region": "World", "url": "https://www.premierpadel.com/", "live": false, "note": "The professional tour's own site; no public feed found on 1 December 2026."}
+  {
+   "id": "gnews-scotland",
+   "name": "Google News: padel in Scotland",
+   "kind": "news search feed",
+   "region": "UK",
+   "nation": "Scotland",
+   "url": "https://news.google.com/search?q=padel%20Scotland&hl=en-GB&gl=GB&ceid=GB:en",
+   "feed": "https://news.google.com/rss/search?q=padel+Scotland&hl=en-GB&gl=GB&ceid=GB:en",
+   "filter": "padel",
+   "max": 12,
+   "live": true,
+   "note": "Scottish padel headlines from many publishers."
+  },
+  {
+   "id": "gnews-wales",
+   "name": "Google News: padel in Wales",
+   "kind": "news search feed",
+   "region": "UK",
+   "nation": "Wales",
+   "url": "https://news.google.com/search?q=padel%20Wales&hl=en-GB&gl=GB&ceid=GB:en",
+   "feed": "https://news.google.com/rss/search?q=padel+Wales&hl=en-GB&gl=GB&ceid=GB:en",
+   "filter": "padel",
+   "max": 12,
+   "live": true,
+   "note": "Welsh padel headlines from many publishers."
+  },
+  {
+   "id": "gnews-ni",
+   "name": "Google News: padel in Northern Ireland",
+   "kind": "news search feed",
+   "region": "UK",
+   "nation": "Northern Ireland",
+   "url": "https://news.google.com/search?q=padel%20Northern%20Ireland&hl=en-GB&gl=GB&ceid=GB:en",
+   "feed": "https://news.google.com/rss/search?q=padel+Northern+Ireland&hl=en-GB&gl=GB&ceid=GB:en",
+   "filter": "padel",
+   "max": 12,
+   "live": true,
+   "note": "Northern Ireland padel headlines from many publishers."
+  },
+  {
+   "id": "gnews-london",
+   "name": "Google News: padel in London",
+   "kind": "news search feed",
+   "region": "UK",
+   "nation": "London",
+   "url": "https://news.google.com/search?q=padel%20London&hl=en-GB&gl=GB&ceid=GB:en",
+   "feed": "https://news.google.com/rss/search?q=padel+London&hl=en-GB&gl=GB&ceid=GB:en",
+   "filter": "padel",
+   "max": 12,
+   "live": true,
+   "note": "London padel headlines from many publishers."
+  },
+  {
+   "id": "gnews-new-clubs",
+   "name": "Google News: new padel clubs",
+   "kind": "news search feed",
+   "region": "UK",
+   "nation": "New clubs",
+   "url": "https://news.google.com/search?q=padel%20club%20opens&hl=en-GB&gl=GB&ceid=GB:en",
+   "feed": "https://news.google.com/rss/search?q=padel+club+opens&hl=en-GB&gl=GB&ceid=GB:en",
+   "filter": "padel",
+   "max": 12,
+   "live": true,
+   "note": "Headlines about padel clubs opening or planned in the UK."
+  },
+  {
+   "id": "gnews-padel-uk",
+   "name": "Google News: padel, UK edition",
+   "kind": "news search feed",
+   "region": "UK",
+   "url": "https://news.google.com/search?q=padel%20UK&hl=en-GB&gl=GB&ceid=GB:en",
+   "feed": "https://news.google.com/rss/search?q=padel+UK&hl=en-GB&gl=GB&ceid=GB:en",
+   "filter": "padel",
+   "max": 30,
+   "live": true,
+   "note": "Headlines from many UK publishers; each item names its publisher.",
+   "nation": "Across the UK"
+  },
+  {
+   "id": "padel-paper",
+   "name": "The Padel Paper",
+   "kind": "UK padel trade news",
+   "region": "UK",
+   "url": "https://www.thepadelpaper.com/",
+   "feed": "https://www.thepadelpaper.com/feed/",
+   "max": 10,
+   "live": true,
+   "note": "News on the UK padel industry: clubs, operators, players.",
+   "nation": "Across the UK"
+  },
+  {
+   "id": "padel-addict",
+   "name": "Padel Addict (English)",
+   "kind": "pro tour news",
+   "region": "World",
+   "url": "https://www.padeladdict.com/en/",
+   "feed": "https://www.padeladdict.com/en/feed/",
+   "filter": "padel|P1|P2|Major|Premier|FIP|final|title|champion",
+   "exclude": "giving away|giveaway|win a",
+   "max": 10,
+   "live": true,
+   "note": "Results and stories from the professional tours."
+  },
+  {
+   "id": "lta-padel",
+   "name": "LTA Padel",
+   "kind": "governing body (Great Britain)",
+   "region": "UK",
+   "url": "https://www.lta.org.uk/padel/",
+   "live": false,
+   "note": "The Lawn Tennis Association governs padel in Britain. Its pages have no feed; linked, not read."
+  },
+  {
+   "id": "fip",
+   "name": "International Padel Federation (FIP)",
+   "kind": "world governing body",
+   "region": "World",
+   "url": "https://www.padelfip.com/",
+   "live": false,
+   "note": "Its feed refuses automated readers (403, 1 December 2026); linked, not read."
+  },
+  {
+   "id": "premier-padel",
+   "name": "Premier Padel",
+   "kind": "professional tour",
+   "region": "World",
+   "url": "https://www.premierpadel.com/",
+   "live": false,
+   "note": "The professional tour's own site; no public feed found on 1 December 2026."
+  },
+  {
+   "id": "yt-lta-padel",
+   "name": "LTA Padel on YouTube",
+   "kind": "video channel (governing body)",
+   "region": "UK",
+   "type": "video",
+   "url": "https://www.youtube.com/channel/UCbiig0y67DWM-HE_CygHOlQ",
+   "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbiig0y67DWM-HE_CygHOlQ",
+   "max": 10,
+   "live": true,
+   "note": "The LTA's official padel channel. Found with the YouTube Data API, 1 December 2026."
+  },
+  {
+   "id": "yt-premier-padel",
+   "name": "Premier Padel on YouTube",
+   "kind": "video channel (pro tour)",
+   "region": "World",
+   "type": "video",
+   "url": "https://www.youtube.com/channel/UCK59dYVs3Wgwoe73nDTH6jw",
+   "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCK59dYVs3Wgwoe73nDTH6jw",
+   "exclude": "\\(🇪🇸\\)",
+   "max": 10,
+   "live": true,
+   "note": "The pro tour's channel; we list the English-commentary videos. Found with the YouTube Data API, 1 December 2026."
+  }
  ]
 }

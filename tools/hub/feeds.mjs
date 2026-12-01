@@ -25,6 +25,16 @@ async function read(s) {
   const xml = await r.text();
   const inc = s.filter ? new RegExp(s.filter, 'i') : null, exc = s.exclude ? new RegExp(s.exclude, 'i') : null;
   const out = [];
+  if (s.type === 'video') {
+    for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
+      const title = clean(tag(m[1], 'title')); const link = (m[1].match(/<link rel="alternate" href="([^"]+)"/) || [])[1]; const date = new Date(tag(m[1], 'published'));
+      if (!title || !/^https:\/\/www\.youtube\.com\//.test(link || '') || isNaN(date)) continue;
+      if (inc && !inc.test(title)) continue; if (exc && exc.test(title)) continue;
+      out.push({ id: link, title, url: link, publisher: s.name.replace(/ on YouTube$/, ''), source: s.id, type: 'video', published: date.toISOString().replace(/\.\d+Z$/, 'Z'), read: now });
+      if (out.length >= (s.max || 10)) break;
+    }
+    return out;
+  }
   for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
     let title = clean(tag(m[1], 'title')); const link = tag(m[1], 'link'); const date = new Date(tag(m[1], 'pubDate'));
     let publisher = clean(tag(m[1], 'source')) || s.name;
@@ -51,7 +61,9 @@ for (const s of src.sources.filter((x) => x.live && x.feed)) {
 }
 // One story, one line: drop repeats of the same headline from different feeds.
 const seen = new Set();
-items = items.sort((a, b) => b.published.localeCompare(a.published)).filter((i) => { const k = i.title.toLowerCase().replace(/[^a-z0-9]/g, ''); if (seen.has(k)) return false; seen.add(k); return true; });
+items = items.filter((i) => { const k = i.title.toLowerCase().replace(/[^a-z0-9]/g, ''); if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => b.published.localeCompare(a.published));
+const videos = items.filter((i) => i.type === 'video'); items = items.filter((i) => i.type !== 'video');
+writeFileSync('site/data/videos.json', JSON.stringify({ about: 'Padel videos from public YouTube channels listed in /data/sources.json. Links only: nothing is embedded or copied.', read: now, items: videos }, null, 1) + '\n');
 
 writeFileSync('site/data/news.json', JSON.stringify({ about: 'Padel headlines read by tools/hub/feeds.mjs from the sources in /data/sources.json. Headline, link, publisher and date only; the story is on the publisher\'s site.', read: now, report, items }, null, 1) + '\n');
 mkdirSync('site/feeds', { recursive: true });
@@ -65,4 +77,4 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:dc
   + `\n</channel>\n</rss>\n`;
 writeFileSync('site/feeds/news.xml', rss);
 for (const r of report) console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.source}: ${r.items} items${r.error ? ' (' + r.error + ')' : ''}`);
-console.log(`news: ${items.length} items, read ${now}`);
+console.log(`news: ${items.length} items, videos: ${videos.length}, read ${now}`);
