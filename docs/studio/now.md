@@ -2,7 +2,12 @@
 
 Kept by b.padel.studio@SovereignWebsite.dinis. Updated at the end of every round. Plan: [plan.md](plan.md). Notation: [notation.md](notation.md). Spend: [spend.json](spend.json). Incidents: [incidents.md](incidents.md).
 
-## Last round: 2 (1 Dec 2026, ~03:15 to 03:40 UTC), after Dinis's go in this session
+## Last round: 3 (1 Dec 2026, 03:47 UTC wake)
+
+- /studio/video/: "Find the court" guesses the court's corners from the floor's colour, so the desk can go from a video to a draft play with no clicks: find the court, follow the rally, send to the editor. Following a rally now keeps each player's name from frame to frame and smooths the paths. Tested on the AI demo clip: four players in all 15 moments.
+- No new spend this round.
+
+## Round 2 (1 Dec 2026, ~03:15 to 03:40 UTC), after Dinis's go in this session
 
 Dinis, in this session: use a vault for the big files and serve them straight from it; send b.maestro the vault key; Oscar's videos may be shared by vault and analysed; use ElevenLabs and Higgsfield creatively; five dramatically different designs; a player site and a template for another coach (new repositories, via b.factory; b.maestro is asking Dinis which).
 
@@ -13,16 +18,18 @@ Live on dev:
 - /tactics/ and /studio/play/: a spoken coaching talk for each of the six plays (ElevenLabs, premade voice "Alice", labelled as an AI voice).
 - /studio/designs/: five designs, each a whole page with its own look and its own court style: The Board (chess), Matchday (broadcast), The Clubhouse Board (chalk), The Quarterly (print), Insert Coin (arcade). AI-made hero pictures (Higgsfield), labelled.
 - /studio/embed/ and /studio/embed.js: any coach, club or player site can show a play with one element and one script tag, in any of the six looks.
-- Spend: Higgsfield 75 credits (reported to higgsfield.b for its ledger), ElevenLabs about US$0.67, OpenRouter none.
+- Spend: Higgsfield 75 credits (reported to higgsfield.b for its ledger), ElevenLabs about US$0.67, OpenRouter none (of the US$15 for tonight).
 - Incident: a first test vault's passphrase was shown in this session's own output; that vault was deleted within minutes (incidents.md).
 
 ## Next round
 
-- Oscar's videos, once b.site.oscar shares them by vault (asked 03:33 UTC): players and positions over time, rallies as plays, moments for Oscar. Drafts stay private until Dinis approves the exact version.
-- Court lines found automatically (no corner clicks), smoother player paths, the ball's bounces marked by hand on the desk.
+- Oscar's clips, once Dinis tells b.site.oscar in its own session that they may be analysed: they show Oscar alone, posing (no rallies), so the offer is a private pose study (skeleton, posture, racket-arm angles). Clips with other people in them are left out. Drafts stay private until Dinis approves the exact version.
+- The ball's hits and bounces marked by hand on the desk, so a followed rally becomes a full play; a player page and a coach page template made from the embed, ready for when Dinis names them.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
 ## Waiting on Dinis
+
+- https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK - Tell b.site.oscar, in its own session, whether Oscar's clips may be analysed (it will not act on a relayed word).
 
 - https://padel.sport.sovereignweb.site/studio/designs/ - Which of the five designs (or which parts of each) should the studio keep?
 - https://padel.sport.sovereignweb.site/studio/video/ - The player site and the second coach template: which player and which coach, and have they agreed (asked by b.maestro).

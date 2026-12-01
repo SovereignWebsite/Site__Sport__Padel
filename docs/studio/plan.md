@@ -48,6 +48,10 @@ Each round ends with `bash tools/check.sh`, a signed commit and a push to dev, a
 - Pose model served from an sgit vault, tiled detection, "Follow the rally" to a draft play, an AI-made demo clip.
 - Spoken coaching talks (ElevenLabs), five designs with renderer themes (Higgsfield hero pictures), the embed for other sites.
 
+## Round 3 (done, 1 Dec 2026 ~04:00 UTC)
+- "Find the court": the floor's dominant colour, grown over the net and frames, its first and last wide rows give the four corners (no model, no download). On the AI demo clip it lands within a few per cent of hand-clicked corners.
+- Following a rally keeps each player's name (nearest earlier position) and smooths paths (outlier jumps, median of three). On the demo clip: all four players in all 15 moments, fully automatic.
+
 ## In-browser detection: what is feasible (design)
 
 - Pose: MediaPipe Pose Landmarker (Apache 2.0) runs in the browser with WebGL or WebAssembly. Decided by Dinis on 1 Dec: its files (about 21 MB) live in an sgit vault and are read straight from it. Measured on an AI-made 720p clip: on the whole frame it found one false person; on enlarged tiles of the mapped court (about 330 by 260 source pixels each) it found all four players in each of 16 frames, in about 13 s per frame on a headless laptop-class browser without a GPU.

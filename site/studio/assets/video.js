@@ -188,14 +188,79 @@
     c.toBlob((b) => Padel.download(b, `frame-${video.currentTime.toFixed(2)}s.png`), 'image/png'); status('Frame saved as an image, with its drawing.');
   });
   // ---------- find players with the pose model (on this device) ----------
-  // Feet on the court: near pair (y > 10) are A1 (left) and A2 (right), far pair B1 and B2; anyone off the court is left out.
-  function assign(list) {
-    const on = list.map((p) => ({ p, c: apply(H, p.feet) })).filter(({ c }) => c[0] > -1.5 && c[0] < 11.5 && c[1] > -1.5 && c[1] < 21.5);
-    const near = on.filter(({ c }) => c[1] >= 10).sort((a, b) => a.c[0] - b.c[0]).slice(0, 2), far = on.filter(({ c }) => c[1] < 10).sort((a, b) => a.c[0] - b.c[0]).slice(0, 2);
-    const out = {}; near.forEach(({ c }, i) => { out[near.length === 1 ? (c[0] < 5 ? 'A1' : 'A2') : ['A1', 'A2'][i]] = [r2(c[0]), r2(c[1])]; });
-    far.forEach(({ c }, i) => { out[far.length === 1 ? (c[0] < 5 ? 'B1' : 'B2') : ['B1', 'B2'][i]] = [r2(c[0]), r2(c[1])]; });
+  // Feet on the court. With no earlier positions: near pair (y > 10) are A1 (left) and A2 (right), far pair B1 and B2.
+  // With earlier positions (following a rally), each player keeps the nearest new position, so names do not swap.
+  // Anyone off the court is left out.
+  function assign(list, prev) {
+    const on = list.map((p) => apply(H, p.feet)).filter((c) => c[0] > -1.5 && c[0] < 11.5 && c[1] > -1.5 && c[1] < 21.5);
+    const out = {}, used = new Set();
+    if (prev && Object.keys(prev).length) {
+      const pairs = []; for (const [id, q] of Object.entries(prev)) on.forEach((c, j) => pairs.push([Math.hypot(c[0] - q[0], c[1] - q[1]), id, j]));
+      pairs.sort((a, b) => a[0] - b[0]);
+      for (const [d, id, j] of pairs) if (d < 3.5 && !(id in out) && !used.has(j)) { out[id] = [r2(on[j][0]), r2(on[j][1])]; used.add(j); }
+    }
+    const rest = on.filter((_, j) => !used.has(j));
+    for (const [team, side] of [['A', (c) => c[1] >= 10], ['B', (c) => c[1] < 10]]) {
+      const free = [`${team}1`, `${team}2`].filter((id) => !(id in out)); const cs = rest.filter(side).sort((a, b) => a[0] - b[0]);
+      if (free.length === 2) cs.slice(0, 2).forEach((c, i) => { out[cs.length === 1 ? (c[0] < 5 ? free[0] : free[1]) : free[i]] = [r2(c[0]), r2(c[1])]; });
+      else if (free.length === 1 && cs.length) out[free[0]] = [r2(cs[0][0]), r2(cs[0][1])];
+    }
     return out;
   }
+  // After following a rally: a position that jumps more than 3 m away from both its neighbours is replaced by their
+  // average, then each coordinate is smoothed with the median of three.
+  function smooth(ms) {
+    for (const id of ['A1', 'A2', 'B1', 'B2']) {
+      const seq = ms.filter((m) => m.positions && m.positions[id]);
+      const pts = seq.map((m) => m.positions[id].slice());
+      for (let i = 1; i < pts.length - 1; i++) {
+        const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (d(pts[i], pts[i - 1]) > 3 && d(pts[i], pts[i + 1]) > 3) pts[i] = [(pts[i - 1][0] + pts[i + 1][0]) / 2, (pts[i - 1][1] + pts[i + 1][1]) / 2];
+      }
+      const med = (a, b, c) => a + b + c - Math.max(a, b, c) - Math.min(a, b, c);
+      seq.forEach((m, i) => { if (i > 0 && i < pts.length - 1) m.positions[id] = [0, 1].map((k) => r2(med(pts[i - 1][k], pts[i][k], pts[i + 1][k]))); else m.positions[id] = pts[i].map(r2); });
+    }
+  }
+  // Find the court by itself: the floor is the largest patch of one strong colour (blue, green or terracotta) in the
+  // lower middle of the frame. Its outline's four extreme points are the corners. A guess: check it, and click the
+  // corners by hand if it is wrong.
+  function findCourt() {
+    const w = 320, h = Math.round((w * video.videoHeight) / video.videoWidth), c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(video, 0, 0, w, h); const px = x.getImageData(0, 0, w, h).data;
+    const hsv = new Float32Array(w * h * 3);
+    for (let i = 0; i < w * h; i++) { const r = px[4 * i] / 255, g = px[4 * i + 1] / 255, b = px[4 * i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+      let hh = 0; if (d) hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hsv[3 * i] = (hh * 60 + 360) % 360; hsv[3 * i + 1] = mx ? d / mx : 0; hsv[3 * i + 2] = mx; }
+    const bins = new Array(36).fill(0);
+    for (let yy = Math.round(h * 0.4); yy < h * 0.9; yy++) for (let xx = Math.round(w * 0.2); xx < w * 0.8; xx++) { const i = yy * w + xx; if (hsv[3 * i + 1] > 0.35 && hsv[3 * i + 2] > 0.2) bins[Math.floor(hsv[3 * i] / 10)]++; }
+    const top = bins.indexOf(Math.max(...bins)); if (bins[top] < 50) return null; const hue = top * 10 + 5;
+    const ok = (i) => { const dh = Math.abs(hsv[3 * i] - hue); return Math.min(dh, 360 - dh) < 22 && hsv[3 * i + 1] > 0.3 && hsv[3 * i + 2] > 0.15; };
+    // the floor mask, grown by a few pixels so the net, the lines and the glass frames do not cut it in two
+    let mask = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) mask[i] = ok(i) ? 1 : 0; const floor = mask.slice();
+    for (let k = 0; k < 10; k++) { const m2 = mask.slice(); for (let i = w; i < w * h - w; i++) if (!mask[i] && (mask[i - 1] || mask[i + 1] || mask[i - w] || mask[i + w])) m2[i] = 1; mask = m2; }
+    let seed = -1; for (let r = 0; r < h * 0.3 && seed < 0; r++) { const i = Math.round(h * 0.65 + (r % 2 ? r : -r) / 2) * w + Math.round(w / 2); if (floor[i]) seed = i; }
+    if (seed < 0) return null;
+    const seen = new Uint8Array(w * h), stack = [seed]; seen[seed] = 1; let n = 0;
+    const lo = new Array(h).fill(w), hi = new Array(h).fill(-1), cnt = new Array(h).fill(0);
+    while (stack.length) { const i = stack.pop(); const xx = i % w, yy = (i - xx) / w;
+      if (floor[i]) { n++; cnt[yy]++; if (xx < lo[yy]) lo[yy] = xx; if (xx > hi[yy]) hi[yy] = xx; }
+      for (const j of [i - 1, i + 1, i - w, i + w]) if (j >= 0 && j < w * h && !seen[j] && Math.abs((j % w) - xx) <= 1 && mask[j]) { seen[j] = 1; stack.push(j); } }
+    if (n < w * h * 0.08) return null;
+    // the far baseline is the first row where the floor is wide, the near one the last; their ends are the corners.
+    // A few rows in from each edge, and the median of their ends, so a stray pixel or the glass frame does not decide.
+    const rows = []; for (let y = 0; y < h; y++) if (cnt[y] > w * 0.15) rows.push(y); if (rows.length < 10) return null;
+    const med = (a) => a.slice().sort((p, q) => p - q)[a.length >> 1];
+    const band = (ys) => [med(ys.map((y) => lo[y])), med(ys.map((y) => hi[y])), med(ys)];
+    const topRows = rows.slice(1, 5), botRows = rows.slice(-5, -1);
+    const [tl, tr, ty] = band(topRows), [bl, br, by] = band(botRows);
+    return [[tl / w, ty / h], [tr / w, ty / h], [br / w, by / h], [bl / w, by / h]].map(r3);
+  }
+  $('autocourt').addEventListener('click', () => {
+    if (!video.videoWidth) { status('Open a video first.'); return; }
+    video.pause(); const cs = findCourt();
+    if (!cs) { status('The court could not be found from its colour in this frame. Click its four corners with "Court corners".'); return; }
+    A.court = { corners: cs, found: 'colour' }; H = homography(cs); renderMini(); draw();
+    status('Court found from the floor\'s colour (the dashed outline). If it is wrong, click the four corners with "Court corners".');
+  });
   function region() { // the mapped court's box, raised to take in the far players' bodies; null if not mapped
     if (!A.court) return null; const xs = A.court.corners.map((p) => p[0]), ys = A.court.corners.map((p) => p[1]);
     const x0 = Math.max(0, Math.min(...xs) - 0.03), x1 = Math.min(1, Math.max(...xs) + 0.03), y1 = Math.min(1, Math.max(...ys) + 0.03), h = y1 - Math.min(...ys);
@@ -205,16 +270,17 @@
     status('Loading the pose model from the studio\'s vault, once (about 21 MB). It runs on this device; your video is not sent anywhere.');
     await Padel.pose.load((d, t) => status(`Loading the pose model from the vault: ${Math.round((100 * d) / t)}%`));
   }
+  let prevPos = null;
   async function findHere() {
     const list = await Padel.pose.detect(video, region()); poses = { t: video.currentTime, list };
     let placed = 0;
-    if (H) { const pos = assign(list); placed = Object.keys(pos).length; if (placed) { const m = moment(); m.positions = { ...(m.positions || {}), ...pos }; m.auto = true; } }
+    if (H) { const pos = assign(list, prevPos); prevPos = pos; placed = Object.keys(pos).length; if (placed) { const m = moment(); m.positions = { ...(m.positions || {}), ...pos }; m.auto = true; } }
     renderMoments(); renderMini(); draw(); return { found: list.length, placed };
   }
   $('find').addEventListener('click', async (e) => {
     if (!video.videoWidth) { status('Open a video first.'); return; }
     const b = e.currentTarget; b.disabled = true; video.pause();
-    try { await ensureModel(); const r = await findHere(); status(`Found ${r.found} ${r.found === 1 ? 'person' : 'people'} in this frame.${H ? ` Placed ${r.placed} on the court: check them, and drag or re-place any that are wrong.` : ' Map the court with "Court corners" to place them on it.'}`); }
+    try { await ensureModel(); prevPos = null; const r = await findHere(); status(`Found ${r.found} ${r.found === 1 ? 'person' : 'people'} in this frame.${H ? ` Placed ${r.placed} on the court: check them, and drag or re-place any that are wrong.` : ' Map the court with "Court corners" to place them on it.'}`); }
     catch (err) { status(`The pose model could not run here: ${err.message}`); }
     b.disabled = false;
   });
@@ -223,12 +289,13 @@
     if (!H) { status('Map the court first with "Court corners", so the players can be placed on it.'); return; }
     const b = e.currentTarget; b.disabled = true; video.pause();
     try {
-      await ensureModel(); const start = video.currentTime, step = Number($('every').value), n = Number($('count').value);
+      await ensureModel(); const start = video.currentTime, step = Number($('every').value), n = Number($('count').value); prevPos = null;
       for (let i = 0; i < n && start + i * step <= video.duration; i++) {
         video.currentTime = start + i * step; await new Promise((ok) => video.addEventListener('seeked', ok, { once: true }));
         const r = await findHere(); status(`Following the rally: ${i + 1} of ${n} frames, ${r.placed} placed in the last.`);
       }
-      status(`Done: ${n} moments with positions found by the pose model. Check them, then "Send positions to the editor".`);
+      smooth(A.moments.filter((m) => m.auto && m.t >= start - 0.01)); renderMoments(); renderMini(); draw();
+      status(`Done: ${n} moments with positions found by the pose model, smoothed. Check them, then "Send positions to the editor".`);
     } catch (err) { status(`The pose model could not run here: ${err.message}`); }
     b.disabled = false;
   });

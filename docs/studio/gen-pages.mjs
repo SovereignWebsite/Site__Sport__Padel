@@ -181,7 +181,7 @@ out('/studio/video/', page({ path: '/studio/video/', title: 'Padel video desk: P
   scripts: [...CORE, '/studio/assets/vault.js', '/studio/assets/pose.js', '/studio/assets/video.js'], body: `
 <div class="mark">Video desk</div>
 <h1>Analyse your own video</h1>
-<p class="muted">Open a video from your device. Pause where something happens, mark the moment, draw on the frame and link it to a play. Map the court from its four corners, place the players with a click, and send the positions to the editor as a play.</p>
+<p class="muted">Open a video from your device. Pause where something happens, mark the moment, draw on the frame and link it to a play. Let the desk find the court and the players, or click them yourself, and send the positions to the editor as a play.</p>
 <p class="note">Your video never leaves your device. The browser plays it from memory: it is not uploaded, copied or sent anywhere, and it is gone when you close the page. Only what you choose to save (your moments and drawings, as a small file) is kept, and only on your device. Analyse only video you have the right to use, and ask the people in it first.</p>
 <div class="row"><label class="btn primary" for="file">Open a video</label> <input type="file" id="file" accept="video/*" class="sr"> <button type="button" id="demo">Try the AI-made demo clip</button> <label class="btn" for="load">Open a saved analysis</label> <input type="file" id="load" accept=".json,application/json" class="sr"></div>
 <p class="status" id="vstatus" role="status"></p>
@@ -203,6 +203,7 @@ out('/studio/video/', page({ path: '/studio/video/', title: 'Padel video desk: P
       <button type="button" data-tool="watch" aria-pressed="true">Watch</button>
       <button type="button" data-tool="pen" aria-pressed="false">Pen</button>
       <button type="button" data-tool="arrow" aria-pressed="false">Arrow</button>
+      <button type="button" id="autocourt">Find the court</button>
       <button type="button" data-tool="corners" aria-pressed="false">Court corners</button>
       <button type="button" data-tool="place" aria-pressed="false">Place players</button>
       <label for="who">Who</label> <select id="who"><option value="A1">A1 (near)</option><option value="A2">A2 (near)</option><option value="B1">B1 (far)</option><option value="B2">B2 (far)</option><option value="ball">The ball</option></select>
@@ -221,13 +222,13 @@ out('/studio/video/', page({ path: '/studio/video/', title: 'Padel video desk: P
         <label for="every">every</label> <select id="every"><option value="0.25">0.25 s</option><option value="0.5" selected>0.5 s</option><option value="1">1 s</option></select>
         <label for="count">for</label> <select id="count"><option value="8">8 frames</option><option value="16" selected>16 frames</option><option value="32">32 frames</option></select>
       </div>
-      <p class="muted">Uses MediaPipe's pose model (Google, Apache-2.0), read from the studio's encrypted vault the first time you ask (about 21 MB) and run in your browser. Map the court first and the players' feet become positions in a play. It is a draft: check every position.</p>
+      <p class="muted">Uses MediaPipe's pose model (Google, Apache-2.0), read from the studio's encrypted vault the first time you ask (about 21 MB) and run in your browser. Map the court first and the players' feet become positions in a play. Following a rally keeps each player's name from frame to frame and smooths the paths. It is a draft: check every position.</p>
     </fieldset>
   </div>
   <div>
     <section class="panel" aria-labelledby="h-court"><h2 id="h-court">On the court</h2>
       <canvas id="mini" width="640" height="360" role="img" aria-label="Top view of the positions placed at the selected moment" style="width:100%;height:auto;border-radius:8px;background:#0d1b24"></canvas>
-      <p class="muted">Map the court with "Court corners", then choose who and click their feet. The near team (A) is nearest the camera.</p>
+      <p class="muted">"Find the court" guesses the corners from the floor's colour; "Court corners" lets you click them. Then choose who and click their feet, or let the pose model find them. The near team (A) is nearest the camera.</p>
     </section>
     <section class="panel" aria-labelledby="h-moments" style="margin-top:1rem"><h2 id="h-moments">Moments</h2>
       <ul id="moments" class="plain" style="list-style:none;padding:0;display:grid;gap:.6rem"></ul>
