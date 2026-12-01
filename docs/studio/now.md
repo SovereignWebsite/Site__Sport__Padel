@@ -48,7 +48,12 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (1 Dec 2026, ~19:55 UTC): the guided tour v0.5 approved for social media
+## Latest (1 Dec 2026, ~22:05 UTC): the hub uses the stick figures
+
+- At Dinis's word ("they look better than the ones we had ... we still need to improve them"), b.site.padel set data-figures="on" on every play the hub embeds (Home: the lob; Learn: the serve and the back-glass defence, now from behind), 43cac81. Earlier the same evening: film-embed.js credits approved versions without "draft", and the controls no longer wrap at narrow widths (6872e20).
+- Next for the figures, when Dinis says how: improvements go in figures2.js (figures.js is in v0.4 and v0.5's digests), and embed.js loads the newest.
+
+## Earlier (1 Dec 2026, ~19:55 UTC): the guided tour v0.5 approved for social media
 
 - Dinis recorded the landscape cut himself and approved v0.5 for posting ("yes approved, draft the caption, b.social's usual channels"). Recorded in site/studio/films/lesson-tour/v0.5/approval.json against digest 8000994fbead1b884483513a484d6e5d128d10290dd987e4da8ea15a45d4349d.
 - The route to Buffer (b.maestro, 20:07 UTC): on account C, Site__Platform__Instagram's film-release.yml takes an SG/Send code into the GitHub release films-2026-11, and instagram-post.yml takes it from the release to Buffer, drafts first, run by instagram.c (guide: Site__Agent__Studio site/productions/social-posting/facts.md). The files to post are the ones Dinis handed over through his SG/Send links (oak-lemon-6454 landscape, cobalt-elite-5817 portrait): under handover_is_approval his hand-over is his yes for those exact files. b.social prepares the cards; nothing is scheduled or posted.
