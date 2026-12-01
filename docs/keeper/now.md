@@ -146,6 +146,10 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Dinis: "can we adopt it (since they look better than the ones we had) ... we still need to improve them". Every play the hub embeds now draws the Studio's stick figures with a racket (data-figures="on", b.padel.studio's 6872e20), in the view from behind: the lob on Home, the serve and the back-glass defence on Learn (Learn's two were top-down; now behind).
 - axe clean light and dark (now including /learn/); Home 6,812 px on a phone. design.b's next round should see the change on Court.
 
+## 1 December 2026, 22:15 UTC: more Studio plays on the hub (Dinis asked)
+- Learn embeds all six Studio plays, each beside the rule it shows: serve and move to the net (The serve); back-glass defence and the bandeja (The walls); the lob, the chiquita and through the middle (What padel is). Coaches gets "Plays to use in a session": the bandeja and through the middle, with the session sheet.
+- All with the stick figures, view from behind; none starts by itself; axe clean light and dark (now including /coaches/). Home unchanged.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.

@@ -98,10 +98,11 @@ function write(path, html) { const f = `site${path}index.html`; mkdirSync(`site$
 const S = facts.sources;
 const srcLink = (id) => { const s = S[id]; return `<a href="${esc(s.url)}">${esc(s.name)}</a>${s.primary ? '' : '<span class="badge">secondary source</span>'}, read ${day(facts.read)}`; };
 const factList = (g) => `<ul class="facts">\n${g.facts.map((f) => `<li>${esc(f.text)}<span class="src">Source: ${srcLink(f.src)}</span></li>`).join('\n')}\n</ul>`;
-const PLAYS = { serve: [['serve-and-move-in', 'Serve and move in']], walls: [['back-glass-defence', 'Defending off the back glass'], ['bandeja-and-recovery', 'The bandeja and recovery']], what: [['lob-to-take-net', 'The lob to take the net'], ['chiquita', 'The chiquita'], ['through-the-middle', 'Through the middle']] };
+const PLAYS = { serve: [['serve-and-move-in', 'Serve and move to the net']], walls: [['back-glass-defence', 'Defending off the back glass'], ['bandeja-and-recovery', 'The bandeja and the recovery']], what: [['lob-to-take-net', 'The lob to take the net'], ['chiquita', 'The chiquita'], ['through-the-middle', 'Through the middle']] };
 const EMBED = existsSync('site/studio/embed.js');
 const embed = (id, theme = 'studio', view = 'behind') => EMBED ? `<figure class="play"><div data-padel-play="${id}" data-theme="${theme}" data-view="${view}" data-figures="on"></div><noscript><p><a href="/studio/play/?id=${id}">Open this play in the Studio</a>.</p></noscript></figure>` : '';
-const plays = (id) => existsSync('site/studio/play/index.html') && PLAYS[id] ? `${['serve', 'walls'].includes(id) ? `<h3>See it played: ${PLAYS[id][0][1]}</h3>${embed(PLAYS[id][0][0])}` : ''}<p>${['serve', 'walls'].includes(id) ? 'More' : 'See it played'} in the Studio: ${PLAYS[id].slice(['serve', 'walls'].includes(id) ? 1 : 0).map(([k, t]) => `<a href="/studio/play/?id=${k}">${t}</a>`).join(', ') || `<a href="/tactics/">all the plays</a>`}.</p>` : '';
+// Every Studio play sits beside the rule it shows; each starts only when pressed (WCAG 2.2.2).
+const plays = (id) => existsSync('site/studio/play/index.html') && PLAYS[id] ? `${PLAYS[id].map(([k, t]) => `<h3>See it played: ${t}</h3>${embed(k)}`).join('\n')}<p>Each play, with its variations, step by step in the Studio: <a href="/tactics/">all the plays</a>.</p>` : '';
 const group = (id) => facts.groups.find((g) => g.id === id);
 const newsList = (items) => `<ul class="news">\n${items.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('\n')}\n</ul>`;
 const ukItems = news.items.filter((i) => sources.sources.find((s) => s.id === i.source)?.region === 'UK');
@@ -282,6 +283,7 @@ ${coaches.coaches.map((c) => `<div class="card court"><span class="kicker">${esc
 </div>
 ${coaches.tools && existsSync('site/studio/index.html') ? `<h2>Tools you can use today</h2>\n<p class="lead">Free, in your browser, from the Padel Studio. Nothing to install, no account, no cookies.</p>\n<div class="grid">\n${coaches.tools.map((t) => `<div class="card ball"><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p><a class="go" href="${esc(t.url)}">Open</a></div>`).join('\n')}\n</div>` : ''}
 ${findCoach()}
+${EMBED ? `<section aria-labelledby="h-session"><h2 id="h-session">Plays to use in a session</h2><p class="lead">Two of the Studio's plays, ready to show a player. Pick plays and print them for a session with the <a href="/studio/sheet/">session sheet</a>.</p><h3>The bandeja and the recovery</h3>${embed('bandeja-and-recovery')}<h3>Through the middle</h3>${embed('through-the-middle')}</section>` : ''}
 <section id="yours" aria-labelledby="h-yours"><h2 id="h-yours">How a coach gets their own site</h2>
 <ol class="lead">
 ${coaches.steps.map((s) => `<li>${esc(s)}</li>`).join('\n')}
