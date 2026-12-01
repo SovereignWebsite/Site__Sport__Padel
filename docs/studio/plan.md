@@ -58,6 +58,9 @@ Each round ends with `bash tools/check.sh`, a signed commit and a push to dev, a
 ## Round 5 (done, 1 Dec 2026 ~05:55 UTC)
 - The printable session sheet (/studio/sheet/): plays as stills at their hits, with notes, kept in the link.
 
+## Round 6 (done, 1 Dec 2026 ~06:55 UTC)
+- Coach and player page templates (/studio/templates/), placeholders only, made from the embed, the sheet and the desk.
+
 ## In-browser detection: what is feasible (design)
 
 - Pose: MediaPipe Pose Landmarker (Apache 2.0) runs in the browser with WebGL or WebAssembly. Decided by Dinis on 1 Dec: its files (about 21 MB) live in an sgit vault and are read straight from it. Measured on an AI-made 720p clip: on the whole frame it found one false person; on enlarged tiles of the mapped court (about 330 by 260 source pixels each) it found all four players in each of 16 frames, in about 13 s per frame on a headless laptop-class browser without a GPU.

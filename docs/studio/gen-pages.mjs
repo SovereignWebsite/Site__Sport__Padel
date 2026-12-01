@@ -78,6 +78,7 @@ out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animat
   <li class="card"><span class="meta">Video desk</span><h2>Your own video</h2><p>Open a match video on your device, mark moments, draw on frames and link them to plays. The video never leaves your device.</p><a class="go" href="/studio/video/">Open the video desk</a></li>
   <li class="card"><span class="meta">Designs</span><h2>Five looks</h2><p>The studio as a chessboard, a TV broadcast, a chalkboard, a magazine and an arcade game.</p><a class="go" href="/studio/designs/">See the five designs</a></li>
   <li class="card"><span class="meta">Session sheet</span><h2>Print a session</h2><p>A few plays as stills at their key moments, with your notes, ready to print.</p><a class="go" href="/studio/sheet/">Make a session sheet</a></li>
+  <li class="card"><span class="meta">Templates</span><h2>Coach and player pages</h2><p>Two page templates built from the studio, for a coach or a player.</p><a class="go" href="/studio/templates/">See the templates</a></li>
   <li class="card"><span class="meta">Embed</span><h2>On your own site</h2><p>Show any play on a coach, club or player site with one line.</p><a class="go" href="/studio/embed/">Get the embed</a></li>
   <li class="card"><span class="meta">Notation</span><h2>Plays as data</h2><p>A small, open JSON format for one padel point, so plays can be written by people and by programs.</p><a class="go" href="/studio/notation/">Read the notation</a></li>
 </ul>
@@ -416,4 +417,71 @@ out('/studio/sheet/', page({ path: '/studio/sheet/', nav: '/studio/', title: 'A 
 <div id="sheet" aria-live="polite"></div>
 <p class="ssource">Made with the Padel Studio, padel.sport.sovereignweb.site/studio/. Library plays are general coaching knowledge, not claims about real players.</p>
 </div>
+`}));
+
+// ---- templates: a coach's page and a player's page, made from the studio's pieces
+const TPL_NOTE = `<p class="note"><strong>This is a template, not a real person's page.</strong> Everything in [square brackets] is to be replaced by the coach or player it is for, with their agreement. The plays are drawn by the studio's embed, so the page needs only one script tag from this site and no server, cookies or tracking. To start a site from it, save this page (it is plain HTML) or ask for one to be made for you.</p>`;
+out('/studio/templates/', page({ path: '/studio/templates/', nav: '/studio/', narrow: true, title: 'Page templates for padel coaches and players',
+  desc: 'Two page templates, for a padel coach and for a padel player, built from the studio\'s animated plays, session sheets and video desk.',
+  body: `
+<div class="mark">Templates</div>
+<h1>A page for a coach, a page for a player</h1>
+<p>Two starting points for a coach's or a player's own site. Each one uses the studio's pieces: animated plays from the <a href="/studio/embed/">embed</a>, a <a href="/studio/sheet/">session sheet</a>, and the <a href="/studio/video/">video desk</a>, where their own video stays on their own device.</p>
+<ul class="cards">
+  <li class="card"><span class="meta">Coach</span><h2>A coach's page</h2><p>Who the coach is, how they teach, the plays they use in sessions, and how to book.</p><a class="go" href="/studio/templates/coach/">Open the coach template</a></li>
+  <li class="card"><span class="meta">Player</span><h2>A player's page</h2><p>The player's game, what they are working on as animated plays, and their progress.</p><a class="go" href="/studio/templates/player/">Open the player template</a></li>
+</ul>
+<p class="note">Neither template is about a real person. A page for a real coach or player is made only with their agreement, and its words come from them.</p>
+`}));
+out('/studio/templates/coach/', page({ path: '/studio/templates/coach/', nav: '/studio/', narrow: true, title: 'Coach page template: Padel Studio',
+  desc: 'A template for a padel coach\'s own page: how they teach, the plays they use, session sheets and booking. Placeholders only.',
+  scripts: ['/studio/embed.js'], body: `
+${TPL_NOTE}
+<div class="mark">[Club or area]</div>
+<h1>[Coach name], padel coach</h1>
+<p>[One or two sentences, in the coach's own words: who they coach, where, and what a session with them feels like.]</p>
+<h2>How I teach</h2>
+<p>[The coach's approach: for example, positions before power, and every drill tied to a situation in a real point.]</p>
+<h2>Plays we work on</h2>
+<p>[Why these plays.] Press play to watch each one, or step through it a moment at a time.</p>
+<div data-padel-play="lob-to-take-net" data-theme="chalk" data-view="top"></div>
+<noscript><p><a href="https://padel.sport.sovereignweb.site/studio/play/?id=lob-to-take-net">Watch the lob to take the net</a></p></noscript>
+<h3>[A play of the coach's own, drawn in the editor]</h3>
+<div data-padel-play="bandeja-and-recovery" data-theme="chalk" data-view="top"></div>
+<noscript><p><a href="https://padel.sport.sovereignweb.site/studio/play/?id=bandeja-and-recovery">Watch the bandeja and the recovery</a></p></noscript>
+<h2>Sessions</h2>
+<ul class="plain">
+<li>[Kinds of session: one to one, pairs, groups, juniors.]</li>
+<li>[Where and when.]</li>
+<li>[Prices, only as the coach states them.]</li>
+</ul>
+<p>Each session comes with a sheet of the plays covered, made in the <a href="/studio/sheet/">session sheet</a>, to print or keep on a phone.</p>
+<h2>Your video, on your device</h2>
+<p>Players can look at their own matches on the <a href="/studio/video/">video desk</a>: the video never leaves their device, and the positions it finds can be sent back to the coach as a play link.</p>
+<h2>Book a session</h2>
+<p>[How to book: the coach's own contact route.]</p>
+`}));
+out('/studio/templates/player/', page({ path: '/studio/templates/player/', nav: '/studio/', narrow: true, title: 'Player page template: Padel Studio',
+  desc: 'A template for a padel player\'s own page: their game, what they are working on as animated plays, and their progress. Placeholders only.',
+  scripts: ['/studio/embed.js'], body: `
+${TPL_NOTE}
+<div class="mark">[Club · level · side of the court]</div>
+<h1>[Player name]</h1>
+<p>[A line or two in the player's own words: how they came to padel and what they love about it.]</p>
+<h2>My game</h2>
+<ul class="plain">
+<li>[Side: left or right, forehand or backhand side.]</li>
+<li>[Strengths, as the player sees them.]</li>
+<li>[Partner and club, if they want them named.]</li>
+</ul>
+<h2>What I'm working on</h2>
+<p>[This month's focus, set with their coach.]</p>
+<div data-padel-play="back-glass-defence" data-theme="broadcast"></div>
+<noscript><p><a href="https://padel.sport.sovereignweb.site/studio/play/?id=back-glass-defence">Watch defending off the back glass</a></p></noscript>
+<div data-padel-play="through-the-middle" data-theme="broadcast"></div>
+<noscript><p><a href="https://padel.sport.sovereignweb.site/studio/play/?id=through-the-middle">Watch through the middle</a></p></noscript>
+<h2>From my matches</h2>
+<p>[Points from the player's own videos, turned into plays on the <a href="/studio/video/">video desk</a> and shared as play links. Only footage the player has the right to share, and only with the agreement of everyone in it.]</p>
+<h2>Progress</h2>
+<p>[Results, tournaments or milestones, only as the player states them.]</p>
 `}));

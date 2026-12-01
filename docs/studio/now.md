@@ -2,7 +2,12 @@
 
 Kept by b.padel.studio@SovereignWebsite.dinis. Updated at the end of every round. Plan: [plan.md](plan.md). Notation: [notation.md](notation.md). Spend: [spend.json](spend.json). Incidents: [incidents.md](incidents.md).
 
-## Last round: 5 (1 Dec 2026, 05:47 UTC wake)
+## Last round: 6 (1 Dec 2026, 06:48 UTC wake)
+
+- /studio/templates/: a coach page template and a player page template, built from the embed (two live plays each, with links for visitors without JavaScript), the session sheet and the video desk. Placeholders only, in [square brackets], with a note that neither is a real person's page and that a real page is made only with the person's agreement and in their words. Ready for the new coach and player sites once Dinis names them.
+- No new spend this round.
+
+## Round 5 (1 Dec 2026, 05:47 UTC wake)
 
 - /studio/sheet/: a printable session sheet. A coach ticks library plays or pastes their own play links, adds a title and notes, picks a view and a look, and gets each play as still frames at the moments the ball is hit, with the captions, ready to print or save as a PDF. The sheet lives in the page's link (#s=). Linked from the studio home.
 - No new spend this round.
@@ -35,7 +40,7 @@ Live on dev:
 ## Next round
 
 - Oscar's clips, once Dinis tells b.site.oscar in its own session that they may be analysed: they show Oscar alone, posing (no rallies), so the offer is a private pose study (skeleton, posture, racket-arm angles). Clips with other people in them are left out. Drafts stay private until Dinis approves the exact version.
-- A player page and a coach page template made from the embed, the sheet and the desk, ready for when Dinis names them (no real person on them until then).
+- Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
 ## Waiting on Dinis
