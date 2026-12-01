@@ -31,3 +31,7 @@ body.d4{--paper:#fbf8f1;--ink:#1c1a16;--rule:#cfc6b4;--red:#8a1f1f;background:va
 .d4 .week .meta,.d4 .week li .meta{color:var(--ink);font-style:italic}
 .d4 .findcoach h2{border-bottom:1px solid var(--rule)}
 .d4 .findcoach h2 span,.d4 .week h2 span{color:var(--red);margin-right:.4rem}
+/* Low vision (design.b round 4): no small italics; notes in upright type at body size. */
+.d4 .op-res .meta,.d4 .week .meta,.d4 .week li .meta{font-style:normal;font-size:.95rem}
+.d4 .op-sub{font-size:1.1rem}
+.d4 .week h3,.d4 .op-notes h3{font-style:normal;font-weight:700;font-size:1.15rem}

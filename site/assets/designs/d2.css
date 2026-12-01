@@ -33,3 +33,9 @@ body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23
 .d2 .week h3{font:700 .8rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .d2 .week li{border-bottom:1px dashed var(--line)}
 .d2 .week li strong{font-family:ui-monospace,Menlo,Consolas,monospace}
+/* Low vision (design.b round 4): the board's small capitals are larger and less spaced. */
+.d2 .sb-kicker{font-size:.95rem;letter-spacing:.06em}
+.d2 .sb-l{font-size:1rem;letter-spacing:.02em}
+.d2 .sb-court,.d2 .week h3{font-size:.95rem;letter-spacing:.05em}
+.d2 .week h2,.d2 .findcoach h2{letter-spacing:.03em;font-size:1.3rem}
+.d2 .week li strong{font-family:inherit}

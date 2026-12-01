@@ -20,3 +20,4 @@ body.d3{--turf:#1f5fae;--turf2:#1a529a;--glass:#bcd7f2}
 .d3 .week li{border-bottom:2px solid rgba(255,255,255,.5)}
 @media (min-width:44rem){.d3 .week-cols{grid-template-columns:1fr 14px 1fr;gap:0}.d3 .week-cols::before{content:"";grid-column:2;grid-row:1;background:repeating-linear-gradient(0deg,#14201c 0 4px,#fff 4px 8px)}.d3 .week-cols>div:first-child{grid-column:1;grid-row:1;padding-right:1rem}.d3 .week-cols>div:last-child{grid-column:3;grid-row:1;padding-left:1rem}}
 .d3 .findcoach{border:0;border-top:10px solid var(--glass);border-radius:0;background:var(--card)}
+.d3 .cp-news{border-top:10px solid var(--glass);padding-top:.4rem}

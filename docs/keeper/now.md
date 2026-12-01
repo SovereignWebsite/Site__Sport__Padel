@@ -105,6 +105,11 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Phone heights: 6,813 / 6,007 / 4,418 / 4,682 / 3,188 px. axe clean light and dark.
 - Still the top why-not: a junior coach. Listed only when a coach publishes it or agrees.
 
+## 1 December 2026, 14:40 UTC: design.b round 4
+- Round 4 (c7e8481, on 306220b): holds at 3, M3. Court: 5 of 5 would come back each week; looks 5,4,4,4,3, the first run at the level for 4. Court is left exactly as it is (its page is byte-identical to 306220b); one more run like it gives 4 and M4.
+- Around it: Court Plan has this week's UK headlines again (under the week); Brief lists this week's headlines, not just the latest. Scoreboard's small spaced capitals are larger and plainer; Order of Play has no small italics. The coach box speaks in each design's own voice (the line-up, your side of the net, a programme notice, a plain list); the facts are the same LTA steps and Oscar's own site.
+- Phone heights: 6,813 / 5,876 / 5,329 / 4,652 / 3,312 px. axe clean light and dark.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - a coach who teaches juniors and agrees to be listed with their area and prices: design.b's top reason people would not come back.
 - https://padel.sport.sovereignweb.site/designs/ - five designs of the home page: pick one (design 1 is live today).
