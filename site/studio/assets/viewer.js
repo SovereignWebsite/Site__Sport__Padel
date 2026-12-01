@@ -3,7 +3,8 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const AUDIO = ['lob-to-take-net', 'bandeja-and-recovery', 'chiquita', 'back-glass-defence', 'serve-and-move-in', 'through-the-middle'];
-  const ui = Padel.mount($('stage'), {});
+  const theme = new URLSearchParams(location.search).get('theme');
+  const ui = Padel.mount($('stage'), { theme: Padel.THEMES[theme] ? theme : undefined });
   async function load() {
     let got = null;
     try { got = await Padel.fromLocation(Padel.LIBRARY); } catch (e) { $('summary').textContent = e.message; return; }

@@ -1,0 +1,17 @@
+/* Design 4, "The Quarterly": a Swiss print magazine. Paper, black, one red; a strict grid and very large type. */
+:root{--bg:#f4f0e8;--fg:#111111;--muted:#555;--accent:#c10024;--line:#111;--card:#f4f0e8;--btn:#111;--btn-ink:#f4f0e8;--soft:rgba(17,17,17,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#f4f0e8;--fg:#111111;--muted:#555;--accent:#c10024;--line:#111;--card:#f4f0e8;--btn:#111;--btn-ink:#f4f0e8}}
+body{background:#f4f0e8;color:#111;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:72rem}
+h1{font-size:clamp(3rem,11vw,8rem);line-height:.85;letter-spacing:-.04em;font-weight:800;margin:.2rem 0 1.5rem;border-top:12px solid #e4002b;padding-top:.6rem}
+h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.2em;border-top:1px solid #111;padding-top:.4rem}
+.mark{color:#b0001f;letter-spacing:.25em}
+.d-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+@media (min-width:56rem){.d-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.d-hero img{display:block;width:100%;height:auto;filter:grayscale(.2) contrast(1.05)}
+.stage{border:1px solid #111;border-radius:0;background:#f4f0e8}
+button,.btn{border-radius:0;border:1px solid #111;background:#f4f0e8;color:#111}
+button.primary,.btn.primary{background:#111;color:#f4f0e8}
+.card{border-radius:0;border:0;border-top:3px solid #111;background:transparent;padding:.8rem 0}
+.d-num{font-size:3.5rem;font-weight:800;line-height:1;color:#e4002b}
+.family-credit{--family-fg:#555;--family-fg-strong:#111;--family-bg:#f4f0e8}

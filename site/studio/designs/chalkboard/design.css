@@ -1,0 +1,11 @@
+/* Design 3, "The Clubhouse Board": a coach's chalkboard. Green slate, chalk white, hand lettering, X and O. */
+:root{--bg:#1f3a2e;--fg:#f7f7ef;--muted:#cfe0d4;--accent:#ffe08a;--line:rgba(247,247,239,.25);--card:rgba(15,30,24,.45);--btn:#ffe08a;--btn-ink:#1f3a2e;--soft:rgba(255,255,255,.06)}
+body{background:#1f3a2e;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:5px 5px;font-family:"Comic Sans MS","Chalkboard SE","Segoe Print","Bradley Hand",cursive}
+main{border:14px solid #7a5230;border-radius:6px;background:transparent;box-shadow:inset 0 0 80px rgba(0,0,0,.35);margin-top:1rem}
+h1{font-size:clamp(2rem,6vw,3.2rem);transform:rotate(-1.2deg)}
+h2{text-decoration:underline wavy rgba(255,224,138,.6);text-underline-offset:6px}
+.d-hero img{display:block;width:100%;height:auto;border:3px dashed rgba(247,247,239,.5);transform:rotate(.6deg)}
+.stage{border:2px dashed rgba(247,247,239,.5);border-radius:4px;background:#1f3a2e}
+button,.btn{border:2px solid rgba(247,247,239,.7);background:transparent;color:var(--fg);border-radius:14px 4px 12px 5px}
+.card{border:2px dashed rgba(247,247,239,.4);background:transparent;border-radius:10px 3px 12px 4px}
+.d-x{color:#ffe08a;font-weight:700}.d-o{color:#f7f7ef;font-weight:700}

@@ -1,0 +1,13 @@
+/* Design 1, "The Board": padel as a game of chess. Walnut, cream, gold; a serif voice; moves listed like a game score. */
+:root{--bg:#1c130d;--fg:#f2e6cc;--muted:#cdb994;--accent:#d4a72c;--line:#4a3423;--card:#2b1d14;--btn:#d4a72c;--btn-ink:#1c130d;--soft:rgba(212,167,44,.1)}
+body{background:radial-gradient(ellipse at top,#3a2819 0,#1c130d 60%) fixed;font-family:Georgia,"Times New Roman",serif}
+.top .name,h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-style:italic}
+.mark{color:var(--accent);letter-spacing:.3em}
+.d-hero{position:relative;border:1px solid var(--accent);padding:6px;background:#2b1d14;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.d-hero img{display:block;width:100%;height:auto}
+.stage{border:6px solid #5a3b1a;border-radius:4px;box-shadow:inset 0 0 0 2px var(--accent)}
+.d-moves{font-family:Georgia,serif;columns:2 14rem;padding-left:1.4rem}
+.d-moves li::marker{color:var(--accent);font-style:italic}
+button,.btn{border-radius:2px;border-color:var(--accent);background:transparent;color:var(--fg)}
+.card{border-radius:2px;border-color:var(--line);background:linear-gradient(180deg,#2b1d14,#22170f)}

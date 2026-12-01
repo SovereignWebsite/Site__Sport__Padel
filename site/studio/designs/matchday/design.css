@@ -1,0 +1,13 @@
+/* Design 2, "Matchday": the broadcast look. Navy, neon, hard edges, condensed capitals, a scorebug. */
+:root{--bg:#050b1f;--fg:#ffffff;--muted:#9fb3d9;--accent:#ff3b5c;--line:#1b2a55;--card:#0b1636;--btn:#d81b3f;--btn-ink:#fff;--soft:rgba(120,230,255,.08)}
+body{background:linear-gradient(180deg,#050b1f,#0b1636 40%,#050b1f) fixed;font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif}
+h1,h2,.mark,.top .name{text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+h1{font-size:clamp(2.4rem,8vw,5rem);line-height:.9;font-style:italic;background:linear-gradient(90deg,#fff,#78e6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{color:#ffd400}
+.d-hero{position:relative;clip-path:polygon(0 0,100% 0,100% 88%,94% 100%,0 100%)}
+.d-hero img{display:block;width:100%;height:auto}
+.d-bug{display:inline-flex;gap:0;margin:1rem 0;font-weight:800;text-transform:uppercase;font-size:.95rem}
+.d-bug span{padding:.35rem .8rem}.d-bug span:nth-child(1){background:#d81b3f}.d-bug span:nth-child(2){background:#fff;color:#050b1f}.d-bug span:nth-child(3){background:#ffd400;color:#050b1f}
+.stage{border:0;border-radius:0;box-shadow:0 0 0 2px #78e6ff,0 0 40px rgba(120,230,255,.35)}
+button,.btn{border-radius:0;text-transform:uppercase;font-weight:700;letter-spacing:.05em;transform:skew(-8deg)}
+.card{border-radius:0;border-left:6px solid #ff3b5c;background:#0b1636}

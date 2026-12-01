@@ -17,6 +17,13 @@
    "voice": "Alice - Clear, Engaging Educator (premade)",
    "what": "Six spoken coaching talks, one per library play, read from each play's written explanation (3,499 characters). Labelled as an AI voice on the site.",
    "quote_usd": 0.73
+  },
+  {
+   "at": "2026-12-01T03:40Z",
+   "service": "Higgsfield",
+   "model": "gpt_image_2_6 (medium, 16:9)",
+   "what": "Five hero images, one per studio design (the board, matchday, the clubhouse board, the quarterly, insert coin). No real person, no logos. Labelled AI-made on the pages.",
+   "quote_credits": 5
   }
  ]
 }

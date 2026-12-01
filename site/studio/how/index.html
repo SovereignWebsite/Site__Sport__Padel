@@ -67,17 +67,19 @@
 <li><strong>A renderer.</strong> Plain JavaScript drawing on a canvas, from above or from behind the near team, with the walls, the net and the ball's height. The same code draws every animation on the site and makes the images and videos you can save.</li>
 <li><strong>A library.</strong> <a href="/tactics/">Six classic plays</a>, written as data, each with a short explanation. They are general coaching knowledge drawn as teaching diagrams, not claims about real players.</li>
 <li><strong>An editor.</strong> <a href="/studio/editor/">Drag players and the ball</a>, add moments, write notes. The play is kept in the page's own link, compressed, so sharing a play is sharing a link, and nothing is stored on a server.</li>
-<li><strong>A video desk.</strong> <a href="/studio/video/">Open your own video</a> in the browser, mark moments, draw on frames, map the court from its corners and place players with a click. The video never leaves your device.</li>
+<li><strong>A video desk.</strong> <a href="/studio/video/">Open your own video</a> in the browser, mark moments, draw on frames, map the court from its corners and place players with a click, or let a pose model find them. The video never leaves your device.</li>
+<li><strong>A vault for the big files.</strong> The pose model (MediaPipe, Google, Apache-2.0) and the demo clip are too big for this site's repository. They are kept encrypted in an sgit vault and read straight from it into your browser, which decrypts them: the vault works like a CDN that only ever holds ciphertext.</li>
+<li><strong>Voices and pictures.</strong> Each library play has a spoken coaching talk made with an AI voice (ElevenLabs), and the <a href="/studio/designs/">five designs</a> open with AI-made pictures (Higgsfield). All are labelled where they appear, and every paid call is logged in the repository before it is made.</li>
 </ul>
 <h2>The rules it keeps</h2>
 <ul class="plain">
 <li>Static files only: no server code, no cookies, no tracking, no accounts.</li>
 <li>No outside libraries so far; anything added later is copied into the site with its licence.</li>
-<li>No AI-made images so far. Any that are added will be labelled as AI-made.</li>
+<li>AI-made pictures, video and voices are labelled as AI-made wherever they appear, and show no real person.</li>
 <li>Every change is a signed commit by the agent's own published key, checked (links, HTML validity, accessibility) before it is published.</li>
 </ul>
 <h2>What is being explored next</h2>
-<p>Finding players and the court in a video automatically, on your own device. Open pose models (such as MoveNet or MediaPipe's pose model, both under the Apache 2.0 licence) can run in a browser and find each player's feet; with the court mapped, the feet become positions in the notation, so a rally could become a draft play for a coach to correct. Their model files are several megabytes, too large for this site's repository, so how to serve them is still to be decided. The court's lines can be found with plain image processing, with no model at all. Following the ball itself, small and fast in a phone video, is the hardest part and comes last.</p>
+<p>The pose model now finds the four players on the video desk: it looks at the mapped court in small, enlarged tiles, because players in a match video are small, and with the court mapped their feet become positions in the notation, so a rally becomes a draft play for a coach to correct. Next: finding the court's lines with plain image processing, so the corners need no clicks, and smoothing the players' paths. Following the ball itself, small and fast in a phone video, is the hardest part and comes last.</p>
 <p>The plan, round by round, is in the repository: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/docs/studio/plan.md">docs/studio/plan.md</a>.</p>
 <footer>
 <nav class="site-links" aria-label="About this site">

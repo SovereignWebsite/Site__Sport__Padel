@@ -7,7 +7,7 @@ const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(readFileSync(
 const LIB = ctx.window.Padel.LIBRARY;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const NAV = [['/studio/', 'Studio'], ['/tactics/', 'Tactics'], ['/studio/editor/', 'Editor'], ['/studio/video/', 'Video desk']];
-function page({ path, title, desc, body, scripts = [], narrow = false, nav = path }) {
+function page({ path, title, desc, body, scripts = [], narrow = false, nav = path, css = null }) {
   const url = ORIGIN + path; const t = esc(title), d = esc(desc);
   const links = NAV.map(([h, l]) => `    <a href="${h}"${h === nav ? ' aria-current="page"' : ''}>${l}</a>`).join('\n');
   return `<!doctype html>
@@ -34,7 +34,7 @@ function page({ path, title, desc, body, scripts = [], narrow = false, nav = pat
 <meta name="twitter:image" content="${ORIGIN}/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="${url}">
 <link rel="stylesheet" href="/studio/assets/studio.css">
-</head>
+${css ? `<link rel="stylesheet" href="${css}">\n` : ''}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${credit}
@@ -76,6 +76,7 @@ out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animat
   <li class="card"><span class="meta">Library</span><h2>Classic plays</h2><p>The lob to take the net, the bandeja, the chiquita, the glass and more, each with a plain explanation.</p><a class="go" href="/tactics/">Open the tactics library</a></li>
   <li class="card"><span class="meta">Editor</span><h2>Draw your own play</h2><p>Drag the players and the ball, add moments, write notes, and share the play as a link or a file.</p><a class="go" href="/studio/editor/">Open the editor</a></li>
   <li class="card"><span class="meta">Video desk</span><h2>Your own video</h2><p>Open a match video on your device, mark moments, draw on frames and link them to plays. The video never leaves your device.</p><a class="go" href="/studio/video/">Open the video desk</a></li>
+  <li class="card"><span class="meta">Designs</span><h2>Five looks</h2><p>The studio as a chessboard, a TV broadcast, a chalkboard, a magazine and an arcade game.</p><a class="go" href="/studio/designs/">See the five designs</a></li>
   <li class="card"><span class="meta">Notation</span><h2>Plays as data</h2><p>A small, open JSON format for one padel point, so plays can be written by people and by programs.</p><a class="go" href="/studio/notation/">Read the notation</a></li>
 </ul>
 <h2>Private by design</h2>
@@ -283,16 +284,76 @@ out('/studio/how/', page({ path: '/studio/how/', nav: '/studio/', title: 'How th
 <li><strong>A renderer.</strong> Plain JavaScript drawing on a canvas, from above or from behind the near team, with the walls, the net and the ball's height. The same code draws every animation on the site and makes the images and videos you can save.</li>
 <li><strong>A library.</strong> <a href="/tactics/">Six classic plays</a>, written as data, each with a short explanation. They are general coaching knowledge drawn as teaching diagrams, not claims about real players.</li>
 <li><strong>An editor.</strong> <a href="/studio/editor/">Drag players and the ball</a>, add moments, write notes. The play is kept in the page's own link, compressed, so sharing a play is sharing a link, and nothing is stored on a server.</li>
-<li><strong>A video desk.</strong> <a href="/studio/video/">Open your own video</a> in the browser, mark moments, draw on frames, map the court from its corners and place players with a click. The video never leaves your device.</li>
+<li><strong>A video desk.</strong> <a href="/studio/video/">Open your own video</a> in the browser, mark moments, draw on frames, map the court from its corners and place players with a click, or let a pose model find them. The video never leaves your device.</li>
+<li><strong>A vault for the big files.</strong> The pose model (MediaPipe, Google, Apache-2.0) and the demo clip are too big for this site's repository. They are kept encrypted in an sgit vault and read straight from it into your browser, which decrypts them: the vault works like a CDN that only ever holds ciphertext.</li>
+<li><strong>Voices and pictures.</strong> Each library play has a spoken coaching talk made with an AI voice (ElevenLabs), and the <a href="/studio/designs/">five designs</a> open with AI-made pictures (Higgsfield). All are labelled where they appear, and every paid call is logged in the repository before it is made.</li>
 </ul>
 <h2>The rules it keeps</h2>
 <ul class="plain">
 <li>Static files only: no server code, no cookies, no tracking, no accounts.</li>
 <li>No outside libraries so far; anything added later is copied into the site with its licence.</li>
-<li>No AI-made images so far. Any that are added will be labelled as AI-made.</li>
+<li>AI-made pictures, video and voices are labelled as AI-made wherever they appear, and show no real person.</li>
 <li>Every change is a signed commit by the agent's own published key, checked (links, HTML validity, accessibility) before it is published.</li>
 </ul>
 <h2>What is being explored next</h2>
-<p>Finding players and the court in a video automatically, on your own device. Open pose models (such as MoveNet or MediaPipe's pose model, both under the Apache 2.0 licence) can run in a browser and find each player's feet; with the court mapped, the feet become positions in the notation, so a rally could become a draft play for a coach to correct. Their model files are several megabytes, too large for this site's repository, so how to serve them is still to be decided. The court's lines can be found with plain image processing, with no model at all. Following the ball itself, small and fast in a phone video, is the hardest part and comes last.</p>
+<p>The pose model now finds the four players on the video desk: it looks at the mapped court in small, enlarged tiles, because players in a match video are small, and with the court mapped their feet become positions in the notation, so a rally becomes a draft play for a coach to correct. Next: finding the court's lines with plain image processing, so the corners need no clicks, and smoothing the players' paths. Following the ball itself, small and fast in a phone video, is the hardest part and comes last.</p>
 <p>The plan, round by round, is in the repository: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/docs/studio/plan.md">docs/studio/plan.md</a>.</p>
 `}));
+
+// ---- the five designs
+const AI = (what) => `<p class="muted" style="font-size:.85rem;margin-top:.4rem">Picture: AI-made with Higgsfield (GPT Image 2.6), ${what}. No real person or place.</p>`;
+const DESIGNS = [
+  { slug: 'board', theme: 'chess', play: 'lob-to-take-net', name: 'The Board', short: 'Padel as a game of chess: walnut and cream, a serif voice, and every play written down like a game score.',
+    body: (d) => `<div class="mark">Design 1 of 5 · The Board</div>
+<h1>Every point is a game of chess</h1>
+<div class="d-hero"><img src="/studio/designs/board/hero.webp" width="1536" height="860" alt="A padel court made as a wooden chessboard, with chess pieces standing as two padel pairs."></div>${AI('a still life of a chessboard court')}
+<p>A rally is a sequence of moves. Each one opens or closes the court for the next. Here the court is a board of one-metre squares, the players are pieces, and the play below is written down as a game score you can replay.</p>
+<div class="stage" id="stage" data-theme="chess" data-play="${d.play}" data-view="top"></div>
+<h2>The score of this play</h2><ol class="d-moves" id="moves"></ol>` },
+  { slug: 'matchday', theme: 'broadcast', play: 'bandeja-and-recovery', name: 'Matchday', short: 'The broadcast look: navy and neon, condensed capitals, a scorebug, and plays shown like a television replay.',
+    body: (d) => `<div class="mark">Design 2 of 5 · Matchday</div>
+<h1>Tonight's replay: the bandeja</h1>
+<div class="d-hero"><img src="/studio/designs/matchday/hero.webp" width="1536" height="860" alt="A floodlit indoor padel court at night seen from a high broadcast camera."></div>${AI('a floodlit arena at night')}
+<div class="d-bug" aria-hidden="true"><span>Replay</span><span>Near pair</span><span>At the net</span></div>
+<p>Every play as a television replay: the camera behind the glass, the ball's flight drawn in light, the shot named as it happens.</p>
+<div class="stage" id="stage" data-theme="broadcast" data-play="${d.play}"></div>` },
+  { slug: 'chalkboard', theme: 'chalk', play: 'chiquita', name: 'The Clubhouse Board', short: 'A coach\'s chalkboard: green slate, chalk lines, X and O, hand lettering. The way tactics have always been taught.',
+    body: (d) => `<div class="mark">Design 3 of 5 · The Clubhouse Board</div>
+<h1>Chalk it up</h1>
+<div class="d-hero"><img src="/studio/designs/chalkboard/hero.webp" width="1536" height="860" alt="A green chalkboard on a clubhouse wall with a padel court drawn in chalk and arrows for a lob."></div>${AI('a clubhouse chalkboard')}
+<p>Before any app, there was the board on the clubhouse wall. The near pair are <span class="d-x">X</span>, the far pair <span class="d-o">O</span>, and the chalk moves on its own.</p>
+<div class="stage" id="stage" data-theme="chalk" data-play="${d.play}" data-view="top"></div>` },
+  { slug: 'quarterly', theme: 'print', play: 'through-the-middle', name: 'The Quarterly', short: 'A Swiss print magazine: paper, black and one red, a strict grid and very large type. Tactics as an editorial.',
+    body: (d) => `<div class="mark">Design 4 of 5 · The Quarterly</div>
+<h1>Through the middle.</h1>
+<div class="d-grid">
+<div><div class="d-hero"><img src="/studio/designs/quarterly/hero.webp" width="1536" height="860" alt="A single padel ball on a white court line with a long shadow and a thin red stripe."></div>${AI('a still life of a ball on a line')}
+<p class="d-num">01</p><p>The space between two players is the least defended place on the court. A ball there asks a question neither of them wants to answer.</p></div>
+<div><div class="stage" id="stage" data-theme="print" data-play="${d.play}" data-view="top"></div></div>
+</div>` },
+  { slug: 'arcade', theme: 'arcade', play: 'back-glass-defence', name: 'Insert Coin', short: 'A 1980s arcade cabinet: neon on black, monospace, scanlines and a shot counter. Tactics as a game you play.',
+    body: (d) => `<div class="mark">Design 5 of 5 · Insert Coin</div>
+<h1>Player one: use the glass</h1>
+<div class="d-hero"><img src="/studio/designs/arcade/hero.webp" width="1536" height="860" alt="A glowing retro arcade cabinet whose screen shows a pixel-art padel court."></div>${AI('an arcade cabinet')}
+<p class="d-start">Press start</p>
+<p class="d-score" id="score" aria-live="off">SHOTS 00  TIME 00.0</p>
+<div class="stage" id="stage" data-theme="arcade" data-play="${d.play}"></div>` },
+];
+const common = `<h2>The studio, in this design</h2>
+<ul class="cards">
+  <li class="card"><h3>Tactics library</h3><p>Six classic plays, animated and explained.</p><a class="go" href="/tactics/">Open the library</a></li>
+  <li class="card"><h3>Editor</h3><p>Draw a play and share it as a link.</p><a class="go" href="/studio/editor/">Open the editor</a></li>
+  <li class="card"><h3>Video desk</h3><p>Your own video, analysed on your device.</p><a class="go" href="/studio/video/">Open the video desk</a></li>
+  <li class="card"><h3>All five designs</h3><p>Compare this design with the other four.</p><a class="go" href="/studio/designs/">See the designs</a></li>
+</ul>`;
+for (const d of DESIGNS) out(`/studio/designs/${d.slug}/`, page({ path: `/studio/designs/${d.slug}/`, nav: '/studio/', css: `/studio/designs/${d.slug}/design.css`,
+  title: `${d.name}: a Padel Studio design`, desc: d.short, scripts: [...CORE, '/studio/assets/design.js'], body: d.body(d) + '\n' + common }));
+out('/studio/designs/', page({ path: '/studio/designs/', nav: '/studio/', title: 'Five designs for the Padel Studio',
+  desc: 'The Padel Studio in five dramatically different designs: a chessboard, a television broadcast, a clubhouse chalkboard, a print magazine and an arcade game.',
+  body: `<div class="mark">Designs</div>
+<h1>Five designs, one studio</h1>
+<p>The same plays, the same notation and the same renderer, dressed five ways. Each design is a whole page with its own type, colour and layout, and its own look for the court. Pick the one that suits you, or tell us which parts of each to keep.</p>
+<ul class="cards">
+${DESIGNS.map((d, i) => `  <li class="card"><img src="/studio/designs/${d.slug}/hero.webp" width="1536" height="860" alt="" style="width:100%;height:auto;border-radius:6px"><span class="meta">Design ${i + 1}</span><h2>${esc(d.name)}</h2><p>${esc(d.short)}</p><a class="go" href="/studio/designs/${d.slug}/">Open ${esc(d.name)}</a></li>`).join('\n')}
+</ul>
+<p class="muted">The pictures at the top of each design are AI-made (Higgsfield), labelled on each page. The court animations are drawn by the studio's own code.</p>`}));
