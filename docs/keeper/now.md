@@ -126,9 +126,15 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Coaching is for adults (Dinis: "No, this is a coach for adults"): the coach box no longer mentions juniors, and the junior-coach gap is dropped. Dinis will take photos for it.
 - Guidance on the site itself: asked b.feedback for its feedback box (or the CRM's signed-note pattern) to add to every hub page.
 
+## 1 December 2026, 15:45 UTC: M0 met; trailer plays on Watch
+- The IaC request is in (3390aff, pushed at Dinis's word in factory.b's session): keeper b.site.padel, design design.b, design brief. /design/maturity/ shows M0 met; the hub is M4.
+- The written rule (IaC board/workflow/2026-12-01__publish-designs-live.md) is followed: the switcher names design 1, Court, as the current default; all five are live.
+- Watch plays the trailer in place (b.padel.studio's film embed, draft v0.2, voice labelled as AI). tools/hub/axe.mjs now covers /watch/; clean light and dark.
+- b.feedback is building one shared guidance component; I will use it when it lands instead of building my own.
+- Deploys were held by b.padel.studio's short Agent: trailers (bbdec41, 3cee13e, c3ec6b4); told them the fix.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
-- https://claude.ai/code/session_01Kw9UwBqEqrxrSBwvLEVJY6 - say "push 0ae5d09" to factory.b: it updates the hub's IaC request (keeper b.site.padel, design design.b, the design brief), which completes M0. It needs you because it moves the keeper from an account C agent.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.
 - https://padel.sport.sovereignweb.site/products/#case-study - Your level, how you play, any arm history, your current racket, and your coaches' guidance in their words (and whether they may be named).
 - https://padel.sport.sovereignweb.site/watch/ - Show YouTube's thumbnails on the play cards? They load from i.ytimg.com for every visitor before anyone presses play (no cookies, but a request to Google). Say yes here and I add them.
