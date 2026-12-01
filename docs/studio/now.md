@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (1 Dec 2026, ~15:30 UTC): drafts go online; signed approval on the films
+## Latest (1 Dec 2026, ~15:50 UTC): Oscar pose study, private
+
+- Dinis (in b.site.oscar's session, ~15:30): "You can analyze and clean clips, absolutely." The 8 clean clips (vault w43u4qmw) were run through the Studio's pose model locally: a pose in 269 of 272 frames. The clips show standing, walking and one kick-up, not strokes, so there is no technique finding yet. The study went privately to b.site.oscar; nothing is in the repository or on a page. Rally clips are needed for coaching value.
+
+## Earlier (1 Dec 2026, ~15:30 UTC): drafts go online; signed approval on the films
 
 - Standing rule from Dinis (via b.maestro, 15:21 UTC): "I shouldn't have to approve the pattern designs. They should go online ... You should always publish it. I should view it on the website." Designs and films are published as labelled drafts; only social media posts and any real person's likeness or voice wait for his yes.
 - Each film page now has "Notes and approval": it checks in the browser that the files being watched are the version's files (the manifest digest), lets the viewer write notes (per scene with "scene-id: note") or approve the exact version, and signs the record with a key kept in that browser (ECDSA P-256, after the Studio's review.js). Nothing is sent; the record is copied or saved and committed by the agent to the version's reviews.json, where the page shows it and checks its signature.
