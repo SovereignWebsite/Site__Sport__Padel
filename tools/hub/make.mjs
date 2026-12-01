@@ -128,10 +128,13 @@ const justPlayed = events.events.filter((e) => e.end < TODAY && daysTo(e.end) >=
 const comingUp = events.events.filter((e) => e.end >= TODAY).sort((a, b) => a.start.localeCompare(b.start));
 const RESULT = /\b(wins?|won|winners?|champions?|crowned|beats?|title|victory|triumphs?|claims?)\b/i;
 const resultNews = ukItems.filter((i) => i.published >= new Date(Date.now() - 7 * 864e5).toISOString() && RESULT.test(i.title)).slice(0, 4);
+const COURTS = /\b(new|opens?|opening|set to open|coming|plans?|approved)\b[^.]*\b(padel (club|centre|courts?)|courts?)\b|\bpadel (club|centre|courts?)\b[^.]*\b(open|opening|coming|approved|plans?)\b/i;
+const courtNews = ukItems.filter((i) => i.published >= new Date(Date.now() - 7 * 864e5).toISOString() && COURTS.test(i.title) && !RESULT.test(i.title)).slice(0, 3);
 const inDays = (e) => { const n = daysTo(e.start); return n <= 0 ? 'on now' : n === 1 ? 'tomorrow' : `in ${n} days`; };
 const weekBlock = (h = 'h2', id = 'h-week', label = '') => `<section class="week" aria-labelledby="${id}"><${h} id="${id}">${label}This week in UK padel</${h}><p class="meta">Week of ${day(new Date().toISOString())}. Changes every week.</p>
 <div class="week-cols">
-<div><h3>Next up</h3>${comingUp.length ? `<ul>${comingUp.slice(0, 3).map((e) => `<li><strong>${esc(e.name)}</strong><span class="meta">${esc(e.when)}, ${inDays(e)} · ${esc(e.place)}. <a href="${esc(e.source)}">Details</a></span></li>`).join('')}</ul>` : '<p>No confirmed UK events in the calendar yet.</p>'}</div>
+<div><h3>Next up</h3>${comingUp.length ? `<ul>${comingUp.slice(0, 3).map((e) => `<li><strong>${esc(e.name)}</strong><span class="meta">${esc(e.when)}, ${inDays(e)} · ${esc(e.place)}. <a href="${esc(e.source)}">Details</a></span></li>`).join('')}</ul>` : '<p>No confirmed UK events in the calendar yet.</p>'}
+${courtNews.length ? `<h3>New courts and clubs</h3><ul>${courtNews.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('')}</ul>` : ''}</div>
 <div><h3>Just played</h3>${justPlayed.length ? `<ul>${justPlayed.map((e) => `<li><strong>${esc(e.name)}</strong><span class="meta">${esc(e.when)} · ${esc(e.place)}. <a href="${esc(e.source)}">Results on the organiser's page</a></span></li>`).join('')}</ul>` : '<p>Nothing in the last ten days.</p>'}
 ${resultNews.length ? `<h3>Reported this week</h3><ul>${resultNews.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('')}</ul>` : ''}</div>
 </div><p><a href="/events/">The full calendar</a></p></section>`;

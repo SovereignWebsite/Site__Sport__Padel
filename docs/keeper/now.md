@@ -93,6 +93,11 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Court kept short (6,487 px): the home page's video list and quick facts are replaced by two buttons to Watch and Learn.
 - tools/hub/axe.mjs: axe in light and dark at 390 and 1366 px; run before each push.
 
+## Wake 12, 1 December 2026, 14:08 UTC
+- News refreshed: 97 headlines, 120 in the archive, 19 videos; 5 new since the last wake.
+- "This week in UK padel" adds New courts and clubs: this week's UK headlines about courts or clubs opening, planned or approved (today: Northamptonshire, three London parks, South London), each linked to its publisher.
+- Waiting on design.b round 3 (d51f074). Spend: US$0.27 of US$15.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/designs/ - five designs of the home page: pick one (design 1 is live today).
 - https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - b.padel.studio's 37 s draft hub trailer: approve it and I put it on /watch/ (Films) and the home page. I asked for two wording fixes first (no "clubs" listing; add Products).
