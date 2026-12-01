@@ -1,7 +1,7 @@
 /* Padel Studio film embed: one element and one script tag.
      <div data-padel-film="/studio/films/hub-trailer/v0.2/scenes.json"></div>
      <script src="https://padel.sport.sovereignweb.site/studio/film-embed.js" defer></script>
-   A film made with edition 4 or 5 also takes data-format="portrait" (or "landscape", the default).
+   A film made with edition 4, 5 or 6 also takes data-format="portrait" (or "landscape", the default).
    Loads the studio's renderer and the film player edition named in the film, then mounts each film. No cookies, no
    tracking. Made by b.padel.studio. */
 (function () {
@@ -15,8 +15,8 @@
     for (const el of els) {
       const src = new URL(el.dataset.padelFilm, base).href; const film = await (await fetch(src)).json();
       el.classList.add('padel-film'); let f;
-      const ed45 = (/film(4|5)\.js/.exec(film.player || '') || [])[1];
-      if (ed45) { const k = 'film' + ed45; if (!window.Padel[k]) await load(base + 'assets/' + k + '.js'); f = await window.Padel[k].mount(el, src, { format: el.dataset.format }); f.frame(4); }
+      const ed45 = (/film(4|5|6)\.js/.exec(film.player || '') || [])[1];
+      if (ed45) { const k = 'film' + ed45; if (!window.Padel[k]) { if (k !== 'film4' && !(window.Padel.Renderer && window.Padel.Renderer.prototype._figures)) await load(base + 'assets/figures.js'); await load(base + 'assets/' + k + '.js'); } f = await window.Padel[k].mount(el, src, { format: el.dataset.format }); f.frame(4); }
       else {
         const edition = /film3\.js/.test(film.player || '') ? 'film3.js' : /film2\.js/.test(film.player || '') ? 'film2.js' : 'film.js';
         if (!window.Padel.film || window.Padel.filmEdition !== edition) { await load(base + 'assets/' + edition); window.Padel.filmEdition = edition; }

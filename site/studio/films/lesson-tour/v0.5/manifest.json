@@ -1,0 +1,64 @@
+{
+ "about": "The files that make this version's picture and sound, as in the Sovereign Web Studio's productions. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. An approval names this digest.",
+ "production": "lesson-tour",
+ "version": "v0.5",
+ "digest": "8000994fbead1b884483513a484d6e5d128d10290dd987e4da8ea15a45d4349d",
+ "files": [
+  {
+   "path": "studio/assets/figures.js",
+   "sha256": "eef9ec44f2b60a3f2963ec9722b9d599bff4a3750c736cb0e225544c562f5d5b"
+  },
+  {
+   "path": "studio/assets/film6.js",
+   "sha256": "3f1f65dc212598b38db370d5391ed6503d32ffc836453bc5fb017d192485e832"
+  },
+  {
+   "path": "studio/assets/padel.js",
+   "sha256": "1bae85835054d2fe5adb924f1708e0b68a64ca6ccce64f17d6b0ebd087676199"
+  },
+  {
+   "path": "tactics/plays.js",
+   "sha256": "f2c76db48fad68e1fe95557bddc4c1b1572cbbbe47c57aa34fdce0fda06339b8"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.5/scenes.json",
+   "sha256": "dd66c2c1708670c121b471692c6fb279abe7e969f7117b4666cfd347d541bf0d"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.4/audio/intro.mp3",
+   "sha256": "7f80bc1b8de369a6243b85d36a2f96006a9722cd8b09237eeedca1fff0c27f75"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/serve-and-move-in.mp3",
+   "sha256": "27a1589b27e45a9f2f94e294b365ece31ca63ce5f9d00f6c3e6f6f4aec778a72"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/lob-to-take-net.mp3",
+   "sha256": "38853a27b6d961b77211fe4494471aa17b4768760863046b15e11aa7c4a6db61"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/bandeja-and-recovery.mp3",
+   "sha256": "2644091872f6fec4940c7f2e6a9ec9d27d04999a108bca2bd2b526a993c53f4b"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/back-glass-defence.mp3",
+   "sha256": "d51ea344dc1f964cdefe1e136df5b08e0d563f487959ecc7879a9ceddce4a51c"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/through-the-middle.mp3",
+   "sha256": "b97c0bf936a66568f449593bf99cabe5b22788aae9a7110f1ebcbbcf7260670c"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/desk.mp3",
+   "sha256": "d09fbad008dd126c9a238dc278dcc3a3cb969f6d2a043f28dde158a8e163dd07"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/images/desk.webp",
+   "sha256": "da50352628f763a4c908affef88d3f7ef9435bdd573e1374ac27f0c41bd07a4f"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.4/audio/end.mp3",
+   "sha256": "c836bea5190d94c6d543b2ca54de1ce5960d2fcdbe43b655dd094f135459390d"
+  }
+ ]
+}
