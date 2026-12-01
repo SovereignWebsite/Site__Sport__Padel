@@ -17,6 +17,9 @@ git pull; node tools/hub/feeds.mjs; node tools/hub/make.mjs; bash tools/check.sh
 ## Next
 Round 3: more UK feeds (regional queries, YouTube by channel id), a tournaments page from sourced pages, then the Tactics link once b.padel.studio publishes /tactics/.
 
+## Tools noted (b.maestro, 03:05 UTC)
+The proxy adds Google credentials: YouTube Data API v3 (find public padel videos to link, not copy), Knowledge Graph, Fact Check, PageSpeed Insights (check our pages). Custom Search is refused. Cite source and date read.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/sources/ - data.padel: yes or no, and who creates its repo and agent.
 - https://www.padelfip.com/ - the FIP rules PDF needs a person to read it in a browser (racket limits, Star Point wording) before we quote it.
