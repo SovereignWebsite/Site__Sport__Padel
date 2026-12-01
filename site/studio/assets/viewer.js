@@ -26,6 +26,21 @@
       marks.push({ t: k.t, btn });
     }
   }
+  // Variations (site/tactics/variations.js): the same play up to a moment, then another line. A switcher shows each line.
+  function lines(base) {
+    const box = $('lines'); if (!box) return; box.textContent = '';
+    const vs = base && Padel.variationsOf ? Padel.variationsOf(base.id) : []; box.hidden = !vs.length; if (!vs.length) return;
+    const note = Padel.el('div', { id: 'line-note' });
+    const opts = [{ label: 'Main line', play: base }].concat(vs.map((v) => ({ label: v.title, play: Padel.buildVariation(base, v), v })));
+    const btns = opts.map((o, i) => Padel.el('button', { type: 'button', 'aria-pressed': String(i === 0), onclick: () => pick(i) }, o.label));
+    function pick(i) {
+      const o = opts[i]; btns.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      steps(o.play); ui.setPlay(o.play); ui.ctrl.pause(); ui.ctrl.seek(o.v ? Math.max(0, o.v.at - 0.6) : 0);
+      note.textContent = '';
+      if (o.v) { note.append(Padel.el('p', {}, Padel.el('strong', {}, `${o.v.title}. `), o.v.summary)); for (const para of o.v.explanation) note.append(Padel.el('p', {}, para)); note.append(Padel.el('p', { class: 'muted' }, `The same as the main line up to ${o.v.at.toFixed(1)} s, then this line. The coach's talk below is for the main line.`)); }
+    }
+    box.append(Padel.el('h2', { id: 'h-lines' }, 'Lines'), Padel.el('p', { class: 'muted' }, 'What happens if the point goes another way.'), Padel.el('div', { class: 'row', role: 'group', 'aria-labelledby': 'h-lines' }, ...btns), note);
+  }
   async function load() {
     let got = null;
     try { got = await Padel.fromLocation(Padel.LIBRARY); } catch (e) { $('summary').textContent = e.message; return; }
@@ -45,6 +60,7 @@
     steps(p);
     ui.setPlay(p);
     ui.ctrl.seek(0);
+    lines(got.from === 'library' ? p : null);
     $('edit').href = got.from === 'link' ? '/studio/editor/' + location.hash : '/studio/editor/?id=' + encodeURIComponent(p.id);
   }
   addEventListener('hashchange', load);

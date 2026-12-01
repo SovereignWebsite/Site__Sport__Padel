@@ -67,6 +67,9 @@ Each round ends with `bash tools/check.sh`, a signed commit and a push to dev, a
 ## Round 8 (done, 1 Dec 2026 ~16:55 UTC)
 - Rules of thumb in the editor (site/studio/assets/checks.js): at each moment the other pair hits (not the serve), it flags partners more than 6.5 m apart, one at the net and one at the back, or a player 4.5 to 6.5 m from the net. Shown as prompts with jump buttons. Kept out of padel.js so the films' digests hold. The six library plays raise one prompt between them (the server still moving in as the return is hit, which is that talk's own point).
 
+## Round 9 (done, 1 Dec 2026 ~18:00 UTC)
+- Variations (site/tactics/variations.js): the same play up to a moment, then another line. Two to start: "if the lob falls short" (the lob to take the net) and "if you smash it flat instead" (the bandeja). The viewer shows a "Lines" switcher. Kept out of plays.js so the films' digests hold.
+
 ## In-browser detection: what is feasible (design)
 
 - Pose: MediaPipe Pose Landmarker (Apache 2.0) runs in the browser with WebGL or WebAssembly. Decided by Dinis on 1 Dec: its files (about 21 MB) live in an sgit vault and are read straight from it. Measured on an AI-made 720p clip: on the whole frame it found one false person; on enlarged tiles of the mapped court (about 330 by 260 source pixels each) it found all four players in each of 16 frames, in about 13 s per frame on a headless laptop-class browser without a GPU.

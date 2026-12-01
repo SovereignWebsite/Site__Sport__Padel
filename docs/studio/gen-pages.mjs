@@ -114,11 +114,12 @@ ${sections}
 // ---- viewer
 out('/studio/play/', page({ path: '/studio/play/', nav: '/tactics/', title: 'Watch a padel play: Padel Studio',
   desc: 'An animated padel play: play, pause, step through it, change the view, and save it as an image, a video or a link.',
-  scripts: [...CORE, '/studio/assets/viewer.js'], body: `
+  scripts: [...CORE, '/tactics/variations.js', '/studio/assets/viewer.js'], body: `
 <div class="mark" id="kind">Play</div>
 <h1 id="title">A padel play</h1>
 <p id="summary" class="muted">Loading the play.</p>
 <div class="stage" id="stage"></div>
+<section id="lines" hidden></section>
 <section aria-labelledby="h-steps"><h2 id="h-steps">Move by move</h2><ol id="steps" class="steps"></ol></section>
 <div id="about"></div>
 <p class="row"><a class="btn" id="edit" href="/studio/editor/">Change it in the editor</a> <a class="btn" href="/tactics/">All plays</a></p>
