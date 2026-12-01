@@ -356,6 +356,7 @@ ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s
 <div class="sb-cell" role="listitem"><span class="sb-n">${facts.groups.reduce((t, g) => t + g.facts.length, 0)}</span><span class="sb-l">sourced facts</span></div>
 </div>
 <p class="btns"><a class="btn" href="/learn/">New to padel? Start here</a><a class="btn ghost" href="/learn/#court">How the court works</a></p></section>
+<section class="sb-screen" aria-labelledby="h-screen"><h2 id="h-screen">On the big screen: defending off the back glass</h2>${embed('back-glass-defence', 'broadcast')}</section>
 ${weekBlock()}
 ${findCoach('h2', 'h-coach', '', { title: 'The line-up: find your coach', how: 'Accredited coaches near you, on the LTA\'s board. Set Qualification to Padel, then Level 2.', juniors: 'Ask the coach for times and prices before you book. The hub shows no price it has not read.', oscar: '10+ years coaching padel and personal training. Area and prices: not on his site yet. Message him to ask.' })}
 <section aria-labelledby="h-res"><h2 id="h-res">This week's UK headlines</h2><ol class="sb-res">${ukWeek.map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
@@ -369,6 +370,7 @@ ${findCoach('h2', 'h-coach', '', { title: 'The line-up: find your coach', how: '
 <div class="cp-net" aria-hidden="true"></div>
 <div class="cp-half cp-follow"><p class="cp-side">Follow</p>${box(navCards[1])}${box(navCards[3])}${box(navCards[2])}<a class="cp-box" href="/news/archive/"><strong>Archive</strong><span>Every headline, week by week</span></a></div>
 </div>
+<section class="cp-lab" aria-label="Court lab"><div data-padel-shots data-heading="2"></div></section>
 <section aria-labelledby="h-serve"><h2 id="h-serve">The serve, in four lines</h2>${factList(group('serve'))}</section>
 ${findCoach('h2', 'h-coach', '', { title: 'Your side of the net: a coach', how: 'Every point starts on your side of the net, and a coach helps you hold it. The LTA\'s finder lists coaches near you: filter by Qualification, then Padel, then Level 2.', juniors: 'Ask the coach about session times and prices; the hub lists none it has not read.', oscar: 'a padel coach and personal trainer with 10+ years of coaching. His site does not yet give an area or prices; message him to ask.' })}
 ${weekBlock()}
@@ -376,6 +378,7 @@ ${weekBlock()}
 
   // 4. Order of Play: a tournament programme. This week, then the news, then player notes.
   designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">A programme for UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, the news and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></header>
+${existsSync('site/studio/film-embed.js') ? `<section class="op-feature" aria-labelledby="h-feature"><h2 id="h-feature"><span>Feature.</span> A guided tour of padel</h2><p class="op-sub">Six short lessons, two and a half minutes, with a voice made by AI. Starts when you press play.</p><div data-padel-film="/studio/films/lesson-tour/v0.5/scenes.json"></div></section>` : ''}
 ${weekBlock('h2', 'h-week-op', '<span>I.</span> ')}
 <section aria-labelledby="h-res"><h2 id="h-res"><span>II.</span> News from the UK game</h2><ol class="op-res">${ukItems.slice(0, 6).map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
 <section aria-labelledby="h-notes"><h2 id="h-notes"><span>III.</span> Player notes</h2><div class="op-notes">${['what', 'serve', 'walls'].map((g) => `<div><h3>${esc(group(g).title)}</h3><ul>${group(g).facts.slice(0, 3).map((f) => `<li>${esc(f.text)} <a href="${esc(S[f.src].url)}">Source</a></li>`).join('')}</ul></div>`).join('')}</div></section>

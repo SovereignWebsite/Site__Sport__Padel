@@ -171,6 +171,11 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Oscar's site is b.site.oscar's: sent it the snippets and the ask; not edited by me.
 - Next: the five designs are too text-based (Dinis); make them visual.
 
+## Wake, 1 December 2026, 23:15 UTC: designs made visual (Dinis: "still don't look very exciting, since they are very text base")
+- No new headlines this hour.
+- Each design gets a moving centrepiece in its own idea: Scoreboard "On the big screen" (a live play, broadcast look), Court Plan the court lab under the court plan, Order of Play a "Feature" plate with the approved tour v0.5. Court has the "Try it yourself" row; Brief stays plain on purpose. All start only on Play.
+- Phone heights 7,062 / 6,187 / 6,304 / 4,861 / 3,340 px; axe clean light and dark. Spend: US$0.27 of US$15.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.

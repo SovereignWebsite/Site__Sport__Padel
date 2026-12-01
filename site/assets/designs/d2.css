@@ -41,3 +41,7 @@ body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23
 .d2 .week li strong{font-family:inherit}
 /* Low vision (design.b round 5): labels in plain sentence case, no capitals. */
 .d2 .sb-kicker,.d2 .sb-l,.d2 .sb-court,.d2 .week h3,.d2 .week h2,.d2 .findcoach h2{text-transform:none;letter-spacing:normal}
+/* The big screen: a live play inside the board. */
+.d2 .sb-screen{border:2px solid var(--line);border-radius:6px;background:#05080a;padding:.6rem .8rem 1rem;margin:2rem 0;color:#f2f5f0}
+.d2 .sb-screen h2{color:#d6f23a;font-size:1.2rem;margin:.4rem 0 .6rem}
+.d2 .sb-screen a{color:#d6f23a}

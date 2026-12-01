@@ -38,3 +38,6 @@ body.d4{--paper:#fbf8f1;--ink:#1c1a16;--rule:#cfc6b4;--red:#8a1f1f;background:va
 /* Low vision (design.b round 5): no small capitals. */
 .d4 .op-kicker,.d4 .op-date,.d4 .op-when,.d4 .week li strong{font-variant:normal;letter-spacing:normal}
 .d4 .week li strong{font-weight:700;font-size:1.02rem}
+/* The feature presentation: the programme's film, framed like a printed plate. */
+.d4 .op-feature{border-top:4px double var(--ink);border-bottom:4px double var(--ink);padding:.4rem 0 1rem;margin:2rem 0}
+.d4 .op-feature h2{border:0}

@@ -21,3 +21,5 @@ body.d3{--turf:#17457f;--turf2:#123866;--glass:#bcd7f2}
 @media (min-width:44rem){.d3 .week-cols{grid-template-columns:1fr 14px 1fr;gap:0}.d3 .week-cols::before{content:"";grid-column:2;grid-row:1;background:repeating-linear-gradient(0deg,#14201c 0 4px,#fff 4px 8px)}.d3 .week-cols>div:first-child{grid-column:1;grid-row:1;padding-right:1rem}.d3 .week-cols>div:last-child{grid-column:3;grid-row:1;padding-left:1rem}}
 .d3 .findcoach{border:0;border-top:10px solid var(--glass);border-radius:0;background:var(--card)}
 .d3 .cp-news{border-top:10px solid var(--glass);padding-top:.4rem}
+/* The court lab sits under the court plan: the same court, from above, with a shot on it. */
+.d3 .cp-lab{background:var(--card);border-top:10px solid var(--glass);padding:.4rem 1rem 1rem;margin:2rem 0}
