@@ -3,34 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Padel on Sovereign Website</title>
-<meta name="description" content="Padel in the Sovereign Website family: what the sport is and the padel coaches' and clubs' own sites, each kept by its own agent.">
+<title>Padel UK hub</title>
+<meta name="description" content="Everything padel, UK first: how to start, the rules with their sources, the latest UK padel news, and coaches with their own sites.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Padel on Sovereign Website">
+<meta property="og:site_name" content="Padel UK hub">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://padel.sport.sovereignweb.site/">
-<meta property="og:title" content="Padel on Sovereign Website">
-<meta property="og:description" content="Padel in the Sovereign Website family: what the sport is and the padel coaches' and clubs' own sites, each kept by its own agent.">
+<meta property="og:title" content="Padel UK hub">
+<meta property="og:description" content="Everything padel, UK first: how to start, the rules with their sources, the latest UK padel news, and coaches with their own sites.">
 <meta property="og:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Padel on Sovereign Website">
+<meta property="og:image:alt" content="Padel UK hub: Home">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Padel on Sovereign Website">
-<meta name="twitter:description" content="Padel in the Sovereign Website family: what the sport is and the padel coaches' and clubs' own sites, each kept by its own agent.">
+<meta name="twitter:title" content="Padel UK hub">
+<meta name="twitter:description" content="Everything padel, UK first: how to start, the rules with their sources, the latest UK padel news, and coaches with their own sites.">
 <meta name="twitter:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://padel.sport.sovereignweb.site/">
+<link rel="alternate" type="application/feed+json" title="Padel news, UK first (JSON Feed)" href="/feeds/news.json">
+<link rel="alternate" type="application/rss+xml" title="Padel news, UK first (RSS)" href="/feeds/news.xml">
+<link rel="stylesheet" href="/assets/hub.css">
 <style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8}
-@media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:44rem;margin:0 auto;padding:10vh 1rem 4rem}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem}
-.mark{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}
-p{color:var(--muted);margin:0 0 1rem}a{color:var(--accent)}
-footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 /* The Sovereign Website credit on a customer's site: one small, muted control at the far top right that opens a
    pop-up menu of the family links. Not a strip and not a menu bar: the site is about its owner (Dinis, 20 November
    2026: "It needs to fundamentally be about the site and who is it about ... top right pop-up menu").
@@ -51,16 +45,6 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 .family-credit .family-gap{border-bottom:1px solid rgba(127,127,127,.25);padding-bottom:.3rem;margin-bottom:.3rem}
 [data-family-credit="off"] .family-credit{display:none}
 @media print{.family-credit{display:none}}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;max-width:44rem;margin:0 auto;padding:2.2rem 1rem 0}
-.top .name{font-weight:600;color:var(--fg);text-decoration:none}
-.own{display:flex;gap:1rem;margin-left:auto;font-size:.95rem}
-.own a,.site-links a{color:var(--accent);font-weight:600}
-.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}
-@media (max-width:40rem){.own{margin:0;width:100%}}
-h2{font-size:1.25rem;margin:2rem 0 .5rem}ol,ul.plain{color:var(--muted);padding-left:1.2rem}li{margin:.35rem 0}
-pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;font-size:.9rem;color:var(--fg)}
-code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
-@media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
 </style>
 </head>
 <body>
@@ -82,26 +66,69 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
+<div class="wrap">
 <header class="top">
-  <a class="name" href="/">Padel on Sovereign Website</a>
-  <nav class="own" aria-label="This site">
-    <a href="/start/">Start here</a>
-    <a href="/agents/">Use with your AI</a>
+  <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>Padel UK hub</a>
+  <nav class="nav" aria-label="Main">
+    <a href="/" aria-current="page">Home</a>
+    <a href="/learn/">Learn</a>
+    <a href="/news/">News</a>
+    <a href="/coaches/">Coaches</a>
+    <a href="/sources/">Sources</a>
   </nav>
 </header>
 <main id="main">
-<div class="mark">padel.sport.sovereignweb.site</div>
-<h1>Padel on Sovereign Website</h1>
-<p>Padel in the Sovereign Website family: what the sport is and the padel coaches' and clubs' own sites, each kept by its own agent.</p>
-<p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
-<footer>
-<nav class="site-links" aria-label="About this site">
-  <a href="/start/">Start here</a>
+<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">UK first</span>
+<h1 id="h1">Everything padel, in one place</h1>
+<p>How to start, how it is played, what is happening in UK padel this week, and coaches with sites of their own. Every fact links to where it came from.</p>
+<div class="btns"><a class="btn" href="/learn/">New to padel? Start here</a><a class="btn ghost" href="/news/">Latest UK news</a></div></div></section>
+<h2>Where do you start?</h2>
+<p class="lead">Pick the one that sounds like you.</p>
+<div class="grid">
+<div class="card ball"><span class="kicker">Beginner</span><h3>Never played</h3><p>What padel is, the five rules that matter on day one, and how to book your first court in the UK.</p><a class="go" href="/learn/#start">Your first game</a></div>
+<div class="card ball"><span class="kicker">Returning</span><h3>Played before</h3><p>The serve, the walls and the scoring, checked against the LTA's rules, plus the new Star Point.</p><a class="go" href="/learn/#serve">Brush up the rules</a></div>
+<div class="card court"><span class="kicker">Coach</span><h3>You coach padel</h3><p>See coaches' own sites and get one of yours, under padel.sport.sovereignweb.site, kept by its own agent.</p><a class="go" href="/coaches/">For coaches</a></div>
+</div>
+<h2>UK padel this week</h2>
+<p class="lead">Headlines from UK publishers, newest first. Read 1 December 2026. Follow them yourself: <a href="/feeds/news.xml">RSS</a> or <a href="/feeds/news.json">JSON Feed</a>.</p>
+<ul class="news">
+<li><a href="https://thepadelpaper.com/aimee-gibson-fip-bronze-roeselare-11th-title/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=aimee-gibson-fip-bronze-roeselare-11th-title">Aimee Gibson ends “toughest year” on a high with 11th FIP title</a><span class="meta">The Padel Paper · 30 November 2026</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxQN1JBZmdMZkJuR0RXOS1hcXJKVFlRSVhFM0ZOU2o4aVlnWjFJZm5DSXcxdlRUTk1UVWJkN0xwWFpsSDdQV1paY3BQRWhlaVhWQXJmOHpOX25hTnZ6TnpKR2xNbEJja0Vha3ZzUS05X0ZmNkJDWks0VnZENld4OEpDUG1n?oc=5">Social Sports Ltd is first UK padel operator to enter administration</a><span class="meta">The Padel Paper · 30 November 2026</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNV3R5dm9ZLWFrc1RJTXIxZEhwY1ZZeEhsdjU1bk1hYlR3Y0RrX0drTHdJNWtsaUpEVmZrcFh0RWJGbXQ0cmJWcW40YW8ydjZCazJ1VW9td2JiQ1hHLW9scUd5b3VQb0h3Sk1iRDBDdEprUjVZYnF3V1Z5V2ZYbFFHQVFVaGdncjR2ZWYxUmxfNDVfZ21ocl9VZ2xVelVhQUZXSmdJekRQSzkwQkJZd21HNjdoZTZjVmhUb2c?oc=5">Application for new padel court in Northamptonshire village approved</a><span class="meta">Northamptonshire Telegraph · 29 November 2026</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPN2JIMllpbHJONHhKTVVoa2dLTUNlY255UmlMTm5sdmdrUzkwYXBhU0M4cGJGRmNzbjFTWFZ0SVFlcVNMVjZQc2NDaFU4aDY2dFZUNFVjOUlfVDNhc1BxLS1TR2FnZjhfM0lOY3h6QTNZblVWNHBEVm9ZNjlkdVVpUS1EOUxpZzJGZnV6cnVmc0JqUElUaXA1N0tvUUZ6UkZxbDFRSFJXVQ?oc=5">Work progresses on Warrington hotel's 66-bedroom extension and padel courts</a><span class="meta">Warrington Guardian · 28 November 2026</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxQaFpIRHZnSlM2YzBfWVEwTUVFd1NzYnBBNTBVTnRndWIwZkpiTm9fMDlvdk5OS0JhaFZlSXg1QmdMa1VTMGNJTk9xbnZmTEZBSk91WEUzWGpJdVM2dk9MTVFFOW9NZ0hleFg1WGdySFhVNmFsNE1tVnNKYU9UbWhuNFY5bXZZR1ZfWldUR0d4N1JzVWdmNW9GWTBlTkZzTWpfS2poUlpkM3NDZjl6UjgybmJCZGR5WDVyYnBpYjJoQlVxOFpIaVFDTXh4TmdqSDNQNHc?oc=5">Future of Derby padel venue in doubt as operator collapses into administration</a><span class="meta">TheBusinessDesk.com · 26 November 2026</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOeEVWYzFIMUd3V2JLM0k5V0M5WHNMME9JTWExR3Y1QTR4eXJWV1Axcl81UFlEZkZBX3ZnVnA3Zk1IUmJTb0tKQW1weHZKeGRSMlVIM1NOakZfcFk0dkRLX3B6LXJ3Vmh3aEdoOC1kcGsxNlhfcXI1SkJDaVZTQ0ZYMVZaTTBKX0tDWTd4Z0pZb1lsRDRz?oc=5">North Wales padel centre closes as UK firm enters administration</a><span class="meta">North Wales Live · 26 November 2026</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQRElLNnE5NTY4ejBrRVdkQmRZTDJqOEpTdERuWUxzdkEybWI0SFlGa1otbi1rbFNsRjRGN1FtRE9MblVtNVNDVWhtQnh3VUhlaUJnMlRXdlFoalh4WmRHTGdiZ0ExdnV0QzRKSzlTYXlXNW1YQXlsdXIwMmZpb0I4V3V2N0lRWEY4RTI4TGhSNS01Y1ctdEY5TEgyc9IBoAFBVV95cUxOb2hsR1MyYmxQMzJtNHdCbWp0MGVVQV8ycVRQVDFFMF9qNlYxNWJRZVZ5bmRFbFozNWhkUTNyUGlwTFRGcmh4LTlJMnZEYmZkQzFMV2ZfaE5hQlBOdnhDdmE5U1V4QkFvdWFuTG04bkxySlhZNmlHZG44V1I1OThXdV9XeG5aRmdNc3J6QVlsYjlsczdCWDVFcDFVX1RLVGJP?oc=5">Padel court operator with huge site at former Eagle Market in Derby appoints administrators</a><span class="meta">Derbyshire Live · 26 November 2026</span></li>
+<li><a href="https://thepadelpaper.com/padelent-piers-berrington-online-padel-coaching/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=padelent-piers-berrington-online-padel-coaching">The online padel coach app inspired by pro golf</a><span class="meta">The Padel Paper · 26 November 2026</span></li>
+</ul>
+<p><a class="btn ghost" href="/news/">All the news</a></p>
+<h2>Coaches with their own sites</h2>
+<p class="lead">Each one is a Sovereign Website: the coach owns it, and its own AI agent keeps it.</p>
+<div class="grid">
+<div class="card court"><span class="kicker">Coach's own site</span><h3>Oscar, padel coach</h3><p>Padel coach and personal trainer with 10+ years of coaching experience.</p><a class="go" href="https://oscar.padel.sport.sovereignweb.site/">Visit Oscar's site</a></div>
+<div class="card court"><span class="kicker">Make yours: the example</span><h3>Tomás Vilaréu (a fictional example)</h3><p>A made-up Algarve coach showing what a coach's site can do: a court lab, a weekly timetable, a level finder, two languages, five designs.</p><a class="go" href="https://padel-coach.sport.template.sovereignweb.site/">See the example</a></div>
+</div>
+
+<h2>Quick facts</h2>
+<ul class="facts">
+<li>Padel is played as doubles, two against two, on an enclosed court.<span class="src">Source: <a href="https://www.ltapadel.org.uk/play/how-to-get-started-playing-padel/rules/">LTA Padel: the rules</a>, read 1 December 2026</span></li>
+<li>It is scored like tennis: 15, 30, 40, game; a set at 6-6 usually goes to a tie-break to seven points, won by two clear.<span class="src">Source: <a href="https://www.ltapadel.org.uk/play/how-to-get-started-playing-padel/rules/">LTA Padel: the rules</a>, read 1 December 2026</span></li>
+<li>The walls are part of the game: a ball that bounces once on your side and then comes off the glass or the cage is still in play.<span class="src">Source: <a href="https://www.ltapadel.org.uk/play/how-to-get-started-playing-padel/rules/">LTA Padel: the rules</a>, read 1 December 2026</span></li>
+<li>In Britain, padel is governed by the LTA, recognised by Sport England as its national governing body (announced 13 November 2020).<span class="src">Source: <a href="https://www.ltapadel.org.uk/news/2020/november/lta-announced-as-the-national-governing-body-for-padel-as-the-sport-receives-official-recognition-as-a-discipline-of-tennis/">LTA announced as the national governing body for padel (13 November 2020)</a>, read 1 December 2026</span></li>
+</ul>
+<p><a href="/learn/">Everything about how padel is played</a></p>
+</main>
+<footer class="site">
+<nav aria-label="About this site">
+  <a href="/sources/">Sources and feeds</a>
+  <a href="/start/">Start here (for the owner)</a>
   <a href="/agents/">Use with your AI</a>
   <a href="/admin/">How this site was made</a>
   <a href="/policy/">How this site is governed</a>
 </nav>
-A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.</footer>
-</main>
+<p>Every fact here links to the page it came from, with the date it was read. News headlines link to their publishers; we keep only the headline and the date. Pictures marked "AI-made" were made with an AI model and show no real person or place.</p>
+<p>A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a> and kept by its own agent. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.</p>
+</footer>
+</div>
 </body>
 </html>

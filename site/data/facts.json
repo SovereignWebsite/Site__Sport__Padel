@@ -1,0 +1,57 @@
+{
+ "about": "Every fact on the padel hub, with the page it was read on and the date. Primary sources first (the LTA governs padel in Britain); a secondary source is marked. Nothing here rests on a page we could not load: the FIP's own pages refused automated readers on 1 December 2026, so its rules PDF is linked for you to read, not quoted.",
+ "read": "2026-12-01",
+ "sources": {
+  "lta-rules": {"name": "LTA Padel: the rules", "url": "https://www.ltapadel.org.uk/play/how-to-get-started-playing-padel/rules/", "primary": true},
+  "lta-court": {"name": "LTA padel court construction guidance note (2025, PDF)", "url": "https://www.lta.org.uk/4a230f/siteassets/padel/lta-padel-court-construction-guidance-note-2025.pdf", "primary": true},
+  "lta-find": {"name": "LTA Padel: find a padel court", "url": "https://www.ltapadel.org.uk/play/find-a-padel-court/", "primary": true},
+  "lta-first": {"name": "LTA Padel: what to expect from your first padel session (16 October 2026)", "url": "https://www.ltapadel.org.uk/news/2026/october/what-to-expect-from-your-first-padel-session/", "primary": true},
+  "lta-ngb": {"name": "LTA announced as the national governing body for padel (13 November 2020)", "url": "https://www.ltapadel.org.uk/news/2020/november/lta-announced-as-the-national-governing-body-for-padel-as-the-sport-receives-official-recognition-as-a-discipline-of-tennis/", "primary": true},
+  "lta-balls": {"name": "LTA Padel: balls, bags, grips and accessories", "url": "https://www.ltapadel.org.uk/play/padel-equipment-guide/padel-balls-bags-grips-and-accessories", "primary": true},
+  "lta-rackets": {"name": "LTA Padel: rackets", "url": "https://ltapadel.org.uk/play/padel-equipment-guide/padel-rackets/", "primary": true},
+  "pp-star": {"name": "Premier Padel: 2026 calendar and the Star Point", "url": "https://premierpadel.com/news/premier-padel-and-international-padel-federation-unveil-2026-qatar-airways-premier-padel-tour-calendar-and-innovative-new-star-point-system-launched", "primary": true},
+  "wiki-padel": {"name": "Wikipedia: Padel", "url": "https://en.wikipedia.org/wiki/Padel", "primary": false},
+  "wiki-fip": {"name": "Wikipedia: International Padel Federation", "url": "https://en.wikipedia.org/wiki/International_Padel_Federation", "primary": false},
+  "wiki-wpt": {"name": "Wikipedia: World Padel Tour", "url": "https://en.wikipedia.org/wiki/World_Padel_Tour", "primary": false}
+ },
+ "groups": [
+  {"id": "what", "title": "What padel is", "facts": [
+   {"text": "Padel is played as doubles, two against two, on an enclosed court.", "src": "lta-rules"},
+   {"text": "It is scored like tennis: 15, 30, 40, game; a set at 6-6 usually goes to a tie-break to seven points, won by two clear.", "src": "lta-rules"},
+   {"text": "The walls are part of the game: a ball that bounces once on your side and then comes off the glass or the cage is still in play.", "src": "lta-rules"},
+   {"text": "In Britain, padel is governed by the LTA, recognised by Sport England as its national governing body (announced 13 November 2020).", "src": "lta-ngb"}
+  ]},
+  {"id": "court", "title": "The court", "facts": [
+   {"text": "The playing area is 20 m long and 10 m wide, marked with two service lines and a centre line.", "src": "lta-court"},
+   {"text": "The net is 0.88 m high in the centre, rising to 0.92 m at the ends; the posts are at most 1.05 m high.", "src": "lta-court"},
+   {"text": "The back walls rise to 4 m: the first 3 m solid (usually glass), with 1 m of mesh above.", "src": "lta-court"},
+   {"text": "Most side walls are 4 m high at the ends and 3 m in the middle.", "src": "wiki-padel"}
+  ]},
+  {"id": "serve", "title": "The serve", "facts": [
+   {"text": "Stand behind the service line, bounce the ball, and serve underarm.", "src": "lta-rules"},
+   {"text": "Hit the ball below waist height after it bounces.", "src": "lta-rules"},
+   {"text": "Serve cross court, into the opposite service box.", "src": "lta-rules"},
+   {"text": "You have two serves for each point.", "src": "lta-rules"}
+  ]},
+  {"id": "walls", "title": "The walls", "facts": [
+   {"text": "Your shot must cross the net and bounce in your opponents' court before it touches their wall or cage.", "src": "lta-rules"},
+   {"text": "If the ball hits the back glass or cage without bouncing first, the shot is out.", "src": "lta-rules"}
+  ]},
+  {"id": "kit", "title": "The kit", "facts": [
+   {"text": "Rackets have no strings: a solid, perforated face.", "src": "wiki-padel"},
+   {"text": "Most rackets weigh between 340 g and 390 g.", "src": "lta-rackets"},
+   {"text": "Padel balls are less pressurised and slightly smaller than tennis balls.", "src": "lta-balls"}
+  ]},
+  {"id": "start", "title": "Your first session", "facts": [
+   {"text": "The LTA's court finder searches by postcode, town or city; you book with each venue, and many hire out rackets.", "src": "lta-find"},
+   {"text": "For a first session the LTA suggests booking time with an LTA-qualified coach, wearing the racket's strap round your wrist, and not worrying much about the rules at first.", "src": "lta-first"}
+  ]},
+  {"id": "history", "title": "Where padel comes from", "facts": [
+   {"text": "Padel was invented in Acapulco, Mexico, in 1969, by Enrique Corcuera.", "src": "wiki-padel"},
+   {"text": "Alfonso of Hohenlohe-Langenburg built the first courts in Spain, in Marbella, in 1974; the game then spread to Argentina.", "src": "wiki-padel"},
+   {"text": "The International Padel Federation (FIP) was founded in Madrid on 12 July 1991.", "src": "wiki-fip"},
+   {"text": "The World Padel Tour ran from 2013 to 2023; Premier Padel, run with the FIP, took its place from the 2024 season.", "src": "wiki-wpt"},
+   {"text": "On 28 November 2025 the FIP added the Star Point to its rules, a new way to settle a game at deuce, first used on Premier Padel and the CUPRA FIP Tour.", "src": "pp-star"}
+  ]}
+ ]
+}

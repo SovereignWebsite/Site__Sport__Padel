@@ -1,0 +1,14 @@
+{
+ "about": "The coaches shown on the padel hub. Each card uses only the coach's own site's words, copied from its data file, with the date read. Nothing about a real person goes here without that person's consent.",
+ "read": "2026-12-01",
+ "coaches": [
+  {"id": "oscar", "name": "Oscar, padel coach", "kind": "Coach's own site", "url": "https://oscar.padel.sport.sovereignweb.site/", "line": "Padel coach and personal trainer with 10+ years of coaching experience.", "text": "Oscar is a padel coach and personal trainer with 10+ years of coaching experience. Message him on Instagram.", "source": "In Oscar's own words, from his site's coach.json (github.com/SovereignWebsite/Site__Sport__Padel__Oscar), read 1 December 2026. Kept by its own agent.", "cta": "Visit Oscar's site"},
+  {"id": "template", "name": "Tomás Vilaréu (a fictional example)", "kind": "Make yours: the example", "url": "https://padel-coach.sport.template.sovereignweb.site/", "line": "A made-up Algarve coach showing what a coach's site can do: a court lab, a weekly timetable, a level finder, two languages, five designs.", "text": "A fictional padel coach in the Algarve, made with AI models, showing what a padel coach's own site can do. No real person or club.", "source": "From the example site's own description (github.com/SovereignWebsite/Site__Template__Sport__Padel-Coach), read 1 December 2026.", "cta": "See the example"}
+ ],
+ "steps": [
+  "Ask for a site. You get an address such as yourname.padel.sport.sovereignweb.site, and the site's files live in a repository that is yours.",
+  "Answer a short interview: where you coach, who you coach, how people reach you. Only what you confirm goes on the site.",
+  "Pick a design from the example's five, or ask for your own.",
+  "Your site's own AI agent builds it, checks every page, and keeps it up to date when you send changes. You can move it anywhere, any time."
+ ]
+}

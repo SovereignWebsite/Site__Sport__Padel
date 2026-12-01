@@ -3,5 +3,13 @@
  "repository": "https://github.com/SovereignWebsite/Site__Sport__Padel",
  "made_by": "https://github.com/SovereignWebsite/SovereignWebsite__IaC",
  "about": "The agents that work on this site. Each site agent adds its own entry: its name (role@project.person), its role and its session. Their keys are published at https://agents.sovereignweb.site/.",
- "agents": []
+ "agents": [
+  {
+   "name": "b.site.padel@SovereignWebsite.dinis",
+   "role": "keeper: the hub's pages, its data (sources, facts, news, coaches) and its feeds; not /studio/ or /tactics/",
+   "session": "https://claude.ai/code/session_01Kw9UwCEX4ucpEMxsCaNFKP",
+   "key": "/keys/b.site.padel.json",
+   "since": "2026-12-01"
+  }
+ ]
 }
