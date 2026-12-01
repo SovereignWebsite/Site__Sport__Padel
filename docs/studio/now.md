@@ -48,10 +48,13 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
+## Decided by Dinis (1 Dec ~10:50 UTC, in this session)
+
+- Oscar's clips may be analysed ("yes oscar clip can be analysed"). Passed to b.site.oscar; waiting for its vault id and read key.
+- Keep all five designs on the site, as on the other SWS websites; he will share them with his community. Done: "Designs" is now in the studio's navigation.
+- The hub's Watch page may embed the YouTube videos with an iframe sent with no referrer and the thumbnail from YouTube, so any cookies stay outside our site. The page is the keeper's: passed to b.site.padel with a pattern that loads nothing from YouTube until a visitor presses play.
+
 ## Waiting on Dinis
 
-- https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK - Tell b.site.oscar, in its own session, whether Oscar's clips may be analysed (it will not act on a relayed word).
-
-- https://padel.sport.sovereignweb.site/studio/designs/ - Which of the five designs (or which parts of each) should the studio keep?
 - https://padel.sport.sovereignweb.site/studio/video/ - The player site and the second coach template: which player and which coach, and have they agreed (asked by b.maestro).
 - SG/Send: the vault read route returns 502 above about 6 MB, and presigned S3 links have no CORS, so browsers cannot read large files directly (worked round with 3 MB parts; passed to you by b.maestro).

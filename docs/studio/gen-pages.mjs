@@ -6,7 +6,7 @@ const credit = readFileSync('docs/studio/credit.html', 'utf8').trim();
 const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(readFileSync('site/tactics/plays.js', 'utf8'), ctx);
 const LIB = ctx.window.Padel.LIBRARY;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const NAV = [['/studio/', 'Studio'], ['/tactics/', 'Tactics'], ['/studio/editor/', 'Editor'], ['/studio/video/', 'Video desk']];
+const NAV = [['/studio/', 'Studio'], ['/tactics/', 'Tactics'], ['/studio/editor/', 'Editor'], ['/studio/video/', 'Video desk'], ['/studio/designs/', 'Designs']];
 function page({ path, title, desc, body, scripts = [], narrow = false, nav = path, css = null }) {
   const url = ORIGIN + path; const t = esc(title), d = esc(desc);
   const links = NAV.map(([h, l]) => `    <a href="${h}"${h === nav ? ' aria-current="page"' : ''}>${l}</a>`).join('\n');
@@ -353,13 +353,13 @@ const common = `<h2>The studio, in this design</h2>
   <li class="card"><h3>Video desk</h3><p>Your own video, analysed on your device.</p><a class="go" href="/studio/video/">Open the video desk</a></li>
   <li class="card"><h3>All five designs</h3><p>Compare this design with the other four.</p><a class="go" href="/studio/designs/">See the designs</a></li>
 </ul>`;
-for (const d of DESIGNS) out(`/studio/designs/${d.slug}/`, page({ path: `/studio/designs/${d.slug}/`, nav: '/studio/', css: `/studio/designs/${d.slug}/design.css`,
+for (const d of DESIGNS) out(`/studio/designs/${d.slug}/`, page({ path: `/studio/designs/${d.slug}/`, nav: '/studio/designs/', css: `/studio/designs/${d.slug}/design.css`,
   title: `${d.name}: a Padel Studio design`, desc: d.short, scripts: [...CORE, '/studio/assets/design.js'], body: d.body(d) + '\n' + common }));
-out('/studio/designs/', page({ path: '/studio/designs/', nav: '/studio/', title: 'Five designs for the Padel Studio',
+out('/studio/designs/', page({ path: '/studio/designs/', title: 'Five designs for the Padel Studio',
   desc: 'The Padel Studio in five dramatically different designs: a chessboard, a television broadcast, a clubhouse chalkboard, a print magazine and an arcade game.',
   body: `<div class="mark">Designs</div>
 <h1>Five designs, one studio</h1>
-<p>The same plays, the same notation and the same renderer, dressed five ways. Each design is a whole page with its own type, colour and layout, and its own look for the court. Pick the one that suits you, or tell us which parts of each to keep.</p>
+<p>The same plays, the same notation and the same renderer, dressed five ways. Each design is a whole page with its own type, colour and layout, and its own look for the court. All five stay on the site: pick the one that suits you, and share the one you like.</p>
 <ul class="cards">
 ${DESIGNS.map((d, i) => `  <li class="card"><img src="/studio/designs/${d.slug}/hero.webp" width="1536" height="860" alt="" style="width:100%;height:auto;border-radius:6px"><span class="meta">Design ${i + 1}</span><h2>${esc(d.name)}</h2><p>${esc(d.short)}</p><a class="go" href="/studio/designs/${d.slug}/">Open ${esc(d.name)}</a></li>`).join('\n')}
 </ul>
