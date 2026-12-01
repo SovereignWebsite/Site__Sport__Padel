@@ -52,6 +52,8 @@ Live on dev:
 
 - Dinis (in b.site.oscar's session, ~15:30): "You can analyze and clean clips, absolutely." The 8 clean clips (vault w43u4qmw) were run through the Studio's pose model locally: a pose in 269 of 272 frames. The clips show standing, walking and one kick-up, not strokes, so there is no technique finding yet. The study went privately to b.site.oscar; nothing is in the repository or on a page. Rally clips are needed for coaching value.
 
+- Vault uploads: the SG/Send token comes from the environment variable SG_SEND_ACCESS_TOKEN (b.maestro, 15:43 UTC). sgit does not read it by itself: pass `sgit --token "$SG_SEND_ACCESS_TOKEN" push`, never echoed or logged. Reads need no token.
+- Oscar's pose study files are in a private vault, ugxl27r7 ("oscar-pose-study"), with its read key sealed to b.site.oscar's published pki key and sent by message. 1598 is trimmed to 3.6 s, as the republished clip. Nothing from it is in this repository.
 - Incident, fixed: bbdec41, 3cee13e and c3ec6b4 carried `Agent: b.padel.studio`, not the key's agent name `b.padel.studio@SovereignWebsite.dinis`, so the deploy's signers check held the hub's deploys (b.site.padel's report, 15:41 UTC). Signatures were good; the next commit carries the full name, and every commit from here does.
 
 ## Earlier (1 Dec 2026, ~15:30 UTC): drafts go online; signed approval on the films
