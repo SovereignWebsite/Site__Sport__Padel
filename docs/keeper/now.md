@@ -159,6 +159,11 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 ## Wake, 1 December 2026, 22:15 UTC
 - News: two new UK headlines (padel a hit with over-60s at a West of Scotland club; a 'bigger and better' London tournament promised for 2027). 101 headlines, 129 in the archive. Spend: US$0.27 of US$15.
 
+## 1 December 2026, 22:40 UTC: design.b motion check (6f2b3ac)
+- Keeps 4, M4. The hub's plays start only on Play, pause from the keyboard and stop by themselves.
+- Learn was 9,161 px on a phone with six plays; each play now folds behind its title ("See it played: ..."), so Learn is 6,794 px. Coaches 5,638, Home 6,785.
+- Passed to b.padel.studio (their pages): /studio/designs/arcade/'s blinking "Press start" (WCAG 2.2.2, must stop within 5 s or follow Pause, or the site is rated 1 at the next round), and the Pause below the first screen on four Studio samples.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.

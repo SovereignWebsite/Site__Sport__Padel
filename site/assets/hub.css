@@ -85,3 +85,7 @@ a.yt:hover,a.yt:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
 .evo-v{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.4rem 1.1rem 1rem}
 .evo-v h2{font-size:1.25rem;margin-top:.8rem}
 .evo-v video{width:100%;height:auto;border-radius:10px;background:#0d1418;display:block}
+.playfold{margin:.8rem 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.playfold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:.4rem 1rem;font-weight:700;font-size:1.05rem}
+.playfold[open]>summary{border-bottom:1px solid var(--line)}
+.playfold>figure.play{margin:.6rem 1rem 1rem}

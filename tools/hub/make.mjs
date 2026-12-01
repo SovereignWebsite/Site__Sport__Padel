@@ -103,7 +103,7 @@ const PLAYS = { serve: [['serve-and-move-in', 'Serve and move to the net']], wal
 const EMBED = existsSync('site/studio/embed.js');
 const embed = (id, theme = 'studio', view = 'behind') => EMBED ? `<figure class="play"><div data-padel-play="${id}" data-theme="${theme}" data-view="${view}" data-figures="on"></div><noscript><p><a href="/studio/play/?id=${id}">Open this play in the Studio</a>.</p></noscript></figure>` : '';
 // Every Studio play sits beside the rule it shows; each starts only when pressed (WCAG 2.2.2).
-const plays = (id) => existsSync('site/studio/play/index.html') && PLAYS[id] ? `${PLAYS[id].map(([k, t]) => `<h3>See it played: ${t}</h3>${embed(k)}`).join('\n')}<p>Each play, with its variations, step by step in the Studio: <a href="/tactics/">all the plays</a>.</p>` : '';
+const plays = (id) => existsSync('site/studio/play/index.html') && PLAYS[id] ? `${PLAYS[id].map(([k, t]) => `<details class="playfold"><summary>See it played: ${t}</summary>${embed(k)}</details>`).join('\n')}<p>Each play, with its variations, step by step in the Studio: <a href="/tactics/">all the plays</a>.</p>` : '';
 const group = (id) => facts.groups.find((g) => g.id === id);
 const newsList = (items) => `<ul class="news">\n${items.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('\n')}\n</ul>`;
 const ukItems = news.items.filter((i) => sources.sources.find((s) => s.id === i.source)?.region === 'UK');
