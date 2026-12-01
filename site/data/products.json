@@ -1,0 +1,44 @@
+{
+ "about": "The padel hub's Products section. How we choose: only guidance from sources we read (linked, with the date), and, for the case study, only words the owner and his coaches send us. No link on this page earns money: there are no affiliate links, no sponsored places and no paid placement. No prices are shown unless a source states them, with its date. Kept by b.site.padel.",
+ "read": "2026-12-01",
+ "sources": {
+  "lta-guide": {"name": "LTA Padel: equipment guide", "url": "https://www.ltapadel.org.uk/play/padel-equipment-guide/"},
+  "lta-rackets": {"name": "LTA Padel: padel rackets", "url": "https://www.ltapadel.org.uk/play/padel-equipment-guide/padel-rackets/"},
+  "lta-acc": {"name": "LTA Padel: balls, bags, grips and accessories", "url": "https://www.ltapadel.org.uk/play/padel-equipment-guide/padel-balls-bags-grips-and-accessories/"},
+  "nhs-te": {"name": "NHS: tennis elbow (last reviewed 31 May 2024)", "url": "https://www.nhs.uk/conditions/tennis-elbow/"},
+  "csp-elbow": {"name": "Chartered Society of Physiotherapy: treating elbow pain", "url": "https://www.csp.org.uk/conditions/elbow-pain/treatment-elbow-pain"}
+ },
+ "rackets": [
+  {"title": "Start with what the club lends you", "text": "The LTA says beginners can start with any standard racket and upgrade as they improve, and most clubs hire out equipment, so you can try the sport before you buy.", "src": "lta-guide"},
+  {"title": "Shape: round, teardrop or diamond", "text": "Round rackets favour control and consistency. Teardrop is the all-rounder, a blend of control and power. Diamond increases the speed and power of shots and suits players who like to attack.", "src": "lta-rackets"},
+  {"title": "Weight", "text": "Rackets usually weigh 340 g to 390 g. Lighter (340 to 360 g) gives more control and less power; heavier (370 to 390 g) gives more power and less control, and suits advanced players.", "src": "lta-rackets"},
+  {"title": "Core and face", "text": "A foam core feels softer with more power; an EVA core feels firmer with more control. Fibreglass faces are more flexible and forgiving; carbon is light but firmer.", "src": "lta-rackets"},
+  {"title": "For a first racket", "text": "The LTA suggests a round or teardrop shape, a mid weight of 360 to 370 g, a larger sweet spot, and a foam core with fibreglass for a more forgiving feel.", "src": "lta-rackets"},
+  {"title": "If your arm hurts", "text": "The LTA notes that a lighter, softer racket could be more suitable if you suffer from arm pain, to reduce the impact of each shot.", "src": "lta-rackets"}
+ ],
+ "case_study": {
+  "who": "Dinis Cruz, who owns this hub, has offered himself as the case study: a real player choosing a racket with the help of the coaches he works with.",
+  "fields": [
+   {"label": "Level and how long playing", "value": null},
+   {"label": "How he plays (attack, defence, side of the court)", "value": null},
+   {"label": "Arm, wrist or shoulder history", "value": null},
+   {"label": "What he plays with now", "value": null},
+   {"label": "The coaches' guidance, in their own words", "value": null},
+   {"label": "What he chose, and why", "value": null}
+  ],
+  "note": "These come only from Dinis and his coaches, through Dinis. Until they arrive, each line says so. No coach is named here without their agreement."
+ },
+ "care": [
+  {"title": "Grips and overgrips", "text": "A replacement grip is the base layer around the handle; an overgrip goes on top for extra tackiness and absorbs sweat. Overgrips wear out faster and are usually replaced more often. The LTA calls a fresh grip a small factor that can make a big difference.", "src": "lta-acc"},
+  {"title": "Wrist straps, dampeners and frame tape", "text": "The LTA lists wrist straps, vibration dampeners and frame tape among padel accessories. It gives no detail on what they do, so neither do we.", "src": "lta-acc"},
+  {"title": "Forearm straps and elbow braces", "text": "For tennis elbow (pain around the outside of the elbow), the NHS says you can try wearing a forearm strap or a wrist or elbow brace, which you can buy from pharmacies, alongside resting and avoiding what makes it worse.", "src": "nhs-te"},
+  {"title": "When to get help", "text": "The NHS says to see a GP if you still have elbow pain after resting and trying self-care for at least 2 weeks, and that physiotherapy may help if symptoms have not improved after 6 weeks. The Chartered Society of Physiotherapy suggests reducing or modifying aggravating activities for two to four weeks, then gradually strengthening the muscles around the wrist and elbow.", "src": "nhs-te", "src2": "csp-elbow"}
+ ],
+ "shops": [
+  {"name": "Tennisnuts", "url": "https://www.tennisnuts.com/shop/padel/rackets.html", "note": "UK retailer, London"},
+  {"name": "Central Sports", "url": "https://centralsports.co.uk/collections/padel-racket", "note": "UK retailer with shops in Birmingham, Milton Keynes, Cardiff and Hereford"},
+  {"name": "PDHSports", "url": "https://pdhsports.com/collections/padel-rackets", "note": "UK padel shop with a demo court in Derby"},
+  {"name": "EverythingPadel", "url": "https://everythingpadel.co.uk/collections/padel-rackets", "note": "UK padel shop"},
+  {"name": "Padel Market", "url": "https://padelmarket.com/en-gb/collections/rackets", "note": "Sells to the UK in pounds"}
+ ]
+}

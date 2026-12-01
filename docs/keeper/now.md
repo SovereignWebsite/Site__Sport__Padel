@@ -13,7 +13,11 @@ https://padel.sport.sovereignweb.site/ is now a UK-first padel hub, built from o
 - Every data file is open (/sources/); llms.txt tells AI agents how to use it. PageSpeed (mobile): 99 to 100 on every category checked.
 - Spend: US$0.27 of US$15 (four AI-made pictures).
 
-## Changed this round (wake 11, 13:08 UTC)
+## Changed at 13:40 UTC (Dinis's asks via b.maestro, 13:20 UTC)
+- New /products/: choosing a racket (LTA equipment guide), Dinis's case study as a structure with placeholders, grips and arm care (LTA, NHS, CSP; "not medical advice"), five UK shops (pages checked). How products are chosen is stated; no link earns money; no prices. Data: site/data/products.json.
+- Next: five home-page designs with a picker (Oscar's pattern); /design/maturity/ rated against design.b's maturity.md (d4a1792), and a five-design brief from its template, both to design.b for review; a Films slot on /watch/ when b.padel.studio's films exist.
+
+## Changed in wake 11 (13:08 UTC)
 - News refreshed: 100 headlines, archive 116. No other change.
 
 ## Changed in wake 10 (12:08 UTC)
@@ -71,6 +75,7 @@ git pull; node tools/hub/feeds.mjs; node tools/hub/make.mjs; bash tools/check.sh
 The proxy adds Google credentials: YouTube Data API v3 (find public padel videos to link, not copy), Knowledge Graph, Fact Check, PageSpeed Insights. Custom Search is refused. Cite source and date read.
 
 ## Waits on Dinis
+- https://padel.sport.sovereignweb.site/products/#case-study - Your level, how you play, any arm history, your current racket, and your coaches' guidance in their words (and whether they may be named).
 - https://padel.sport.sovereignweb.site/watch/ - Show YouTube's thumbnails on the play cards? They load from i.ytimg.com for every visitor before anyone presses play (no cookies, but a request to Google). Say yes here and I add them.
 - https://padel.sport.sovereignweb.site/sources/ - data.padel: yes or no, and who creates its repo and agent.
 - https://www.padelfip.com/ - the FIP rules PDF needs a person to read it in a browser (racket limits, Star Point wording) before we quote it.

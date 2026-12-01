@@ -10,6 +10,7 @@ const facts = J('site/data/facts.json'), news = J('site/data/news.json'), source
 const videos = existsSync('site/data/videos.json') ? J('site/data/videos.json') : { items: [] };
 const events = existsSync('site/data/events.json') ? J('site/data/events.json') : { events: [], more: [] };
 const archive = existsSync('site/data/news-archive.json') ? J('site/data/news-archive.json') : { items: [] };
+const products = existsSync('site/data/products.json') ? J('site/data/products.json') : null;
 const media = existsSync('site/data/media.json') ? J('site/data/media.json') : { images: {} };
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const studio = existsSync('site/tactics/index.html') ? '/tactics/' : existsSync('site/studio/index.html') ? '/studio/' : null;
@@ -20,7 +21,7 @@ const famCss = (seed.match(/\/\* The Sovereign Website credit[\s\S]*?@media prin
 const famHtml = (seed.match(/<details class="family-credit">[\s\S]*?<\/details>/) || [''])[0];
 if (!famCss || !famHtml) throw new Error('could not find the family credit in site/admin/index.html');
 
-const NAV = [['/', 'Home'], ['/learn/', 'Learn'], ['/news/', 'News'], ['/watch/', 'Watch'], ['/events/', "What's on"], ['/coaches/', 'Coaches'], ...(existsSync('site/tactics/index.html') ? [['/tactics/', 'Tactics']] : []), ...(existsSync('site/studio/index.html') ? [['/studio/', 'Studio']] : []), ['/sources/', 'Sources']];
+const NAV = [['/', 'Home'], ['/learn/', 'Learn'], ['/news/', 'News'], ['/watch/', 'Watch'], ['/events/', "What's on"], ...(products ? [['/products/', 'Products']] : []), ['/coaches/', 'Coaches'], ...(existsSync('site/tactics/index.html') ? [['/tactics/', 'Tactics']] : []), ...(existsSync('site/studio/index.html') ? [['/studio/', 'Studio']] : []), ['/sources/', 'Sources']];
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 
 function page({ path, title, desc, body, card }) {
@@ -205,6 +206,30 @@ ${upcoming.length ? `<div class="grid">\n${upcoming.map(evCard).join('\n')}\n</d
 <ul class="toc">${events.more.map((m) => `<li><a href="${esc(m.url)}">${esc(m.name)}</a></li>`).join('')}</ul>
 ${past.length ? `<h2>Recently</h2>\n<div class="grid">\n${past.map(evCard).join('\n')}\n</div>` : ''}` }));
 
+// Products: rackets (sourced guidance and the owner's case study) and arm care. No affiliate links, no prices.
+if (products) {
+  const P = products.sources;
+  const ps = (id) => `<a href="${esc(P[id].url)}">${esc(P[id].name)}</a>`;
+  const pcard = (x) => `<div class="card court"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p><small>Source: ${ps(x.src)}${x.src2 ? `; ${ps(x.src2)}` : ''}, read ${day(products.read)}</small></p></div>`;
+  write('/products/', page({ path: '/products/', title: 'Products', desc: 'Choosing a padel racket, grips and arm care, from the LTA and NHS guidance, with a real player as a case study. No affiliate links, no paid placement.',
+    body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Products</span><h1 id="h1">Rackets, grips and arm care</h1><p>What to look for, from the LTA's equipment guide and the NHS, a real player's choice as a case study, and UK shops to buy from. Nothing here is paid for.</p></div></section>
+<div class="note"><p><strong>How we choose.</strong> Every line comes from a page we read, linked with the date. The case study uses only the words of the player and his coaches. <strong>No link on this page earns us money</strong>: no affiliate links, no sponsored places, no paid placement. We show no prices: they change, so check the shop.</p></div>
+<h2 id="rackets">Choosing a racket</h2>
+<div class="grid">\n${products.rackets.map(pcard).join('\n')}\n</div>
+<h2 id="case-study">Case study: choosing with your coaches</h2>
+<p class="lead">${esc(products.case_study.who)}</p>
+<div class="tablewrap"><table><tbody>
+${products.case_study.fields.map((f) => `<tr><th scope="row">${esc(f.label)}</th><td>${f.value ? esc(f.value) : '<em>Not yet: waiting for Dinis and his coaches.</em>'}</td></tr>`).join('\n')}
+</tbody></table></div>
+<p><small>${esc(products.case_study.note)}</small></p>
+<h2 id="arm-care">Grips and arm care</h2>
+<div class="note"><p><strong>Not medical advice.</strong> If your elbow, wrist or shoulder hurts, see a physiotherapist or doctor. We repeat what the NHS and the Chartered Society of Physiotherapy say; we make no claims of our own.</p></div>
+<div class="grid">\n${products.care.map(pcard).join('\n')}\n</div>
+<h2 id="shops">Where to buy in the UK</h2>
+<p class="lead">UK shops with a padel racket range, each page checked on ${day(products.read)}. Listed in no order of preference; none pays us.</p>
+<ul class="news">\n${products.shops.map((x) => `<li><a href="${esc(x.url)}">${esc(x.name)}</a><span class="meta">${esc(x.note)}</span></li>`).join('\n')}\n</ul>` }));
+}
+
 // Coaches
 write('/coaches/', page({ path: '/coaches/', title: 'Coaches', desc: 'Padel coaches with their own Sovereign Websites, and how a coach can get one under padel.sport.sovereignweb.site, kept by its own AI agent.',
   body: `${hero('coaches', `<div class="in"><span class="tag">Coaches</span><h1 id="h1">A site of your own, kept for you</h1><p>Each coach here owns their site: its words, its pictures, its address. An AI agent keeps it up to date, and the coach has the final say on every line.</p><div class="btns"><a class="btn" href="#yours">Get your own</a></div></div>`)}
@@ -231,5 +256,5 @@ ${sources.sources.map((s) => { const r = news.report.find((x) => x.source === s.
 ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s.primary ? '' : '<span class="badge">secondary source</span>'}<span class="src">Read ${day(facts.read)}</span></li>`).join('\n')}
 </ul>
 <h2>Follow the hub</h2>
-<p class="lead">Our news, as feeds for your reader or your own AI: <a href="/feeds/news.xml">RSS 2.0</a> and <a href="/feeds/news.json">JSON Feed 1.1</a>. The data behind every page is open too: <a href="/data/facts.json">facts.json</a>, <a href="/data/news.json">news.json</a>, <a href="/data/news-archive.json">news-archive.json</a>, <a href="/data/sources.json">sources.json</a>, <a href="/data/coaches.json">coaches.json</a>, <a href="/data/videos.json">videos.json</a>, <a href="/data/events.json">events.json</a>.</p>
+<p class="lead">Our news, as feeds for your reader or your own AI: <a href="/feeds/news.xml">RSS 2.0</a> and <a href="/feeds/news.json">JSON Feed 1.1</a>. The data behind every page is open too: <a href="/data/facts.json">facts.json</a>, <a href="/data/news.json">news.json</a>, <a href="/data/news-archive.json">news-archive.json</a>, <a href="/data/sources.json">sources.json</a>, <a href="/data/coaches.json">coaches.json</a>, <a href="/data/videos.json">videos.json</a>, <a href="/data/events.json">events.json</a>, <a href="/data/products.json">products.json</a>.</p>
 <p class="lead">Know a UK padel source with a feed we should read? It goes in <a href="https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/site/data/sources.json">sources.json</a>.</p>` }));
