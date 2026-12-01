@@ -13,10 +13,10 @@ const srv = createServer((q, r) => {
 }).listen(0);
 const port = srv.address().port;
 const b = await chromium.launch();
-// Design 2 is shot dark, as it is first seen; the others light.
+// Shot light, as most visitors first see each design (design.b, 1 Dec).
 {
   for (const n of [1, 2, 3, 4, 5]) {
-    const pg = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, colorScheme: n === 2 ? 'dark' : 'light' });
+    const pg = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, colorScheme: 'light' });
     await pg.goto(`http://localhost:${port}/designs/${n}/`, { waitUntil: 'networkidle' });
     await pg.addStyleTag({ content: '.pbar{display:none!important}' });
     const png = `site/assets/designs/d${n}.png`; await pg.screenshot({ path: png });

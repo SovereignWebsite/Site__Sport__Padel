@@ -133,10 +133,10 @@ write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: h
 </div>
 <h2>UK padel this week</h2>
 <p class="lead">Headlines from UK publishers, newest first. Read ${day(news.read)}. Follow them yourself: <a href="/feeds/news.xml">RSS</a> or <a href="/feeds/news.json">JSON Feed</a>.</p>
-${newsList(ukItems.slice(0, 8))}
+${newsList(ukItems.slice(0, 6))}
 <p><a class="btn ghost" href="/news/">All the news</a></p>
 ${(() => { const up = events.events.filter((e) => e.end >= new Date().toISOString().slice(0, 10)).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 3); return up.length ? `<h2>Coming up in the UK</h2>\n<ul class="news">${up.map((e) => `<li><a href="/events/">${esc(e.name)}</a><span class="meta">${esc(e.when)} · ${esc(e.place)}</span></li>`).join('\n')}</ul>` : ''; })()}
-${videos.items.length ? `<h2>Watch</h2>\n<p class="lead">The newest padel videos from the LTA and the pro tour, as links to YouTube.</p>\n<ul class="news">${videos.items.slice(0, 4).map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('\n')}</ul>\n<p><a class="btn ghost" href="/watch/">More to watch</a></p>` : ''}
+${videos.items.length ? `<h2>Watch</h2>\n<p class="lead">The newest padel videos from the LTA and the pro tour, as links to YouTube.</p>\n<ul class="news">${videos.items.slice(0, 3).map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('\n')}</ul>\n<p><a class="btn ghost" href="/watch/">More to watch</a></p>` : ''}
 <h2>Coaches with their own sites</h2>
 <p class="lead">Each one is a Sovereign Website: the coach owns it, and its own AI agent keeps it.</p>
 <div class="grid">
