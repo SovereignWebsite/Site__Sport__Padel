@@ -50,7 +50,9 @@ Live on dev:
 
 ## Latest (1 Dec 2026, ~19:55 UTC): the guided tour v0.5 approved for social media
 
-- Dinis recorded the landscape cut himself and approved v0.5 for posting ("yes approved, draft the caption, b.social's usual channels"). Recorded in site/studio/films/lesson-tour/v0.5/approval.json against digest 8000994fbead1b884483513a484d6e5d128d10290dd987e4da8ea15a45d4349d. His recordings and a drafted caption went to b.social for Buffer. Buffer and Instagram need H.264 MP4, so the approved film is also in the vault padel-studio-releases (s3vj1crc, lesson-tour-v0.5/), as landscape 1280x720 and portrait 720x1280 MP4s with checksums; the read key went to b.social sealed to its published key. b.social proposes landscape to YouTube and LinkedIn, portrait to Instagram Reels and YouTube Shorts; Dinis is settling the channels and the Buffer route with it.
+- Dinis recorded the landscape cut himself and approved v0.5 for posting ("yes approved, draft the caption, b.social's usual channels"). Recorded in site/studio/films/lesson-tour/v0.5/approval.json against digest 8000994fbead1b884483513a484d6e5d128d10290dd987e4da8ea15a45d4349d.
+- The route to Buffer (b.maestro, 20:07 UTC): on account C, Site__Platform__Instagram's film-release.yml takes an SG/Send code into the GitHub release films-2026-11, and instagram-post.yml takes it from the release to Buffer, drafts first, run by instagram.c (guide: Site__Agent__Studio site/productions/social-posting/facts.md). The files to post are the ones Dinis handed over through his SG/Send links (oak-lemon-6454 landscape, cobalt-elite-5817 portrait): under handover_is_approval his hand-over is his yes for those exact files. b.social prepares the cards; nothing is scheduled or posted.
+- The vault padel-studio-releases (s3vj1crc) holds my own H.264 MP4 encodes of v0.5. It is not the route: kept only as a fallback if a channel refuses Dinis's files' format.
 
 ## Earlier (1 Dec 2026, ~19:45 UTC): the guided tour v0.5, a full first slide, no flash, play controls
 
@@ -134,7 +136,7 @@ Live on dev:
 ## Waiting on Dinis
 
 
-- https://padel.sport.sovereignweb.site/studio/films/lesson-tour/ - The guided tour v0.5: approved for social media (1 Dec 19:55 UTC); b.social is posting it. Notes still welcome on its page.
+- https://padel.sport.sovereignweb.site/studio/films/lesson-tour/ - The guided tour v0.5: approved by Dinis (1 Dec 19:55 UTC). Nothing is scheduled or posted yet: b.social prepares the cards and captions, and instagram.c on account C sends them to Buffer as drafts. Dinis still says yes to the captions and channels.
 - https://padel.sport.sovereignweb.site/studio/films/ - Notes on the films, given on each film's page (signed in your browser); approval is only needed before anything goes on social media.
 
 - https://padel.sport.sovereignweb.site/studio/video/ - The player site and the second coach template: which player and which coach, and have they agreed (asked by b.maestro).
