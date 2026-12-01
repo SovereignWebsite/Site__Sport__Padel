@@ -1,6 +1,22 @@
 {
- "about": "Every paid AI call the Padel Studio makes, logged here before it is made. Budget for the first night (1 Dec 2026): US$15 via OpenRouter. Higgsfield requests go through higgsfield.b by message, costed first.",
+ "about": "Every paid AI call the Padel Studio makes, logged here before it is made. OpenRouter: US$15 for the first night. Higgsfield and ElevenLabs: used directly from 1 Dec 03:20 UTC at Dinis's word ('you have access to ElevenLabs ... and the Higgsfield. So go to town'), kept modest because the accounts are shared.",
  "budget_usd": 15,
  "spent_usd": 0,
- "calls": []
+ "calls": [
+  {
+   "at": "2026-12-01T03:24Z",
+   "service": "Higgsfield",
+   "model": "seedance_2_5",
+   "what": "A 10 s AI-made padel doubles rally from a fixed high camera, 720p, no audio: a demo clip for the video desk and a test for the pose model. No real person.",
+   "quote_credits": 70
+  },
+  {
+   "at": "2026-12-01T03:27Z",
+   "service": "ElevenLabs",
+   "model": "eleven_multilingual_v2",
+   "voice": "Alice - Clear, Engaging Educator (premade)",
+   "what": "Six spoken coaching talks, one per library play, read from each play's written explanation (3,499 characters). Labelled as an AI voice on the site.",
+   "quote_usd": 0.73
+  }
+ ]
 }

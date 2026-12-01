@@ -87,6 +87,7 @@ out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animat
 const cards = LIB.map((p) => `  <li class="card"><span class="meta">${esc(p.level)}</span><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p><a class="go" href="/studio/play/?id=${p.id}">Watch it animated</a></li>`).join('\n');
 const sections = LIB.map((p) => `<section id="${p.id}" aria-labelledby="h-${p.id}">
 <h2 id="h-${p.id}">${esc(p.title)}</h2>
+<p><audio controls preload="none" src="/tactics/audio/${p.id}.mp3" aria-label="The coach's talk on ${esc(p.title)}"></audio><br><span class="muted">Listen: an AI voice (ElevenLabs) reading this explanation.</span></p>
 ${p.explanation.map((x) => `<p>${esc(x)}</p>`).join('\n')}
 <p><a href="/studio/play/?id=${p.id}">Watch ${esc(p.title.replace(/^The /, 'the '))} animated</a> · <a href="/studio/editor/?id=${p.id}">Change it in the editor</a></p>
 </section>`).join('\n');
@@ -175,12 +176,12 @@ out('/studio/editor/', page({ path: '/studio/editor/', title: 'Padel play editor
 // ---- video desk
 out('/studio/video/', page({ path: '/studio/video/', title: 'Padel video desk: Padel Studio',
   desc: 'Open your own padel video in the browser, mark moments, draw on frames, map the court and turn a rally into a play. The video never leaves your device.',
-  scripts: [...CORE, '/studio/assets/video.js'], body: `
+  scripts: [...CORE, '/studio/assets/vault.js', '/studio/assets/pose.js', '/studio/assets/video.js'], body: `
 <div class="mark">Video desk</div>
 <h1>Analyse your own video</h1>
 <p class="muted">Open a video from your device. Pause where something happens, mark the moment, draw on the frame and link it to a play. Map the court from its four corners, place the players with a click, and send the positions to the editor as a play.</p>
 <p class="note">Your video never leaves your device. The browser plays it from memory: it is not uploaded, copied or sent anywhere, and it is gone when you close the page. Only what you choose to save (your moments and drawings, as a small file) is kept, and only on your device. Analyse only video you have the right to use, and ask the people in it first.</p>
-<div class="row"><label class="btn primary" for="file">Open a video</label> <input type="file" id="file" accept="video/*" class="sr"> <label class="btn" for="load">Open a saved analysis</label> <input type="file" id="load" accept=".json,application/json" class="sr"></div>
+<div class="row"><label class="btn primary" for="file">Open a video</label> <input type="file" id="file" accept="video/*" class="sr"> <button type="button" id="demo">Try the AI-made demo clip</button> <label class="btn" for="load">Open a saved analysis</label> <input type="file" id="load" accept=".json,application/json" class="sr"></div>
 <p class="status" id="vstatus" role="status"></p>
 <div id="desk" hidden>
 <div class="two">
@@ -210,6 +211,16 @@ out('/studio/video/', page({ path: '/studio/video/', title: 'Padel video desk: P
       <button type="button" id="save">Save analysis</button>
       <button type="button" id="toplay" disabled>Send positions to the editor</button>
     </div>
+    <fieldset>
+      <legend>Find the players automatically (on this device)</legend>
+      <div class="controls">
+        <button type="button" id="find" class="primary">Find players in this frame</button>
+        <button type="button" id="track">Follow the rally</button>
+        <label for="every">every</label> <select id="every"><option value="0.25">0.25 s</option><option value="0.5" selected>0.5 s</option><option value="1">1 s</option></select>
+        <label for="count">for</label> <select id="count"><option value="8">8 frames</option><option value="16" selected>16 frames</option><option value="32">32 frames</option></select>
+      </div>
+      <p class="muted">Uses MediaPipe's pose model (Google, Apache-2.0), read from the studio's encrypted vault the first time you ask (about 21 MB) and run in your browser. Map the court first and the players' feet become positions in a play. It is a draft: check every position.</p>
+    </fieldset>
   </div>
   <div>
     <section class="panel" aria-labelledby="h-court"><h2 id="h-court">On the court</h2>
@@ -223,7 +234,7 @@ out('/studio/video/', page({ path: '/studio/video/', title: 'Padel video desk: P
 </div>
 </div>
 <h2>What the desk can do, and what comes next</h2>
-<p>Today the desk does what a coach does by hand, faster: marking, drawing, and mapping clicks on the video to court positions with the four corners of the court (a perspective transform, worked out in your browser). Finding the players and the court by itself, with a pose model run on your device, is being explored: see <a href="/studio/how/">how the studio was made</a>.</p>
+<p>The desk does what a coach does by hand, faster: marking, drawing, and mapping clicks on the video to court positions with the four corners of the court (a perspective transform, worked out in your browser). It can also find the players itself: a pose model, run on your device, finds each person's feet, and the court mapping turns them into positions. The model is too big for this site's repository, so it is kept in an encrypted sgit vault and read from it straight into your browser: see <a href="/studio/how/">how the studio was made</a>.</p>
 `}));
 
 // ---- notation (from docs/studio/notation.md)

@@ -7,6 +7,7 @@
   const video = $('video'), ink = $('ink'), wrapEl = $('vwrap'), status = (s) => { $('vstatus').textContent = s; };
   const ctx = ink.getContext('2d');
   const A = { notation: 'padel-analysis/1', video: null, court: null, moments: [] };
+  let poses = null;
   let sel = -1, tool = 'watch', stroke = null, cornerClicks = [], H = null, fileURL = null;
   const WHO = ['A1', 'A2', 'B1', 'B2', 'ball'];
   const COLOURS = { pen: '#ffd23f', arrow: '#ff5d5d' };
@@ -18,7 +19,21 @@
     fileURL = URL.createObjectURL(f); video.src = fileURL; A.video = { name: f.name, size: f.size };
     $('desk').hidden = false; status(`Opened ${f.name} from your device. It stays here: nothing is uploaded.`);
   });
-  video.addEventListener('loadedmetadata', () => { A.video.duration = Math.round(video.duration * 100) / 100; fit(); });
+  // The AI-made demo clip, read from the studio's media vault, with its court corners already mapped.
+  $('demo').addEventListener('click', async (e) => {
+    const b = e.currentTarget; b.disabled = true; status('Loading the AI-made demo clip from the studio\'s vault (1.5 MB).');
+    try {
+      const vault = await Padel.vault.open('/studio/data/media-vault.json');
+      if (fileURL) URL.revokeObjectURL(fileURL);
+      fileURL = await vault.url('demo/ai-rally-01.mp4', 'video/mp4'); video.src = fileURL; A.video = { name: 'ai-rally-01.mp4 (AI-made demo)', size: 1489570 };
+      A.court = { corners: [[0.258, 0.208], [0.738, 0.208], [0.949, 0.958], [0.051, 0.958]] }; H = homography(A.court.corners);
+      $('desk').hidden = false; await new Promise((ok) => video.addEventListener('loadeddata', ok, { once: true })); video.currentTime = 3;
+      status('The demo clip is AI-made (Higgsfield): no real person is in it. Its court is already mapped. Try "Find players in this frame", then "Follow the rally".');
+      renderMini(); draw();
+    } catch (err) { status(`The demo clip could not be loaded: ${err.message}`); }
+    b.disabled = false;
+  });
+  video.addEventListener('loadedmetadata', () => { if (!A.video) A.video = {}; A.video.duration = Math.round(video.duration * 100) / 100; fit(); });
   addEventListener('resize', fit);
   function fit() { const r = video.getBoundingClientRect(); ink.width = Math.round(r.width); ink.height = Math.round(r.height); draw(); }
   video.addEventListener('timeupdate', () => { $('vtime').textContent = fmt(video.currentTime); if (!video.paused) return; draw(); });
@@ -104,6 +119,11 @@
       corners.forEach((p, i) => (i ? ctx.lineTo(p[0] * W, p[1] * Hh) : ctx.moveTo(p[0] * W, p[1] * Hh))); if (corners.length === 4) ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
       if (H) { const inv = invert(H); ctx.strokeStyle = 'rgba(120,220,255,.6)'; for (const y of [10, 3.05, 16.95]) { const a = apply(inv, [0, y]), b = apply(inv, [10, y]); ctx.beginPath(); ctx.moveTo(a[0] * W, a[1] * Hh); ctx.lineTo(b[0] * W, b[1] * Hh); ctx.stroke(); } }
     }
+    if (poses && Math.abs(poses.t - video.currentTime) < 0.05) {
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(120,255,170,.9)';
+      for (const p of poses.list) { const L = p.landmarks; ctx.beginPath(); for (const [a, b] of Padel.pose.BONES) { ctx.moveTo(L[a][0] * W, L[a][1] * Hh); ctx.lineTo(L[b][0] * W, L[b][1] * Hh); } ctx.stroke();
+        ctx.fillStyle = 'rgba(120,255,170,.95)'; ctx.beginPath(); ctx.arc(p.feet[0] * W, p.feet[1] * Hh, 5, 0, Math.PI * 2); ctx.fill(); }
+    }
     if (m && m.positions && H) {
       const inv = invert(H);
       for (const [who, xy] of Object.entries(m.positions)) {
@@ -166,6 +186,51 @@
     const c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight; const x = c.getContext('2d');
     x.drawImage(video, 0, 0); const m = A.moments.find((y) => Math.abs(y.t - video.currentTime) < 0.05); if (m) for (const s of m.drawings) paint(x, s, c.width, c.height);
     c.toBlob((b) => Padel.download(b, `frame-${video.currentTime.toFixed(2)}s.png`), 'image/png'); status('Frame saved as an image, with its drawing.');
+  });
+  // ---------- find players with the pose model (on this device) ----------
+  // Feet on the court: near pair (y > 10) are A1 (left) and A2 (right), far pair B1 and B2; anyone off the court is left out.
+  function assign(list) {
+    const on = list.map((p) => ({ p, c: apply(H, p.feet) })).filter(({ c }) => c[0] > -1.5 && c[0] < 11.5 && c[1] > -1.5 && c[1] < 21.5);
+    const near = on.filter(({ c }) => c[1] >= 10).sort((a, b) => a.c[0] - b.c[0]).slice(0, 2), far = on.filter(({ c }) => c[1] < 10).sort((a, b) => a.c[0] - b.c[0]).slice(0, 2);
+    const out = {}; near.forEach(({ c }, i) => { out[near.length === 1 ? (c[0] < 5 ? 'A1' : 'A2') : ['A1', 'A2'][i]] = [r2(c[0]), r2(c[1])]; });
+    far.forEach(({ c }, i) => { out[far.length === 1 ? (c[0] < 5 ? 'B1' : 'B2') : ['B1', 'B2'][i]] = [r2(c[0]), r2(c[1])]; });
+    return out;
+  }
+  function region() { // the mapped court's box, raised to take in the far players' bodies; null if not mapped
+    if (!A.court) return null; const xs = A.court.corners.map((p) => p[0]), ys = A.court.corners.map((p) => p[1]);
+    const x0 = Math.max(0, Math.min(...xs) - 0.03), x1 = Math.min(1, Math.max(...xs) + 0.03), y1 = Math.min(1, Math.max(...ys) + 0.03), h = y1 - Math.min(...ys);
+    return [x0, Math.max(0, Math.min(...ys) - 0.3 * h), x1, y1];
+  }
+  async function ensureModel() {
+    status('Loading the pose model from the studio\'s vault, once (about 21 MB). It runs on this device; your video is not sent anywhere.');
+    await Padel.pose.load((d, t) => status(`Loading the pose model from the vault: ${Math.round((100 * d) / t)}%`));
+  }
+  async function findHere() {
+    const list = await Padel.pose.detect(video, region()); poses = { t: video.currentTime, list };
+    let placed = 0;
+    if (H) { const pos = assign(list); placed = Object.keys(pos).length; if (placed) { const m = moment(); m.positions = { ...(m.positions || {}), ...pos }; m.auto = true; } }
+    renderMoments(); renderMini(); draw(); return { found: list.length, placed };
+  }
+  $('find').addEventListener('click', async (e) => {
+    if (!video.videoWidth) { status('Open a video first.'); return; }
+    const b = e.currentTarget; b.disabled = true; video.pause();
+    try { await ensureModel(); const r = await findHere(); status(`Found ${r.found} ${r.found === 1 ? 'person' : 'people'} in this frame.${H ? ` Placed ${r.placed} on the court: check them, and drag or re-place any that are wrong.` : ' Map the court with "Court corners" to place them on it.'}`); }
+    catch (err) { status(`The pose model could not run here: ${err.message}`); }
+    b.disabled = false;
+  });
+  $('track').addEventListener('click', async (e) => {
+    if (!video.videoWidth) { status('Open a video first.'); return; }
+    if (!H) { status('Map the court first with "Court corners", so the players can be placed on it.'); return; }
+    const b = e.currentTarget; b.disabled = true; video.pause();
+    try {
+      await ensureModel(); const start = video.currentTime, step = Number($('every').value), n = Number($('count').value);
+      for (let i = 0; i < n && start + i * step <= video.duration; i++) {
+        video.currentTime = start + i * step; await new Promise((ok) => video.addEventListener('seeked', ok, { once: true }));
+        const r = await findHere(); status(`Following the rally: ${i + 1} of ${n} frames, ${r.placed} placed in the last.`);
+      }
+      status(`Done: ${n} moments with positions found by the pose model. Check them, then "Send positions to the editor".`);
+    } catch (err) { status(`The pose model could not run here: ${err.message}`); }
+    b.disabled = false;
   });
   // frame stepping (about one frame at 30 per second)
   $('back').addEventListener('click', () => { video.pause(); video.currentTime = Math.max(0, video.currentTime - 1 / 30); });

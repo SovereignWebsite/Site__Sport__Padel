@@ -9,7 +9,7 @@
     const n = ++uid;
     const canvas = el('canvas', { width: 960, height: 540, role: 'img', 'aria-label': 'Animated padel court' });
     stage.append(canvas);
-    const renderer = new Padel.Renderer(canvas, { view: opts.view || 'behind' });
+    const renderer = new Padel.Renderer(canvas, { view: opts.view || 'behind', theme: opts.theme });
     const playBtn = el('button', { type: 'button', class: 'primary', 'aria-label': 'Play' }, 'Play');
     const prev = el('button', { type: 'button', 'aria-label': 'Step back to the previous moment' }, '◀ Step');
     const next = el('button', { type: 'button', 'aria-label': 'Step on to the next moment' }, 'Step ▶');

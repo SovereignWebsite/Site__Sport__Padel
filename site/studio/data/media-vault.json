@@ -1,0 +1,67 @@
+{
+ "about": "The Padel Studio media vault: public files too big for this repository (MediaPipe Tasks Vision 1.2.3 and its pose landmarker lite model, by Google, Apache-2.0; AI-made demo clips), kept encrypted in an sgit vault and read straight from it in the browser. The read key is published on purpose: these files are public. Files over 3 MB are stored as numbered parts.",
+ "vault": "ml9r769y",
+ "server": "https://dev.send.sgraph.ai",
+ "read_key": "492a118ed2f32cd0b65dd169449ce0d06b6a1782a2628131027c71f41b80ca32",
+ "files": {
+  "demo/README.md": {
+   "parts": [
+    "obj-cas-imm-ade221c41bab"
+   ],
+   "size": 440
+  },
+  "demo/ai-rally-01.mp4": {
+   "parts": [
+    "obj-cas-imm-c9dddeda05ce"
+   ],
+   "size": 1489570
+  },
+  "models/mediapipe/LICENSE-Apache-2.0.txt": {
+   "parts": [
+    "obj-cas-imm-d335510cacdf"
+   ],
+   "size": 11358
+  },
+  "models/mediapipe/README.md": {
+   "parts": [
+    "obj-cas-imm-30f7c28a7f5d"
+   ],
+   "size": 611
+  },
+  "models/mediapipe/manifest.json": {
+   "parts": [
+    "obj-cas-imm-80b7be863195"
+   ],
+   "size": 1758
+  },
+  "models/mediapipe/pose_landmarker_lite.task": {
+   "parts": [
+    "obj-cas-imm-c20601769a2d",
+    "obj-cas-imm-cc069cffc287"
+   ],
+   "size": 5777746
+  },
+  "models/mediapipe/vision_bundle.mjs": {
+   "parts": [
+    "obj-cas-imm-c7c4e917a660"
+   ],
+   "size": 155990
+  },
+  "models/mediapipe/wasm/vision_wasm_internal.js": {
+   "parts": [
+    "obj-cas-imm-5b4b6dbed23a"
+   ],
+   "size": 336624
+  },
+  "models/mediapipe/wasm/vision_wasm_internal.wasm": {
+   "parts": [
+    "obj-cas-imm-cf96a7733282",
+    "obj-cas-imm-30b3bd90018e",
+    "obj-cas-imm-a5d37793cd70",
+    "obj-cas-imm-1c15df8be72f",
+    "obj-cas-imm-b4ced0655c4d"
+   ],
+   "size": 14665716
+  }
+ }
+}
