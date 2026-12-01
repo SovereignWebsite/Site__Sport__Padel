@@ -11,7 +11,7 @@
   async function main() {
     const els = [...document.querySelectorAll('[data-padel-film]')]; if (!els.length) return;
     if (!window.Padel || !window.Padel.Renderer) { await load(base + 'assets/padel.js'); await load(new URL('../tactics/plays.js', base).href); await load(base + 'assets/ui.js'); }
-    const st = document.createElement('style'); st.textContent = '.padel-film .stage{border-radius:10px;overflow:hidden;background:#0b1420}.padel-film canvas{display:block;width:100%;height:auto}.padel-film .stage.portrait{max-width:24rem;margin:0 auto}.padel-film .controls{display:flex;gap:.5rem;align-items:center;padding:.5rem 0}.padel-film button{font:inherit;min-height:32px;padding:.2rem .7rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer}.padel-film .time{font:12px ui-monospace,monospace}.padel-film .credit{font-size:.8rem;margin:.2rem 0 0}'; document.head.append(st);
+    const st = document.createElement('style'); st.textContent = '.padel-film .stage{border-radius:10px;overflow:hidden;background:#0b1420}.padel-film canvas{display:block;width:100%;height:auto}.padel-film .stage.portrait{max-width:24rem;margin:0 auto}.padel-film .controls{display:flex;gap:.5rem;align-items:center;padding:.5rem 0}.padel-film button{white-space:nowrap;font:inherit;min-height:32px;padding:.2rem .7rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer}.padel-film .time{font:12px ui-monospace,monospace;white-space:nowrap}.padel-film .credit{font-size:.8rem;margin:.2rem 0 0}'; document.head.append(st);
     for (const el of els) {
       const src = new URL(el.dataset.padelFilm, base).href; const film = await (await fetch(src)).json();
       el.classList.add('padel-film'); let f;
@@ -23,7 +23,8 @@
         f = await window.Padel.film.mount(el, src); f.frame(1.5); // a poster frame: frame 0 is still fading in
       }
       const page = src.replace(/v[0-9.]+\/scenes\.json$/, '');
-      el.append(Object.assign(document.createElement('p'), { className: 'credit', innerHTML: `${film.title}, a draft film made as code by the <a href="${page}">Padel Studio</a>. ${film.label || ''}.` }));
+      const approved = await fetch(new URL('approval.json', src).href).then((r) => r.ok).catch(() => false); // approved versions carry approval.json
+      el.append(Object.assign(document.createElement('p'), { className: 'credit', innerHTML: `${film.title}, a ${approved ? '' : 'draft '}film made as code by the <a href="${page}">Padel Studio</a>. ${film.label || ''}.` }));
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main); else main();

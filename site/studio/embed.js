@@ -3,6 +3,7 @@
      <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
    data-padel-play: a library play id, or a whole play link (https://.../studio/play/#p=...).
    data-theme: studio (default), chess, broadcast, chalk, print or arcade.  data-view: behind (default) or top.
+   data-figures="on" draws the players as stick figures with a racket (figures.js; on one element, it applies to every play on the page).
    data-controls="off" hides the buttons; data-autoplay="on" plays it in a loop (not when the visitor prefers reduced motion).
    No cookies, no tracking: the script loads the studio's own files from the same place it came from. Made by b.padel.studio. */
 (function () {
@@ -13,13 +14,14 @@
 .padel-embed .stage{border-radius:10px;overflow:hidden;background:#0d1b24}.padel-embed canvas{display:block;width:100%;height:auto}
 .padel-embed .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;padding:.5rem 0}
 .padel-embed .controls .grow{flex:1 1 8rem;display:flex;align-items:center;gap:.4rem}.padel-embed input[type=range]{width:100%}
-.padel-embed button,.padel-embed select,.padel-embed .btn{font:inherit;font-size:.85rem;min-height:32px;padding:.2rem .6rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
-.padel-embed .time{font:12px ui-monospace,monospace}.padel-embed .caption,.padel-embed .status{margin:.2rem 0;font-size:.9rem}
+.padel-embed button,.padel-embed select,.padel-embed .btn{white-space:nowrap;font:inherit;font-size:.85rem;min-height:32px;padding:.2rem .6rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.padel-embed .time{font:12px ui-monospace,monospace;white-space:nowrap}.padel-embed .caption,.padel-embed .status{margin:.2rem 0;font-size:.9rem}
 .padel-embed .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .padel-embed .credit{font-size:.8rem;margin:.2rem 0 0}.padel-embed[data-controls=off] .controls,.padel-embed[data-controls=off] .caption{display:none}`;
   async function main() {
     const els = [...document.querySelectorAll('[data-padel-play]')]; if (!els.length) return;
     if (!window.Padel || !window.Padel.Renderer) { await load(base + 'assets/padel.js'); await load(new URL('../tactics/plays.js', base).href); await load(base + 'assets/ui.js'); }
+    if (els.some((e) => e.dataset.figures === 'on') && !window.Padel.Renderer.prototype._figures) await load(base + 'assets/figures.js');
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     for (const el of els) {
       const ref = el.dataset.padelPlay; let play = Padel.LIBRARY.find((p) => p.id === ref);

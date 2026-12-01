@@ -91,3 +91,4 @@ table{border-collapse:collapse;font-size:.9rem;margin:.6rem 0 1rem}th,td{border:
 /* a film in portrait (9:16), as film4.js draws it */
 .stage.portrait{max-width:24rem;margin:0 auto}
 .stage.portrait canvas{aspect-ratio:9/16}
+.controls button,.controls .time{white-space:nowrap}

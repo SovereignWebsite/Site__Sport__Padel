@@ -393,6 +393,7 @@ out('/studio/embed/', page({ path: '/studio/embed/', nav: '/studio/', narrow: tr
 <h2>Options</h2>
 <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Options"><table><thead><tr><th scope="col">Attribute</th><th scope="col">Values</th></tr></thead><tbody>
 <tr><td><code>data-padel-play</code></td><td>A library id (${LIB.map((p) => `<code>${p.id}</code>`).join(', ')}), or a whole play link from the editor.</td></tr>
+<tr><td><code>data-figures</code></td><td><code>on</code> draws the players as stick figures with a racket, striding, split-stepping and swinging to the ball (in the view from behind). Off by default.</td></tr>
 <tr><td><code>data-theme</code></td><td><code>studio</code> (default), <code>chess</code>, <code>broadcast</code>, <code>chalk</code>, <code>print</code>, <code>arcade</code>: the looks of the <a href="/studio/designs/">five designs</a>.</td></tr>
 <tr><td><code>data-view</code></td><td><code>behind</code> (default) or <code>top</code>.</td></tr>
 <tr><td><code>data-autoplay</code></td><td><code>on</code> plays it in a loop (never when the visitor asks for reduced motion).</td></tr>
