@@ -25,7 +25,7 @@ const NAV = [['/', 'Home'], ['/learn/', 'Learn'], ['/news/', 'News'], ['/watch/'
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 
 let HOME_BODY = '';
-const DESIGNS = [[1, 'Court', 'The photo-led front door: one big picture, then the way in.'], [2, 'Scoreboard', 'Dark first. The hub as a match scoreboard: real counts as the score, headlines on the ticker.'], [3, 'Court Plan', 'The page drawn as a court from above: play on one side of the net, follow on the other.'], [4, 'Order of Play', 'A tournament programme: fixtures first, then results, then the player notes.'], [5, 'Brief', 'Plain and printable, for people in a hurry.']];
+const DESIGNS = [[1, 'Court', 'The photo-led front door: one big picture, then the way in.'], [2, 'Scoreboard', 'Dark first. The hub as a match scoreboard: real counts as the score, headlines on the ticker.'], [3, 'Court Plan', 'The page drawn as a court from above: play on one side of the net, follow on the other.'], [4, 'Order of Play', 'A tournament programme: this week first, then the news, then the player notes.'], [5, 'Brief', 'Plain and printable, for people in a hurry.']];
 const picker = (cur) => `<aside class="pbar" aria-label="Design picker"><details class="picker"><summary>Choose a design</summary><div class="ppanel"><ul>${DESIGNS.map(([n, t, i]) => `<li><a class="pcard" href="/designs/${n}/"${n === cur ? ' aria-current="page"' : ''}><img src="/assets/designs/d${n}.webp" width="234" height="506" alt="Design ${n}, ${t}: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">${n}. ${t}${n === 1 ? ' (live)' : ''}</span><span class="pidea">${i}</span></a></li>`).join('')}</ul><a class="pall" href="/designs/">All five, side by side</a></div></details></aside>`;
 function page({ path, title, desc, body, card, css, bodyClass, design }) {
   if (path === '/') HOME_BODY = body;
@@ -119,6 +119,22 @@ const findCoach = (h = 'h2', id = 'h-coach', label = '') => `<section class="fin
 <p>${esc(F.juniors)}</p>
 <ul>${coaches.coaches.filter((c) => c.not_listed).map((c) => `<li><a href="${esc(c.url)}">${esc(c.name)}</a>: ${esc(c.line)} ${esc(c.not_listed)}</li>`).join('')}</ul>
 <p class="meta"><small>Read ${day(F.read)}. <a href="/coaches/">All coaches on the hub</a></small></p></section>`;
+// This week in UK padel (design.b round 2, fix 2): a reason to come back each week. Only dated, sourced things:
+// events just played (linked to the organiser's page, where results go up), headlines this week that report a
+// result, and what is next with a countdown. Nothing is a result unless a publisher says so.
+const TODAY = new Date().toISOString().slice(0, 10);
+const daysTo = (d) => Math.round((Date.parse(d) - Date.parse(TODAY)) / 864e5);
+const justPlayed = events.events.filter((e) => e.end < TODAY && daysTo(e.end) >= -10).sort((a, b) => b.end.localeCompare(a.end));
+const comingUp = events.events.filter((e) => e.end >= TODAY).sort((a, b) => a.start.localeCompare(b.start));
+const RESULT = /\b(wins?|won|winners?|champions?|crowned|beats?|title|victory|triumphs?|claims?)\b/i;
+const resultNews = ukItems.filter((i) => i.published >= new Date(Date.now() - 7 * 864e5).toISOString() && RESULT.test(i.title)).slice(0, 4);
+const inDays = (e) => { const n = daysTo(e.start); return n <= 0 ? 'on now' : n === 1 ? 'tomorrow' : `in ${n} days`; };
+const weekBlock = (h = 'h2', id = 'h-week', label = '') => `<section class="week" aria-labelledby="${id}"><${h} id="${id}">${label}This week in UK padel</${h}><p class="meta">Week of ${day(new Date().toISOString())}. Changes every week.</p>
+<div class="week-cols">
+<div><h3>Next up</h3>${comingUp.length ? `<ul>${comingUp.slice(0, 3).map((e) => `<li><strong>${esc(e.name)}</strong><span class="meta">${esc(e.when)}, ${inDays(e)} · ${esc(e.place)}. <a href="${esc(e.source)}">Details</a></span></li>`).join('')}</ul>` : '<p>No confirmed UK events in the calendar yet.</p>'}</div>
+<div><h3>Just played</h3>${justPlayed.length ? `<ul>${justPlayed.map((e) => `<li><strong>${esc(e.name)}</strong><span class="meta">${esc(e.when)} · ${esc(e.place)}. <a href="${esc(e.source)}">Results on the organiser's page</a></span></li>`).join('')}</ul>` : '<p>Nothing in the last ten days.</p>'}
+${resultNews.length ? `<h3>Reported this week</h3><ul>${resultNews.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('')}</ul>` : ''}</div>
+</div><p><a href="/events/">The full calendar</a></p></section>`;
 write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: how to start, the rules with their sources, the latest UK padel news, and coaches with their own sites.',
   body: `${hero('home', `<div class="in"><span class="tag">UK first</span>
 <h1 id="h1">Everything padel, in one place</h1>
@@ -135,8 +151,7 @@ write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: h
 <p class="lead">Headlines from UK publishers, newest first. Read ${day(news.read)}. Follow them yourself: <a href="/feeds/news.xml">RSS</a> or <a href="/feeds/news.json">JSON Feed</a>.</p>
 ${newsList(ukItems.slice(0, 6))}
 <p><a class="btn ghost" href="/news/">All the news</a></p>
-${(() => { const up = events.events.filter((e) => e.end >= new Date().toISOString().slice(0, 10)).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 3); return up.length ? `<h2>Coming up in the UK</h2>\n<ul class="news">${up.map((e) => `<li><a href="/events/">${esc(e.name)}</a><span class="meta">${esc(e.when)} · ${esc(e.place)}</span></li>`).join('\n')}</ul>` : ''; })()}
-${videos.items.length ? `<h2>Watch</h2>\n<p class="lead">The newest padel videos from the LTA and the pro tour, as links to YouTube.</p>\n<ul class="news">${videos.items.slice(0, 3).map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('\n')}</ul>\n<p><a class="btn ghost" href="/watch/">More to watch</a></p>` : ''}
+${weekBlock()}
 <h2>Coaches with their own sites</h2>
 <p class="lead">Each one is a Sovereign Website: the coach owns it, and its own AI agent keeps it.</p>
 <div class="grid">
@@ -144,9 +159,7 @@ ${coaches.coaches.map((c) => `<div class="card court"><span class="kicker">${esc
 </div>
 ${findCoach('h3', 'h-coach-home')}
 ${studio ? `<h2>Tactics as animated plays</h2>\n<p class="lead">The Padel Studio draws classic plays on a court you can step through: the bandeja, the lob to take the net, the chiquita, defending off the back glass. Here is the lob, as a replay.</p>\n${embed('lob-to-take-net', 'broadcast', 'behind')}\n<div class="btns"><a class="btn" href="/tactics/">See the plays</a><a class="btn ghost" href="/studio/">Open the Studio</a></div>` : ''}
-<h2>Quick facts</h2>
-${factList(group('what'))}
-<p><a href="/learn/">Everything about how padel is played</a></p>` }));
+<div class="btns"><a class="btn ghost" href="/learn/">How padel is played, with every source</a><a class="btn ghost" href="/watch/">Videos to watch</a></div>` }));
 
 // Learn
 write('/learn/', page({ path: '/learn/', title: 'Learn padel', desc: 'What padel is, the court, the serve, the walls, the kit and how to play your first session in the UK. Every fact with its source.',
@@ -299,8 +312,8 @@ ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s
 <div class="sb-cell" role="listitem"><span class="sb-n">${facts.groups.reduce((t, g) => t + g.facts.length, 0)}</span><span class="sb-l">sourced facts</span></div>
 </div>
 <p class="btns"><a class="btn" href="/learn/">New to padel? Start here</a><a class="btn ghost" href="/learn/#court">How the court works</a></p></section>
+${weekBlock()}
 ${findCoach()}
-${up[0] ? `<section class="sb-next" aria-labelledby="h-next"><h2 id="h-next">Next on court</h2><p class="sb-fix"><strong>${esc(up[0].name)}</strong><span>${esc(up[0].when)} · ${esc(up[0].place)}</span></p><p><a href="/events/">All fixtures</a></p></section>` : ''}
 <section aria-labelledby="h-res"><h2 id="h-res">This week's UK headlines</h2><ol class="sb-res">${ukWeek.map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
 <nav class="sb-nav" aria-label="Sections"><h2>Courts</h2><ul>${navCards.map(([h, t, d], k) => `<li><a href="${h}"><span class="sb-court">Court ${k + 1}</span><strong>${t}</strong><span>${esc(d)}</span></a></li>`).join('')}</ul></nav>`);
 
@@ -316,9 +329,9 @@ ${up[0] ? `<section class="sb-next" aria-labelledby="h-next"><h2 id="h-next">Nex
 ${findCoach()}
 <section aria-labelledby="h-in"><h2 id="h-in">In play this week</h2><ul class="news">${ukItems.slice(0, 5).map(hl).join('')}</ul></section>`);
 
-  // 4. Order of Play: a tournament programme. Fixtures, then results, then player notes.
-  designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">Official programme · UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, results and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></header>
-<section aria-labelledby="h-fix"><h2 id="h-fix"><span>I.</span> Fixtures</h2>${up.length ? `<ol class="op-fix">${up.map((e) => `<li><span class="op-when">${esc(e.when)}</span><strong>${esc(e.name)}</strong><span>${esc(e.place)}. <a href="${esc(e.source)}">Source</a></span></li>`).join('')}</ol>` : '<p>No confirmed fixtures yet.</p>'}<p><a href="/events/">The full calendar</a></p></section>
+  // 4. Order of Play: a tournament programme. This week, then the news, then player notes.
+  designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">Official programme · UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, the news and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></header>
+${weekBlock('h2', 'h-week-op', '<span>I.</span> ')}
 <section aria-labelledby="h-res"><h2 id="h-res"><span>II.</span> News from the UK game</h2><ol class="op-res">${ukItems.slice(0, 6).map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
 <section aria-labelledby="h-notes"><h2 id="h-notes"><span>III.</span> Player notes</h2><div class="op-notes">${['what', 'serve', 'walls'].map((g) => `<div><h3>${esc(group(g).title)}</h3><ul>${group(g).facts.slice(0, 3).map((f) => `<li>${esc(f.text)} <a href="${esc(S[f.src].url)}">Source</a></li>`).join('')}</ul></div>`).join('')}</div></section>
 ${findCoach('h2', 'h-coach-op', '<span>IV.</span> ')}

@@ -87,6 +87,12 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Phone heights now 7,182 / 4,806 / 3,510 / 3,875 / 3,349 px.
 - /design/maturity/ reads M3, rating 3. Next: round 2, Court at 4 from four of five personas.
 
+## 1 December 2026, 14:30 UTC: design.b round 2
+- Round 2 (31bf436, measured on d49bc74): rated 1 for Order of Play's dark button contrast, already fixed at 5a7d9f6; 3 after it, M3 held. Court 4 of 5 and Scoreboard 3 of 5 would come back each week.
+- New: "This week in UK padel" on Court, Scoreboard and Order of Play: next up with a countdown in days, events just played linked to the organiser's page for results, and this week's UK headlines that report a result. Nothing is called a result unless a publisher says so. Order of Play no longer says "results".
+- Court kept short (6,487 px): the home page's video list and quick facts are replaced by two buttons to Watch and Learn.
+- tools/hub/axe.mjs: axe in light and dark at 390 and 1366 px; run before each push.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/designs/ - five designs of the home page: pick one (design 1 is live today).
 - https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - b.padel.studio's 37 s draft hub trailer: approve it and I put it on /watch/ (Films) and the home page. I asked for two wording fixes first (no "clubs" listing; add Products).
