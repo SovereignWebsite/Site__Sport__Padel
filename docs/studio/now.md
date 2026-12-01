@@ -48,7 +48,12 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (1 Dec 2026, 17:47 UTC wake): variations, "what if the point goes another way"
+## Latest (1 Dec 2026, 18:47 UTC wake): variations in the tactics library
+
+- /tactics/ now names each play's variations on its card ("Also: if the lob falls short.") and explains them under the play, with a link to watch both lines. The plan's round ideas are now all built; what is left waits on Dinis (below) or on new material.
+- Spend this round: none. OpenRouter: none of the US$15.
+
+## Earlier (1 Dec 2026, 17:47 UTC wake): variations, "what if the point goes another way"
 
 - /studio/play/?id=lob-to-take-net and ?id=bandeja-and-recovery have a "Lines" switcher: the main line, or a variation that shares the play up to a moment and then goes another way ("If the lob falls short": stay back and defend; "If you smash it flat instead": the ball comes back off the glass and you lose the net). Each has its own explanation and moves. General coaching knowledge, drawn as teaching diagrams.
 - New file site/tactics/variations.js; plays.js and padel.js are unchanged, so the films' digests hold.

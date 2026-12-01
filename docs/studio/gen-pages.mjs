@@ -3,8 +3,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import vm from 'node:vm';
 const ORIGIN = 'https://padel.sport.sovereignweb.site';
 const credit = readFileSync('docs/studio/credit.html', 'utf8').trim();
-const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(readFileSync('site/tactics/plays.js', 'utf8'), ctx);
-const LIB = ctx.window.Padel.LIBRARY;
+const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(readFileSync('site/tactics/plays.js', 'utf8'), ctx); vm.runInContext(readFileSync('site/tactics/variations.js', 'utf8'), ctx);
+const LIB = ctx.window.Padel.LIBRARY; const VARS = ctx.window.Padel.VARIATIONS || [];
+const varsOf = (id) => VARS.filter((v) => v.of === id);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const NAV = [['/studio/', 'Studio'], ['/tactics/', 'Tactics'], ['/studio/editor/', 'Editor'], ['/studio/video/', 'Video desk'], ['/studio/designs/', 'Designs']];
 function page({ path, title, desc, body, scripts = [], narrow = false, nav = path, css = null }) {
@@ -89,11 +90,12 @@ out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animat
 `}));
 
 // ---- tactics library (static, readable without JavaScript)
-const cards = LIB.map((p) => `  <li class="card"><span class="meta">${esc(p.level)}</span><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p><a class="go" href="/studio/play/?id=${p.id}">Watch it animated</a></li>`).join('\n');
+const cards = LIB.map((p) => `  <li class="card"><span class="meta">${esc(p.level)}</span><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p>${varsOf(p.id).length ? `<p>Also: ${varsOf(p.id).map((v) => esc(v.title.charAt(0).toLowerCase() + v.title.slice(1))).join('; ')}.</p>` : ''}<a class="go" href="/studio/play/?id=${p.id}">Watch it animated</a></li>`).join('\n');
 const sections = LIB.map((p) => `<section id="${p.id}" aria-labelledby="h-${p.id}">
 <h2 id="h-${p.id}">${esc(p.title)}</h2>
 <p><audio controls preload="none" src="/tactics/audio/${p.id}.mp3" aria-label="The coach's talk on ${esc(p.title)}"></audio><br><span class="muted">Listen: an AI voice (ElevenLabs) reading this explanation.</span></p>
 ${p.explanation.map((x) => `<p>${esc(x)}</p>`).join('\n')}
+${varsOf(p.id).map((v) => `<h3>Variation: ${esc(v.title)}</h3>\n${v.explanation.map((x) => `<p>${esc(x)}</p>`).join('\n')}`).join('\n')}
 <p><a href="/studio/play/?id=${p.id}">Watch ${esc(p.title.replace(/^The /, 'the '))} animated</a> · <a href="/studio/editor/?id=${p.id}">Change it in the editor</a></p>
 </section>`).join('\n');
 out('/tactics/', page({ path: '/tactics/', title: 'Padel tactics library: classic plays, animated',
