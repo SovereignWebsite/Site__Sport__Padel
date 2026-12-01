@@ -491,9 +491,9 @@ ${TPL_NOTE}
 out('/studio/films/hub-trailer/', page({ path: '/studio/films/hub-trailer/', nav: '/studio/', title: 'Padel UK hub: the trailer (draft)',
   desc: 'A 40-second trailer for the Padel UK hub, made as code: its scenes are data, drawn by the studio\'s own renderer, with an AI voice.',
   scripts: ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/film.js', '/studio/assets/film-page.js'], body: `
-<div class="mark">Film · draft v0.1</div>
+<div class="mark">Film · draft v0.2</div>
 <h1>The hub's trailer</h1>
-<p class="muted">About 40 seconds, made as code: the film is a list of scenes in <a href="/studio/films/hub-trailer/v0.1/scenes.json">scenes.json</a>, drawn by the studio's own renderer, with a voice track and captions. Press play, or record it as a video file in your browser.</p>
-<div id="film" data-src="/studio/films/hub-trailer/v0.1/scenes.json"></div>
-<p class="note">Voice made by AI (ElevenLabs, a premade voice called "Alice"). No real person appears or is heard. This is a draft for review: it is not to be posted anywhere until Dinis approves this exact version (its digest is in <a href="/studio/films/hub-trailer/v0.1/manifest.json">manifest.json</a>).</p>
+<p class="muted">About 40 seconds, made as code: the film is a list of scenes in <a href="/studio/films/hub-trailer/v0.2/scenes.json">scenes.json</a>, drawn by the studio's own renderer, with a voice track and captions. Press play, or record it as a video file in your browser.</p>
+<div id="film" data-src="/studio/films/hub-trailer/v0.2/scenes.json"></div>
+<p class="note">Voice made by AI (ElevenLabs, a premade voice called "Alice"). No real person appears or is heard. This is a draft for review: it is not to be posted anywhere until Dinis approves this exact version (its digest is in <a href="/studio/films/hub-trailer/v0.2/manifest.json">manifest.json</a>). The earlier draft, <a href="/studio/films/hub-trailer/v0.1/scenes.json">v0.1</a>, is kept as it was.</p>
 `}));

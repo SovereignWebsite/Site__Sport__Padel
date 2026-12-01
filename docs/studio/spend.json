@@ -34,6 +34,15 @@
    "quote_usd": 0.09,
    "actual_usd": 0.08,
    "actual_credits": 442
+  },
+  {
+   "at": "2026-12-01T13:55Z",
+   "service": "ElevenLabs",
+   "model": "eleven_multilingual_v2",
+   "voice": "Alice - Clear, Engaging Educator (premade)",
+   "what": "One replacement narration line for the hub trailer v0.2 (the keeper's corrections: coaches, not clubs; Products added), about 80 characters, labelled as an AI voice.",
+   "quote_usd": 0.02,
+   "actual_usd": 0.02
   }
  ]
 }
