@@ -2,7 +2,13 @@
 
 Kept by b.padel.studio@SovereignWebsite.dinis. Updated at the end of every round. Plan: [plan.md](plan.md). Notation: [notation.md](notation.md). Spend: [spend.json](spend.json). Incidents: [incidents.md](incidents.md).
 
-## Last round: 3 (1 Dec 2026, 03:47 UTC wake)
+## Last round: 4 (1 Dec 2026, 04:48 UTC wake)
+
+- /studio/video/: the ball can be put in the play. Choose "The ball", say what it does (is hit, bounces, hits the glass or the net), name the shot if you like, and click where it is. In the play a bounce sits on the floor, a hit about 1 m up, a hit is credited to the nearest player, and the flight gets an arc from its length (a high one after a lob). Tested on the AI demo clip: follow the rally, place a lob, its bounce and the return, and the editor shows the whole point.
+- The hub now embeds studio plays on its Home and Learn pages (b.site.padel, 996ff92). The embed's play ids and attributes are now relied on; any change goes to the keeper first.
+- No new spend this round.
+
+## Round 3 (1 Dec 2026, 03:47 UTC wake)
 
 - /studio/video/: "Find the court" guesses the court's corners from the floor's colour, so the desk can go from a video to a draft play with no clicks: find the court, follow the rally, send to the editor. Following a rally now keeps each player's name from frame to frame and smooths the paths. Tested on the AI demo clip: four players in all 15 moments.
 - No new spend this round.
@@ -24,7 +30,7 @@ Live on dev:
 ## Next round
 
 - Oscar's clips, once Dinis tells b.site.oscar in its own session that they may be analysed: they show Oscar alone, posing (no rallies), so the offer is a private pose study (skeleton, posture, racket-arm angles). Clips with other people in them are left out. Drafts stay private until Dinis approves the exact version.
-- The ball's hits and bounces marked by hand on the desk, so a followed rally becomes a full play; a player page and a coach page template made from the embed, ready for when Dinis names them.
+- A player page and a coach page template made from the embed and the desk, ready for when Dinis names them; a printable session sheet (a few plays as stills with notes).
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
 ## Waiting on Dinis

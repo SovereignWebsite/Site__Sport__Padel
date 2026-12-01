@@ -207,6 +207,8 @@ out('/studio/video/', page({ path: '/studio/video/', title: 'Padel video desk: P
       <button type="button" data-tool="corners" aria-pressed="false">Court corners</button>
       <button type="button" data-tool="place" aria-pressed="false">Place players</button>
       <label for="who">Who</label> <select id="who"><option value="A1">A1 (near)</option><option value="A2">A2 (near)</option><option value="B1">B1 (far)</option><option value="B2">B2 (far)</option><option value="ball">The ball</option></select>
+      <label for="bev">Ball</label> <select id="bev"><option value="hit">is hit</option><option value="bounce">bounces</option><option value="wall">hits the glass</option><option value="net">hits the net</option><option value="">in flight</option></select>
+      <label for="bshot" class="sr">Shot</label><input type="text" id="bshot" placeholder="shot, e.g. lob" style="width:8rem">
       <button type="button" id="undo">Undo drawing</button> <button type="button" id="clear">Clear moment</button>
     </div>
     <div class="controls">
@@ -228,7 +230,7 @@ out('/studio/video/', page({ path: '/studio/video/', title: 'Padel video desk: P
   <div>
     <section class="panel" aria-labelledby="h-court"><h2 id="h-court">On the court</h2>
       <canvas id="mini" width="640" height="360" role="img" aria-label="Top view of the positions placed at the selected moment" style="width:100%;height:auto;border-radius:8px;background:#0d1b24"></canvas>
-      <p class="muted">"Find the court" guesses the corners from the floor's colour; "Court corners" lets you click them. Then choose who and click their feet, or let the pose model find them. The near team (A) is nearest the camera.</p>
+      <p class="muted">To put the ball in the play, choose "The ball", say what it does (hit, bounce, glass) and click where it is, on each moment it matters. "Find the court" guesses the corners from the floor's colour; "Court corners" lets you click them. Then choose who and click their feet, or let the pose model find them. The near team (A) is nearest the camera.</p>
     </section>
     <section class="panel" aria-labelledby="h-moments" style="margin-top:1rem"><h2 id="h-moments">Moments</h2>
       <ul id="moments" class="plain" style="list-style:none;padding:0;display:grid;gap:.6rem"></ul>

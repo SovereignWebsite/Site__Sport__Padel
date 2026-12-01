@@ -59,6 +59,7 @@
       if (!H) { status('Map the court first: choose "Court corners".'); return; }
       const m = moment(); const [x, y] = apply(H, p); const who = $('who').value;
       m.positions = m.positions || {}; m.positions[who] = [r2(x), r2(y)];
+      if (who === 'ball') { m.ballEv = $('bev').value; if (m.ballEv === 'hit' && $('bshot').value.trim()) m.shot = $('bshot').value.trim(); else delete m.shot; }
       status(`${who === 'ball' ? 'The ball' : who} placed at ${x.toFixed(1)} m across, ${y.toFixed(1)} m from the far glass.`);
       const i = WHO.indexOf(who); if (i < WHO.length - 1) $('who').value = WHO[i + 1];
       renderMoments(); renderMini(); draw(); return;
@@ -165,7 +166,18 @@
   function toPlay() {
     const placed = A.moments.filter((m) => m.positions && Object.keys(m.positions).length); const t0 = placed.length ? placed[0].t : 0;
     const players = ['A1', 'A2', 'B1', 'B2'].map((id) => ({ id, team: id[0], label: id }));
-    const keys = placed.map((m) => { const k = { t: r2(m.t - t0), p: {} }; for (const [w, xy] of Object.entries(m.positions)) { if (w === 'ball') k.ball = { x: xy[0], y: xy[1], z: 1 }; else k.p[w] = xy; } if (m.label) k.caption = m.label; return k; });
+    // The ball, where a coach placed it: its event sets its height (a bounce is on the floor, a hit about 1 m up,
+    // the glass about 1.2 m), a hit is credited to the nearest player, and a lob or a long ball gets an arc.
+    const Z = { bounce: 0, hit: 1, wall: 1.2, net: 0.6, out: 0 };
+    let lastBall = null, lastShot = '';
+    const keys = placed.map((m) => { const k = { t: r2(m.t - t0), p: {} };
+      for (const [w, xy] of Object.entries(m.positions)) if (w !== 'ball') k.p[w] = xy;
+      const b = m.positions.ball;
+      if (b) { const ev = m.ballEv || ''; k.ball = { x: b[0], y: b[1], z: ev in Z ? Z[ev] : 1 }; if (ev) k.ball.ev = ev;
+        if (ev === 'hit') { let best = null, bd = 9; for (const [id, xy] of Object.entries(k.p)) { const d = Math.hypot(xy[0] - b[0], xy[1] - b[1]); if (d < bd) { bd = d; best = id; } } if (best) k.ball.by = best; if (m.shot) k.ball.shot = m.shot; }
+        if (lastBall) { const dist = Math.hypot(b[0] - lastBall[0], b[1] - lastBall[1]); k.ball.arc = r2(Math.min(6, dist * 0.12)); if (/lob/i.test(lastShot)) k.ball.arc = Math.max(k.ball.arc, 5); }
+        lastBall = b; lastShot = (ev === 'hit' && m.shot) || ''; }
+      if (m.label) k.caption = m.label; return k; });
     return { notation: Padel.NOTATION, title: A.video ? `From ${A.video.name}` : 'From a video', summary: 'Positions placed by a coach on frames of their own video.', notes: placed.map((m) => m.notes).filter(Boolean).join('\n\n'), source: 'Made on the video desk from a coach\'s own video; the video itself was not shared.', players, keys: keys.length ? keys : Padel.blank().keys };
   }
   function renderMini() { const p = toPlay(); mini.setPlay(p); const m = A.moments[sel]; mini.draw(m && m.positions ? Math.max(0, m.t - (p.keys.length ? A.moments.find((x) => x.positions).t : 0)) : 0); }
