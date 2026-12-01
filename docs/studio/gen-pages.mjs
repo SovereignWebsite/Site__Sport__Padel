@@ -18,7 +18,7 @@ function page({ path, title, desc, body, scripts = [], narrow = false, nav = pat
 <title>${t}</title>
 <meta name="description" content="${d}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Padel on Sovereign Website">
+<meta property="og:site_name" content="Padel UK hub">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${t}">
@@ -27,7 +27,7 @@ function page({ path, title, desc, body, scripts = [], narrow = false, nav = pat
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Padel on Sovereign Website">
+<meta property="og:image:alt" content="Padel UK hub: Padel Studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${t}">
 <meta name="twitter:description" content="${d}">
@@ -39,7 +39,7 @@ function page({ path, title, desc, body, scripts = [], narrow = false, nav = pat
 <a class="skip" href="#main">Skip to content</a>
 ${credit}
 <header class="top">
-  <a class="name" href="/">Padel on Sovereign Website</a>
+  <a class="name" href="/">Padel UK hub</a>
   <nav class="own" aria-label="Padel Studio">
 ${links}
   </nav>

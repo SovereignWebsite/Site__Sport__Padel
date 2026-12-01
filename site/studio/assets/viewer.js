@@ -1,0 +1,24 @@
+/* The play viewer: a library play (?id=) or a play carried in the link (#p=). */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const ui = Padel.mount($('stage'), {});
+  async function load() {
+    let got = null;
+    try { got = await Padel.fromLocation(Padel.LIBRARY); } catch (e) { $('summary').textContent = e.message; return; }
+    if (!got) got = { play: Padel.LIBRARY[0], from: 'library' };
+    const p = got.play;
+    document.title = `${p.title}: Padel Studio`;
+    $('title').textContent = p.title; $('summary').textContent = p.summary || '';
+    $('kind').textContent = got.from === 'link' ? 'A shared play' : `Tactics library${p.level ? ' · ' + p.level : ''}`;
+    const about = $('about'); about.textContent = '';
+    for (const para of p.explanation || []) about.append(Padel.el('p', {}, para));
+    if (p.notes) { about.append(Padel.el('h2', {}, 'Coach\'s notes')); for (const para of String(p.notes).split(/\n{2,}/)) about.append(Padel.el('p', {}, para)); }
+    about.append(Padel.el('p', { class: 'note' }, got.from === 'link' ? 'This play came inside the link you opened. It was made by whoever shared it; the studio has not checked it. ' + (p.source ? 'Its source note: ' + p.source : '') : p.source || ''));
+    ui.setPlay(p);
+    ui.ctrl.seek(0);
+    $('edit').href = got.from === 'link' ? '/studio/editor/' + location.hash : '/studio/editor/?id=' + encodeURIComponent(p.id);
+  }
+  addEventListener('hashchange', load);
+  load();
+})();

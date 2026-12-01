@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>padel-play/1: a notation for padel plays</title>
+<meta name="description" content="A small, open JSON notation for one padel point: players, positions over time, the ball's path, shots, bounces and walls.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Padel UK hub">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://padel.sport.sovereignweb.site/studio/notation/">
+<meta property="og:title" content="padel-play/1: a notation for padel plays">
+<meta property="og:description" content="A small, open JSON notation for one padel point: players, positions over time, the ball's path, shots, bounces and walls.">
+<meta property="og:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Padel UK hub: Padel Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="padel-play/1: a notation for padel plays">
+<meta name="twitter:description" content="A small, open JSON notation for one padel point: players, positions over time, the ball's path, shots, bounces and walls.">
+<meta name="twitter:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://padel.sport.sovereignweb.site/studio/notation/">
+<link rel="stylesheet" href="/studio/assets/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Padel UK hub</a>
+  <nav class="own" aria-label="Padel Studio">
+    <a href="/studio/" aria-current="page">Studio</a>
+    <a href="/tactics/">Tactics</a>
+    <a href="/studio/editor/">Editor</a>
+    <a href="/studio/video/">Video desk</a>
+  </nav>
+</header>
+<main id="main" class="narrow">
+<div class="mark">Notation</div>
+<h1>padel-play/1: a notation for one padel point</h1>
+<p>A play is one JSON object. It describes who is on court, where each player and the ball are at chosen moments (&quot;keys&quot;), and what happens to the ball at each moment. The studio fills in everything between the keys. The same text is published at <a href="https://padel.sport.sovereignweb.site/studio/notation/">https://padel.sport.sovereignweb.site/studio/notation/</a>.</p>
+<h2>The court</h2>
+<p>Metres, seen from above.</p>
+<ul class="plain"><li><code>x</code> runs across the court, 0 to 10. 0 is the near team's left.</li><li><code>y</code> runs along the court, 0 to 20. 0 is the far back glass, 20 the near back glass. The net is at <code>y = 10</code>.</li><li><code>z</code> is height above the floor.</li><li>The service lines are 6.95 m from the net (<code>y = 3.05</code> and <code>y = 16.95</code>); the centre line is <code>x = 5</code> between them.</li><li>The back walls are glass, 3 m high. Each side wall is glass for its first 4 m from each back wall (3 m high for 2 m, then 2 m high), and mesh in between.</li><li>Team <code>A</code> is the near team (<code>y &gt; 10</code>), team <code>B</code> the far team.</li></ul>
+<h2>The object</h2>
+<pre tabindex="0"><code>{
+  &quot;notation&quot;: &quot;padel-play/1&quot;,
+  &quot;title&quot;: &quot;The lob to take the net&quot;,
+  &quot;summary&quot;: &quot;One sentence.&quot;,
+  &quot;notes&quot;: &quot;The coach's notes, plain text, paragraphs split by a blank line.&quot;,
+  &quot;source&quot;: &quot;Where the idea comes from. Library plays say: general coaching knowledge, not a claim about a real player.&quot;,
+  &quot;players&quot;: [
+    { &quot;id&quot;: &quot;A1&quot;, &quot;team&quot;: &quot;A&quot;, &quot;label&quot;: &quot;A1&quot; },
+    { &quot;id&quot;: &quot;B1&quot;, &quot;team&quot;: &quot;B&quot;, &quot;label&quot;: &quot;B1&quot; }
+  ],
+  &quot;keys&quot;: [
+    { &quot;t&quot;: 0, &quot;p&quot;: { &quot;A1&quot;: [2.5, 18], &quot;B1&quot;: [2.8, 7] },
+      &quot;ball&quot;: { &quot;x&quot;: 2.8, &quot;y&quot;: 7.3, &quot;z&quot;: 1, &quot;ev&quot;: &quot;hit&quot;, &quot;by&quot;: &quot;B1&quot;, &quot;shot&quot;: &quot;volley&quot; },
+      &quot;caption&quot;: &quot;Shown from this moment on.&quot; },
+    { &quot;t&quot;: 1.6, &quot;ball&quot;: { &quot;x&quot;: 7.5, &quot;y&quot;: 2, &quot;z&quot;: 0, &quot;ev&quot;: &quot;bounce&quot;, &quot;arc&quot;: 6 } }
+  ]
+}
+</code></pre>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">Required</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>notation</code></td><td>yes</td><td>Always <code>&quot;padel-play/1&quot;</code>.</td></tr><tr><td><code>title</code>, <code>summary</code>, <code>notes</code>, <code>source</code></td><td>no</td><td>Text.</td></tr><tr><td><code>id</code>, <code>level</code>, <code>tags</code>, <code>explanation</code></td><td>no</td><td>Used by the library. <code>explanation</code> is a list of paragraphs.</td></tr><tr><td><code>players</code></td><td>yes</td><td>One entry per player: <code>id</code> (letters and digits, up to 12), <code>team</code> (<code>&quot;A&quot;</code> or <code>&quot;B&quot;</code>), <code>label</code> (up to 3 characters are drawn).</td></tr><tr><td><code>keys</code></td><td>yes</td><td>Moments, in time order.</td></tr><tr><td><code>keys[].t</code></td><td>yes</td><td>Seconds from the start.</td></tr><tr><td><code>keys[].p</code></td><td>no</td><td>Positions at this moment, <code>{ id: [x, y] }</code>. A key may move only some players.</td></tr><tr><td><code>keys[].ball</code></td><td>no</td><td>The ball at this moment: <code>x</code>, <code>y</code>, <code>z</code>; <code>ev</code> one of <code>hit</code>, <code>bounce</code>, <code>wall</code>, <code>net</code>, <code>out</code>; <code>by</code> (a player id, for a hit); <code>shot</code> (free text, such as <code>lob</code>, <code>bandeja</code>, <code>chiquita</code>); <code>arc</code>.</td></tr><tr><td><code>keys[].caption</code></td><td>no</td><td>A line of text shown from this moment until the next caption.</td></tr></tbody></table></div>
+<h2>How the studio fills the gaps</h2>
+<ul class="plain"><li>A player moves smoothly from one key that places them to the next (an eased curve), and stands still before their first and after their last.</li><li>The ball moves in a straight line across the court between keys that place it, at a steady speed. Its height goes from one key's <code>z</code> to the next, plus a curve: <code>arc</code> on the arriving key adds <code>4 * arc * s * (1 - s)</code> metres at fraction <code>s</code> of the way. So <code>arc: 6</code> on a lob's landing gives a flight about 6 m higher in the middle than a straight line.</li><li>An event is drawn for a short moment around its key's time.</li><li>The play lasts until 0.8 s after its last key.</li></ul>
+<h2>In a link</h2>
+<p>A play can travel inside a link: <code><a href="https://padel.sport.sovereignweb.site/studio/play/#p=&lt;data&gt;">https://padel.sport.sovereignweb.site/studio/play/#p=&lt;data&gt;</a></code>. The data is the JSON, compressed with raw deflate and written in base64url, after a <code>z</code>; or, where the browser cannot compress, the JSON in base64url after a <code>j</code>. The part after <code>#</code> is never sent to the server.</p>
+<h2>Versions</h2>
+<p>Anything a later version adds will be optional, so a <code>padel-play/1</code> play keeps working. A change that breaks that rule gets a new name (<code>padel-play/2</code>).</p>
+
+<p>Every play in the <a href="/tactics/">tactics library</a> is written in this notation. The studio's code that reads it is <a href="/studio/assets/padel.js">padel.js</a>.</p>
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/studio/how/">How the studio was made</a>
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+The Padel Studio runs in your browser: no server, no cookies, no tracking. Plays are general coaching knowledge, not claims about real players. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.
+</footer>
+</main>
+
+</body>
+</html>

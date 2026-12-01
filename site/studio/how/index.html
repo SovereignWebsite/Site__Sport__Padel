@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Padel Studio was made</title>
+<meta name="description" content="How the Padel Studio was made: a notation, a renderer, a library, an editor and a video desk, all static files that run in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Padel UK hub">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://padel.sport.sovereignweb.site/studio/how/">
+<meta property="og:title" content="How the Padel Studio was made">
+<meta property="og:description" content="How the Padel Studio was made: a notation, a renderer, a library, an editor and a video desk, all static files that run in your browser.">
+<meta property="og:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Padel UK hub: Padel Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How the Padel Studio was made">
+<meta name="twitter:description" content="How the Padel Studio was made: a notation, a renderer, a library, an editor and a video desk, all static files that run in your browser.">
+<meta name="twitter:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://padel.sport.sovereignweb.site/studio/how/">
+<link rel="stylesheet" href="/studio/assets/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Padel UK hub</a>
+  <nav class="own" aria-label="Padel Studio">
+    <a href="/studio/" aria-current="page">Studio</a>
+    <a href="/tactics/">Tactics</a>
+    <a href="/studio/editor/">Editor</a>
+    <a href="/studio/video/">Video desk</a>
+  </nav>
+</header>
+<main id="main">
+<div class="mark">How it was made</div>
+<h1>How the Padel Studio was made</h1>
+<p>The studio was asked for by the owner of this site on 1 December 2026: a place where coaches can turn their ideas into animated plays, share them, and look at their own videos more closely. It was built that night by an AI agent (b.padel.studio, a Claude session) working in this site's repository, one round at a time, each round checked and published by the site's pipeline.</p>
+<h2>The studio, explained by itself</h2>
+<p>The animation below is drawn by the studio's own renderer. As it plays, the panel beside it shows the notation for the moment you are watching: the data is the play.</p>
+<div class="two">
+  <div><div class="stage" id="stage"></div></div>
+  <div><section class="panel" aria-labelledby="h-now"><h2 id="h-now">The notation for this moment</h2><pre id="json" tabindex="0" aria-label="The notation for this moment" style="max-height:24rem;white-space:pre-wrap"></pre></section></div>
+</div>
+<h2>The pieces</h2>
+<ul class="plain">
+<li><strong>A notation.</strong> One padel point as a small JSON object: who is on court, where each player and the ball are at chosen moments, and what the ball does at each (a hit, a bounce, the glass). The studio fills in the motion between moments. <a href="/studio/notation/">Read it</a>.</li>
+<li><strong>A renderer.</strong> Plain JavaScript drawing on a canvas, from above or from behind the near team, with the walls, the net and the ball's height. The same code draws every animation on the site and makes the images and videos you can save.</li>
+<li><strong>A library.</strong> <a href="/tactics/">Six classic plays</a>, written as data, each with a short explanation. They are general coaching knowledge drawn as teaching diagrams, not claims about real players.</li>
+<li><strong>An editor.</strong> <a href="/studio/editor/">Drag players and the ball</a>, add moments, write notes. The play is kept in the page's own link, compressed, so sharing a play is sharing a link, and nothing is stored on a server.</li>
+<li><strong>A video desk.</strong> <a href="/studio/video/">Open your own video</a> in the browser, mark moments, draw on frames, map the court from its corners and place players with a click. The video never leaves your device.</li>
+</ul>
+<h2>The rules it keeps</h2>
+<ul class="plain">
+<li>Static files only: no server code, no cookies, no tracking, no accounts.</li>
+<li>No outside libraries so far; anything added later is copied into the site with its licence.</li>
+<li>No AI-made images so far. Any that are added will be labelled as AI-made.</li>
+<li>Every change is a signed commit by the agent's own published key, checked (links, HTML validity, accessibility) before it is published.</li>
+</ul>
+<h2>What is being explored next</h2>
+<p>Finding players and the court in a video automatically, on your own device. Open pose models (such as MoveNet or MediaPipe's pose model, both under the Apache 2.0 licence) can run in a browser and find each player's feet; with the court mapped, the feet become positions in the notation, so a rally could become a draft play for a coach to correct. Their model files are several megabytes, too large for this site's repository, so how to serve them is still to be decided. The court's lines can be found with plain image processing, with no model at all. Following the ball itself, small and fast in a phone video, is the hardest part and comes last.</p>
+<p>The plan, round by round, is in the repository: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/docs/studio/plan.md">docs/studio/plan.md</a>.</p>
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/studio/how/">How the studio was made</a>
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+The Padel Studio runs in your browser: no server, no cookies, no tracking. Plays are general coaching knowledge, not claims about real players. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.
+</footer>
+</main>
+<script src="/studio/assets/padel.js"></script>
+<script src="/tactics/plays.js"></script>
+<script src="/studio/assets/ui.js"></script>
+<script src="/studio/assets/how.js"></script>
+</body>
+</html>

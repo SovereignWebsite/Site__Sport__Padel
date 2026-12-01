@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padel video desk: Padel Studio</title>
+<meta name="description" content="Open your own padel video in the browser, mark moments, draw on frames, map the court and turn a rally into a play. The video never leaves your device.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Padel UK hub">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://padel.sport.sovereignweb.site/studio/video/">
+<meta property="og:title" content="Padel video desk: Padel Studio">
+<meta property="og:description" content="Open your own padel video in the browser, mark moments, draw on frames, map the court and turn a rally into a play. The video never leaves your device.">
+<meta property="og:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Padel UK hub: Padel Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Padel video desk: Padel Studio">
+<meta name="twitter:description" content="Open your own padel video in the browser, mark moments, draw on frames, map the court and turn a rally into a play. The video never leaves your device.">
+<meta name="twitter:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://padel.sport.sovereignweb.site/studio/video/">
+<link rel="stylesheet" href="/studio/assets/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Padel UK hub</a>
+  <nav class="own" aria-label="Padel Studio">
+    <a href="/studio/">Studio</a>
+    <a href="/tactics/">Tactics</a>
+    <a href="/studio/editor/">Editor</a>
+    <a href="/studio/video/" aria-current="page">Video desk</a>
+  </nav>
+</header>
+<main id="main">
+<div class="mark">Video desk</div>
+<h1>Analyse your own video</h1>
+<p class="muted">Open a video from your device. Pause where something happens, mark the moment, draw on the frame and link it to a play. Map the court from its four corners, place the players with a click, and send the positions to the editor as a play.</p>
+<p class="note">Your video never leaves your device. The browser plays it from memory: it is not uploaded, copied or sent anywhere, and it is gone when you close the page. Only what you choose to save (your moments and drawings, as a small file) is kept, and only on your device. Analyse only video you have the right to use, and ask the people in it first.</p>
+<div class="row"><label class="btn primary" for="file">Open a video</label> <input type="file" id="file" accept="video/*" class="sr"> <label class="btn" for="load">Open a saved analysis</label> <input type="file" id="load" accept=".json,application/json" class="sr"></div>
+<p class="status" id="vstatus" role="status"></p>
+<div id="desk" hidden>
+<div class="two">
+  <div>
+    <div id="vwrap" style="position:relative;background:#000;border-radius:10px;overflow:hidden">
+      <video id="video" controls playsinline style="display:block;width:100%;max-height:70vh"></video>
+      <canvas id="ink" style="position:absolute;left:0;top:0;width:100%;height:100%" aria-label="Drawing layer over the video"></canvas>
+    </div>
+    <div class="controls">
+      <button type="button" id="back" aria-label="Back one frame">◀ Frame</button>
+      <button type="button" id="fwd" aria-label="On one frame">Frame ▶</button>
+      <span class="time" id="vtime">0:00.00</span>
+      <label for="rate">Speed</label> <select id="rate"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+      <button type="button" id="mark" class="primary">Mark this moment</button>
+    </div>
+    <div class="controls" role="group" aria-label="Tools">
+      <button type="button" data-tool="watch" aria-pressed="true">Watch</button>
+      <button type="button" data-tool="pen" aria-pressed="false">Pen</button>
+      <button type="button" data-tool="arrow" aria-pressed="false">Arrow</button>
+      <button type="button" data-tool="corners" aria-pressed="false">Court corners</button>
+      <button type="button" data-tool="place" aria-pressed="false">Place players</button>
+      <label for="who">Who</label> <select id="who"><option value="A1">A1 (near)</option><option value="A2">A2 (near)</option><option value="B1">B1 (far)</option><option value="B2">B2 (far)</option><option value="ball">The ball</option></select>
+      <button type="button" id="undo">Undo drawing</button> <button type="button" id="clear">Clear moment</button>
+    </div>
+    <div class="controls">
+      <button type="button" id="snap">Save frame as image</button>
+      <button type="button" id="save">Save analysis</button>
+      <button type="button" id="toplay" disabled>Send positions to the editor</button>
+    </div>
+  </div>
+  <div>
+    <section class="panel" aria-labelledby="h-court"><h2 id="h-court">On the court</h2>
+      <canvas id="mini" width="640" height="360" role="img" aria-label="Top view of the positions placed at the selected moment" style="width:100%;height:auto;border-radius:8px;background:#0d1b24"></canvas>
+      <p class="muted">Map the court with "Court corners", then choose who and click their feet. The near team (A) is nearest the camera.</p>
+    </section>
+    <section class="panel" aria-labelledby="h-moments" style="margin-top:1rem"><h2 id="h-moments">Moments</h2>
+      <ul id="moments" class="plain" style="list-style:none;padding:0;display:grid;gap:.6rem"></ul>
+    </section>
+  </div>
+</div>
+</div>
+<h2>What the desk can do, and what comes next</h2>
+<p>Today the desk does what a coach does by hand, faster: marking, drawing, and mapping clicks on the video to court positions with the four corners of the court (a perspective transform, worked out in your browser). Finding the players and the court by itself, with a pose model run on your device, is being explored: see <a href="/studio/how/">how the studio was made</a>.</p>
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/studio/how/">How the studio was made</a>
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+The Padel Studio runs in your browser: no server, no cookies, no tracking. Plays are general coaching knowledge, not claims about real players. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.
+</footer>
+</main>
+<script src="/studio/assets/padel.js"></script>
+<script src="/tactics/plays.js"></script>
+<script src="/studio/assets/ui.js"></script>
+<script src="/studio/assets/video.js"></script>
+</body>
+</html>

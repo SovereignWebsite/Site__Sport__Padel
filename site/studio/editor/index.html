@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padel play editor: Padel Studio</title>
+<meta name="description" content="Draw a padel play: drag the players and the ball, add moments, write notes, preview it and share it as a link or a file.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Padel UK hub">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://padel.sport.sovereignweb.site/studio/editor/">
+<meta property="og:title" content="Padel play editor: Padel Studio">
+<meta property="og:description" content="Draw a padel play: drag the players and the ball, add moments, write notes, preview it and share it as a link or a file.">
+<meta property="og:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Padel UK hub: Padel Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Padel play editor: Padel Studio">
+<meta name="twitter:description" content="Draw a padel play: drag the players and the ball, add moments, write notes, preview it and share it as a link or a file.">
+<meta name="twitter:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://padel.sport.sovereignweb.site/studio/editor/">
+<link rel="stylesheet" href="/studio/assets/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Padel UK hub</a>
+  <nav class="own" aria-label="Padel Studio">
+    <a href="/studio/">Studio</a>
+    <a href="/tactics/">Tactics</a>
+    <a href="/studio/editor/" aria-current="page">Editor</a>
+    <a href="/studio/video/">Video desk</a>
+  </nav>
+</header>
+<main id="main">
+<div class="mark">Editor</div>
+<h1>Draw a play</h1>
+<p class="muted">Pick a moment, drag the players and the ball to where they are at that moment, then add the next moment. The studio animates between them. Your play lives in this page's link: copy the link to keep it or share it.</p>
+<div class="two">
+  <div>
+    <div class="stage" id="stage"></div>
+  </div>
+  <div>
+    <section class="panel" aria-labelledby="h-moments">
+      <h2 id="h-moments">Moments</h2>
+      <ul class="keys" id="keys" aria-label="Moments of the play"></ul>
+      <div class="row">
+        <button type="button" id="add" class="primary">Add the next moment</button>
+        <button type="button" id="del">Delete this moment</button>
+      </div>
+      <fieldset>
+        <legend>This moment</legend>
+        <div class="row"><label for="kt">Time (seconds)</label> <input type="number" id="kt" min="0" step="0.1" style="width:6rem"></div>
+        <div class="row"><label for="kcap">Caption</label></div>
+        <textarea id="kcap" rows="2"></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>The ball at this moment</legend>
+        <div class="row"><label for="bev">What happens</label> <select id="bev"><option value="">In flight</option><option value="hit">Hit</option><option value="bounce">Bounce</option><option value="wall">Glass or wall</option><option value="net">Net</option><option value="out">Out</option></select></div>
+        <div class="row"><label for="bby">Hit by</label> <select id="bby"></select> <label for="bshot">Shot</label> <input type="text" id="bshot" list="shots" style="width:8rem"></div>
+        <datalist id="shots"><option value="serve"></option><option value="return"></option><option value="volley"></option><option value="lob"></option><option value="bandeja"></option><option value="vibora"></option><option value="smash"></option><option value="chiquita"></option><option value="drive"></option><option value="defence"></option></datalist>
+        <div class="row"><label for="bz">Height (m)</label> <input type="range" id="bz" min="0" max="6" step="0.1"> <span id="bzv" class="time"></span></div>
+        <div class="row"><label for="barc">Arc on the way here (m)</label> <input type="range" id="barc" min="0" max="8" step="0.1"> <span id="barcv" class="time"></span></div>
+      </fieldset>
+      <fieldset>
+        <legend>Move with the keyboard</legend>
+        <div class="row"><label for="who">Move</label> <select id="who"></select> <span class="muted">then the arrow keys on the court (shift for bigger steps)</span></div>
+      </fieldset>
+    </section>
+    <section class="panel" aria-labelledby="h-play" style="margin-top:1rem">
+      <h2 id="h-play">The play</h2>
+      <div class="row"><label for="ptitle">Title</label> <input type="text" id="ptitle" style="flex:1"></div>
+      <div class="row"><label for="psum">Summary</label> <input type="text" id="psum" style="flex:1"></div>
+      <div class="row"><label for="pnotes">Coach's notes</label></div>
+      <textarea id="pnotes" rows="4"></textarea>
+      <div class="row">
+        <label for="start">Start from</label> <select id="start"></select>
+        <label class="btn" for="open">Open a file</label> <input type="file" id="open" accept=".json,application/json" class="sr">
+      </div>
+    </section>
+  </div>
+</div>
+<p class="note">Nothing here is sent to a server. The play is held in this page's link, which changes as you edit. Copy it, bookmark it, or save the play as a file.</p>
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/studio/how/">How the studio was made</a>
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+The Padel Studio runs in your browser: no server, no cookies, no tracking. Plays are general coaching knowledge, not claims about real players. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.
+</footer>
+</main>
+<script src="/studio/assets/padel.js"></script>
+<script src="/tactics/plays.js"></script>
+<script src="/studio/assets/ui.js"></script>
+<script src="/studio/assets/editor.js"></script>
+</body>
+</html>
