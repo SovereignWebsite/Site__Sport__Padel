@@ -1,5 +1,6 @@
-/* Design 2, Scoreboard: dark first, like the board at a match. Dark whatever the reader's setting. */
+/* Design 2, Scoreboard: dark first, like the board at a match. A light board when the reader's device asks for light (design.b round 1, fix 3). */
 body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23a;--line:#22303a;--soft:#111c22;--court:#0d1418;--court-ink:#f2f5f0;background:var(--bg);color:var(--fg)}
+@media (prefers-color-scheme:light){body.d2{--bg:#eef1ea;--card:#fff;--fg:#0b1310;--muted:#3f4b46;--accent:#1b4f9c;--line:#cfd6cf;--soft:#e2e8de;--court:#fff;--court-ink:#0b1310}body.d2 .nav a[aria-current="page"],body.d2 .btn{color:#fff}}
 .d2 .sb{margin:1rem 0 2rem;padding:clamp(1rem,4vw,2.4rem);border:2px solid var(--line);border-radius:6px;background:var(--card)}
 .d2 .sb-kicker{font:700 .8rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 .6rem}
 .d2 .sb h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.05;margin:0 0 1.2rem;letter-spacing:-.02em}
@@ -23,3 +24,4 @@ body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23
 .d2 .sb-nav span:last-child{color:var(--muted);font-size:.9rem}
 .d2 .nav a[aria-current="page"]{background:var(--accent);color:#05080a}
 .d2 .btn{background:var(--accent);color:#05080a}
+.d2 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--accent)}

@@ -71,3 +71,6 @@ a.yt:hover,a.yt:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
 .dz a{display:flex;flex-direction:column;gap:.35rem;padding:.6rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);text-decoration:none}
 .dz img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
 .dz span{color:var(--muted);font-size:.9rem}
+.findcoach{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ball);border-radius:12px;padding:.4rem 1.2rem 1rem;margin:2rem 0}
+.findcoach h2,.findcoach h3{margin-top:.8rem}
+.findcoach ul{padding-left:1.1rem}

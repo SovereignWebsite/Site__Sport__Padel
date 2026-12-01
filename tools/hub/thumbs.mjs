@@ -13,14 +13,15 @@ const srv = createServer((q, r) => {
 }).listen(0);
 const port = srv.address().port;
 const b = await chromium.launch();
-for (const scheme of ['light']) {
-  const pg = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, colorScheme: scheme });
+// Design 2 is shot dark, as it is first seen; the others light.
+{
   for (const n of [1, 2, 3, 4, 5]) {
+    const pg = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, colorScheme: n === 2 ? 'dark' : 'light' });
     await pg.goto(`http://localhost:${port}/designs/${n}/`, { waitUntil: 'networkidle' });
     await pg.addStyleTag({ content: '.pbar{display:none!important}' });
     const png = `site/assets/designs/d${n}.png`; await pg.screenshot({ path: png });
     execFileSync('convert', [png, '-resize', '234x506', '-quality', '72', `site/assets/designs/d${n}.webp`]); unlinkSync(png);
-    console.log('shot', n);
+    console.log('shot', n); await pg.close();
   }
 }
 await b.close(); srv.close();

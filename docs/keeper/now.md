@@ -82,6 +82,11 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Spend: US$0.27 of US$15 (no new images).
 - Four commits (cd6d325 to e93682d) went out with the short Agent: name, so the signers check held the deploy; this commit carries the full name and lets it through. Commit trailer is Agent: b.site.padel@SovereignWebsite.dinis.
 
+## 1 December 2026, 14:10 UTC: design.b round 1 fixes
+- design.b round 1 (3b03aae): rated 3, M3. Every fix it asked for is in. (1) "Find a coach near you, for adults or juniors" in all five designs and on /coaches/: the LTA's coach finder and its own padel filter, and Oscar with what his site does not list yet (area, juniors, prices). No price or area invented. (2) Labels match: Scoreboard lists every headline it counts; no news is called "Results". (3) Scoreboard is light when the device asks for light; still dark by default. (4) Court Plan says "one side of the net / the other". (5) A "New to padel? Start here" on every design.
+- Phone heights now 7,182 / 4,806 / 3,510 / 3,875 / 3,349 px.
+- /design/maturity/ reads M3, rating 3. Next: round 2, Court at 4 from four of five personas.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/designs/ - five designs of the home page: pick one (design 1 is live today).
 - https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - b.padel.studio's 37 s draft hub trailer: approve it and I put it on /watch/ (Films) and the home page. I asked for two wording fixes first (no "clubs" listing; add Products).

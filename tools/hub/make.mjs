@@ -111,6 +111,14 @@ const hero = (key, fallback) => { const m = media.images[key]; return m
   : `<section class="hero plain" aria-labelledby="h1">${fallback}</section>`; };
 
 // Home
+// Find a coach: in every design (design.b round 1, fix 1). Only what is read: the LTA's finder and how to filter it,
+// and each coach's own site with what it does not list yet. No area, junior or price is invented.
+const F = coaches.find;
+const findCoach = (h = 'h2', id = 'h-coach', label = '') => `<section class="findcoach" aria-labelledby="${id}"><${h} id="${id}">${label}Find a coach near you, for adults or juniors</${h}>
+<p><a href="${esc(F.url)}"><strong>${esc(F.name)}</strong></a>. ${esc(F.how)}</p>
+<p>${esc(F.juniors)}</p>
+<ul>${coaches.coaches.filter((c) => c.not_listed).map((c) => `<li><a href="${esc(c.url)}">${esc(c.name)}</a>: ${esc(c.line)} ${esc(c.not_listed)}</li>`).join('')}</ul>
+<p class="meta"><small>Read ${day(F.read)}. <a href="/coaches/">All coaches on the hub</a></small></p></section>`;
 write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: how to start, the rules with their sources, the latest UK padel news, and coaches with their own sites.',
   body: `${hero('home', `<div class="in"><span class="tag">UK first</span>
 <h1 id="h1">Everything padel, in one place</h1>
@@ -134,6 +142,7 @@ ${videos.items.length ? `<h2>Watch</h2>\n<p class="lead">The newest padel videos
 <div class="grid">
 ${coaches.coaches.map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('\n')}
 </div>
+${findCoach('h3', 'h-coach-home')}
 ${studio ? `<h2>Tactics as animated plays</h2>\n<p class="lead">The Padel Studio draws classic plays on a court you can step through: the bandeja, the lob to take the net, the chiquita, defending off the back glass. Here is the lob, as a replay.</p>\n${embed('lob-to-take-net', 'broadcast', 'behind')}\n<div class="btns"><a class="btn" href="/tactics/">See the plays</a><a class="btn ghost" href="/studio/">Open the Studio</a></div>` : ''}
 <h2>Quick facts</h2>
 ${factList(group('what'))}
@@ -245,6 +254,7 @@ write('/coaches/', page({ path: '/coaches/', title: 'Coaches', desc: 'Padel coac
 ${coaches.coaches.map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p><p><small>${esc(c.source)}</small></p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('\n')}
 </div>
 ${coaches.tools && existsSync('site/studio/index.html') ? `<h2>Tools you can use today</h2>\n<p class="lead">Free, in your browser, from the Padel Studio. Nothing to install, no account, no cookies.</p>\n<div class="grid">\n${coaches.tools.map((t) => `<div class="card ball"><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p><a class="go" href="${esc(t.url)}">Open</a></div>`).join('\n')}\n</div>` : ''}
+${findCoach()}
 <section id="yours" aria-labelledby="h-yours"><h2 id="h-yours">How a coach gets their own site</h2>
 <ol class="lead">
 ${coaches.steps.map((s) => `<li>${esc(s)}</li>`).join('\n')}
@@ -288,33 +298,38 @@ ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s
 <div class="sb-cell" role="listitem"><span class="sb-n">${videos.items.length}</span><span class="sb-l">videos to watch</span></div>
 <div class="sb-cell" role="listitem"><span class="sb-n">${facts.groups.reduce((t, g) => t + g.facts.length, 0)}</span><span class="sb-l">sourced facts</span></div>
 </div>
-<p><a class="btn" href="/learn/">New to padel? Start here</a></p></section>
+<p class="btns"><a class="btn" href="/learn/">New to padel? Start here</a><a class="btn ghost" href="/learn/#court">How the court works</a></p></section>
+${findCoach()}
 ${up[0] ? `<section class="sb-next" aria-labelledby="h-next"><h2 id="h-next">Next on court</h2><p class="sb-fix"><strong>${esc(up[0].name)}</strong><span>${esc(up[0].when)} · ${esc(up[0].place)}</span></p><p><a href="/events/">All fixtures</a></p></section>` : ''}
-<section aria-labelledby="h-res"><h2 id="h-res">Results board: UK padel news</h2><ol class="sb-res">${ukItems.slice(0, 8).map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
+<section aria-labelledby="h-res"><h2 id="h-res">This week's UK headlines</h2><ol class="sb-res">${ukWeek.map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
 <nav class="sb-nav" aria-label="Sections"><h2>Courts</h2><ul>${navCards.map(([h, t, d], k) => `<li><a href="${h}"><span class="sb-court">Court ${k + 1}</span><strong>${t}</strong><span>${esc(d)}</span></a></li>`).join('')}</ul></nav>`);
 
   // 3. Court Plan: the page drawn as a court from above. Play on one side of the net, follow on the other.
   const box = ([h, t, d]) => `<a class="cp-box" href="${h}"><strong>${t}</strong><span>${esc(d)}</span></a>`;
-  designPage(3, `<section class="cp-head" aria-labelledby="h1"><h1 id="h1">Everything padel, in one place</h1><p>Seen from above: everything for playing on the left of the net, everything to follow on the right. Every fact links to where it came from.</p></section>
+  designPage(3, `<section class="cp-head" aria-labelledby="h1"><h1 id="h1">Everything padel, in one place</h1><p>Seen from above: everything for playing on one side of the net, everything to follow on the other. Every fact links to where it came from.</p></section>
 <div class="cp-court" role="group" aria-label="The hub drawn as a padel court">
 <div class="cp-half cp-play"><p class="cp-side">Play</p>${box(navCards[0])}${box(navCards[6])}${box(navCards[4])}${box(navCards[5])}</div>
 <div class="cp-net" aria-hidden="true"></div>
 <div class="cp-half cp-follow"><p class="cp-side">Follow</p>${box(navCards[1])}${box(navCards[3])}${box(navCards[2])}<a class="cp-box" href="/news/archive/"><strong>Archive</strong><span>Every headline, week by week</span></a></div>
 </div>
 <section aria-labelledby="h-serve"><h2 id="h-serve">The serve, in four lines</h2>${factList(group('serve'))}</section>
+${findCoach()}
 <section aria-labelledby="h-in"><h2 id="h-in">In play this week</h2><ul class="news">${ukItems.slice(0, 5).map(hl).join('')}</ul></section>`);
 
   // 4. Order of Play: a tournament programme. Fixtures, then results, then player notes.
-  designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">Official programme · UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, results and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p></header>
+  designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">Official programme · UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, results and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></header>
 <section aria-labelledby="h-fix"><h2 id="h-fix"><span>I.</span> Fixtures</h2>${up.length ? `<ol class="op-fix">${up.map((e) => `<li><span class="op-when">${esc(e.when)}</span><strong>${esc(e.name)}</strong><span>${esc(e.place)}. <a href="${esc(e.source)}">Source</a></span></li>`).join('')}</ol>` : '<p>No confirmed fixtures yet.</p>'}<p><a href="/events/">The full calendar</a></p></section>
-<section aria-labelledby="h-res"><h2 id="h-res"><span>II.</span> Results</h2><ol class="op-res">${ukItems.slice(0, 6).map(hl).join('')}</ol><p><a href="/news/">All results</a></p></section>
+<section aria-labelledby="h-res"><h2 id="h-res"><span>II.</span> News from the UK game</h2><ol class="op-res">${ukItems.slice(0, 6).map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
 <section aria-labelledby="h-notes"><h2 id="h-notes"><span>III.</span> Player notes</h2><div class="op-notes">${['what', 'serve', 'walls'].map((g) => `<div><h3>${esc(group(g).title)}</h3><ul>${group(g).facts.slice(0, 3).map((f) => `<li>${esc(f.text)} <a href="${esc(S[f.src].url)}">Source</a></li>`).join('')}</ul></div>`).join('')}</div></section>
-<section aria-labelledby="h-also"><h2 id="h-also"><span>IV.</span> Also in this programme</h2><ul class="op-also">${navCards.filter(([h]) => !['/events/', '/news/'].includes(h)).map(([h, t, d]) => `<li><a href="${h}">${t}</a>: ${esc(d)}</li>`).join('')}</ul></section>`);
+${findCoach('h2', 'h-coach-op', '<span>IV.</span> ')}
+<section aria-labelledby="h-also"><h2 id="h-also"><span>V.</span> Also in this programme</h2><ul class="op-also">${navCards.filter(([h]) => !['/events/', '/news/'].includes(h)).map(([h, t, d]) => `<li><a href="${h}">${t}</a>: ${esc(d)}</li>`).join('')}</ul></section>`);
 
   // 5. Brief: plain, printable, text only.
   designPage(5, `<article class="br"><h1 id="h1">Padel UK hub: the brief</h1><p>Everything padel, UK first. Updated ${day(news.read)}. Every fact below links to its source.</p>
+<p><strong>New to padel?</strong> <a href="/learn/">Start here: the rules, the court and your first game</a>.</p>
 <h2>What padel is</h2><ul>${group('what').facts.map((f) => `<li>${esc(f.text)} (<a href="${esc(S[f.src].url)}">${esc(S[f.src].name)}</a>)</li>`).join('')}</ul>
 <h2>Coming up in the UK</h2><ul>${up.map((e) => `<li>${esc(e.when)}: ${esc(e.name)}, ${esc(e.place)} (<a href="${esc(e.source)}">source</a>)</li>`).join('') || '<li>No confirmed events yet.</li>'}</ul>
+${findCoach()}
 <h2>This week's UK headlines</h2><ul>${ukItems.slice(0, 6).map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a>, ${esc(i.publisher)}, ${day(i.published)}</li>`).join('')}</ul>
 <h2>Everything else</h2><ul>${navCards.map(([h, t, d]) => `<li><a href="${h}">${t}</a>: ${esc(d)}</li>`).join('')}</ul></article>`);
 
@@ -334,7 +349,7 @@ ${up[0] ? `<section class="sb-next" aria-labelledby="h-next"><h2 id="h-next">Nex
     ['M0', 'Requested', 'part', 'The design brief is written (<a href="' + BRIEF + '">design-brief.md</a>). Not yet: a request for the hub in the Factory\'s IaC requests/ with the brief in its design_brief field.'],
     ['M1', 'Scaffold', 'part', 'The address, <a href="/start/">/start/</a>, <a href="/agents/">/agents/</a>, <a href="/llms.txt">/llms.txt</a> and <a href="/admin/">/admin/</a> answer 200; the version chip and a 1200x630 share card are live. Registered in design.b\'s ratings.json on 1 December 2026 (commit 28af4ce), unrated. Not yet: listed on the hub\'s /building/ page.'],
     ['M2', 'First pass', 'part', 'Every fact has a source link and the date it was read (<a href="/sources/">sources</a>). No invented facts, prices or customers. Not yet: a draft notice saying the owner has not approved the words.'],
-    ['M3', 'Five designs', 'part', 'Five ideas from padel, each rebuilding the page, chosen from a picker with real screenshots (<a href="/designs/">all five</a>). Not yet: a design rating of 3 or more from design.b, and the synthetic users telling the five apart.'],
+    ['M3', 'Five designs', 'yes', 'Five ideas from padel, each rebuilding the page, chosen from a picker with real screenshots (<a href="/designs/">all five</a>). Design rating 3 from design.b (round 1, 1 December 2026); all five personas told the five apart.'],
     ['M4', 'Deliverable', 'part', 'axe clean in all five designs; every design under 8,000 px on a phone (largest 6,427 px). Real imagery is AI-made and labelled. Not yet: design rating 4, signed off.'],
     ['M5', 'Owner-approved', 'no', 'Dinis can look at the five, correct any fact and pick a design; his yes, with the date, moves the hub here.'],
     ['M6', 'Handed over', 'no', 'The hub would live in its owner\'s GitHub with a change of their own.'],
@@ -344,8 +359,8 @@ ${up[0] ? `<section class="sb-next" aria-labelledby="h-next"><h2 id="h-next">Nex
   const mark = { yes: 'Met', part: 'Partly met', no: 'Not yet' };
   write('/design/maturity/', page({ path: '/design/maturity/', title: 'Design maturity', desc: 'Where the padel hub stands on the Sovereign Website maturity model, M0 to M8: the evidence for each level and what moves it up.',
     body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Design</span><h1 id="h1">Design maturity: where the hub stands</h1><p>Rated against design.b's <a href="${MM}" style="color:inherit">maturity model</a>, M0 to M8, on ${day(new Date().toISOString())}. A site sits at the highest level whose evidence it fully meets.</p></div></section>
-<div class="note"><p><strong>Rating: M0, as design.b recorded it in ratings.json on 1 December 2026.</strong> Evidence for M1 to M4 is mostly in place; what holds the ladder is a request for the hub in the Factory's IaC with this brief in its design_brief field. Design rating (0 to 5): not yet given; design.b.rounds runs a baseline round first.</p>
-<p><strong>Next level, M0:</strong> design.b or the Factory can add the request, pointing at <a href="${BRIEF}">the brief</a>. Then M1 follows at registration, and M2 when the draft notice is added.</p></div>
+<div class="note"><p><strong>Rating: M3, design rating 3 of 5</strong>, from design.b's round 1 on 1 December 2026 (<a href="https://github.com/SovereignWebsite/Site__Agent__Design/blob/dev/docs/reviews/padel/2026-12-01-round-1.md">the review</a>). All five personas told the five designs apart; axe clean; under 8,000 px on a phone. Under "never block on the owner" the hub is placed from what it shows; the Factory's IaC request with this brief in its design_brief field is still owed.</p>
+<p><strong>Next level, M4:</strong> a second round with design 1 at 4 or more from four of five personas. Round 1's fixes are in: coaches near you for adults and juniors in every design, labels that match, a light Scoreboard, Court Plan's phone copy, and a way in for beginners on every design.</p></div>
 <div class="tablewrap"><table><caption class="lead" style="text-align:left">The evidence, level by level</caption><thead><tr><th scope="col">Level</th><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead><tbody>
 ${rows.map(([l, n, s, e]) => `<tr><th scope="row">${l}</th><td>${n}</td><td>${mark[s]}</td><td>${e}</td></tr>`).join('\n')}
 </tbody></table></div>` }));
