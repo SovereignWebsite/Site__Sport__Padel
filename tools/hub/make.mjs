@@ -224,7 +224,7 @@ ${existsSync('site/studio/films/index.html') ? `<h2 id="films">Films from the Pa
 ${existsSync('site/studio/film-embed.js') ? '<figure class="play"><div data-padel-film="/studio/films/hub-trailer/v0.2/scenes.json"></div><figcaption>The hub\'s trailer, draft v0.2, played in place by the Studio\'s renderer.</figcaption></figure>' : ''}
 <div class="grid">
 ${existsSync('site/studio/films/hub-trailer/index.html') ? '<div class="card ball"><span class="kicker">Draft · 38 s</span><h3>The hub\'s trailer</h3><p>Padel, the plays, five looks, your own video, and the hub in one place.</p><a class="go" href="/studio/films/hub-trailer/">Watch the trailer</a></div>' : ''}
-${existsSync('site/studio/films/lesson-tour/index.html') ? '<div class="card ball"><span class="kicker">Draft · 4 min</span><h3>A guided tour of padel</h3><p>The serve, the lob, the bandeja, the glass and the middle, then your own video, each with its coaching talk.</p><a class="go" href="/studio/films/lesson-tour/">Watch the tour</a></div>' : ''}
+${existsSync('site/studio/films/lesson-tour/index.html') ? '<div class="card ball"><span class="kicker">Draft · 2.5 min</span><h3>A guided tour of padel</h3><p>Six short lessons: the serve, the lob, the bandeja, the glass, the middle, then your own video.</p><a class="go" href="/studio/films/lesson-tour/">Watch the tour</a></div>' : ''}
 </div>
 <p><a href="/studio/films/">All the Studio's films</a></p>` : ''}
 <h2>LTA Padel</h2>

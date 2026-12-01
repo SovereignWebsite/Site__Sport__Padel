@@ -122,7 +122,7 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 
 ## 1 December 2026, 15:25 UTC: Dinis's standing rule (relayed by b.maestro)
 - Designs, rounds and drafts go straight to the live site; no approval first. Social posts still only on his approval of the exact version.
-- Watch has "Films from the Padel Studio (drafts)": the 38 s trailer and the 4-minute lesson tour, labelled drafts with AI-made voices.
+- Watch has "Films from the Padel Studio (drafts)": the 38 s trailer and the 2.5-minute lesson tour, labelled drafts with AI-made voices.
 - Coaching is for adults (Dinis: "No, this is a coach for adults"): the coach box no longer mentions juniors, and the junior-coach gap is dropped. Dinis will take photos for it.
 - Guidance on the site itself: asked b.feedback for its feedback box (or the CRM's signed-note pattern) to add to every hub page.
 
