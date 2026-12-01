@@ -63,7 +63,7 @@ ${scripts.map((s) => `<script src="${s}"></script>`).join('\n')}
 `;
 }
 const out = (p, html) => { const f = `site${p}index.html`; mkdirSync(f.replace(/index\.html$/, ''), { recursive: true }); writeFileSync(f, html); console.log('wrote', f); };
-const CORE = ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js'];
+const CORE = ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/figures.js']; // the Studio's own pages draw stick figures (Dinis, 1 Dec); film pages list their own scripts
 
 // ---- studio home
 out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animated plays',
@@ -116,7 +116,7 @@ ${sections}
 // ---- viewer
 out('/studio/play/', page({ path: '/studio/play/', nav: '/tactics/', title: 'Watch a padel play: Padel Studio',
   desc: 'An animated padel play: play, pause, step through it, change the view, and save it as an image, a video or a link.',
-  scripts: [...CORE, '/studio/assets/figures.js', '/tactics/variations.js', '/studio/assets/viewer.js'], body: `
+  scripts: [...CORE, '/tactics/variations.js', '/studio/assets/viewer.js'], body: `
 <div class="mark" id="kind">Play</div>
 <h1 id="title">A padel play</h1>
 <p id="summary" class="muted">Loading the play.</p>
@@ -384,12 +384,12 @@ out('/studio/embed/', page({ path: '/studio/embed/', nav: '/studio/', narrow: tr
 <div class="mark">Embed</div>
 <h1>Put a play on your own site</h1>
 <p>Any coach, club or player site can show the studio's animated plays: one element where the play goes, and one script tag. The play can be one from the <a href="/tactics/">library</a> or one you drew in the <a href="/studio/editor/">editor</a> (paste its link).</p>
-<pre tabindex="0"><code>&lt;div data-padel-play="chiquita" data-theme="chalk" data-view="top"&gt;&lt;/div&gt;
+<pre tabindex="0"><code>&lt;div data-padel-play="chiquita" data-theme="chalk" data-view="top" data-figures="on"&gt;&lt;/div&gt;
 &lt;script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer&gt;&lt;/script&gt;</code></pre>
 <h2>Live: the chiquita, on the chalkboard</h2>
-<div data-padel-play="chiquita" data-theme="chalk" data-view="top"></div>
+<div data-padel-play="chiquita" data-theme="chalk" data-view="top" data-figures="on"></div>
 <h2>Live: the lob, as a broadcast replay</h2>
-<div data-padel-play="lob-to-take-net" data-theme="broadcast"></div>
+<div data-padel-play="lob-to-take-net" data-theme="broadcast" data-figures="on"></div>
 <h2>Options</h2>
 <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Options"><table><thead><tr><th scope="col">Attribute</th><th scope="col">Values</th></tr></thead><tbody>
 <tr><td><code>data-padel-play</code></td><td>A library id (${LIB.map((p) => `<code>${p.id}</code>`).join(', ')}), or a whole play link from the editor.</td></tr>
@@ -405,7 +405,7 @@ out('/studio/embed/', page({ path: '/studio/embed/', nav: '/studio/', narrow: tr
 // ---- the session sheet
 out('/studio/sheet/', page({ path: '/studio/sheet/', nav: '/studio/', title: 'A printable padel session sheet: Padel Studio',
   desc: 'Pick a few padel plays and print them as still frames at their key moments, with your notes, for a coaching session.',
-  scripts: ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/sheet.js'], body: `
+  scripts: [...CORE, '/studio/assets/sheet.js'], body: `
 <div class="mark no-print">Session sheet</div>
 <h1 class="no-print">A sheet for your session</h1>
 <div class="no-print">
@@ -458,10 +458,10 @@ ${TPL_NOTE}
 <p>[The coach's approach: for example, positions before power, and every drill tied to a situation in a real point.]</p>
 <h2>Plays we work on</h2>
 <p>[Why these plays.] Press play to watch each one, or step through it a moment at a time.</p>
-<div data-padel-play="lob-to-take-net" data-theme="chalk" data-view="top"></div>
+<div data-padel-play="lob-to-take-net" data-theme="chalk" data-view="top" data-figures="on"></div>
 <noscript><p><a href="https://padel.sport.sovereignweb.site/studio/play/?id=lob-to-take-net">Watch the lob to take the net</a></p></noscript>
 <h3>[A play of the coach's own, drawn in the editor]</h3>
-<div data-padel-play="bandeja-and-recovery" data-theme="chalk" data-view="top"></div>
+<div data-padel-play="bandeja-and-recovery" data-theme="chalk" data-view="top" data-figures="on"></div>
 <noscript><p><a href="https://padel.sport.sovereignweb.site/studio/play/?id=bandeja-and-recovery">Watch the bandeja and the recovery</a></p></noscript>
 <h2>Sessions</h2>
 <ul class="plain">
@@ -490,9 +490,9 @@ ${TPL_NOTE}
 </ul>
 <h2>What I'm working on</h2>
 <p>[This month's focus, set with their coach.]</p>
-<div data-padel-play="back-glass-defence" data-theme="broadcast"></div>
+<div data-padel-play="back-glass-defence" data-theme="broadcast" data-figures="on"></div>
 <noscript><p><a href="https://padel.sport.sovereignweb.site/studio/play/?id=back-glass-defence">Watch defending off the back glass</a></p></noscript>
-<div data-padel-play="through-the-middle" data-theme="broadcast"></div>
+<div data-padel-play="through-the-middle" data-theme="broadcast" data-figures="on"></div>
 <noscript><p><a href="https://padel.sport.sovereignweb.site/studio/play/?id=through-the-middle">Watch through the middle</a></p></noscript>
 <h2>From my matches</h2>
 <p>[Points from the player's own videos, turned into plays on the <a href="/studio/video/">video desk</a> and shared as play links. Only footage the player has the right to share, and only with the agreement of everyone in it.]</p>

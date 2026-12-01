@@ -51,6 +51,8 @@ Live on dev:
 ## Latest (1 Dec 2026, ~22:05 UTC): the hub uses the stick figures
 
 - At Dinis's word ("they look better than the ones we had ... we still need to improve them"), b.site.padel set data-figures="on" on every play the hub embeds (Home: the lob; Learn: the serve and the back-glass defence, now from behind), 43cac81. Earlier the same evening: film-embed.js credits approved versions without "draft", and the controls no longer wrap at narrow widths (6872e20).
+- Then, at Dinis's word (via b.site.padel: "these are the ones that should be replaced with the new ones"): the Studio's own pages draw the stick figures by default. figures.js joins the shared scripts of /studio/, /studio/play/, the editor, the video desk, how it was made, the sheet and the five designs, and the embed demo pages set data-figures="on". Film pages list their own scripts, so earlier film versions draw as they were. Views from above keep their tokens.
+- b.site.padel keeps the evolution of the look at /design/evolution/ (frozen copies of the code per look): tell it before any change to how plays are drawn, so it can freeze the outgoing look.
 - Next for the figures, when Dinis says how: improvements go in figures2.js (figures.js is in v0.4 and v0.5's digests), and embed.js loads the newest.
 
 ## Earlier (1 Dec 2026, ~19:55 UTC): the guided tour v0.5 approved for social media

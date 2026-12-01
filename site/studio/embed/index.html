@@ -56,12 +56,12 @@
 <div class="mark">Embed</div>
 <h1>Put a play on your own site</h1>
 <p>Any coach, club or player site can show the studio's animated plays: one element where the play goes, and one script tag. The play can be one from the <a href="/tactics/">library</a> or one you drew in the <a href="/studio/editor/">editor</a> (paste its link).</p>
-<pre tabindex="0"><code>&lt;div data-padel-play="chiquita" data-theme="chalk" data-view="top"&gt;&lt;/div&gt;
+<pre tabindex="0"><code>&lt;div data-padel-play="chiquita" data-theme="chalk" data-view="top" data-figures="on"&gt;&lt;/div&gt;
 &lt;script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer&gt;&lt;/script&gt;</code></pre>
 <h2>Live: the chiquita, on the chalkboard</h2>
-<div data-padel-play="chiquita" data-theme="chalk" data-view="top"></div>
+<div data-padel-play="chiquita" data-theme="chalk" data-view="top" data-figures="on"></div>
 <h2>Live: the lob, as a broadcast replay</h2>
-<div data-padel-play="lob-to-take-net" data-theme="broadcast"></div>
+<div data-padel-play="lob-to-take-net" data-theme="broadcast" data-figures="on"></div>
 <h2>Options</h2>
 <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Options"><table><thead><tr><th scope="col">Attribute</th><th scope="col">Values</th></tr></thead><tbody>
 <tr><td><code>data-padel-play</code></td><td>A library id (<code>lob-to-take-net</code>, <code>bandeja-and-recovery</code>, <code>chiquita</code>, <code>back-glass-defence</code>, <code>serve-and-move-in</code>, <code>through-the-middle</code>), or a whole play link from the editor.</td></tr>
