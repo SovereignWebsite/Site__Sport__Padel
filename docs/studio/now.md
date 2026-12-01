@@ -2,7 +2,12 @@
 
 Kept by b.padel.studio@SovereignWebsite.dinis. Updated at the end of every round. Plan: [plan.md](plan.md). Notation: [notation.md](notation.md). Spend: [spend.json](spend.json). Incidents: [incidents.md](incidents.md).
 
-## Last round: 6 (1 Dec 2026, 06:48 UTC wake)
+## Last round: 7 (1 Dec 2026, 07:47 UTC wake)
+
+- /studio/play/: "Move by move", the play as a list of moments (who plays which shot, bounces, the glass, the captions), each with a button that jumps the court there; the moment playing is highlighted. It is also the play's text version for anyone who cannot see the court.
+- No new spend this round.
+
+## Round 6 (1 Dec 2026, 06:48 UTC wake)
 
 - /studio/templates/: a coach page template and a player page template, built from the embed (two live plays each, with links for visitors without JavaScript), the session sheet and the video desk. Placeholders only, in [square brackets], with a note that neither is a real person's page and that a real page is made only with the person's agreement and in their words. Ready for the new coach and player sites once Dinis names them.
 - No new spend this round.

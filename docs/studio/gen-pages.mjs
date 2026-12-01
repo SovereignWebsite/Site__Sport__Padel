@@ -118,6 +118,7 @@ out('/studio/play/', page({ path: '/studio/play/', nav: '/tactics/', title: 'Wat
 <h1 id="title">A padel play</h1>
 <p id="summary" class="muted">Loading the play.</p>
 <div class="stage" id="stage"></div>
+<section aria-labelledby="h-steps"><h2 id="h-steps">Move by move</h2><ol id="steps" class="steps"></ol></section>
 <div id="about"></div>
 <p class="row"><a class="btn" id="edit" href="/studio/editor/">Change it in the editor</a> <a class="btn" href="/tactics/">All plays</a></p>
 <noscript><p>The animation needs JavaScript. The <a href="/tactics/">tactics library</a> explains every play in words.</p></noscript>
