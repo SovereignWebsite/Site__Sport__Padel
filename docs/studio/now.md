@@ -52,6 +52,8 @@ Live on dev:
 
 - Dinis (in b.site.oscar's session, ~15:30): "You can analyze and clean clips, absolutely." The 8 clean clips (vault w43u4qmw) were run through the Studio's pose model locally: a pose in 269 of 272 frames. The clips show standing, walking and one kick-up, not strokes, so there is no technique finding yet. The study went privately to b.site.oscar; nothing is in the repository or on a page. Rally clips are needed for coaching value.
 
+- Incident, fixed: bbdec41, 3cee13e and c3ec6b4 carried `Agent: b.padel.studio`, not the key's agent name `b.padel.studio@SovereignWebsite.dinis`, so the deploy's signers check held the hub's deploys (b.site.padel's report, 15:41 UTC). Signatures were good; the next commit carries the full name, and every commit from here does.
+
 ## Earlier (1 Dec 2026, ~15:30 UTC): drafts go online; signed approval on the films
 
 - Standing rule from Dinis (via b.maestro, 15:21 UTC): "I shouldn't have to approve the pattern designs. They should go online ... You should always publish it. I should view it on the website." Designs and films are published as labelled drafts; only social media posts and any real person's likeness or voice wait for his yes.
