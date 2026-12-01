@@ -11,3 +11,5 @@ h1{font-size:clamp(2.4rem,8vw,5rem);line-height:.9;font-style:italic;background:
 .stage{border:0;border-radius:0;box-shadow:0 0 0 2px #78e6ff,0 0 40px rgba(120,230,255,.35)}
 button,.btn{border-radius:0;text-transform:uppercase;font-weight:700;letter-spacing:.05em;transform:skew(-8deg)}
 .card{border-radius:0;border-left:6px solid #ff3b5c;background:#0b1636}
+/* phones: the drawing and its Pause on the first screen (design.b, motion check 1 Dec) */
+@media (max-width:40rem){.d-bug{margin:.4rem 0}.d-draft{margin-bottom:.5rem}.d-bug+p{margin-bottom:.5rem}}
