@@ -491,21 +491,23 @@ ${TPL_NOTE}
 // ---- films: video as code (docs/studio/video-as-code.md)
 out('/studio/films/hub-trailer/', page({ path: '/studio/films/hub-trailer/', nav: '/studio/', title: 'Padel UK hub: the trailer (draft)',
   desc: 'A 40-second trailer for the Padel UK hub, made as code: its scenes are data, drawn by the studio\'s own renderer, with an AI voice.',
-  scripts: ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/film.js', '/studio/assets/film-page.js'], body: `
+  scripts: ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/film.js', '/studio/assets/film-page.js', '/studio/assets/review.js'], body: `
 <div class="mark">Film · draft v0.2</div>
 <h1>The hub's trailer</h1>
 <p class="muted">About 40 seconds, made as code: the film is a list of scenes in <a href="/studio/films/hub-trailer/v0.2/scenes.json">scenes.json</a>, drawn by the studio's own renderer, with a voice track and captions. Press play, or record it as a video file in your browser.</p>
 <div id="film" data-src="/studio/films/hub-trailer/v0.2/scenes.json"></div>
-<p class="note">Voice made by AI (ElevenLabs, a premade voice called "Alice"). No real person appears or is heard. This is a draft for review: it is not to be posted anywhere until Dinis approves this exact version (its digest is in <a href="/studio/films/hub-trailer/v0.2/manifest.json">manifest.json</a>). The earlier draft, <a href="/studio/films/hub-trailer/v0.1/scenes.json">v0.1</a>, is kept as it was.</p>
+<p class="note">Draft, published for viewing. Voice made by AI (ElevenLabs, a premade voice called "Alice"). No real person appears or is heard. It is not posted on social media until Dinis approves this exact version (its digest is in <a href="/studio/films/hub-trailer/v0.2/manifest.json">manifest.json</a>). The earlier draft, <a href="/studio/films/hub-trailer/v0.1/scenes.json">v0.1</a>, is kept as it was.</p>
+<div data-review data-version="/studio/films/hub-trailer/v0.2/"></div>
 `}));
 out('/studio/films/lesson-tour/', page({ path: '/studio/films/lesson-tour/', nav: '/studio/', title: 'A guided tour of padel (draft film)',
   desc: 'A three-minute guided tour of four padel plays, from the serve to the glass, made as code from the tactics library and its spoken talks.',
-  scripts: ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/film2.js', '/studio/assets/film-page.js'], body: `
+  scripts: ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/film2.js', '/studio/assets/film-page.js', '/studio/assets/review.js'], body: `
 <div class="mark">Film · draft v0.1</div>
 <h1>A guided tour of padel</h1>
 <p class="muted">About three minutes: four plays from the <a href="/tactics/">tactics library</a>, each played round from behind and from above while the coaching talk explains it. Made as code: the film is <a href="/studio/films/lesson-tour/v0.1/scenes.json">scenes.json</a>, drawn by the studio's renderer.</p>
 <div id="film" data-src="/studio/films/lesson-tour/v0.1/scenes.json"></div>
-<p class="note">Voice made by AI (ElevenLabs, a premade voice called "Alice"), the same talks as in the tactics library. General coaching knowledge, not a claim about any real player. A draft for review, not to be posted anywhere until Dinis approves this exact version (its digest is in <a href="/studio/films/lesson-tour/v0.1/manifest.json">manifest.json</a>).</p>
+<p class="note">Voice made by AI (ElevenLabs, a premade voice called "Alice"), the same talks as in the tactics library. General coaching knowledge, not a claim about any real player. Draft, published for viewing; not posted on social media until Dinis approves this exact version (its digest is in <a href="/studio/films/lesson-tour/v0.1/manifest.json">manifest.json</a>).</p>
+<div data-review data-version="/studio/films/lesson-tour/v0.1/"></div>
 `}));
 out('/studio/films/', page({ path: '/studio/films/', nav: '/studio/', narrow: true, title: 'Padel Studio films',
   desc: 'Films made as code by the Padel Studio: a trailer for the Padel UK hub and a guided tour of padel. Drafts for review.',
@@ -518,5 +520,5 @@ out('/studio/films/', page({ path: '/studio/films/', nav: '/studio/', narrow: tr
   <li class="card"><span class="meta">Draft v0.1 · 3 min</span><h2>A guided tour of padel</h2><p>The serve, the lob, the bandeja and the glass, each with its coaching talk.</p><a class="go" href="/studio/films/lesson-tour/">Watch the tour</a></li>
   <li class="card"><span class="meta">Briefed</span><h2>Services offered</h2><p>A coach's own film, starting with Oscar's: only with his words and approved pictures.</p></li>
 </ul>
-<p class="note">Voices made by AI (ElevenLabs premade voices), labelled in every film. Drafts are not posted anywhere until Dinis approves the exact version.</p>
+<p class="note">Voices made by AI (ElevenLabs premade voices), labelled in every film. Drafts are published here for viewing, with a signed notes-and-approval form on each; nothing is posted on social media until Dinis approves the exact version.</p>
 `}));

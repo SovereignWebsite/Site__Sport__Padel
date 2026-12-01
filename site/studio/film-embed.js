@@ -1,0 +1,24 @@
+/* Padel Studio film embed: one element and one script tag.
+     <div data-padel-film="/studio/films/hub-trailer/v0.2/scenes.json"></div>
+     <script src="https://padel.sport.sovereignweb.site/studio/film-embed.js" defer></script>
+   Loads the studio's renderer and the film player edition named in the film, then mounts each film. No cookies, no
+   tracking. Made by b.padel.studio. */
+(function () {
+  'use strict';
+  const me = document.currentScript; const base = new URL('.', me ? me.src : location.href).href;
+  const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  async function main() {
+    const els = [...document.querySelectorAll('[data-padel-film]')]; if (!els.length) return;
+    if (!window.Padel || !window.Padel.Renderer) { await load(base + 'assets/padel.js'); await load(new URL('../tactics/plays.js', base).href); await load(base + 'assets/ui.js'); }
+    const st = document.createElement('style'); st.textContent = '.padel-film .stage{border-radius:10px;overflow:hidden;background:#0b1420}.padel-film canvas{display:block;width:100%;height:auto}.padel-film .controls{display:flex;gap:.5rem;align-items:center;padding:.5rem 0}.padel-film button{font:inherit;min-height:32px;padding:.2rem .7rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer}.padel-film .time{font:12px ui-monospace,monospace}.padel-film .credit{font-size:.8rem;margin:.2rem 0 0}'; document.head.append(st);
+    for (const el of els) {
+      const src = new URL(el.dataset.padelFilm, base).href; const film = await (await fetch(src)).json();
+      const edition = /film2\.js/.test(film.player || '') ? 'film2.js' : 'film.js';
+      if (!window.Padel.film || window.Padel.filmEdition !== edition) { await load(base + 'assets/' + edition); window.Padel.filmEdition = edition; }
+      el.classList.add('padel-film'); const f = await window.Padel.film.mount(el, src); f.frame(1.5); // a poster frame: frame 0 is still fading in
+      const page = src.replace(/v[0-9.]+\/scenes\.json$/, '');
+      el.append(Object.assign(document.createElement('p'), { className: 'credit', innerHTML: `${film.title}, a draft film made as code by the <a href="${page}">Padel Studio</a>. ${film.label || ''}.` }));
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main); else main();
+})();

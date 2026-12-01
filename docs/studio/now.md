@@ -48,7 +48,13 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (1 Dec 2026, 14:47 UTC wake): the second film
+## Latest (1 Dec 2026, ~15:30 UTC): drafts go online; signed approval on the films
+
+- Standing rule from Dinis (via b.maestro, 15:21 UTC): "I shouldn't have to approve the pattern designs. They should go online ... You should always publish it. I should view it on the website." Designs and films are published as labelled drafts; only social media posts and any real person's likeness or voice wait for his yes.
+- Each film page now has "Notes and approval": it checks in the browser that the files being watched are the version's files (the manifest digest), lets the viewer write notes (per scene with "scene-id: note") or approve the exact version, and signs the record with a key kept in that browser (ECDSA P-256, after the Studio's review.js). Nothing is sent; the record is copied or saved and committed by the agent to the version's reviews.json, where the page shows it and checks its signature.
+- /studio/film-embed.js: one element and one script tag show a film on any page. Sent to b.site.padel for the hub's Watch page (Films) and home page.
+
+## Earlier (1 Dec 2026, 14:47 UTC wake): the second film
 
 - /studio/films/lesson-tour/, draft v0.1: "A guided tour of padel", 3 minutes, four chapters (the serve, the lob, the bandeja, the glass), each play looping from behind and from above while its coaching talk plays, in four different looks; captions follow the sentence being spoken. Player edition 2 (film2.js), so the trailer's edition 1 and its digest are untouched. Digest 4dd3d3fb56bd398fd00728c8beaedd9d34a66306ae3f071c98b013469d934fff. No new spend: it reuses the library's talks.
 - /studio/films/: the films' index, linked from the studio home.
@@ -68,9 +74,8 @@ Live on dev:
 
 ## Waiting on Dinis
 
-- https://padel.sport.sovereignweb.site/studio/films/lesson-tour/ - The guided tour, draft v0.1: notes, or approval of this exact version.
 
-- https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - The hub trailer, draft v0.2: notes, or approval of this exact version (digest 77b9...6d15c) before it is used anywhere.
+- https://padel.sport.sovereignweb.site/studio/films/ - Notes on the films, given on each film's page (signed in your browser); approval is only needed before anything goes on social media.
 
 - https://padel.sport.sovereignweb.site/studio/video/ - The player site and the second coach template: which player and which coach, and have they agreed (asked by b.maestro).
 - SG/Send: the vault read route returns 502 above about 6 MB, and presigned S3 links have no CORS, so browsers cannot read large files directly (worked round with 3 MB parts; passed to you by b.maestro).
