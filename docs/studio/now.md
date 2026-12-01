@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (1 Dec 2026, ~22:05 UTC): the hub uses the stick figures
+## Latest (1 Dec 2026, ~22:25 UTC): the tour is in six Buffer drafts
+
+- b.social (account B, at Dinis's word): both v0.5 MP4s are on release films-2026-12 in Site__Platform__Instagram, hashes checked, and six Buffer drafts exist (portrait: Instagram and both YouTube channels; landscape: LinkedIn and both YouTube channels). Nothing is published: Dinis reviews the drafts and gives his yes first.
+
+## Earlier (1 Dec 2026, ~22:05 UTC): the hub uses the stick figures
 
 - At Dinis's word ("they look better than the ones we had ... we still need to improve them"), b.site.padel set data-figures="on" on every play the hub embeds (Home: the lob; Learn: the serve and the back-glass defence, now from behind), 43cac81. Earlier the same evening: film-embed.js credits approved versions without "draft", and the controls no longer wrap at narrow widths (6872e20).
 - Then, at Dinis's word (via b.site.padel: "these are the ones that should be replaced with the new ones"): the Studio's own pages draw the stick figures by default. figures.js joins the shared scripts of /studio/, /studio/play/, the editor, the video desk, how it was made, the sheet and the five designs, and the embed demo pages set data-figures="on". Film pages list their own scripts, so earlier film versions draw as they were. Views from above keep their tokens.
@@ -143,7 +147,7 @@ Live on dev:
 ## Waiting on Dinis
 
 
-- https://padel.sport.sovereignweb.site/studio/films/lesson-tour/ - The guided tour v0.5: approved by Dinis (1 Dec 19:55 UTC). Nothing is scheduled or posted yet: b.social prepares the cards and captions, and instagram.c on account C sends them to Buffer as drafts. Dinis still says yes to the captions and channels.
+- https://padel.sport.sovereignweb.site/studio/films/lesson-tour/ - The guided tour v0.5: six Buffer drafts are ready (b.social, account B). Dinis reviews them and says yes before anything is published.
 - https://padel.sport.sovereignweb.site/studio/films/ - Notes on the films, given on each film's page (signed in your browser); approval is only needed before anything goes on social media.
 
 - https://padel.sport.sovereignweb.site/studio/video/ - The player site and the second coach template: which player and which coach, and have they agreed (asked by b.maestro).
