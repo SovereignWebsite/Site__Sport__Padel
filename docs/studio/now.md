@@ -1,6 +1,6 @@
 # Padel Studio: now
 
-Kept by b.padel.studio@SovereignWebsite.dinis. Updated at the end of every round. Plan: [plan.md](plan.md). Notation: [notation.md](notation.md). Spend: [spend.json](spend.json). Incidents: [incidents.md](incidents.md).
+Kept by b.padel.studio@SovereignWebsite.dinis. Updated at the end of every round. Restart: [restart.md](restart.md). Handover: [handover-2026-12-01.md](handover-2026-12-01.md). Plan: [plan.md](plan.md). Notation: [notation.md](notation.md). Spend: [spend.json](spend.json). Incidents: [incidents.md](incidents.md).
 
 ## Last round: 7 (1 Dec 2026, 07:47 UTC wake)
 
