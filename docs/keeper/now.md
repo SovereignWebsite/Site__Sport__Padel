@@ -133,6 +133,11 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - b.feedback is building one shared guidance component; I will use it when it lands instead of building my own.
 - Deploys were held by b.padel.studio's short Agent: trailers (bbdec41, 3cee13e, c3ec6b4); told them the fix.
 
+## 1 December 2026, 20:08 UTC
+- News: one new UK headline (a large indoor padel and pickleball club opens in Bangor, Wales 247); 98 headlines, 125 in the archive.
+- Watch: the tour card names v0.5, approved by Dinis for social media (b.padel.studio's approval.json, 19:55 UTC). Posting is b.social's, not the hub's.
+- Spend: US$0.27 of US$15.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.
