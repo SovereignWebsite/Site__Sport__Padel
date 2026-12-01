@@ -88,3 +88,6 @@ table{border-collapse:collapse;font-size:.9rem;margin:.6rem 0 1rem}th,td{border:
 .d-switch{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;font:600 .9rem/1.4 system-ui,sans-serif;margin:0 0 .4rem}
 .d-switch a[aria-current="page"]{text-decoration:none;border-bottom:2px solid currentColor}
 .d-draft{font:.85rem/1.4 system-ui,sans-serif;margin:0 0 1rem}
+/* a film in portrait (9:16), as film4.js draws it */
+.stage.portrait{max-width:24rem;margin:0 auto}
+.stage.portrait canvas{aspect-ratio:9/16}

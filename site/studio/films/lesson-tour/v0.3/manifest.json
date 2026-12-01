@@ -1,0 +1,52 @@
+{
+ "about": "The files that make this version's picture and sound, as in the Sovereign Web Studio's productions. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. An approval names this digest.",
+ "production": "lesson-tour",
+ "version": "v0.3",
+ "digest": "12fb94af4b95026b985e58f40c2689aa1241f3d6deeda3f4184b6893cd7cc617",
+ "files": [
+  {
+   "path": "studio/assets/film4.js",
+   "sha256": "4a48583e7955fc77843f387589c2d945fe0a5a11146edf95f5e4f395a2396d7b"
+  },
+  {
+   "path": "studio/assets/padel.js",
+   "sha256": "1bae85835054d2fe5adb924f1708e0b68a64ca6ccce64f17d6b0ebd087676199"
+  },
+  {
+   "path": "tactics/plays.js",
+   "sha256": "f2c76db48fad68e1fe95557bddc4c1b1572cbbbe47c57aa34fdce0fda06339b8"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/scenes.json",
+   "sha256": "e26bb02fd920b3a00b0c9ad9853f50e28b658c504307783d432b8ff6245b5b4a"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/serve-and-move-in.mp3",
+   "sha256": "27a1589b27e45a9f2f94e294b365ece31ca63ce5f9d00f6c3e6f6f4aec778a72"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/lob-to-take-net.mp3",
+   "sha256": "38853a27b6d961b77211fe4494471aa17b4768760863046b15e11aa7c4a6db61"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/bandeja-and-recovery.mp3",
+   "sha256": "2644091872f6fec4940c7f2e6a9ec9d27d04999a108bca2bd2b526a993c53f4b"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/back-glass-defence.mp3",
+   "sha256": "d51ea344dc1f964cdefe1e136df5b08e0d563f487959ecc7879a9ceddce4a51c"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/through-the-middle.mp3",
+   "sha256": "b97c0bf936a66568f449593bf99cabe5b22788aae9a7110f1ebcbbcf7260670c"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/audio/desk.mp3",
+   "sha256": "d09fbad008dd126c9a238dc278dcc3a3cb969f6d2a043f28dde158a8e163dd07"
+  },
+  {
+   "path": "studio/films/lesson-tour/v0.3/images/desk.webp",
+   "sha256": "da50352628f763a4c908affef88d3f7ef9435bdd573e1374ac27f0c41bd07a4f"
+  }
+ ]
+}
