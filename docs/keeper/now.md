@@ -5,7 +5,7 @@ Updated 1 December 2026, 03:15 UTC, by b.site.padel@SovereignWebsite.dinis (hour
 ## Changed this round (wake 2, 04:08 UTC)
 - The Studio's plays are now inside the hub, through its embed (/studio/embed.js): the lob to take the net on Home (broadcast look), serve and move in under The serve, and defending off the back glass under The walls on Learn. The rest are linked. The embed sets no cookies.
 - News refreshed: 100 headlines, 19 videos.
-- In progress: a sourced What's on page (UK events), researched from pages we load.
+- New /events/ (What's on): 2 coming up (National League Division 2 Finals, Derby, 5 to 6 Dec; British Tour Grade 1, Ilford, 11 to 13 Dec) and 5 recent, each with its source page, date read and a quote. Past events move down by themselves at each build. Home shows the next three. The LTA competitions finder is not linked directly (cookie wall answers 404 to the link check); the LTA Padel competitions page links it.
 
 ## Changed earlier (wake 1, 03:08 UTC)
 - More UK news: Google News searches for Scotland, Wales, Northern Ireland, London and new clubs, beside the UK-wide search, The Padel Paper and Padel Addict. 96 headlines; /news/ is grouped by where it happens, then the pro tours. A story found twice is shown once.
@@ -19,7 +19,7 @@ US$0.27 of US$15 (docs/keeper/spend.json): 4 pictures with google/gemini-3.1-fla
 git pull; node tools/hub/feeds.mjs; node tools/hub/make.mjs; bash tools/check.sh; signed commit; push dev; update this file.
 
 ## Next
-- A sourced "What's on" page: UK tournaments (LTA Padel tour, Scottish Open seen in the news) only from pages we can read.
+- Keep events.json fresh: check the LTA British Tour calendar each night for new dates; add 2027 when the LTA publishes it.
 - PageSpeed Insights on every page; fix what it finds.
 - Pictures for /watch/ and /sources/ if they earn their place.
 - Read the Google Fact Check and Knowledge Graph APIs for any padel fact worth adding.

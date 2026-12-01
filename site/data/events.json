@@ -1,0 +1,86 @@
+{
+ "about": "UK padel events, each from a page we loaded, with the date read. A tournament is confirmed only once it is on the LTA competitions portal; dates can change, so check the source before you travel. Kept by b.site.padel.",
+ "read": "2026-12-01",
+ "events": [
+  {
+   "name": "LTA Cupra Padel National League: Division 2 Finals",
+   "start": "2026-12-05",
+   "end": "2026-12-06",
+   "when": "5 to 6 December 2026",
+   "place": "Just Padel Derby, Derby",
+   "by": "LTA Padel",
+   "source": "https://www.ltapadel.org.uk/compete/competitions/lta-padel-national-league/",
+   "quote": "The Division 2 Finals are on 5-6 December at Just Padel Derby"
+  },
+  {
+   "name": "LTA Padel British Tour Grade 1: Rocket Padel Ilford",
+   "start": "2026-12-11",
+   "end": "2026-12-13",
+   "when": "11 to 13 December 2026",
+   "place": "Rocket Padel Ilford, Ilford",
+   "by": "LTA Padel",
+   "source": "https://www.ltapadel.org.uk/fan-zone/padel-event-calendar/lta-padel-british-tour",
+   "quote": "11 – 13 December | LTA Padel British Tour Grade 1 - Rocket Padel Ilford"
+  },
+  {
+   "name": "The Majors (prize fund £36,000)",
+   "start": "2026-11-28",
+   "end": "2026-11-29",
+   "when": "28 to 29 November 2026",
+   "place": "Carbon Padel Club, Greater Manchester",
+   "by": "Inspire Capital Sports CIC",
+   "source": "https://thepadelpaper.com/the-majors-manchester-preview/",
+   "quote": "The Majors lands in Greater Manchester on 28-29 November"
+  },
+  {
+   "name": "LTA Padel National League: Division 1 National Finals",
+   "start": "2026-11-28",
+   "end": "2026-11-29",
+   "when": "28 to 29 November 2026",
+   "place": "Just Padel Derby, Derby",
+   "by": "LTA Padel",
+   "source": "https://www.ltapadel.org.uk/compete/competitions/lta-padel-national-league/",
+   "quote": "Division 1 National Finals, 28-29 November, Just Padel Derby"
+  },
+  {
+   "name": "LTA Padel British Tour Grade 1: HOP Pro Finals 2026",
+   "start": "2026-11-19",
+   "end": "2026-11-22",
+   "when": "19 to 22 November 2026",
+   "place": "Padium, Canary Wharf, London",
+   "by": "LTA Padel",
+   "source": "https://www.ltapadel.org.uk/fan-zone/padel-event-calendar/lta-padel-british-tour",
+   "quote": "19 – 22 November | HOP Pro Finals 2026"
+  },
+  {
+   "name": "LTA Padel National Championships 2026",
+   "start": "2026-10-01",
+   "end": "2026-10-04",
+   "when": "1 to 4 October 2026",
+   "place": "Rocket Padel, Bristol",
+   "by": "LTA Padel",
+   "source": "https://www.ltapadel.org.uk/news/2026/september/lta-padel-national-championships-preview-draws-player-list-how-to-follow/",
+   "quote": "The 2026 LTA Padel National Championships will be held between Thursday 1 and Sunday 4 October 2026."
+  },
+  {
+   "name": "Scottish Open Padel Championships 2026 (Grade 1)",
+   "start": "2026-09-18",
+   "end": "2026-09-20",
+   "when": "18 to 20 September 2026",
+   "place": "Racket Barn, Glasgow",
+   "by": "Tennis Scotland",
+   "source": "https://www.lta.org.uk/about-us/in-your-area/tennis-scotland/news/2026/september/scottish-open-padel-championships-2026-schedule-format--everything-else-you-need-to-know/",
+   "quote": "Racket Barn in Glasgow is the host venue from Friday 18 September until Sunday 20 September."
+  }
+ ],
+ "more": [
+  {
+   "name": "LTA Padel competitions (with the LTA competitions finder)",
+   "url": "https://www.ltapadel.org.uk/compete/competitions/"
+  },
+  {
+   "name": "LTA Padel British Tour calendar",
+   "url": "https://www.ltapadel.org.uk/fan-zone/padel-event-calendar/lta-padel-british-tour"
+  }
+ ]
+}

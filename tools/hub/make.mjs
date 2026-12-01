@@ -8,6 +8,7 @@ const NAME = 'Padel UK hub';
 const J = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const facts = J('site/data/facts.json'), news = J('site/data/news.json'), sources = J('site/data/sources.json'), coaches = J('site/data/coaches.json');
 const videos = existsSync('site/data/videos.json') ? J('site/data/videos.json') : { items: [] };
+const events = existsSync('site/data/events.json') ? J('site/data/events.json') : { events: [], more: [] };
 const media = existsSync('site/data/media.json') ? J('site/data/media.json') : { images: {} };
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const studio = existsSync('site/tactics/index.html') ? '/tactics/' : existsSync('site/studio/index.html') ? '/studio/' : null;
@@ -18,7 +19,7 @@ const famCss = (seed.match(/\/\* The Sovereign Website credit[\s\S]*?@media prin
 const famHtml = (seed.match(/<details class="family-credit">[\s\S]*?<\/details>/) || [''])[0];
 if (!famCss || !famHtml) throw new Error('could not find the family credit in site/admin/index.html');
 
-const NAV = [['/', 'Home'], ['/learn/', 'Learn'], ['/news/', 'News'], ['/watch/', 'Watch'], ['/coaches/', 'Coaches'], ...(existsSync('site/tactics/index.html') ? [['/tactics/', 'Tactics']] : []), ...(existsSync('site/studio/index.html') ? [['/studio/', 'Studio']] : []), ['/sources/', 'Sources']];
+const NAV = [['/', 'Home'], ['/learn/', 'Learn'], ['/news/', 'News'], ['/watch/', 'Watch'], ['/events/', "What's on"], ['/coaches/', 'Coaches'], ...(existsSync('site/tactics/index.html') ? [['/tactics/', 'Tactics']] : []), ...(existsSync('site/studio/index.html') ? [['/studio/', 'Studio']] : []), ['/sources/', 'Sources']];
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 
 function page({ path, title, desc, body, card }) {
@@ -117,6 +118,7 @@ write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: h
 <p class="lead">Headlines from UK publishers, newest first. Read ${day(news.read)}. Follow them yourself: <a href="/feeds/news.xml">RSS</a> or <a href="/feeds/news.json">JSON Feed</a>.</p>
 ${newsList(ukItems.slice(0, 8))}
 <p><a class="btn ghost" href="/news/">All the news</a></p>
+${(() => { const up = events.events.filter((e) => e.end >= new Date().toISOString().slice(0, 10)).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 3); return up.length ? `<h2>Coming up in the UK</h2>\n<ul class="news">${up.map((e) => `<li><a href="/events/">${esc(e.name)}</a><span class="meta">${esc(e.when)} · ${esc(e.place)}</span></li>`).join('\n')}</ul>` : ''; })()}
 ${videos.items.length ? `<h2>Watch</h2>\n<p class="lead">The newest padel videos from the LTA and the pro tour, as links to YouTube.</p>\n<ul class="news">${videos.items.slice(0, 4).map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('\n')}</ul>\n<p><a class="btn ghost" href="/watch/">More to watch</a></p>` : ''}
 <h2>Coaches with their own sites</h2>
 <p class="lead">Each one is a Sovereign Website: the coach owns it, and its own AI agent keeps it.</p>
@@ -177,6 +179,20 @@ ${vList(vBy('yt-lta-padel'))}
 ${vList(vBy('yt-premier-padel'))}
 <p>Want to see a play drawn rather than filmed? <a href="/tactics/">The tactics</a> step through classic plays on a court.</p>` }));
 
+// What's on: UK events from pages we loaded; past ones move down by themselves at the next build.
+const today = new Date().toISOString().slice(0, 10);
+const evCard = (e) => `<div class="card court"><span class="kicker">${esc(e.when)}</span><h3>${esc(e.name)}</h3><p>${esc(e.place)}. Run by ${esc(e.by)}.</p><p><small>Source: <a href="${esc(e.source)}">${esc(new URL(e.source).host)}</a>, read ${day(events.read)}: “${esc(e.quote)}”</small></p></div>`;
+const upcoming = events.events.filter((e) => e.end >= today).sort((a, b) => a.start.localeCompare(b.start));
+const past = events.events.filter((e) => e.end < today).sort((a, b) => b.start.localeCompare(a.start));
+write('/events/', page({ path: '/events/', title: "What's on", desc: 'UK padel events: the LTA Padel National League, the British Tour and more, each from its official page, with the date read.',
+  body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">What's on</span><h1 id="h1">UK padel events</h1><p>Tournaments and finals around the UK, each from the organiser's or a news page we read on ${day(events.read)}. Dates can change: check the source before you travel.</p></div></section>
+<h2>Coming up</h2>
+${upcoming.length ? `<div class="grid">\n${upcoming.map(evCard).join('\n')}\n</div>` : '<p class="lead">Nothing confirmed for the coming weeks yet. See the official calendars below.</p>'}
+<h2>Find more events</h2>
+<p class="lead">The LTA says a tournament is confirmed once it is listed on its competitions portal. These are the official places to look:</p>
+<ul class="toc">${events.more.map((m) => `<li><a href="${esc(m.url)}">${esc(m.name)}</a></li>`).join('')}</ul>
+${past.length ? `<h2>Recently</h2>\n<div class="grid">\n${past.map(evCard).join('\n')}\n</div>` : ''}` }));
+
 // Coaches
 write('/coaches/', page({ path: '/coaches/', title: 'Coaches', desc: 'Padel coaches with their own Sovereign Websites, and how a coach can get one under padel.sport.sovereignweb.site, kept by its own AI agent.',
   body: `${hero('coaches', `<div class="in"><span class="tag">Coaches</span><h1 id="h1">A site of your own, kept for you</h1><p>Each coach here owns their site: its words, its pictures, its address. An AI agent keeps it up to date, and the coach has the final say on every line.</p><div class="btns"><a class="btn" href="#yours">Get your own</a></div></div>`)}
@@ -202,5 +218,5 @@ ${sources.sources.map((s) => { const r = news.report.find((x) => x.source === s.
 ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s.primary ? '' : '<span class="badge">secondary source</span>'}<span class="src">Read ${day(facts.read)}</span></li>`).join('\n')}
 </ul>
 <h2>Follow the hub</h2>
-<p class="lead">Our news, as feeds for your reader or your own AI: <a href="/feeds/news.xml">RSS 2.0</a> and <a href="/feeds/news.json">JSON Feed 1.1</a>. The data behind every page is open too: <a href="/data/facts.json">facts.json</a>, <a href="/data/news.json">news.json</a>, <a href="/data/sources.json">sources.json</a>, <a href="/data/coaches.json">coaches.json</a>, <a href="/data/videos.json">videos.json</a>.</p>
+<p class="lead">Our news, as feeds for your reader or your own AI: <a href="/feeds/news.xml">RSS 2.0</a> and <a href="/feeds/news.json">JSON Feed 1.1</a>. The data behind every page is open too: <a href="/data/facts.json">facts.json</a>, <a href="/data/news.json">news.json</a>, <a href="/data/sources.json">sources.json</a>, <a href="/data/coaches.json">coaches.json</a>, <a href="/data/videos.json">videos.json</a>, <a href="/data/events.json">events.json</a>.</p>
 <p class="lead">Know a UK padel source with a feed we should read? It goes in <a href="https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/site/data/sources.json">sources.json</a>.</p>` }));
