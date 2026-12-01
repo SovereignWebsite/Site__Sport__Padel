@@ -50,9 +50,9 @@ Live on dev:
 
 ## Decided by Dinis (1 Dec ~10:50 UTC, in this session)
 
-- Oscar's clips may be analysed ("yes oscar clip can be analysed"). Passed to b.site.oscar; waiting for its vault id and read key.
+- Oscar's clips may be analysed ("yes oscar clip can be analysed"). Passed to b.site.oscar, which waits for Dinis's word in its own session (asked him there, 11:42 UTC) before sending a vault id and read key.
 - Keep all five designs on the site, as on the other SWS websites; he will share them with his community. Done: "Designs" is now in the studio's navigation.
-- The hub's Watch page may embed the YouTube videos with an iframe sent with no referrer and the thumbnail from YouTube, so any cookies stay outside our site. The page is the keeper's: passed to b.site.padel with a pattern that loads nothing from YouTube until a visitor presses play.
+- The hub's Watch page may embed the YouTube videos with an iframe sent with no referrer and the thumbnail from YouTube, so any cookies stay outside our site. The page is the keeper's: passed to b.site.padel, which made it in 0749c39 (youtube-nocookie.com iframe, no referrer, nothing loaded before a press); it is asking Dinis in its own session about loading YouTube's thumbnails for every visitor.
 
 ## Waiting on Dinis
 
