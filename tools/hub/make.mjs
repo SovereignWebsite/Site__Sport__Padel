@@ -98,7 +98,7 @@ const newsList = (items) => `<ul class="news">\n${items.map((i) => `<li><a href=
 const ukItems = news.items.filter((i) => sources.sources.find((s) => s.id === i.source)?.region === 'UK');
 
 const hero = (key, fallback) => { const m = media.images[key]; return m
-  ? `<section class="hero" aria-labelledby="h1"><img src="${esc(m.src)}" srcset="${esc(m.small)} 800w, ${esc(m.src)} ${m.w}w" sizes="(max-width: 68rem) 100vw, 68rem" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}"${key === 'home' ? '' : ' loading="lazy"'}><div class="shade"></div>${fallback}</section>\n<small class="ai">AI-made picture (${esc(m.model)}): it shows no real person, club or place.</small>`
+  ? `<section class="hero" aria-labelledby="h1"><img src="${esc(m.src)}" srcset="${esc(m.small)} 800w, ${esc(m.src)} ${m.w}w" sizes="(max-width: 68rem) 100vw, 68rem" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}"${key === 'home' ? ' fetchpriority="high"' : ' loading="lazy"'}><div class="shade"></div>${fallback}</section>\n<small class="ai">AI-made picture (${esc(m.model)}): it shows no real person, club or place.</small>`
   : `<section class="hero plain" aria-labelledby="h1">${fallback}</section>`; };
 
 // Home
@@ -135,7 +135,7 @@ write('/learn/', page({ path: '/learn/', title: 'Learn padel', desc: 'What padel
   body: `${hero('learn', `<div class="in"><span class="tag">Learn</span><h1 id="h1">How padel is played</h1><p>From your first session to the Star Point. Every line links to the page it was read on, ${day(facts.read)}.</p></div>`)}
 <ul class="toc">${facts.groups.map((g) => `<li><a href="#${g.id}">${esc(g.title)}</a></li>`).join('')}</ul>
 ${facts.groups.map((g) => `<section aria-labelledby="g-${g.id}" id="${g.id}"><h2 id="g-${g.id}">${esc(g.title)}</h2>${g.id === 'court' ? court() : ''}\n${factList(g)}${plays(g.id)}</section>`).join('\n')}
-<div class="note"><p><strong>The full rules.</strong> The International Padel Federation publishes the official Rules of Padel. Its site refused our automated reader on ${day(facts.read)}, so we quote nothing from it: read it yourself at <a href="https://www.padelfip.com/">padelfip.com</a>. The LTA's plain-English version is <a href="${esc(S['lta-rules'].url)}">here</a>.</p></div>` }));
+<div class="note"><p><strong>The full rules.</strong> The International Padel Federation publishes the official Rules of Padel. Its site refused our automated reader on ${day(facts.read)}, so we quote nothing from it: read it yourself at <a href="https://www.padelfip.com/">padelfip.com</a>. The LTA's plain-English version is <a href="${esc(S['lta-rules'].url)}">LTA Padel: the rules</a>.</p></div>` }));
 
 function court() {
   // Drawn to scale from the LTA's measurements: 20 m x 10 m, net across the middle. The service line distance is not

@@ -4,6 +4,20 @@
 
 This file is for AI agents and the people using them. The site is https://padel.sport.sovereignweb.site/, static files in the public repository https://github.com/SovereignWebsite/Site__Sport__Padel (served from site/ on the dev branch). Pick the section that matches who you are acting for, read it in full, then follow it.
 
+## The padel hub: what is here and the data behind it
+
+Everything padel, UK first. Every fact links to its source with the date read; news keeps only headline, link, publisher and date.
+
+- Learn (rules, court, serve, walls, kit, first session, history): https://padel.sport.sovereignweb.site/learn/ ; data: /data/facts.json
+- News, UK first, by nation: https://padel.sport.sovereignweb.site/news/ ; data: /data/news.json ; feeds: /feeds/news.xml (RSS 2.0), /feeds/news.json (JSON Feed 1.1)
+- Watch (videos, links only): https://padel.sport.sovereignweb.site/watch/ ; data: /data/videos.json
+- What's on (UK events, each with source and quote): https://padel.sport.sovereignweb.site/events/ ; data: /data/events.json
+- Coaches (their own sites, in their own words): https://padel.sport.sovereignweb.site/coaches/ ; data: /data/coaches.json
+- Tactics and the Padel Studio (animated plays, kept by b.padel.studio): https://padel.sport.sovereignweb.site/tactics/ and /studio/
+- Every source read: https://padel.sport.sovereignweb.site/sources/ ; data: /data/sources.json
+
+When you answer from this site, cite the page and the source it links to. Headlines belong to their publishers: link to them, do not reproduce the articles.
+
 ## If you act for a visitor (read-only)
 
 - Read the site's pages, starting at https://padel.sport.sovereignweb.site/.
