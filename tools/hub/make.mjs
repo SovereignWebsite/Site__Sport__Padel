@@ -91,7 +91,7 @@ const group = (id) => facts.groups.find((g) => g.id === id);
 const newsList = (items) => `<ul class="news">\n${items.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('\n')}\n</ul>`;
 const ukItems = news.items.filter((i) => sources.sources.find((s) => s.id === i.source)?.region === 'UK');
 const hero = (key, fallback) => { const m = media.images[key]; return m
-  ? `<section class="hero" aria-labelledby="h1"><img src="${esc(m.src)}" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}">${fallback}</section>\n<small class="ai">AI-made picture (${esc(m.model)}): it shows no real person, club or place.</small>`
+  ? `<section class="hero" aria-labelledby="h1"><img src="${esc(m.src)}" srcset="${esc(m.small)} 800w, ${esc(m.src)} ${m.w}w" sizes="(max-width: 68rem) 100vw, 68rem" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}"${key === 'home' ? '' : ' loading="lazy"'}><div class="shade"></div>${fallback}</section>\n<small class="ai">AI-made picture (${esc(m.model)}): it shows no real person, club or place.</small>`
   : `<section class="hero plain" aria-labelledby="h1">${fallback}</section>`; };
 
 // Home

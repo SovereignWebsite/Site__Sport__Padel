@@ -1,0 +1,9 @@
+{
+ "about": "AI-made pictures on the hub. None shows a real person, club or place. Each call is logged in docs/keeper/spend.json.",
+ "images": {
+  "home": {"src": "/assets/img/home.webp", "small": "/assets/img/home-800.webp", "w": 1376, "h": 768, "model": "google/gemini-3.1-flash-image, 1 December 2026", "alt": "An outdoor padel court with a blue surface and glass walls, four players mid-rally, terraced houses and trees beyond."},
+  "learn": {"src": "/assets/img/learn.webp", "small": "/assets/img/learn-800.webp", "w": 1376, "h": 768, "model": "google/gemini-3.1-flash-image, 1 December 2026", "alt": "A padel racket with a perforated face and wrist strap and three yellow balls on a blue court beside the service line."},
+  "news": {"src": "/assets/img/news.webp", "small": "/assets/img/news-800.webp", "w": 1376, "h": 768, "model": "google/gemini-3.1-flash-image, 1 December 2026", "alt": "An indoor padel centre in a converted warehouse, rows of blue courts under bright lights."},
+  "coaches": {"src": "/assets/img/coaches.webp", "small": "/assets/img/coaches-800.webp", "w": 1376, "h": 768, "model": "google/gemini-3.1-flash-image, 1 December 2026", "alt": "A coach holding a basket of balls feeds a ball to a student on a misty early-morning padel court."}
+ }
+}

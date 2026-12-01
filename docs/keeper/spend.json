@@ -1,1 +1,46 @@
-{"budget_usd":15,"night":"2026-12-01","calls":[]}
+{
+ "budget_usd": 15,
+ "night": "2026-12-01",
+ "calls": [
+  {
+   "time": "2026-12-01T03:01:13.762Z",
+   "model": "google/gemini-3.1-flash-image",
+   "purpose": "hub home hero",
+   "estimate_usd": 0.1,
+   "cost_usd": 0.06657255,
+   "file": "/tmp/claude-0/-home-user-Site--Sport--Padel/51a1af04-0599-5f07-94d1-6a5948d1d5f1/scratchpad/img/home.png",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "time": "2026-12-01T03:01:23.378Z",
+   "model": "google/gemini-3.1-flash-image",
+   "purpose": "learn page hero",
+   "estimate_usd": 0.1,
+   "cost_usd": 0.06656859,
+   "file": "/tmp/claude-0/-home-user-Site--Sport--Padel/51a1af04-0599-5f07-94d1-6a5948d1d5f1/scratchpad/img/learn.png",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "time": "2026-12-01T03:01:31.617Z",
+   "model": "google/gemini-3.1-flash-image",
+   "purpose": "news page hero",
+   "estimate_usd": 0.1,
+   "cost_usd": 0.066560175,
+   "file": "/tmp/claude-0/-home-user-Site--Sport--Padel/51a1af04-0599-5f07-94d1-6a5948d1d5f1/scratchpad/img/news.png",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "time": "2026-12-01T03:01:40.329Z",
+   "model": "google/gemini-3.1-flash-image",
+   "purpose": "coaches page hero",
+   "estimate_usd": 0.1,
+   "cost_usd": 0.06656463,
+   "file": "/tmp/claude-0/-home-user-Site--Sport--Padel/51a1af04-0599-5f07-94d1-6a5948d1d5f1/scratchpad/img/coaches.png",
+   "status": 200,
+   "ok": true
+  }
+ ]
+}
