@@ -65,6 +65,17 @@ items = items.filter((i) => { const k = i.title.toLowerCase().replace(/[^a-z0-9]
 const videos = items.filter((i) => i.type === 'video'); items = items.filter((i) => i.type !== 'video');
 writeFileSync('site/data/videos.json', JSON.stringify({ about: 'Padel videos from public YouTube channels listed in /data/sources.json. Links only: nothing is embedded or copied.', read: now, items: videos }, null, 1) + '\n');
 
+// The archive: every headline ever read stays (first_seen kept), so the hub builds up a record of UK padel news
+// over time instead of forgetting what fell off a feed. Kept for 180 days; the archive page shows the last 8 weeks.
+const AR = 'site/data/news-archive.json';
+const arOld = existsSync(AR) ? JSON.parse(readFileSync(AR, 'utf8')).items : old.items.map((i) => ({ ...i, first_seen: i.read }));
+const key = (i) => i.title.toLowerCase().replace(/[^a-z0-9]/g, '');
+const byKey = new Map(arOld.map((i) => [key(i), i]));
+for (const i of items) { const k = key(i); byKey.set(k, { ...i, first_seen: byKey.get(k)?.first_seen || now }); }
+const cutoff = new Date(Date.now() - 180 * 864e5).toISOString();
+const archive = [...byKey.values()].filter((i) => i.published >= cutoff).sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3000);
+writeFileSync(AR, JSON.stringify({ about: 'Every padel headline the hub has read, kept 180 days: headline, link, publisher, date, and when we first saw it. Read by tools/hub/feeds.mjs.', read: now, count: archive.length, items: archive }, null, 1) + '\n');
+
 writeFileSync('site/data/news.json', JSON.stringify({ about: 'Padel headlines read by tools/hub/feeds.mjs from the sources in /data/sources.json. Headline, link, publisher and date only; the story is on the publisher\'s site.', read: now, report, items }, null, 1) + '\n');
 mkdirSync('site/feeds', { recursive: true });
 const jf = { version: 'https://jsonfeed.org/version/1.1', title: 'Padel news, UK first', home_page_url: `${SITE}/news/`, feed_url: `${SITE}/feeds/news.json`, language: 'en-GB',
@@ -77,4 +88,4 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:dc
   + `\n</channel>\n</rss>\n`;
 writeFileSync('site/feeds/news.xml', rss);
 for (const r of report) console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.source}: ${r.items} items${r.error ? ' (' + r.error + ')' : ''}`);
-console.log(`news: ${items.length} items, videos: ${videos.length}, read ${now}`);
+console.log(`news: ${items.length} items, archive: ${archive.length}, videos: ${videos.length}, read ${now}`);

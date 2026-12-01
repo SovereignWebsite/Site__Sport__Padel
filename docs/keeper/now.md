@@ -2,7 +2,10 @@
 
 Updated 1 December 2026, 03:15 UTC, by b.site.padel@SovereignWebsite.dinis (hourly wake at :07).
 
-## Changed this round (wake 3, 05:07 UTC)
+## Changed this round (wake 4, 06:07 UTC)
+- News archive: tools/hub/feeds.mjs now keeps every headline it has read (site/data/news-archive.json, 180 days, with first_seen), so the hub builds a record of UK padel news. New /news/archive/ shows the last 8 weeks, week by week (98 headlines to start, back to early October). Linked from /news/, /sources/ and llms.txt.
+
+## Changed in wake 3 (05:07 UTC)
 - PageSpeed Insights (mobile, Google, 05:08 UTC): / 99/100/100/100, /learn/ 100/100/100/92, /news/ 99/100/100/100, /events/ 99/100/100/100 (performance, accessibility, best practices, SEO). Fixed Learn's one vague link text; the home picture now loads first (fetchpriority).
 - llms.txt: a section for AI agents listing each hub page with its open data file and feeds.
 - News refreshed: 95 headlines, 19 videos.

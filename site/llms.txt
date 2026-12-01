@@ -9,7 +9,7 @@ This file is for AI agents and the people using them. The site is https://padel.
 Everything padel, UK first. Every fact links to its source with the date read; news keeps only headline, link, publisher and date.
 
 - Learn (rules, court, serve, walls, kit, first session, history): https://padel.sport.sovereignweb.site/learn/ ; data: /data/facts.json
-- News, UK first, by nation: https://padel.sport.sovereignweb.site/news/ ; data: /data/news.json ; feeds: /feeds/news.xml (RSS 2.0), /feeds/news.json (JSON Feed 1.1)
+- News, UK first, by nation: https://padel.sport.sovereignweb.site/news/ ; data: /data/news.json ; archive by week: /news/archive/ (data: /data/news-archive.json, 180 days); feeds: /feeds/news.xml (RSS 2.0), /feeds/news.json (JSON Feed 1.1)
 - Watch (videos, links only): https://padel.sport.sovereignweb.site/watch/ ; data: /data/videos.json
 - What's on (UK events, each with source and quote): https://padel.sport.sovereignweb.site/events/ ; data: /data/events.json
 - Coaches (their own sites, in their own words): https://padel.sport.sovereignweb.site/coaches/ ; data: /data/coaches.json

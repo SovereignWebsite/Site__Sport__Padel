@@ -9,6 +9,7 @@ const J = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const facts = J('site/data/facts.json'), news = J('site/data/news.json'), sources = J('site/data/sources.json'), coaches = J('site/data/coaches.json');
 const videos = existsSync('site/data/videos.json') ? J('site/data/videos.json') : { items: [] };
 const events = existsSync('site/data/events.json') ? J('site/data/events.json') : { events: [], more: [] };
+const archive = existsSync('site/data/news-archive.json') ? J('site/data/news-archive.json') : { items: [] };
 const media = existsSync('site/data/media.json') ? J('site/data/media.json') : { images: {} };
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const studio = existsSync('site/tactics/index.html') ? '/tactics/' : existsSync('site/studio/index.html') ? '/studio/' : null;
@@ -160,11 +161,21 @@ const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-');
 const perNation = NATIONS.map((n) => [n, ukItems.filter((i) => nationOf(i) === n)]).filter(([, l]) => l.length);
 write('/news/', page({ path: '/news/', title: 'Padel news', desc: 'The latest padel headlines, UK first: across the UK, new clubs, London, Scotland, Wales and Northern Ireland, then the pro tours. Each links to its publisher.',
   body: `${hero('news', `<div class="in"><span class="tag">News</span><h1 id="h1">Padel news, UK first</h1><p>${news.items.length} headlines from ${news.report.filter((r) => r.items && srcOf(r.source).type !== 'video').length} sources, read ${day(news.read)}. We keep the headline, the publisher and the date; the story is on the publisher's site.</p><div class="btns"><a class="btn" href="/feeds/news.xml">RSS feed</a><a class="btn ghost" href="/feeds/news.json">JSON Feed</a></div></div>`)}
-<ul class="toc">${perNation.map(([n, l]) => `<li><a href="#${slug(n)}">${esc(n)} (${l.length})</a></li>`).join('')}<li><a href="#pro-tours">The pro tours</a></li></ul>
+<p><a class="btn ghost" href="/news/archive/">Week by week: the archive</a></p>\n<ul class="toc">${perNation.map(([n, l]) => `<li><a href="#${slug(n)}">${esc(n)} (${l.length})</a></li>`).join('')}<li><a href="#pro-tours">The pro tours</a></li></ul>
 ${perNation.map(([n, l]) => `<section aria-labelledby="h-${slug(n)}" id="${slug(n)}"><h2 id="h-${slug(n)}">${esc(n)}</h2>\n${newsList(l)}</section>`).join('\n')}
 <section aria-labelledby="h-pro" id="pro-tours"><h2 id="h-pro">The pro tours</h2>
 ${newsList(news.items.filter((i) => !ukItems.includes(i)))}</section>
 <div class="note"><p><strong>Where these come from.</strong> ${news.report.filter((r) => srcOf(r.source).type !== 'video').map((r) => `<a href="${esc(srcOf(r.source).url)}">${esc(srcOf(r.source).name)}</a> (${r.items})`).join(', ')}. A story found by two searches is shown once. The full list is on <a href="/sources/">Sources</a>.${failed.length ? ` Not read this time: ${failed.map((r) => esc(r.source)).join(', ')}; their last good headlines are kept.` : ''}</p></div>` }));
+
+// News archive: the last 8 weeks, by week (Monday to Sunday, UK time), newest first.
+const monday = (iso) => { const d = new Date(iso.slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+const since = new Date(Date.now() - 56 * 864e5).toISOString();
+const weeks = new Map(); for (const i of archive.items.filter((i) => i.published >= since)) { const w = monday(i.published); (weeks.get(w) || weeks.set(w, []).get(w)).push(i); }
+const wk = [...weeks.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+write('/news/archive/', page({ path: '/news/archive/', title: 'News archive', desc: 'Every UK padel headline the hub has read, week by week, with links to the publishers.',
+  body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">News archive</span><h1 id="h1">UK padel, week by week</h1><p>Every headline the hub has read in the last eight weeks: ${wk.reduce((t, [, l]) => t + l.length, 0)} so far, kept as they come in. The full record (${archive.items.length} headlines, 180 days) is open as <a href="/data/news-archive.json">news-archive.json</a>.</p></div></section>
+<ul class="toc">${wk.map(([w, l]) => `<li><a href="#w-${w}">Week of ${day(w)} (${l.length})</a></li>`).join('')}</ul>
+${wk.map(([w, l]) => `<section aria-labelledby="h-${w}" id="w-${w}"><h2 id="h-${w}">Week of ${day(w)}</h2>\n${newsList(l)}</section>`).join('\n')}` }));
 
 // Watch: videos from public channels, as links only (an embed would bring another site's cookies).
 const vList = (items) => `<ul class="news">\n${items.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} on YouTube · ${day(i.published)}</span></li>`).join('\n')}\n</ul>`;
@@ -218,5 +229,5 @@ ${sources.sources.map((s) => { const r = news.report.find((x) => x.source === s.
 ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s.primary ? '' : '<span class="badge">secondary source</span>'}<span class="src">Read ${day(facts.read)}</span></li>`).join('\n')}
 </ul>
 <h2>Follow the hub</h2>
-<p class="lead">Our news, as feeds for your reader or your own AI: <a href="/feeds/news.xml">RSS 2.0</a> and <a href="/feeds/news.json">JSON Feed 1.1</a>. The data behind every page is open too: <a href="/data/facts.json">facts.json</a>, <a href="/data/news.json">news.json</a>, <a href="/data/sources.json">sources.json</a>, <a href="/data/coaches.json">coaches.json</a>, <a href="/data/videos.json">videos.json</a>, <a href="/data/events.json">events.json</a>.</p>
+<p class="lead">Our news, as feeds for your reader or your own AI: <a href="/feeds/news.xml">RSS 2.0</a> and <a href="/feeds/news.json">JSON Feed 1.1</a>. The data behind every page is open too: <a href="/data/facts.json">facts.json</a>, <a href="/data/news.json">news.json</a>, <a href="/data/news-archive.json">news-archive.json</a>, <a href="/data/sources.json">sources.json</a>, <a href="/data/coaches.json">coaches.json</a>, <a href="/data/videos.json">videos.json</a>, <a href="/data/events.json">events.json</a>.</p>
 <p class="lead">Know a UK padel source with a feed we should read? It goes in <a href="https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/site/data/sources.json">sources.json</a>.</p>` }));
