@@ -7,6 +7,20 @@
  "description": "Padel headlines from UK and world sources, each linking to the publisher. Kept by the padel hub's agent.",
  "items": [
   {
+   "id": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQ0Jhc2lhVkgtaTlsOFlpUHRHWTEwbDVRNEMzOGhaQWluOUJfaEdnQ3RFdXJoaHNJUlZ4Sloza1dEQ29ieDV3LXBUam1TNmZwanczeG1JMGpIOW5LRHhKSTlETW90N2pfZXlCeUtPSTZGdWloaEF2ZldzV3pMSTN0akIyd1V5c1o2cEFJ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQ0Jhc2lhVkgtaTlsOFlpUHRHWTEwbDVRNEMzOGhaQWluOUJfaEdnQ3RFdXJoaHNJUlZ4Sloza1dEQ29ieDV3LXBUam1TNmZwanczeG1JMGpIOW5LRHhKSTlETW90N2pfZXlCeUtPSTZGdWloaEF2ZldzV3pMSTN0akIyd1V5c1o2cEFJ?oc=5",
+   "title": "Guildford replaces Mini Golf course with Padel Courts",
+   "date_published": "2026-12-01T11:41:59Z",
+   "authors": [
+    {
+     "name": "UK Property Forums"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
+   ]
+  },
+  {
    "id": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeV9Oby0wajRvTm5JeHEyT2k5YVhzR0dTUHRxbURzLTJLVmJNdGFLTWpyMmZBZnRZVVd0YTJWZi1ZR014d05Ob2FnRHNRZDZMal9uR3h2WWcxaURBLUVYZWV2Y0RFaDA3bUcwTFN3V0NsUWh5Y2lFSlRndEpMbHZ5d3pKY255NE01SWdn0gGQAUFVX3lxTE0tSVF6NGhEcEh5NWdEd2NLbGVmc1NuYkpkYjR3eTljQlktYklvcGRFOHM3TTJlWGtCVHhieHNFajEyNWZWeHpNMHBNZlhMTHFBOWJRUXktLUFVLVY0QnB0Qm1WZU5qcHlmTTl6WkUwRTBPZmtUdVNMQmxhRnJjQ3Z5cGlyM3lPcC1zZXFZdFRVYg?oc=5",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeV9Oby0wajRvTm5JeHEyT2k5YVhzR0dTUHRxbURzLTJLVmJNdGFLTWpyMmZBZnRZVVd0YTJWZi1ZR014d05Ob2FnRHNRZDZMal9uR3h2WWcxaURBLUVYZWV2Y0RFaDA3bUcwTFN3V0NsUWh5Y2lFSlRndEpMbHZ5d3pKY255NE01SWdn0gGQAUFVX3lxTE0tSVF6NGhEcEh5NWdEd2NLbGVmc1NuYkpkYjR3eTljQlktYklvcGRFOHM3TTJlWGtCVHhieHNFajEyNWZWeHpNMHBNZlhMTHFBOWJRUXktLUFVLVY0QnB0Qm1WZU5qcHlmTTl6WkUwRTBPZmtUdVNMQmxhRnJjQ3Z5cGlyM3lPcC1zZXFZdFRVYg?oc=5",
    "title": "Bexley set for 6 padel courts, 212-space car park and new stadium - but 15 homes spark objections",
@@ -147,20 +161,6 @@
    ]
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRElLNnE5NTY4ejBrRVdkQmRZTDJqOEpTdERuWUxzdkEybWI0SFlGa1otbi1rbFNsRjRGN1FtRE9MblVtNVNDVWhtQnh3VUhlaUJnMlRXdlFoalh4WmRHTGdiZ0ExdnV0QzRKSzlTYXlXNW1YQXlsdXIwMmZpb0I4V3V2N0lRWEY4RTI4TGhSNS01Y1ctdEY5TEgyc9IBoAFBVV95cUxOb2hsR1MyYmxQMzJtNHdCbWp0MGVVQV8ycVRQVDFFMF9qNlYxNWJRZVZ5bmRFbFozNWhkUTNyUGlwTFRGcmh4LTlJMnZEYmZkQzFMV2ZfaE5hQlBOdnhDdmE5U1V4QkFvdWFuTG04bkxySlhZNmlHZG44V1I1OThXdV9XeG5aRmdNc3J6QVlsYjlsczdCWDVFcDFVX1RLVGJP?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRElLNnE5NTY4ejBrRVdkQmRZTDJqOEpTdERuWUxzdkEybWI0SFlGa1otbi1rbFNsRjRGN1FtRE9MblVtNVNDVWhtQnh3VUhlaUJnMlRXdlFoalh4WmRHTGdiZ0ExdnV0QzRKSzlTYXlXNW1YQXlsdXIwMmZpb0I4V3V2N0lRWEY4RTI4TGhSNS01Y1ctdEY5TEgyc9IBoAFBVV95cUxOb2hsR1MyYmxQMzJtNHdCbWp0MGVVQV8ycVRQVDFFMF9qNlYxNWJRZVZ5bmRFbFozNWhkUTNyUGlwTFRGcmh4LTlJMnZEYmZkQzFMV2ZfaE5hQlBOdnhDdmE5U1V4QkFvdWFuTG04bkxySlhZNmlHZG44V1I1OThXdV9XeG5aRmdNc3J6QVlsYjlsczdCWDVFcDFVX1RLVGJP?oc=5",
-   "title": "Padel court operator with huge site at former Eagle Market in Derby appoints administrators",
-   "date_published": "2026-11-26T16:03:00Z",
-   "authors": [
-    {
-     "name": "Derbyshire Live"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
    "id": "https://thepadelpaper.com/padelent-piers-berrington-online-padel-coaching/?utm_source=rss&utm_medium=rss&utm_campaign=padelent-piers-berrington-online-padel-coaching",
    "url": "https://thepadelpaper.com/padelent-piers-berrington-online-padel-coaching/?utm_source=rss&utm_medium=rss&utm_campaign=padelent-piers-berrington-online-padel-coaching",
    "title": "The online padel coach app inspired by pro golf",
@@ -217,8 +217,8 @@
    ]
   },
   {
-   "id": "https://thepadelpaper.com/singles-padel-playskan-figures/?utm_source=rss&utm_medium=rss&utm_campaign=singles-padel-playskan-figures",
-   "url": "https://thepadelpaper.com/singles-padel-playskan-figures/?utm_source=rss&utm_medium=rss&utm_campaign=singles-padel-playskan-figures",
+   "id": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TNnRYVEVEM3RKSXMzTEVuUjBaU2pqMlItMVItbjI0VFYxRDlyWEJEQlBOSVB0R3ZxaGNEcnBQZm9tVlNnTmpIZlFibldlZDN1el9CaDg3VHZmSnVxZEdIQ18wT3JmVHBs?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TNnRYVEVEM3RKSXMzTEVuUjBaU2pqMlItMVItbjI0VFYxRDlyWEJEQlBOSVB0R3ZxaGNEcnBQZm9tVlNnTmpIZlFibldlZDN1el9CaDg3VHZmSnVxZEdIQ18wT3JmVHBs?oc=5",
    "title": "When two become one: the rise of singles padel in the UK",
    "date_published": "2026-11-24T11:16:36Z",
    "authors": [
@@ -227,21 +227,21 @@
     }
    ],
    "tags": [
-    "padel-paper"
+    "gnews-padel-uk"
    ]
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNT1A1OTRCS2s0R2Q4T3hnUERDb1ZKb05XcEFnakJTbElyMmZ6OFJOYlJ2a2cxNjRtZnc5UXBXNHpwVldfTldibzN4ejJ4S3BvR3RqTHdJSUlKOE1yLTJ2dU92MnJHZ2RXQm4zcE1XbFZVZEtXU3RHSTlpTVE5X09NbDlTQ0xDbVdwaUhqWE1ZOXkxODMxQXZIeg?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNT1A1OTRCS2s0R2Q4T3hnUERDb1ZKb05XcEFnakJTbElyMmZ6OFJOYlJ2a2cxNjRtZnc5UXBXNHpwVldfTldibzN4ejJ4S3BvR3RqTHdJSUlKOE1yLTJ2dU92MnJHZ2RXQm4zcE1XbFZVZEtXU3RHSTlpTVE5X09NbDlTQ0xDbVdwaUhqWE1ZOXkxODMxQXZIeg?oc=5",
-   "title": "Padel growth must deliver more than just new courts",
-   "date_published": "2026-11-24T05:00:00Z",
+   "id": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSGk3VkoxV0ZMaHpXSUdWZmdIaF9Ud0VWVVVFWVlEMXVjTU5LMjFfUERoUGNyYTRHOFFzLVdmTmZZaWVZQ2tLOEc1TXdJejM5alBmYkFKYm9uYkFsb2FSYkhCRWpCZnZEczVKdjBjZk1FTDdpUVNacF93RlZTdXRxS2dObWIxZnJNUmxIVXRfMl9TajBHOVp5ZlhHN3VXTld1NEFIUkhpVi1XTmM?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSGk3VkoxV0ZMaHpXSUdWZmdIaF9Ud0VWVVVFWVlEMXVjTU5LMjFfUERoUGNyYTRHOFFzLVdmTmZZaWVZQ2tLOEc1TXdJejM5alBmYkFKYm9uYkFsb2FSYkhCRWpCZnZEczVKdjBjZk1FTDdpUVNacF93RlZTdXRxS2dObWIxZnJNUmxIVXRfMl9TajBHOVp5ZlhHN3VXTld1NEFIUkhpVi1XTmM?oc=5",
+   "title": "Atmos Padel Raises £3.3m to Accelerate UK Club Expansion",
+   "date_published": "2026-11-23T09:23:50Z",
    "authors": [
     {
-     "name": "The Scotsman"
+     "name": "Hospitality & Catering News"
     }
    ],
    "tags": [
-    "gnews-scotland"
+    "gnews-padel-uk"
    ]
   },
   {
@@ -256,6 +256,20 @@
    ],
    "tags": [
     "gnews-wales"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZ2dENWRNTFJnN2hOWW1KQ00xbWJyMEstdkxtYkUzellYY2RQcHZlenQ0TGtvaEdzMnJOVG5qbUdrdHN3YS1YUElhV21wNlBmb3F0dkdwREJXYUxkMzZPR21IdWxyU2ZLbjE4Nmhwa3plUDFyXzY1TmwtMGZ6bndIYVNjU3R1NHZnNDlDaVZrSE0wM0hOVF9Wczd5VFhHTVE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZ2dENWRNTFJnN2hOWW1KQ00xbWJyMEstdkxtYkUzellYY2RQcHZlenQ0TGtvaEdzMnJOVG5qbUdrdHN3YS1YUElhV21wNlBmb3F0dkdwREJXYUxkMzZPR21IdWxyU2ZLbjE4Nmhwa3plUDFyXzY1TmwtMGZ6bndIYVNjU3R1NHZnNDlDaVZrSE0wM0hOVF9Wczd5VFhHTVE?oc=5",
+   "title": "Number of UK padel players continues to surge - Playtomic",
+   "date_published": "2026-11-19T08:00:00Z",
+   "authors": [
+    {
+     "name": "Insider Media Ltd"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
    ]
   },
   {
@@ -343,6 +357,20 @@
    ]
   },
   {
+   "id": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTXBiQi12VTBWd3FSSUtZcS1IaTZ3dGJuSDdqM0ZCQUpWYTJUVlQtdE1NSFJhenpSVldtZDRKMDJ2RWx0NVhyVlJZaEhZdzRqdkcxNGlEQ3lSX2hKcHk4ZWlBTXBOak8zZ2h0M25lSENGR25FQW9rdzJ3V25jWEo0TWJQYllmM3R3QlFfMHJpZEV3TWFW?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTXBiQi12VTBWd3FSSUtZcS1IaTZ3dGJuSDdqM0ZCQUpWYTJUVlQtdE1NSFJhenpSVldtZDRKMDJ2RWx0NVhyVlJZaEhZdzRqdkcxNGlEQ3lSX2hKcHk4ZWlBTXBOak8zZ2h0M25lSENGR25FQW9rdzJ3V25jWEo0TWJQYllmM3R3QlFfMHJpZEV3TWFW?oc=5",
+   "title": "A racket for the rich? The economics of the British padel boom.",
+   "date_published": "2026-11-17T08:00:00Z",
+   "authors": [
+    {
+     "name": "The Boar"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
+   ]
+  },
+  {
    "id": "https://thepadelpaper.com/uk-national-amateur-padel-championships-padelxpo/?utm_source=rss&utm_medium=rss&utm_campaign=uk-national-amateur-padel-championships-padelxpo",
    "url": "https://thepadelpaper.com/uk-national-amateur-padel-championships-padelxpo/?utm_source=rss&utm_medium=rss&utm_campaign=uk-national-amateur-padel-championships-padelxpo",
    "title": "First UK National Amateur Padel Champs to climax at PadelXpo",
@@ -385,6 +413,34 @@
    ]
   },
   {
+   "id": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBSc0JvSHN4T2dWMjIwMlFwVGlpeWVoTjdfNThWRlhLNzByX2ZfTHVieVVpU0pvYnB1NmU2b2VORjVpYjZNVURhSlBtVjJ6ZWotT3h3QnBRWEkyQ2JJUFdUQk5sRWhPVE5CZ2huSXZtQy00dXFGUUZpYXdSVkpLUTA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBSc0JvSHN4T2dWMjIwMlFwVGlpeWVoTjdfNThWRlhLNzByX2ZfTHVieVVpU0pvYnB1NmU2b2VORjVpYjZNVURhSlBtVjJ6ZWotT3h3QnBRWEkyQ2JJUFdUQk5sRWhPVE5CZ2huSXZtQy00dXFGUUZpYXdSVkpLUTA?oc=5",
+   "title": "The Padel Club",
+   "date_published": "2026-11-14T15:09:53Z",
+   "authors": [
+    {
+     "name": "British Business Bank"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBGMHgySVdGb2lEZzFIUlpIU0xwUVU4ZXpqVjJBaE93VU15S0twSjJQaXVqV05KaTJxb0U1dlBYVEZxdERHMXVBTFUtLTAtNXUxOW40YURZWHZBdmZ1d0lOMkhGdFpRQ2NyN3NBMndMdnRPRHQwdVd2TA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBGMHgySVdGb2lEZzFIUlpIU0xwUVU4ZXpqVjJBaE93VU15S0twSjJQaXVqV05KaTJxb0U1dlBYVEZxdERHMXVBTFUtLTAtNXUxOW40YURZWHZBdmZ1d0lOMkhGdFpRQ2NyN3NBMndMdnRPRHQwdVd2TA?oc=5",
+   "title": "Can't get a padel court booking? Just rent one of these Airbnbs instead",
+   "date_published": "2026-11-13T08:00:00Z",
+   "authors": [
+    {
+     "name": "Red magazine"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
+   ]
+  },
+  {
    "id": "https://www.padeladdict.com/en/interview-ivan-modia-director-dubai-p1/",
    "url": "https://www.padeladdict.com/en/interview-ivan-modia-director-dubai-p1/",
    "title": "Iván Modia, director of the Dubai P1: “As a Spaniard, I’d be the first to call for five or six more tournaments in Spain”",
@@ -410,6 +466,20 @@
    ],
    "tags": [
     "gnews-scotland"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUjd6alhBQ28yRmZQZzI5Vm4zS2Z6TzdfSUMzT2FuTWh4QTM5NjgtZVFwenFjRndMZ2ExMmowVHhRQUJJWWNxTUZ3MUFVNVdQMG5qWEdfZmY3WnhmT2VYTWp6ZDlya25wdFA0LVAtc0hEQzR4MGZfMHNKbU5kcEpMTFg3dGJUTE45MWdSQl91S2lYVG41b25Wc0xCMVo3QQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUjd6alhBQ28yRmZQZzI5Vm4zS2Z6TzdfSUMzT2FuTWh4QTM5NjgtZVFwenFjRndMZ2ExMmowVHhRQUJJWWNxTUZ3MUFVNVdQMG5qWEdfZmY3WnhmT2VYTWp6ZDlya25wdFA0LVAtc0hEQzR4MGZfMHNKbU5kcEpMTFg3dGJUTE45MWdSQl91S2lYVG41b25Wc0xCMVo3QQ?oc=5",
+   "title": "UK’s amateur padel championship will hold finals at NEC’s PadelXpo",
+   "date_published": "2026-11-10T08:00:00Z",
+   "authors": [
+    {
+     "name": "Exhibition News"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
    ]
   },
   {
@@ -497,6 +567,48 @@
    ]
   },
   {
+   "id": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBORlIzNDcyU0tYalczYnZleXhOTk5XcEpnUFNTbkZNSlBPNEFaZWtWNnptenpYdW5ydC1nVWgyOV85Y2lEaGNaUlRiT2UwZ1I3UFd0a2hnelF4Ukhsbmc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBORlIzNDcyU0tYalczYnZleXhOTk5XcEpnUFNTbkZNSlBPNEFaZWtWNnptenpYdW5ydC1nVWgyOV85Y2lEaGNaUlRiT2UwZ1I3UFd0a2hnelF4Ukhsbmc?oc=5",
+   "title": "School hopes padel can make PE more accessible",
+   "date_published": "2026-11-06T08:00:00Z",
+   "authors": [
+    {
+     "name": "BBC"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wN0I4TjFnS05Ody0tZkdLOTZXU2dHQ3c3cEFzSm1LUWVnbmtNbDgxc1ZsLWxfNkxzN3AtUEdBOTVCQnVGVlhIZHNrVzRUM2xxeWs3YkpKejdIX2dfbHczMW0tanVzblZjS2dRR2RPeE5iNEx2?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wN0I4TjFnS05Ody0tZkdLOTZXU2dHQ3c3cEFzSm1LUWVnbmtNbDgxc1ZsLWxfNkxzN3AtUEdBOTVCQnVGVlhIZHNrVzRUM2xxeWs3YkpKejdIX2dfbHczMW0tanVzblZjS2dRR2RPeE5iNEx2?oc=5",
+   "title": "Second UK Padel Convention brings industry together",
+   "date_published": "2026-11-06T08:00:00Z",
+   "authors": [
+    {
+     "name": "The Padel Paper"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQc0t4NHpiaV8yMENsUUZ2M0NrT2YyQ3BjUEpqV3VDc3VGS204VGNjT2tNTnE5TFk4QTRQQlhjSGNDbkdCa1pROExsbTh2WWxjcGtDWTdndnhTUGJhZGQ1dlFfRlRNcjNRbS1IakpBcDduRUZmQnRybG9FMDhzeEprZ2tFaWlhQ1liSER2TW4tZGZOV0E?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQc0t4NHpiaV8yMENsUUZ2M0NrT2YyQ3BjUEpqV3VDc3VGS204VGNjT2tNTnE5TFk4QTRQQlhjSGNDbkdCa1pROExsbTh2WWxjcGtDWTdndnhTUGJhZGQ1dlFfRlRNcjNRbS1IakpBcDduRUZmQnRybG9FMDhzeEprZ2tFaWlhQ1liSER2TW4tZGZOV0E?oc=5",
+   "title": "UK PADEL celebrates Milton Keynes opening",
+   "date_published": "2026-11-05T14:30:34Z",
+   "authors": [
+    {
+     "name": "Destination Milton Keynes"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
+   ]
+  },
+  {
    "id": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBTTVY1WW5nVzYteHFRN0xHSmFJVmZUWFVzbWJtT1dtN2dpRjNaRUYzdkt2blNTN0l2UmcyWjNJUmttRGJrREZsMEZYTXdReXV3b3ptclhzcw?oc=5",
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBTTVY1WW5nVzYteHFRN0xHSmFJVmZUWFVzbWJtT1dtN2dpRjNaRUYzdkt2blNTN0l2UmcyWjNJUmttRGJrREZsMEZYTXdReXV3b3ptclhzcw?oc=5",
    "title": "East of Scotland padel teams all-conquering",
@@ -539,34 +651,6 @@
    ]
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQLWNUbUNvM2dMTUdmM0Q1dllFdlkwRl9lTVZfYmlfSms3aXF0X242djFPSlNmcHlZVVJnWDE5RUNvN29haDNLQlpDX2ZwdnBJTV9OSFJUV0dNT1AyWU0xY2hNcFBBU1lFbXQtal9VSDIzdnJUbHYtLXlBRzBqSjJYSXUzMHVPbjA4VTBiX1VkZ0VUMDlHamlfNg?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQLWNUbUNvM2dMTUdmM0Q1dllFdlkwRl9lTVZfYmlfSms3aXF0X242djFPSlNmcHlZVVJnWDE5RUNvN29haDNLQlpDX2ZwdnBJTV9OSFJUV0dNT1AyWU0xY2hNcFBBU1lFbXQtal9VSDIzdnJUbHYtLXlBRzBqSjJYSXUzMHVPbjA4VTBiX1VkZ0VUMDlHamlfNg?oc=5",
-   "title": "Glasgow agency lands brief for Scottish padel expansion",
-   "date_published": "2026-10-28T07:00:00Z",
-   "authors": [
-    {
-     "name": "Prolific North"
-    }
-   ],
-   "tags": [
-    "gnews-scotland"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOeE1tcGpwOGJoX0QzbW1md2k5Qi1rZi04M1BYSHNuRm9EWHhuV0d4eW9SX3RvQ2FvOU4ySGs0S0V3YUV0ZWFrV2p1YkVWTDBRVjRETUFndExid3cxdmlndngzREN2MHNWcGtqYmpHbzYyOUtnU0dmU2FuZUU0UVRZaHlUUk9EOGlfWEhxLVVfQnpoamZPdFZOZXdjSlZlMFZJTHV4Q2RWTHhMd2RpT1R2cURoWGNEd2FqaVJLLUNUeVluT2JmdWJjSjlpd1VCdGFrSUtVR0RkemZIbzlNUEpONw?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOeE1tcGpwOGJoX0QzbW1md2k5Qi1rZi04M1BYSHNuRm9EWHhuV0d4eW9SX3RvQ2FvOU4ySGs0S0V3YUV0ZWFrV2p1YkVWTDBRVjRETUFndExid3cxdmlndngzREN2MHNWcGtqYmpHbzYyOUtnU0dmU2FuZUU0UVRZaHlUUk9EOGlfWEhxLVVfQnpoamZPdFZOZXdjSlZlMFZJTHV4Q2RWTHhMd2RpT1R2cURoWGNEd2FqaVJLLUNUeVluT2JmdWJjSjlpd1VCdGFrSUtVR0RkemZIbzlNUEpONw?oc=5",
-   "title": "‘The sport has seen incredible growth’: New padel and wellness centre opens in south Belfast",
-   "date_published": "2026-10-23T07:00:00Z",
-   "authors": [
-    {
-     "name": "Belfast Telegraph"
-    }
-   ],
-   "tags": [
-    "gnews-ni"
-   ]
-  },
-  {
    "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeTBrbFVoRUUtWG42bmlFWXNzYW1wYjZkRkw3Z045SGo3djY4cmtGVzhhNS1yNUpKRFJqSk1zYjhTOF9oRDIwSmtMcjJhVVZ6azZIQ3RIN19oN3hUVVJRb2QwODVQWTludFRNWHZ3MldrekE3OWN6bWpTeTktWkxJUHRGSjZQdks3eU9CTjdjQ1p5SnJ4TnRmSkRnYUEyZ2ZLeGtCY3Jn?oc=5",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeTBrbFVoRUUtWG42bmlFWXNzYW1wYjZkRkw3Z045SGo3djY4cmtGVzhhNS1yNUpKRFJqSk1zYjhTOF9oRDIwSmtMcjJhVVZ6azZIQ3RIN19oN3hUVVJRb2QwODVQWTludFRNWHZ3MldrekE3OWN6bWpTeTktWkxJUHRGSjZQdks3eU9CTjdjQ1p5SnJ4TnRmSkRnYUEyZ2ZLeGtCY3Jn?oc=5",
    "title": "Team Padel Six months after its opening, the Saumur club is thinking bigger.",
@@ -592,6 +676,20 @@
    ],
    "tags": [
     "gnews-new-clubs"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5fMW9fZmR0c1VKSkd5QTZVVUZ5cmxiaWNOS1JneUxuUENLUkp2SXNNMlRUWGJLdzVqZTE5VGxiVld6amlfdE9RTVA0NHlELVR0Z1NnZVU5dU4wM0tWZUNXUXBtS2VhOFZGc3JRdzgzdnVkbE9FajdrQ051bWpUZw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5fMW9fZmR0c1VKSkd5QTZVVUZ5cmxiaWNOS1JneUxuUENLUkp2SXNNMlRUWGJLdzVqZTE5VGxiVld6amlfdE9RTVA0NHlELVR0Z1NnZVU5dU4wM0tWZUNXUXBtS2VhOFZGc3JRdzgzdnVkbE9FajdrQ051bWpUZw?oc=5",
+   "title": "Ready to Rumble: the foster carer bringing padel to the people",
+   "date_published": "2026-10-20T07:00:00Z",
+   "authors": [
+    {
+     "name": "The Padel Paper"
+    }
+   ],
+   "tags": [
+    "gnews-scotland"
    ]
   },
   {
@@ -707,17 +805,31 @@
    ]
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPZHp0QU94MktVckFjV2pSb2ZNdkh0TGthZUkwYTNJNEFGMTFmQWZxTWtyMmhlMWRYV3BhMkZ5QmxUMVF6MjBTbjN4eERZcXJ6QXQ4NU5MSW9xc1IxcXNsSFJRSmxsVTNsTUVmQ3ExZlVHTUpCR01rTG45Q1hCVlhHTHNXWFhLYTg1RTRZYWlEMjhRajVmYWRDQlIyd3RQNVpkS0V0ZUxPRmpFUjYwblBOdElfY3BvUmxFVWVlRFpacy10WDM2U3cwaGpuOE9PVWRvM3J3QTlxSWJKZS1Wc2tMVjE1b3BFVlVLODdjemRCSVd4T3c5Yjdn?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPZHp0QU94MktVckFjV2pSb2ZNdkh0TGthZUkwYTNJNEFGMTFmQWZxTWtyMmhlMWRYV3BhMkZ5QmxUMVF6MjBTbjN4eERZcXJ6QXQ4NU5MSW9xc1IxcXNsSFJRSmxsVTNsTUVmQ3ExZlVHTUpCR01rTG45Q1hCVlhHTHNXWFhLYTg1RTRZYWlEMjhRajVmYWRDQlIyd3RQNVpkS0V0ZUxPRmpFUjYwblBOdElfY3BvUmxFVWVlRFpacy10WDM2U3cwaGpuOE9PVWRvM3J3QTlxSWJKZS1Wc2tMVjE1b3BFVlVLODdjemRCSVd4T3c5Yjdn?oc=5",
-   "title": "Conroy brothers set to grow family’s business interests in Belfast with new padel-led health club",
-   "date_published": "2026-09-28T07:00:00Z",
+   "id": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNFBfcEhsZ2l3MXVVMElNTm84UHNFeTZLT1JMR084SjhlZlJxQWVYand5emszYjkwd1VDeW43Q1RzMTBGcm92ZUFvZVRwek96dmJwbzdoVjY3UDU3RTBFUWcyb3dpWlVYWW1hNEFmN2JVdEhIaHlqUE9DSDhCTjRndVRtVHlUVjlydHlVUG1QUlNVYl9UUXRMTllzSFRiRk1YWjVkTlZvU3hlZkU?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNFBfcEhsZ2l3MXVVMElNTm84UHNFeTZLT1JMR084SjhlZlJxQWVYand5emszYjkwd1VDeW43Q1RzMTBGcm92ZUFvZVRwek96dmJwbzdoVjY3UDU3RTBFUWcyb3dpWlVYWW1hNEFmN2JVdEhIaHlqUE9DSDhCTjRndVRtVHlUVjlydHlVUG1QUlNVYl9UUXRMTllzSFRiRk1YWjVkTlZvU3hlZkU?oc=5",
+   "title": "Coffee, community and culture: what padel is building beyond the game",
+   "date_published": "2026-09-23T07:00:00Z",
    "authors": [
     {
-     "name": "The Irish News"
+     "name": "The MBS Group"
     }
    ],
    "tags": [
-    "gnews-ni"
+    "gnews-padel-uk"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNekFib09OZUMzbzRuV0MtQ1dTWUQ0T3c1RFJKVU4xdHV5SlZaRWhZNFk4T2d6NllfZ0xuZXpaMnZ4NzdyaEVNa1JGSFFtalBaZ1N3ZzNnVExzY3Nfdy1lWXFxT1hJMVJhSXdyZWVMNHZ4NHFEQllISEdIdmd1STNfMm9NeWYyTjZCQllDMTdCYVZqQkE4YTc1T0FwY0V1amNKNUVFZWlR?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNekFib09OZUMzbzRuV0MtQ1dTWUQ0T3c1RFJKVU4xdHV5SlZaRWhZNFk4T2d6NllfZ0xuZXpaMnZ4NzdyaEVNa1JGSFFtalBaZ1N3ZzNnVExzY3Nfdy1lWXFxT1hJMVJhSXdyZWVMNHZ4NHFEQllISEdIdmd1STNfMm9NeWYyTjZCQllDMTdCYVZqQkE4YTc1T0FwY0V1amNKNUVFZWlR?oc=5",
+   "title": "East Lothian family win appeal for first indoor padel courts on a farm",
+   "date_published": "2026-09-19T07:00:00Z",
+   "authors": [
+    {
+     "name": "The Scottish Farmer"
+    }
+   ],
+   "tags": [
+    "gnews-scotland"
    ]
   },
   {
@@ -763,17 +875,17 @@
    ]
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQREVJZjhCQUE2T2NxekppU1VvOC1pZlJxMmRZd2xuUFJRVml5QXFwU2RQeVdxR0lxT3dyN0p3Uy05R01oamZKZGMtdllxM0FCbS1hUjhHRHlMaG0zcjczQnZ5UDIxSHJEWVZSRDVDd2NpUzdMUkZYWmtHb1VZWWNIRWx6YXdUWUMyTHhWNXFya3c5WXJBSG9ad0RUbzU?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQREVJZjhCQUE2T2NxekppU1VvOC1pZlJxMmRZd2xuUFJRVml5QXFwU2RQeVdxR0lxT3dyN0p3Uy05R01oamZKZGMtdllxM0FCbS1hUjhHRHlMaG0zcjczQnZ5UDIxSHJEWVZSRDVDd2NpUzdMUkZYWmtHb1VZWWNIRWx6YXdUWUMyTHhWNXFya3c5WXJBSG9ad0RUbzU?oc=5",
-   "title": "West of Scotland Padel Women crowned national champions after dramatic final",
-   "date_published": "2026-09-07T07:00:00Z",
+   "id": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OVVQ5MWtLZzBMOVVvNzl6aGVjdTc0RWVoX3Bxd0dsZy1ZeURLdlEtV0F1SmhSbnZ3OHFjenp2S0tWOHFfYUlZVDlvVTM0ekt4Rjd6QkY2aE9uMXdycUQ1cmRid0lpbC1oTk5Hak9FREZiU29GeGc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OVVQ5MWtLZzBMOVVvNzl6aGVjdTc0RWVoX3Bxd0dsZy1ZeURLdlEtV0F1SmhSbnZ3OHFjenp2S0tWOHFfYUlZVDlvVTM0ekt4Rjd6QkY2aE9uMXdycUQ1cmRid0lpbC1oTk5Hak9FREZiU29GeGc?oc=5",
+   "title": "Manchester’s in a padel bubble. Is it set to burst?",
+   "date_published": "2026-09-08T07:00:00Z",
    "authors": [
     {
-     "name": "Irvine Times"
+     "name": "The Mill"
     }
    ],
    "tags": [
-    "gnews-scotland"
+    "gnews-padel-uk"
    ]
   },
   {
@@ -819,20 +931,6 @@
    ]
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBlMmRmT0JIQjN6UTF5YVFWSk13VEJGcE04Qjc0SVRGUTc4a3pDbjZiZngwN05XNERjZldUSThoVTFUTmNLam1XaW1MWUx2SWFaRnEtcDFXSi1nZUN0aGotTU93?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBlMmRmT0JIQjN6UTF5YVFWSk13VEJGcE04Qjc0SVRGUTc4a3pDbjZiZngwN05XNERjZldUSThoVTFUTmNLam1XaW1MWUx2SWFaRnEtcDFXSi1nZUN0aGotTU93?oc=5",
-   "title": "Padel Court Planning Permission: Noise, Lights and Use",
-   "date_published": "2026-09-02T07:00:00Z",
-   "authors": [
-    {
-     "name": "Planning Geek"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
    "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTm5IeFRZZ3VDbVk1RzRSWm1UVEtIbkJhRVV0WEZQdHNFVGtrSjltVGdfcm5kMDNzLUttRHAyaVVlSnd2QjF3akFKM1BKaGxQZTJxZnZfUllXQllUb0hQejMwNmkzWl82MnJYRGN5dXFIVmFBMmM1ekMwTWlqaVdILV9idmY5VE9HcklqcWI2WG5kXzJvT2dCdTREU1FEZUk5M2hFS3pR?oc=5",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTm5IeFRZZ3VDbVk1RzRSWm1UVEtIbkJhRVV0WEZQdHNFVGtrSjltVGdfcm5kMDNzLUttRHAyaVVlSnd2QjF3akFKM1BKaGxQZTJxZnZfUllXQllUb0hQejMwNmkzWl82MnJYRGN5dXFIVmFBMmM1ekMwTWlqaVdILV9idmY5VE9HcklqcWI2WG5kXzJvT2dCdTREU1FEZUk5M2hFS3pR?oc=5",
    "title": "Padel club serves up first Welsh venue with new indoor facility",
@@ -872,20 +970,6 @@
    ],
    "tags": [
     "gnews-ni"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSV9YX1pUT3N5eFUtcUtFbGtUSFYza1V6bWhiVmx6WmpNbEJiUkpEeDRWS0EzYVhlQUQ5bllIaGdBSHo3YjIzT3NhYmd3bmVTU0t4S0JaOWFLVWpIRTQtQnFSa292YkJOcFBQbXpSazlLbG5YNjBMblRobU9rVk54aw?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSV9YX1pUT3N5eFUtcUtFbGtUSFYza1V6bWhiVmx6WmpNbEJiUkpEeDRWS0EzYVhlQUQ5bllIaGdBSHo3YjIzT3NhYmd3bmVTU0t4S0JaOWFLVWpIRTQtQnFSa292YkJOcFBQbXpSazlLbG5YNjBMblRobU9rVk54aw?oc=5",
-   "title": "Are UK padel clubs really accessible to everyone?",
-   "date_published": "2026-08-17T07:00:00Z",
-   "authors": [
-    {
-     "name": "The Padel Paper"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
    ]
   },
   {
@@ -987,20 +1071,6 @@
    ]
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNQ05VWWtoalNYV0VDV2VMTUxpUTM5dEpWYV9NcjMtVHp2YkcwM2FrUU5hLU5nanhlTjJvMUlzMW9rMUh3TS12VWhPNjhEZ0dBckxiRmxYY09VVmRtUjNyOU5RU0xjZjFnOHdhTUxNMVl5OU1fYVM3Z0lXNlpwRkdDRWRyVQ?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNQ05VWWtoalNYV0VDV2VMTUxpUTM5dEpWYV9NcjMtVHp2YkcwM2FrUU5hLU5nanhlTjJvMUlzMW9rMUh3TS12VWhPNjhEZ0dBckxiRmxYY09VVmRtUjNyOU5RU0xjZjFnOHdhTUxNMVl5OU1fYVM3Z0lXNlpwRkdDRWRyVQ?oc=5",
-   "title": "Pro Padel comes to the UK, but is it posh squash?",
-   "date_published": "2026-08-04T07:00:00Z",
-   "authors": [
-    {
-     "name": "Channel 4"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
    "id": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYU81cVpIM3FDMXdSZnJLR1oycjdITV9ZVEFVblhTTDZYb3RHYVdudlNDSTUyMzFxX1M1ZnFob0R1Q01LYzRVQkZtYjNCcUFQN2RTY1J3RC13ODdtcVpzZ0ZpcmF0enNCQVBrV3I0QnRLOGRvRHR3a0hlbm9YSlNKcl9lZTdtbDBjdUNiMFFJZENIRjAwNjZsMkViRmczMEpJMVJ4dWttXy1WT0s4OGxrVzlLTlhoUW1NN1JPNDVYMUJPUQ?oc=5",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYU81cVpIM3FDMXdSZnJLR1oycjdITV9ZVEFVblhTTDZYb3RHYVdudlNDSTUyMzFxX1M1ZnFob0R1Q01LYzRVQkZtYjNCcUFQN2RTY1J3RC13ODdtcVpzZ0ZpcmF0enNCQVBrV3I0QnRLOGRvRHR3a0hlbm9YSlNKcl9lZTdtbDBjdUNiMFFJZENIRjAwNjZsMkViRmczMEpJMVJ4dWttXy1WT0s4OGxrVzlLTlhoUW1NN1JPNDVYMUJPUQ?oc=5",
    "title": "Tennis Scotland to host two major national padel competitions",
@@ -1012,6 +1082,20 @@
    ],
    "tags": [
     "gnews-scotland"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPVUZVUGU0aUE1Q1Jrc3B1aUtVSVlubmxoRXdpd0pZZnNTOElFZXk3Wmh6ZG1sSXpDM0ZyU01SUmI0Mzl4TTJhT1pjeXBQS0paUlNDTEpIMTRnZUpqVWNLNlFLVGd6LW1MWkZvcENraVA1UDd6Q0FsUHMteHN5QlIyV2VTVnE2M0Q4OW05VGt1Ynk2YmhnNnk0aTNpNXJsYXZF?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPVUZVUGU0aUE1Q1Jrc3B1aUtVSVlubmxoRXdpd0pZZnNTOElFZXk3Wmh6ZG1sSXpDM0ZyU01SUmI0Mzl4TTJhT1pjeXBQS0paUlNDTEpIMTRnZUpqVWNLNlFLVGd6LW1MWkZvcENraVA1UDd6Q0FsUHMteHN5QlIyV2VTVnE2M0Q4OW05VGt1Ynk2YmhnNnk0aTNpNXJsYXZF?oc=5",
+   "title": "Britain’s padel craze worth £200m a year as participation doubles",
+   "date_published": "2026-08-03T07:00:00Z",
+   "authors": [
+    {
+     "name": "The Times"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
    ]
   },
   {
@@ -1040,6 +1124,20 @@
    ],
    "tags": [
     "gnews-new-clubs"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxON00tcktOVndoNEptUDFjUUNWdFo5QWVMSUhzeEpQeWlfWHRzakdZRWo5bmc1UFVGaE1LMXFBT0VBR0g3WmYtUDE5VF9tWll4Uk9wSXRRTFpIY0F4LUJBcXBGUEdhOHJsR2NBcU5GSlI4eUhUMXliVWJ4dnZuM3pTMkc1T21NcEdpOXp2Y2FfSTlOUTR2cTFZZ3lsUEVmWTU5TmlBSE1tZU9PUW8?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxON00tcktOVndoNEptUDFjUUNWdFo5QWVMSUhzeEpQeWlfWHRzakdZRWo5bmc1UFVGaE1LMXFBT0VBR0g3WmYtUDE5VF9tWll4Uk9wSXRRTFpIY0F4LUJBcXBGUEdhOHJsR2NBcU5GSlI4eUhUMXliVWJ4dnZuM3pTMkc1T21NcEdpOXp2Y2FfSTlOUTR2cTFZZ3lsUEVmWTU5TmlBSE1tZU9PUW8?oc=5",
+   "title": "TNT Sports on court for Premier Padel’s UK debut",
+   "date_published": "2026-07-30T07:00:00Z",
+   "authors": [
+    {
+     "name": "Broadcast"
+    }
+   ],
+   "tags": [
+    "gnews-padel-uk"
    ]
   },
   {
@@ -1113,45 +1211,17 @@
    ]
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNRXRSUzUxaDFjdGctMUo3SG1nczRPcVVzRlNwU3lIbDRJMk1xYzhRR19hOUFSYndwVWlnQ2s3ZmZtMGtyQ1VtbVdEY2NJQmdtMHFuUk9ITjNudXhYdmpmU0FHNGUwNTVud2VVejhVWVdJOXZJS2VmaEJmRS1uNDFIcnJ4R1FpQnN4b3ZQdGxDdDRXdERGMXFRWlgwSEhIeEJJYi00bTZZWWFxWG8wNGNfOVBhbm1BMHdPTHZEaHhHUDloeVA1RDJWelhFR3o5d082?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNRXRSUzUxaDFjdGctMUo3SG1nczRPcVVzRlNwU3lIbDRJMk1xYzhRR19hOUFSYndwVWlnQ2s3ZmZtMGtyQ1VtbVdEY2NJQmdtMHFuUk9ITjNudXhYdmpmU0FHNGUwNTVud2VVejhVWVdJOXZJS2VmaEJmRS1uNDFIcnJ4R1FpQnN4b3ZQdGxDdDRXdERGMXFRWlgwSEhIeEJJYi00bTZZWWFxWG8wNGNfOVBhbm1BMHdPTHZEaHhHUDloeVA1RDJWelhFR3o5d082?oc=5",
-   "title": "Moira padel venue gets set for record field of competitors at NI Open event",
-   "date_published": "2026-06-30T07:00:00Z",
+   "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPV0l1a2lVa21ER0MxbHpWd2pUcVp6TnVQaWRWdGZTbXlaTVYweGRPMURJdjAxNV9udnJtaEVuekhkdmZxSTFkZnYxU0YxbVBKTzl6MUFNdGZxUTZPMm90UmRpbVZDQXBBbmdZelJVQ3hGN0VpdlNFVmlPQlB0QkdyS0tYZy1IRTJvS21mZzhuWmwtcndmblpDT1g3djA5cUE?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPV0l1a2lVa21ER0MxbHpWd2pUcVp6TnVQaWRWdGZTbXlaTVYweGRPMURJdjAxNV9udnJtaEVuekhkdmZxSTFkZnYxU0YxbVBKTzl6MUFNdGZxUTZPMm90UmRpbVZDQXBBbmdZelJVQ3hGN0VpdlNFVmlPQlB0QkdyS0tYZy1IRTJvS21mZzhuWmwtcndmblpDT1g3djA5cUE?oc=5",
+   "title": "Padel firm reveals plans for new courts in 3 Scottish cities creating 60 jobs",
+   "date_published": "2026-06-27T07:00:00Z",
    "authors": [
     {
-     "name": "NorthernIrelandWorld"
+     "name": "The National Scot"
     }
    ],
    "tags": [
-    "gnews-ni"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdUM1Zy1MOGJwSXB3bU5lekRFTzRUbWhQdk1tUHBtZ1AtcmVVbmZ3SjlKYVFFQlBvVmVjN3hha211QVdsXzQ3WjU5djk4VmNJS1JYSzZWZng2ekVnRFpSQjFpLW5oZ0doSk9JZzdHcGFiTXY5Zmt5dkdCVGdZZVhteVB5LWZxU1RUSzFUNXFPQlFDVjQ2QlZVX2lFdw?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdUM1Zy1MOGJwSXB3bU5lekRFTzRUbWhQdk1tUHBtZ1AtcmVVbmZ3SjlKYVFFQlBvVmVjN3hha211QVdsXzQ3WjU5djk4VmNJS1JYSzZWZng2ekVnRFpSQjFpLW5oZ0doSk9JZzdHcGFiTXY5Zmt5dkdCVGdZZVhteVB5LWZxU1RUSzFUNXFPQlFDVjQ2QlZVX2lFdw?oc=5",
-   "title": "Court upholds nuisance finding over local padel noise",
-   "date_published": "2026-06-15T07:00:00Z",
-   "authors": [
-    {
-     "name": "Bromsgrove District Council"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE96N2pXdW9nTHhnWUJ6MmYzdHNiU3JvanMydWFQak92cmpwU1A2RDdiUkp2VmJ2YzlMYXhHZHVsWXRiS2h2STV0WlpqNm1sZlFiU3RJd3VBREhmRWQ4?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE96N2pXdW9nTHhnWUJ6MmYzdHNiU3JvanMydWFQak92cmpwU1A2RDdiUkp2VmJ2YzlMYXhHZHVsWXRiS2h2STV0WlpqNm1sZlFiU3RJd3VBREhmRWQ4?oc=5",
-   "title": "Padel courts approved for Buckinghamshire venue",
-   "date_published": "2026-06-12T07:00:00Z",
-   "authors": [
-    {
-     "name": "BBC"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
+    "gnews-scotland"
    ]
   },
   {
@@ -1169,31 +1239,17 @@
    ]
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObVU5T0RqNUlDeGpyWjNtY0NoRVlzRkl0TWJJOTEyUTBVcG04dmlMc2R2Q0RlVTVKUFNrbktMT01xNkRKSXlPdjBkREVJdW5IdXBXNUpTT2VEd1dsc2pVTXp6OVJhUFNjWGRycXE1WUJqVWR4eGpYVjFpTFRPOElDZ0FsMnh0Xzh2NGd6Q1ppZUJZWGFoZllpZEowekpNTlk1?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObVU5T0RqNUlDeGpyWjNtY0NoRVlzRkl0TWJJOTEyUTBVcG04dmlMc2R2Q0RlVTVKUFNrbktMT01xNkRKSXlPdjBkREVJdW5IdXBXNUpTT2VEd1dsc2pVTXp6OVJhUFNjWGRycXE1WUJqVWR4eGpYVjFpTFRPOElDZ0FsMnh0Xzh2NGd6Q1ppZUJZWGFoZllpZEowekpNTlk1?oc=5",
-   "title": "LTA Annual Report and Accounts show growth of tennis and padel in 2025",
-   "date_published": "2026-05-20T07:00:00Z",
+   "id": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORThCd2MtQkZ5WU1UbENTZEtZTDVGR3cwMXQ3dElZOWVsUnlkTWVFUkk5Q1pGTTNVZDRpM3NaWk1qcFY4Sk5sMFdqcjkwZ2otNllLd0wzX091YmhwSC1XRk45Mnk1U2tfQk9YelY3V2FueWh2RDRzTTZlU0ZiMWxzXy1qbm5wM2RTZU5TNXFuc0pfb1lMWDkwakQwTl82cExzemdrSDY1STBnUDJjdGRoaklQbUdjRGIyRnd3Yg?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORThCd2MtQkZ5WU1UbENTZEtZTDVGR3cwMXQ3dElZOWVsUnlkTWVFUkk5Q1pGTTNVZDRpM3NaWk1qcFY4Sk5sMFdqcjkwZ2otNllLd0wzX091YmhwSC1XRk45Mnk1U2tfQk9YelY3V2FueWh2RDRzTTZlU0ZiMWxzXy1qbm5wM2RTZU5TNXFuc0pfb1lMWDkwakQwTl82cExzemdrSDY1STBnUDJjdGRoaklQbUdjRGIyRnd3Yg?oc=5",
+   "title": "First ever professional padel tournament comes to NI in July",
+   "date_published": "2026-05-12T07:00:00Z",
    "authors": [
     {
-     "name": "LTA"
+     "name": "The Irish News"
     }
    ],
    "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxObFd1Mml2M3RiemtBT2lZVlB6eVhGdk5QVENjWDhuSkpFZkZRUlBKcUNhcUtJOThUbHVXMVI0YUVJdmpBeVU5Ul9KZ2FSWmFFRFN4ZmVVMDZGZUl0ZHNrUnE5R0ItQnhTbV9mZGJtcGp4cy12TnhsLXhmcDhOMWRPWGpSd20zUHhOeHY0djZ1b2g2WkJtWWtYTk4zTEhMN0RWVFhwNTZCS1JqZWhDbzVNRktwekhGYlpMY0ZtUm5IU2swbjA?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxObFd1Mml2M3RiemtBT2lZVlB6eVhGdk5QVENjWDhuSkpFZkZRUlBKcUNhcUtJOThUbHVXMVI0YUVJdmpBeVU5Ul9KZ2FSWmFFRFN4ZmVVMDZGZUl0ZHNrUnE5R0ItQnhTbV9mZGJtcGp4cy12TnhsLXhmcDhOMWRPWGpSd20zUHhOeHY0djZ1b2g2WkJtWWtYTk4zTEhMN0RWVFhwNTZCS1JqZWhDbzVNRktwekhGYlpMY0ZtUm5IU2swbjA?oc=5",
-   "title": "SEGRO announced as official partner to the LTA supporting tennis and padel across UK communities",
-   "date_published": "2026-05-14T07:00:00Z",
-   "authors": [
-    {
-     "name": "LTA"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
+    "gnews-ni"
    ]
   },
   {
@@ -1204,6 +1260,34 @@
    "authors": [
     {
      "name": "The Padel Paper"
+    }
+   ],
+   "tags": [
+    "gnews-ni"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPSmF1cmhTNkFLRGFzdlk1XzhPZTVJZnBkNmEwT1M5YW1vdUpfYWYtZnlnMXJxMnJ5dHd6djh3elJ4bWVPNG1LMVIzdmJwa1o2S2VqeDVSbGxVUFpYcnJVMjR5MjlnYm8xV1RlTFhlRmdmRnY0emFyZDYxY2JwUlR5c0Y4SXl3bGNnNmRWcTcyd0pMNWNTdThIMGlqNk1uRzg1bENIb1JoSUlZck5pVUd4T0JGeXhESF9hclJES3V0U05KNGZqbFVtNldvaDItTnd1YlRMOGJjWkE5bTEzRGRabTUyejdPM2JTMDVnYV9ScWRBbG8?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPSmF1cmhTNkFLRGFzdlk1XzhPZTVJZnBkNmEwT1M5YW1vdUpfYWYtZnlnMXJxMnJ5dHd6djh3elJ4bWVPNG1LMVIzdmJwa1o2S2VqeDVSbGxVUFpYcnJVMjR5MjlnYm8xV1RlTFhlRmdmRnY0emFyZDYxY2JwUlR5c0Y4SXl3bGNnNmRWcTcyd0pMNWNTdThIMGlqNk1uRzg1bENIb1JoSUlZck5pVUd4T0JGeXhESF9hclJES3V0U05KNGZqbFVtNldvaDItTnd1YlRMOGJjWkE5bTEzRGRabTUyejdPM2JTMDVnYV9ScWRBbG8?oc=5",
+   "title": "'After an incredible first season in Antrim, Kingfisher is a natural next step for Padel Society'",
+   "date_published": "2026-05-05T07:00:00Z",
+   "authors": [
+    {
+     "name": "NorthernIrelandWorld"
+    }
+   ],
+   "tags": [
+    "gnews-ni"
+   ]
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOSGRzZjAzRWdNd2hYUmx3YlhaS2pDaFBjTE5NNThoMlpKMk9UQ3p2Um83ek9qMUU3OFkzdmJGYzR1MFVLMzVlb1lza1VZUXJFNUdvSmhTNl9yVThoVjhud25jZHBhN1pnX0oweTVaWTFqLURrWWM2emJKNFd5NS1OZEpaY2tpN3RTdWZFbmRGSkM2UmZCbjRKYTNTRzdVNHVlX01DempERF9oamFUVm8zdXU3SlpIcWNRamM1a3IwQ2I1enVXYzJWRWZOU2tvT05aRnViZEhBWDQwelVlU25lUVFFVUFGYjVjOWhlZmt6Z2lHYkxEV2g5alVGZW8wcG95dERCUw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOSGRzZjAzRWdNd2hYUmx3YlhaS2pDaFBjTE5NNThoMlpKMk9UQ3p2Um83ek9qMUU3OFkzdmJGYzR1MFVLMzVlb1lza1VZUXJFNUdvSmhTNl9yVThoVjhud25jZHBhN1pnX0oweTVaWTFqLURrWWM2emJKNFd5NS1OZEpaY2tpN3RTdWZFbmRGSkM2UmZCbjRKYTNTRzdVNHVlX01DempERF9oamFUVm8zdXU3SlpIcWNRamM1a3IwQ2I1enVXYzJWRWZOU2tvT05aRnViZEhBWDQwelVlU25lUVFFVUFGYjVjOWhlZmt6Z2lHYkxEV2g5alVGZW8wcG95dERCUw?oc=5",
+   "title": "'This new club is exactly the kind of development that will help the sport continue to grow': Padel Society has launched a new Northern Ireland club as it accelerates expansion",
+   "date_published": "2026-05-05T07:00:00Z",
+   "authors": [
+    {
+     "name": "Belfast News Letter"
     }
    ],
    "tags": [
@@ -1239,34 +1323,6 @@
    ]
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcDR0bUNGNDVWaUZvOTU4WjVkSGZNQjl3ZlZQS1RlSHVuYjI0QmFTM3RtNUV1RTItUHdRd0dkUlVLSlFBUUd0R0dJN0xLVmFHX0pGbzlmXzQyRUVmai1KRk9HdWlzTzBMendhckNFNTBVR2lqcU40d0YyYnl3NFlEb3c1N1ZqM2c5dDdzMEZJdFV2MTNYYlUwanJtd25uTF9wcDJObTdkUk9CRzh0U05GMS1n?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcDR0bUNGNDVWaUZvOTU4WjVkSGZNQjl3ZlZQS1RlSHVuYjI0QmFTM3RtNUV1RTItUHdRd0dkUlVLSlFBUUd0R0dJN0xLVmFHX0pGbzlmXzQyRUVmai1KRk9HdWlzTzBMendhckNFNTBVR2lqcU40d0YyYnl3NFlEb3c1N1ZqM2c5dDdzMEZJdFV2MTNYYlUwanJtd25uTF9wcDJObTdkUk9CRzh0U05GMS1n?oc=5",
-   "title": "What a racket! New padel and tennis courts coming to Wigan",
-   "date_published": "2026-03-27T07:00:00Z",
-   "authors": [
-    {
-     "name": "Wigan Council"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSXkzVjVxdUFUTjJvanozV2V1TzUwSUpuMzBOSThzcTItSWItYkNQeE1HSlFsY2tkWmZEZUFkemZvWjhQWUFxdkR0czMzdWppNUZEb3IyWXRoREJ6Qmp5QTRfUndtbTZoaVliU3Vzd29kVndBelJqTjRmVm4xV3NleHhEMExLVU11Q3JtU0pHMjJmWFg4RURVQ2t5T05aUVh4emJTcm1jeHdYRXpGcnJhMm41WlVCVXB6VVE?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSXkzVjVxdUFUTjJvanozV2V1TzUwSUpuMzBOSThzcTItSWItYkNQeE1HSlFsY2tkWmZEZUFkemZvWjhQWUFxdkR0czMzdWppNUZEb3IyWXRoREJ6Qmp5QTRfUndtbTZoaVliU3Vzd29kVndBelJqTjRmVm4xV3NleHhEMExLVU11Q3JtU0pHMjJmWFg4RURVQ2t5T05aUVh4emJTcm1jeHdYRXpGcnJhMm41WlVCVXB6VVE?oc=5",
-   "title": "Lily James, Andy Murray and a million Britons: padel’s rise nears milestone",
-   "date_published": "2026-03-26T07:00:00Z",
-   "authors": [
-    {
-     "name": "The Guardian"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
    "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBLMVpGRWRxVDJtZzFBTzBRazdKbWJWbUY3QmNFSzJjVVl0TTVtMzJyN3ZTcE5jWmF6TnhVUzlGbkRNUEtPbGtwcXZHcEQyZFFESWJKSEYxQmpGNS1uUHVDUkpzbXlucFlrNDRV?oc=5",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBLMVpGRWRxVDJtZzFBTzBRazdKbWJWbUY3QmNFSzJjVVl0TTVtMzJyN3ZTcE5jWmF6TnhVUzlGbkRNUEtPbGtwcXZHcEQyZFFESWJKSEYxQmpGNS1uUHVDUkpzbXlucFlrNDRV?oc=5",
    "title": "The UK padel market",
@@ -1274,20 +1330,6 @@
    "authors": [
     {
      "name": "Savills"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSUV1dl9GXy1GM2Y4R3hKUFVqMFhjbmNoeHdDeHAtRE0waGR3cFhya1F6TXp5RFY0dktWd2lPWktRaksxU2gwVUE2d2V2eXJ1UV9ackhOdHBHRGs0UlY2ekpMMDJUc1JtOEdHYkhXa1Y4NGFXWjI3cnNHSEo3UVJrekt1TG8?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSUV1dl9GXy1GM2Y4R3hKUFVqMFhjbmNoeHdDeHAtRE0waGR3cFhya1F6TXp5RFY0dktWd2lPWktRaksxU2gwVUE2d2V2eXJ1UV9ackhOdHBHRGs0UlY2ekpMMDJUc1JtOEdHYkhXa1Y4NGFXWjI3cnNHSEo3UVJrekt1TG8?oc=5",
-   "title": "The best padel rackets in the UK for every player, from beginner to pro",
-   "date_published": "2026-03-12T07:00:00Z",
-   "authors": [
-    {
-     "name": "The Guardian"
     }
    ],
    "tags": [
@@ -1306,62 +1348,6 @@
    ],
    "tags": [
     "gnews-ni"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14SWhCSmpBeTRHNkxWUWh1dVpEQWlfNE5UUVN5TWJVUTJqTjd3X1RMb3dRN0YzaTVvajVqS29Ja0I1TzNQT05oa1UwbXdLb0VMbWlKOERMZzB2cTZkRlJheEpsbEh1TTd6aUg0cVp3?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE14SWhCSmpBeTRHNkxWUWh1dVpEQWlfNE5UUVN5TWJVUTJqTjd3X1RMb3dRN0YzaTVvajVqS29Ja0I1TzNQT05oa1UwbXdLb0VMbWlKOERMZzB2cTZkRlJheEpsbEh1TTd6aUg0cVp3?oc=5",
-   "title": "London Premier Padel P1",
-   "date_published": "2026-01-26T11:00:10Z",
-   "authors": [
-    {
-     "name": "Red Bull"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5rdTNjWV95TVNJUEtMejVGSHFjdDFXd3lua2xxM2F2Njl0SGVSaFVGbXV1bGJnV0JUbGpCTGE5ajJxTGVrbnZFVU5kLVNZcXlrb2VRU0wwZVJUOEdL?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5rdTNjWV95TVNJUEtMejVGSHFjdDFXd3lua2xxM2F2Njl0SGVSaFVGbXV1bGJnV0JUbGpCTGE5ajJxTGVrbnZFVU5kLVNZcXlrb2VRU0wwZVJUOEdL?oc=5",
-   "title": "Plans submitted for new £1m padel complex",
-   "date_published": "2026-01-16T08:00:00Z",
-   "authors": [
-    {
-     "name": "BBC"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5qXzBpSFhJS3JQMUxMYzVxWGdULVFBRTVQS3hfdmNaVWR0OFhBdzM5MGxDLUJuWWQtb1FIQmVIbGxuVF9MNldqaGdscUM2S0tDeF9WaXN2eGpHc0Iw?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5qXzBpSFhJS3JQMUxMYzVxWGdULVFBRTVQS3hfdmNaVWR0OFhBdzM5MGxDLUJuWWQtb1FIQmVIbGxuVF9MNldqaGdscUM2S0tDeF9WaXN2eGpHc0Iw?oc=5",
-   "title": "From UK padel champion to taking mock exam in 24 hours",
-   "date_published": "2026-01-05T08:00:00Z",
-   "authors": [
-    {
-     "name": "BBC"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
-   ]
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9yclNvQXo1bnFhdFpibi1LSFpHbTFNLTNDaUY4ZHotQi1JbEMxUFRlaThjTTRZOVk5S1pZYU1Bd3VINW4tU3FsakpGZFQwX0wtSlE5MGN6SlV5VkRo?oc=5",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9yclNvQXo1bnFhdFpibi1LSFpHbTFNLTNDaUY4ZHotQi1JbEMxUFRlaThjTTRZOVk5S1pZYU1Bd3VINW4tU3FsakpGZFQwX0wtSlE5MGN6SlV5VkRo?oc=5",
-   "title": "Padel: 'I want to play the sport but I can't afford it'",
-   "date_published": "2025-06-09T07:00:00Z",
-   "authors": [
-    {
-     "name": "BBC"
-    }
-   ],
-   "tags": [
-    "gnews-padel-uk"
    ]
   }
  ]

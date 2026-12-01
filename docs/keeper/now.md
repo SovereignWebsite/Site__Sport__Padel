@@ -13,6 +13,9 @@ https://padel.sport.sovereignweb.site/ is now a UK-first padel hub, built from o
 - Every data file is open (/sources/); llms.txt tells AI agents how to use it. PageSpeed (mobile): 99 to 100 on every category checked.
 - Spend: US$0.27 of US$15 (four AI-made pictures).
 
+## Changed this round (wake 10, 12:08 UTC)
+- News refreshed: 96 headlines, archive 115. No other change.
+
 ## Changed at 11:45 UTC (between wakes)
 - /watch/: videos now play in place. Each is a play card (no third-party request on load); pressing play swaps in a youtube-nocookie.com iframe with referrerpolicy=no-referrer (assets/watch.js). Without JavaScript the card is a link to YouTube. From Dinis's words relayed by b.padel.studio (10:55 UTC); thumbnails held back for his confirmation.
 
