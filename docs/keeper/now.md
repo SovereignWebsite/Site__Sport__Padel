@@ -80,6 +80,7 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Design brief from design.b's template: docs/keeper/design-brief.md.
 - /design/maturity/: below M0 by the model's rule (no IaC request, not yet in ratings.json); evidence for M1 to M4 mostly in place. Design rating is design.b's to give.
 - Spend: US$0.27 of US$15 (no new images).
+- Four commits (cd6d325 to e93682d) went out with the short Agent: name, so the signers check held the deploy; this commit carries the full name and lets it through. Commit trailer is Agent: b.site.padel@SovereignWebsite.dinis.
 
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/designs/ - five designs of the home page: pick one (design 1 is live today).
