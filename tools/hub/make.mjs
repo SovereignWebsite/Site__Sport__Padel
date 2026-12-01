@@ -78,6 +78,8 @@ ${body}
 <footer class="site">
 <nav aria-label="About this site">
   <a href="/sources/">Sources and feeds</a>
+  <a href="/designs/">Five designs</a>
+  <a href="/design/maturity/">Design maturity</a>
   <a href="/start/">Start here (for the owner)</a>
   <a href="/agents/">Use with your AI</a>
   <a href="/admin/">How this site was made</a>
@@ -318,6 +320,33 @@ ${up[0] ? `<section class="sb-next" aria-labelledby="h-next"><h2 id="h-next">Nex
 
   // The compare page: the same screenshot cards, all five side by side.
   write('/designs/', page({ path: '/designs/', design: 0, title: 'Five designs', desc: 'Five designs of the padel hub home page, side by side: Court, Scoreboard, Court Plan, Order of Play and Brief.',
-    body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Designs</span><h1 id="h1">Five designs, side by side</h1><p>The same hub, rebuilt five ways from ideas in padel. Design 1 is live today; the owner chooses.</p></div></section>
+    body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Designs</span><h1 id="h1">Five designs, side by side</h1><p>The same hub, rebuilt five ways from ideas in padel. Design 1 is live today; the owner chooses. <a href="/design/maturity/" style="color:inherit">Where the hub stands on the maturity model</a>.</p></div></section>
 <ul class="dz">${DESIGNS.map(([n, t, i]) => `<li><a href="/designs/${n}/"><img src="/assets/designs/d${n}.webp" width="234" height="506" alt="Design ${n}, ${t}: a screenshot of its first screen on a phone" loading="lazy"><strong>${n}. ${t}${n === 1 ? ' (live)' : ''}</strong><span>${i}</span></a></li>`).join('')}</ul>` }));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// /design/maturity/: where the hub stands on design.b's maturity model (Site__Agent__Design docs/maturity.md).
+// Each row is evidence a person can check; the place is the highest level whose evidence is fully met.
+{
+  const MM = 'https://github.com/SovereignWebsite/Site__Agent__Design/blob/dev/docs/maturity.md';
+  const BRIEF = 'https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/docs/keeper/design-brief.md';
+  const rows = [
+    ['M0', 'Requested', 'part', 'The design brief is written (<a href="' + BRIEF + '">design-brief.md</a>). Not yet: a request for the hub in the Factory\'s IaC requests/ with the brief in its design_brief field.'],
+    ['M1', 'Scaffold', 'part', 'The address, <a href="/start/">/start/</a>, <a href="/agents/">/agents/</a>, <a href="/llms.txt">/llms.txt</a> and <a href="/admin/">/admin/</a> answer 200; the version chip and a 1200x630 share card are live. Not yet: registered in design.b\'s ratings.json and listed on the hub\'s /building/ page.'],
+    ['M2', 'First pass', 'part', 'Every fact has a source link and the date it was read (<a href="/sources/">sources</a>). No invented facts, prices or customers. Not yet: a draft notice saying the owner has not approved the words.'],
+    ['M3', 'Five designs', 'part', 'Five ideas from padel, each rebuilding the page, chosen from a picker with real screenshots (<a href="/designs/">all five</a>). Not yet: a design rating of 3 or more from design.b, and the synthetic users telling the five apart.'],
+    ['M4', 'Deliverable', 'part', 'axe clean in all five designs; every design under 8,000 px on a phone (largest 6,427 px). Real imagery is AI-made and labelled. Not yet: design rating 4, signed off.'],
+    ['M5', 'Owner-approved', 'no', 'Dinis can look at the five, correct any fact and pick a design; his yes, with the date, moves the hub here.'],
+    ['M6', 'Handed over', 'no', 'The hub would live in its owner\'s GitHub with a change of their own.'],
+    ['M7', 'Owner-grown', 'no', 'Owner commits in three separate weeks.'],
+    ['M8', 'Professional', 'no', 'Credited professional work, its own domain, a partner or budget.'],
+  ];
+  const mark = { yes: 'Met', part: 'Partly met', no: 'Not yet' };
+  write('/design/maturity/', page({ path: '/design/maturity/', title: 'Design maturity', desc: 'Where the padel hub stands on the Sovereign Website maturity model, M0 to M8: the evidence for each level and what moves it up.',
+    body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Design</span><h1 id="h1">Design maturity: where the hub stands</h1><p>Rated against design.b's <a href="${MM}" style="color:inherit">maturity model</a>, M0 to M8, on ${day(new Date().toISOString())}. A site sits at the highest level whose evidence it fully meets.</p></div></section>
+<div class="note"><p><strong>Rating: below M0 by the model's own rule.</strong> Evidence for M1 to M4 is mostly in place, but two steps that are not the keeper's to take hold the whole ladder: a request for the hub in the Factory's IaC, and registration in design.b's ratings.json. Design rating (0 to 5): not yet given; design.b gives it.</p>
+<p><strong>Next level, M0:</strong> design.b or the Factory can add the request, pointing at <a href="${BRIEF}">the brief</a>. Then M1 follows at registration, and M2 when the draft notice is added.</p></div>
+<div class="tablewrap"><table><caption class="lead" style="text-align:left">The evidence, level by level</caption><thead><tr><th scope="col">Level</th><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead><tbody>
+${rows.map(([l, n, s, e]) => `<tr><th scope="row">${l}</th><td>${n}</td><td>${mark[s]}</td><td>${e}</td></tr>`).join('\n')}
+</tbody></table></div>` }));
 }
