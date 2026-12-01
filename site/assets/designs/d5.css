@@ -1,0 +1,8 @@
+/* Design 5, Brief: plain text, one column, prints on two sheets. */
+body.d5{--bg:#fff;--fg:#111;--muted:#444;--accent:#0645ad;--line:#ccc;background:var(--bg);color:var(--fg);font:18px/1.55 Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){body.d5{--bg:#111;--fg:#eee;--muted:#bbb;--accent:#9cc2ff;--line:#333}}
+.d5 .wrap{max-width:42rem}
+.d5 .br h1{font-size:2rem;line-height:1.15;margin:1.4rem 0 .4rem}
+.d5 .br h2{font-size:1.25rem;margin:1.8rem 0 .3rem}
+.d5 .br li{margin:.25rem 0}
+@media print{body.d5{font-size:11pt;background:#fff;color:#000}.d5 .nav,.d5 footer.site nav{display:none}.d5 a{color:#000}.d5 .br a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all}}

@@ -1,0 +1,24 @@
+/* Design 4, Order of Play: a printed tournament programme. Serif type, numbered sections, a fixtures list. */
+body.d4{--paper:#fbf8f1;--ink:#1c1a16;--rule:#cfc6b4;--red:#8a1f1f;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){body.d4{--paper:#16140f;--ink:#efe9dc;--rule:#3d372c;--red:#f0a39b}}
+.d4 a{color:var(--red)}
+.d4 .brand,.d4 .nav a{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.d4 .op-cover{text-align:center;padding:2rem 1rem 1.6rem;margin:1rem 0 2rem;border-top:4px double var(--ink);border-bottom:4px double var(--ink)}
+.d4 .op-kicker{font-variant:small-caps;letter-spacing:.14em;margin:0;color:var(--red)}
+.d4 .op-cover h1{font-size:clamp(2.6rem,10vw,5rem);line-height:1;margin:.4rem 0;font-weight:400;letter-spacing:.02em}
+.d4 .op-sub{font-style:italic;max-width:32rem;margin:.4rem auto}
+.d4 .op-date{font-variant:small-caps;letter-spacing:.1em;margin:.6rem 0 0}
+.d4 h2{font-weight:400;border-bottom:1px solid var(--rule);padding-bottom:.3rem}
+.d4 h2 span{color:var(--red);margin-right:.4rem}
+.d4 .op-fix,.d4 .op-res{list-style:none;margin:0;padding:0}
+.d4 .op-fix li{display:grid;gap:.15rem;padding:.8rem 0;border-bottom:1px dotted var(--rule)}
+@media (min-width:44rem){.d4 .op-fix li{grid-template-columns:11rem 1fr;gap:.1rem 1rem}.d4 .op-fix li span:last-child{grid-column:2}}
+.d4 .op-when{font-variant:small-caps;letter-spacing:.06em;color:var(--red)}
+.d4 .op-res li{padding:.6rem 0;border-bottom:1px dotted var(--rule)}
+.d4 .op-res a{color:var(--ink);text-decoration:none}.d4 .op-res a:hover,.d4 .op-res a:focus-visible{text-decoration:underline}
+.d4 .op-res .meta{display:block;font-size:.85rem;font-style:italic}
+.d4 .op-notes{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+.d4 .op-notes h3{font-weight:400;font-style:italic;font-size:1.2rem;border-bottom:1px solid var(--rule)}
+.d4 .op-notes ul{padding-left:1.1rem}
+.d4 .op-also{padding-left:1.1rem}
+.d4 footer.site{color:var(--ink);border-top-color:var(--rule)}

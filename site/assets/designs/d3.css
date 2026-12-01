@@ -1,0 +1,14 @@
+/* Design 3, Court Plan: the page drawn as a padel court seen from above. Glass walls, white lines, a net across the middle. */
+body.d3{--turf:#1f5fae;--turf2:#1a529a;--glass:#bcd7f2}
+.d3 .cp-head h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:1rem 0 .4rem;letter-spacing:-.02em}
+.d3 .cp-head p{color:var(--muted);max-width:40rem;margin:0 0 1.2rem}
+.d3 .cp-court{display:grid;grid-template-columns:1fr;gap:0;padding:12px;border-radius:6px;background:var(--glass);margin:0 0 2rem}
+@media (min-width:44rem){.d3 .cp-court{grid-template-columns:1fr 14px 1fr}}
+.d3 .cp-half{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#fff;border:3px solid #fff;padding:0}
+.d3 .cp-side{grid-column:1/-1;margin:0;padding:.4rem .7rem;background:var(--turf2);color:#fff;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+.d3 .cp-box{display:flex;flex-direction:column;gap:.25rem;min-height:7.5rem;padding:.9rem;background:var(--turf);color:#fff;text-decoration:none}
+.d3 .cp-box strong{font-size:1.15rem}
+.d3 .cp-box span{font-size:.9rem;color:#e4eefc}
+.d3 .cp-box:hover,.d3 .cp-box:focus-visible{background:#2a6fc4;outline:3px solid var(--ball);outline-offset:-3px}
+.d3 .cp-net{height:14px;background:repeating-linear-gradient(90deg,#14201c 0 4px,#fff 4px 8px)}
+@media (min-width:44rem){.d3 .cp-net{height:auto;background:repeating-linear-gradient(0deg,#14201c 0 4px,#fff 4px 8px)}}

@@ -24,7 +24,12 @@ if (!famCss || !famHtml) throw new Error('could not find the family credit in si
 const NAV = [['/', 'Home'], ['/learn/', 'Learn'], ['/news/', 'News'], ['/watch/', 'Watch'], ['/events/', "What's on"], ...(products ? [['/products/', 'Products']] : []), ['/coaches/', 'Coaches'], ...(existsSync('site/tactics/index.html') ? [['/tactics/', 'Tactics']] : []), ...(existsSync('site/studio/index.html') ? [['/studio/', 'Studio']] : []), ['/sources/', 'Sources']];
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 
-function page({ path, title, desc, body, card }) {
+let HOME_BODY = '';
+const DESIGNS = [[1, 'Court', 'The photo-led front door: one big picture, then the way in.'], [2, 'Scoreboard', 'Dark first. The hub as a match scoreboard: real counts as the score, headlines on the ticker.'], [3, 'Court Plan', 'The page drawn as a court from above: play on one side of the net, follow on the other.'], [4, 'Order of Play', 'A tournament programme: fixtures first, then results, then the player notes.'], [5, 'Brief', 'Plain and printable, for people in a hurry.']];
+const picker = (cur) => `<aside class="pbar" aria-label="Design picker"><details class="picker"><summary>Choose a design</summary><div class="ppanel"><ul>${DESIGNS.map(([n, t, i]) => `<li><a class="pcard" href="/designs/${n}/"${n === cur ? ' aria-current="page"' : ''}><img src="/assets/designs/d${n}.webp" width="234" height="506" alt="Design ${n}, ${t}: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">${n}. ${t}${n === 1 ? ' (live)' : ''}</span><span class="pidea">${i}</span></a></li>`).join('')}</ul><a class="pall" href="/designs/">All five, side by side</a></div></details></aside>`;
+function page({ path, title, desc, body, card, css, bodyClass, design }) {
+  if (path === '/') HOME_BODY = body;
+  const cur = path === '/' ? 1 : design;
   const url = SITE + path, img = `${SITE}${card || '/assets/share/card-1200x630.jpg'}`, full = path === '/' ? NAME : `${title} | ${NAME}`;
   const nav = NAV.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('\n    ');
   return `<!doctype html>
@@ -53,13 +58,13 @@ function page({ path, title, desc, body, card }) {
 <link rel="alternate" type="application/feed+json" title="Padel news, UK first (JSON Feed)" href="/feeds/news.json">
 <link rel="alternate" type="application/rss+xml" title="Padel news, UK first (RSS)" href="/feeds/news.xml">
 <link rel="stylesheet" href="/assets/hub.css">
-<style>
+${cur ? '<link rel="stylesheet" href="/assets/picker.css">\n' : ''}${css ? `<link rel="stylesheet" href="${css}">\n` : ''}<style>
 ${famCss}
 </style>
 </head>
-<body>
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
-${famHtml}
+${cur ? picker(cur) + '\n' : ''}${famHtml}
 <div class="wrap">
 <header class="top">
   <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>${NAME}</a>
@@ -258,3 +263,61 @@ ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s
 <h2>Follow the hub</h2>
 <p class="lead">Our news, as feeds for your reader or your own AI: <a href="/feeds/news.xml">RSS 2.0</a> and <a href="/feeds/news.json">JSON Feed 1.1</a>. The data behind every page is open too: <a href="/data/facts.json">facts.json</a>, <a href="/data/news.json">news.json</a>, <a href="/data/news-archive.json">news-archive.json</a>, <a href="/data/sources.json">sources.json</a>, <a href="/data/coaches.json">coaches.json</a>, <a href="/data/videos.json">videos.json</a>, <a href="/data/events.json">events.json</a>, <a href="/data/products.json">products.json</a>.</p>
 <p class="lead">Know a UK padel source with a feed we should read? It goes in <a href="https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/site/data/sources.json">sources.json</a>.</p>` }));
+
+// ---------------------------------------------------------------------------------------------------------------
+// Five designs of the home page (design.b guidelines 2a). Each rebuilds the page around one idea from padel; all
+// draw the same real data (facts, news, events, videos, coaches). 1 is the live home page. Screenshots for the
+// picker: node tools/hub/thumbs.mjs (after make.mjs; commit the webp files).
+{
+  const up = events.events.filter((e) => e.end >= new Date().toISOString().slice(0, 10)).sort((a, b) => a.start.localeCompare(b.start));
+  const ukWeek = ukItems.filter((i) => i.published >= new Date(Date.now() - 7 * 864e5).toISOString());
+  const navCards = [['/learn/', 'Learn', 'The rules, the court, your first game'], ['/news/', 'News', `${news.items.length} headlines, UK first`], ['/watch/', 'Watch', `${videos.items.length} videos`], ['/events/', "What's on", `${up.length} UK events coming up`], ['/products/', 'Products', 'Rackets, grips, arm care'], ['/coaches/', 'Coaches', 'Coaches with their own sites'], ['/tactics/', 'Tactics', 'Plays you can step through']];
+  const hl = (i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`;
+  const designPage = (n, body) => write(`/designs/${n}/`, page({ path: `/designs/${n}/`, design: n, title: `Design ${n}: ${DESIGNS[n - 1][1]}`, desc: `Design ${n} of the padel hub's home page, ${DESIGNS[n - 1][1]}: ${DESIGNS[n - 1][2]}`, css: n > 1 ? `/assets/designs/d${n}.css` : null, bodyClass: `d${n}`, body }));
+
+  // 1. Court: today's home page, unchanged.
+  designPage(1, HOME_BODY);
+
+  // 2. Scoreboard: dark first. Real counts as the score; a results board of headlines; the next fixture.
+  designPage(2, `<section class="sb" aria-labelledby="h1"><p class="sb-kicker">Padel UK hub · live board</p><h1 id="h1">Everything padel, in one place</h1>
+<div class="sb-board" role="list">
+<div class="sb-cell" role="listitem"><span class="sb-n">${ukWeek.length}</span><span class="sb-l">UK headlines this week</span></div>
+<div class="sb-cell" role="listitem"><span class="sb-n">${up.length}</span><span class="sb-l">UK events coming up</span></div>
+<div class="sb-cell" role="listitem"><span class="sb-n">${videos.items.length}</span><span class="sb-l">videos to watch</span></div>
+<div class="sb-cell" role="listitem"><span class="sb-n">${facts.groups.reduce((t, g) => t + g.facts.length, 0)}</span><span class="sb-l">sourced facts</span></div>
+</div>
+<p><a class="btn" href="/learn/">New to padel? Start here</a></p></section>
+${up[0] ? `<section class="sb-next" aria-labelledby="h-next"><h2 id="h-next">Next on court</h2><p class="sb-fix"><strong>${esc(up[0].name)}</strong><span>${esc(up[0].when)} · ${esc(up[0].place)}</span></p><p><a href="/events/">All fixtures</a></p></section>` : ''}
+<section aria-labelledby="h-res"><h2 id="h-res">Results board: UK padel news</h2><ol class="sb-res">${ukItems.slice(0, 8).map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
+<nav class="sb-nav" aria-label="Sections"><h2>Courts</h2><ul>${navCards.map(([h, t, d], k) => `<li><a href="${h}"><span class="sb-court">Court ${k + 1}</span><strong>${t}</strong><span>${esc(d)}</span></a></li>`).join('')}</ul></nav>`);
+
+  // 3. Court Plan: the page drawn as a court from above. Play on one side of the net, follow on the other.
+  const box = ([h, t, d]) => `<a class="cp-box" href="${h}"><strong>${t}</strong><span>${esc(d)}</span></a>`;
+  designPage(3, `<section class="cp-head" aria-labelledby="h1"><h1 id="h1">Everything padel, in one place</h1><p>Seen from above: everything for playing on the left of the net, everything to follow on the right. Every fact links to where it came from.</p></section>
+<div class="cp-court" role="group" aria-label="The hub drawn as a padel court">
+<div class="cp-half cp-play"><p class="cp-side">Play</p>${box(navCards[0])}${box(navCards[6])}${box(navCards[4])}${box(navCards[5])}</div>
+<div class="cp-net" aria-hidden="true"></div>
+<div class="cp-half cp-follow"><p class="cp-side">Follow</p>${box(navCards[1])}${box(navCards[3])}${box(navCards[2])}<a class="cp-box" href="/news/archive/"><strong>Archive</strong><span>Every headline, week by week</span></a></div>
+</div>
+<section aria-labelledby="h-serve"><h2 id="h-serve">The serve, in four lines</h2>${factList(group('serve'))}</section>
+<section aria-labelledby="h-in"><h2 id="h-in">In play this week</h2><ul class="news">${ukItems.slice(0, 5).map(hl).join('')}</ul></section>`);
+
+  // 4. Order of Play: a tournament programme. Fixtures, then results, then player notes.
+  designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">Official programme · UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, results and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p></header>
+<section aria-labelledby="h-fix"><h2 id="h-fix"><span>I.</span> Fixtures</h2>${up.length ? `<ol class="op-fix">${up.map((e) => `<li><span class="op-when">${esc(e.when)}</span><strong>${esc(e.name)}</strong><span>${esc(e.place)}. <a href="${esc(e.source)}">Source</a></span></li>`).join('')}</ol>` : '<p>No confirmed fixtures yet.</p>'}<p><a href="/events/">The full calendar</a></p></section>
+<section aria-labelledby="h-res"><h2 id="h-res"><span>II.</span> Results</h2><ol class="op-res">${ukItems.slice(0, 6).map(hl).join('')}</ol><p><a href="/news/">All results</a></p></section>
+<section aria-labelledby="h-notes"><h2 id="h-notes"><span>III.</span> Player notes</h2><div class="op-notes">${['what', 'serve', 'walls'].map((g) => `<div><h3>${esc(group(g).title)}</h3><ul>${group(g).facts.slice(0, 3).map((f) => `<li>${esc(f.text)} <a href="${esc(S[f.src].url)}">Source</a></li>`).join('')}</ul></div>`).join('')}</div></section>
+<section aria-labelledby="h-also"><h2 id="h-also"><span>IV.</span> Also in this programme</h2><ul class="op-also">${navCards.filter(([h]) => !['/events/', '/news/'].includes(h)).map(([h, t, d]) => `<li><a href="${h}">${t}</a>: ${esc(d)}</li>`).join('')}</ul></section>`);
+
+  // 5. Brief: plain, printable, text only.
+  designPage(5, `<article class="br"><h1 id="h1">Padel UK hub: the brief</h1><p>Everything padel, UK first. Updated ${day(news.read)}. Every fact below links to its source.</p>
+<h2>What padel is</h2><ul>${group('what').facts.map((f) => `<li>${esc(f.text)} (<a href="${esc(S[f.src].url)}">${esc(S[f.src].name)}</a>)</li>`).join('')}</ul>
+<h2>Coming up in the UK</h2><ul>${up.map((e) => `<li>${esc(e.when)}: ${esc(e.name)}, ${esc(e.place)} (<a href="${esc(e.source)}">source</a>)</li>`).join('') || '<li>No confirmed events yet.</li>'}</ul>
+<h2>This week's UK headlines</h2><ul>${ukItems.slice(0, 6).map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a>, ${esc(i.publisher)}, ${day(i.published)}</li>`).join('')}</ul>
+<h2>Everything else</h2><ul>${navCards.map(([h, t, d]) => `<li><a href="${h}">${t}</a>: ${esc(d)}</li>`).join('')}</ul></article>`);
+
+  // The compare page: the same screenshot cards, all five side by side.
+  write('/designs/', page({ path: '/designs/', design: 0, title: 'Five designs', desc: 'Five designs of the padel hub home page, side by side: Court, Scoreboard, Court Plan, Order of Play and Brief.',
+    body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Designs</span><h1 id="h1">Five designs, side by side</h1><p>The same hub, rebuilt five ways from ideas in padel. Design 1 is live today; the owner chooses.</p></div></section>
+<ul class="dz">${DESIGNS.map(([n, t, i]) => `<li><a href="/designs/${n}/"><img src="/assets/designs/d${n}.webp" width="234" height="506" alt="Design ${n}, ${t}: a screenshot of its first screen on a phone" loading="lazy"><strong>${n}. ${t}${n === 1 ? ' (live)' : ''}</strong><span>${i}</span></a></li>`).join('')}</ul>` }));
+}
