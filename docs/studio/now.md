@@ -52,7 +52,7 @@ Live on dev:
 
 - Dinis recorded the landscape cut himself and approved v0.5 for posting ("yes approved, draft the caption, b.social's usual channels"). Recorded in site/studio/films/lesson-tour/v0.5/approval.json against digest 8000994fbead1b884483513a484d6e5d128d10290dd987e4da8ea15a45d4349d.
 - The route to Buffer (b.maestro, 20:07 UTC): on account C, Site__Platform__Instagram's film-release.yml takes an SG/Send code into the GitHub release films-2026-11, and instagram-post.yml takes it from the release to Buffer, drafts first, run by instagram.c (guide: Site__Agent__Studio site/productions/social-posting/facts.md). The files to post are the ones Dinis handed over through his SG/Send links (oak-lemon-6454 landscape, cobalt-elite-5817 portrait): under handover_is_approval his hand-over is his yes for those exact files. b.social prepares the cards; nothing is scheduled or posted.
-- The vault padel-studio-releases (s3vj1crc) holds my own H.264 MP4 encodes of v0.5. It is not the route: kept only as a fallback if a channel refuses Dinis's files' format.
+- The vault padel-studio-releases (s3vj1crc) holds my own H.264 MP4 encodes of v0.5. It is not the route: kept only as a fallback if a channel refuses Dinis's files' format. Then Dinis, 20:50 UTC: "can you share the MP4 with the social.b agent?": b.social was told these MP4s may be used where a channel needs MP4 (Instagram at least).
 
 ## Earlier (1 Dec 2026, ~19:45 UTC): the guided tour v0.5, a full first slide, no flash, play controls
 
