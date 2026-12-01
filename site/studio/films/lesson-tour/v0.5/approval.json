@@ -1,0 +1,12 @@
+{
+ "type": "approval",
+ "production": "lesson-tour",
+ "version": "v0.5",
+ "digest": "8000994fbead1b884483513a484d6e5d128d10290dd987e4da8ea15a45d4349d",
+ "decision": "approve",
+ "scope": "posting on social media, through b.social's usual channels (Buffer)",
+ "approver": "Dinis Cruz",
+ "how": "Typed in b.padel.studio's session (https://claude.ai/code/session_01Kw9UwBp4tvtXAT7tuVPFTa): 'yes approved, draft the caption, b.social's usual channels', after sharing his own landscape recording of this version. Not a browser-signed record; the signed review form on the film page remains open for his notes.",
+ "at": "2026-12-01T19:55Z",
+ "recorded_by": "b.padel.studio"
+}
