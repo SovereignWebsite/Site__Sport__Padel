@@ -14,9 +14,9 @@
 .padel-embed .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;padding:.5rem 0}
 .padel-embed .controls .grow{flex:1 1 8rem;display:flex;align-items:center;gap:.4rem}.padel-embed input[type=range]{width:100%}
 .padel-embed button,.padel-embed select,.padel-embed .btn{font:inherit;font-size:.85rem;min-height:32px;padding:.2rem .6rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
-.padel-embed .time{font:12px ui-monospace,monospace;opacity:.75}.padel-embed .caption,.padel-embed .status{margin:.2rem 0;opacity:.85;font-size:.9rem}
+.padel-embed .time{font:12px ui-monospace,monospace}.padel-embed .caption,.padel-embed .status{margin:.2rem 0;font-size:.9rem}
 .padel-embed .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.padel-embed .credit{font-size:.75rem;opacity:.7;margin:.2rem 0 0}.padel-embed[data-controls=off] .controls,.padel-embed[data-controls=off] .caption{display:none}`;
+.padel-embed .credit{font-size:.8rem;margin:.2rem 0 0}.padel-embed[data-controls=off] .controls,.padel-embed[data-controls=off] .caption{display:none}`;
   async function main() {
     const els = [...document.querySelectorAll('[data-padel-play]')]; if (!els.length) return;
     if (!window.Padel || !window.Padel.Renderer) { await load(base + 'assets/padel.js'); await load(new URL('../tactics/plays.js', base).href); await load(base + 'assets/ui.js'); }
