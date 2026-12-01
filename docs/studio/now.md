@@ -53,6 +53,7 @@ Live on dev:
 - /studio/play/?id=lob-to-take-net and ?id=bandeja-and-recovery have a "Lines" switcher: the main line, or a variation that shares the play up to a moment and then goes another way ("If the lob falls short": stay back and defend; "If you smash it flat instead": the ball comes back off the glass and you lose the net). Each has its own explanation and moves. General coaching knowledge, drawn as teaching diagrams.
 - New file site/tactics/variations.js; plays.js and padel.js are unchanged, so the films' digests hold.
 - Spend this round: none. OpenRouter: none of the US$15.
+- ElevenLabs is a shared account: all four of my calls (about US$0.88) are now reported to elevenlabs.b for the team log. Before any further ElevenLabs call, ask elevenlabs.b for a quote and log it there first (conductor.b, 18:20 UTC).
 
 ## Earlier (1 Dec 2026, 16:47 UTC wake): rules of thumb in the editor
 
