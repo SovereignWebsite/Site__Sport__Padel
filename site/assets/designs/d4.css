@@ -23,3 +23,11 @@ body.d4{--paper:#fbf8f1;--ink:#1c1a16;--rule:#cfc6b4;--red:#8a1f1f;background:va
 .d4 .op-also{padding-left:1.1rem}
 .d4 footer.site{color:var(--ink);border-top-color:var(--rule)}
 .d4 .btn{color:var(--ball-ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+/* Below the cover the programme carries on: the week and the coach box are printed pages, not cards. */
+.d4 .week,.d4 .findcoach{background:transparent;border:0;border-radius:0;padding:0;margin:2rem 0}
+.d4 .week h3{font-weight:400;font-style:italic;font-size:1.15rem;border-bottom:1px solid var(--rule)}
+.d4 .week li{border-bottom:1px dotted var(--rule)}
+.d4 .week li strong{font-weight:400;font-variant:small-caps;letter-spacing:.04em;font-size:1.08rem}
+.d4 .week .meta,.d4 .week li .meta{color:var(--ink);font-style:italic}
+.d4 .findcoach h2{border-bottom:1px solid var(--rule)}
+.d4 .findcoach h2 span,.d4 .week h2 span{color:var(--red);margin-right:.4rem}

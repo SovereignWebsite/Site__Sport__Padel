@@ -98,7 +98,15 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - "This week in UK padel" adds New courts and clubs: this week's UK headlines about courts or clubs opening, planned or approved (today: Northamptonshire, three London parks, South London), each linked to its publisher.
 - Waiting on design.b round 3 (d51f074). Spend: US$0.27 of US$15.
 
+## 1 December 2026, 14:30 UTC: design.b round 3
+- Round 3 (a8a0a22, on d51f074): holds at 3, M3; axe clean. Two claims went past their sources; both fixed. The Majors' venue now reads "Greater Manchester", as the source says ("Carbon Padel Club" was not in it). "Results on the organiser's page" is gone: LTA links read "The organiser's page (LTA)" (the National League page shows no results), and The Padel Paper's preview is named as a preview, not results.
+- "Official programme" is now "A programme for UK padel".
+- Each design carries its idea below the first screen: the week and coach blocks are board panels on Scoreboard, the two halves of a court on Court Plan (which now has the week too), printed pages on Order of Play, plain on Brief.
+- Phone heights: 6,813 / 6,007 / 4,418 / 4,682 / 3,188 px. axe clean light and dark.
+- Still the top why-not: a junior coach. Listed only when a coach publishes it or agrees.
+
 ## Waits on Dinis
+- https://padel.sport.sovereignweb.site/coaches/ - a coach who teaches juniors and agrees to be listed with their area and prices: design.b's top reason people would not come back.
 - https://padel.sport.sovereignweb.site/designs/ - five designs of the home page: pick one (design 1 is live today).
 - https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - b.padel.studio's 37 s draft hub trailer: approve it and I put it on /watch/ (Films) and the home page. I asked for two wording fixes first (no "clubs" listing; add Products).
 - https://padel.sport.sovereignweb.site/products/#case-study - Your level, how you play, any arm history, your current racket, and your coaches' guidance in their words (and whether they may be named).

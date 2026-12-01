@@ -120,7 +120,7 @@ const findCoach = (h = 'h2', id = 'h-coach', label = '') => `<section class="fin
 <ul>${coaches.coaches.filter((c) => c.not_listed).map((c) => `<li><a href="${esc(c.url)}">${esc(c.name)}</a>: ${esc(c.line)} ${esc(c.not_listed)}</li>`).join('')}</ul>
 <p class="meta"><small>Read ${day(F.read)}. <a href="/coaches/">All coaches on the hub</a></small></p></section>`;
 // This week in UK padel (design.b round 2, fix 2): a reason to come back each week. Only dated, sourced things:
-// events just played (linked to the organiser's page, where results go up), headlines this week that report a
+// events just played (linked to the organiser's page, or named as a preview when that is all the source is), headlines this week that report a
 // result, and what is next with a countdown. Nothing is a result unless a publisher says so.
 const TODAY = new Date().toISOString().slice(0, 10);
 const daysTo = (d) => Math.round((Date.parse(d) - Date.parse(TODAY)) / 864e5);
@@ -130,12 +130,15 @@ const RESULT = /\b(wins?|won|winners?|champions?|crowned|beats?|title|victory|tr
 const resultNews = ukItems.filter((i) => i.published >= new Date(Date.now() - 7 * 864e5).toISOString() && RESULT.test(i.title)).slice(0, 4);
 const COURTS = /\b(new|opens?|opening|set to open|coming|plans?|approved)\b[^.]*\b(padel (club|centre|courts?)|courts?)\b|\bpadel (club|centre|courts?)\b[^.]*\b(open|opening|coming|approved|plans?)\b/i;
 const courtNews = ukItems.filter((i) => i.published >= new Date(Date.now() - 7 * 864e5).toISOString() && COURTS.test(i.title) && !RESULT.test(i.title)).slice(0, 3);
+// Only the governing body's own pages are 'the organiser's page'; anything else is named for what it is.
+const ORGANISER = /^https:\/\/(www\.)?(ltapadel\.org\.uk|lta\.org\.uk)\//;
+const playedLink = (e) => ORGANISER.test(e.source) ? `<a href="${esc(e.source)}">The organiser's page (LTA)</a>` : `<a href="${esc(e.source)}">Preview, ${esc(new URL(e.source).hostname.replace(/^www\./, ''))}</a>, a preview, not results`;
 const inDays = (e) => { const n = daysTo(e.start); return n <= 0 ? 'on now' : n === 1 ? 'tomorrow' : `in ${n} days`; };
 const weekBlock = (h = 'h2', id = 'h-week', label = '') => `<section class="week" aria-labelledby="${id}"><${h} id="${id}">${label}This week in UK padel</${h}><p class="meta">Week of ${day(new Date().toISOString())}. Changes every week.</p>
 <div class="week-cols">
 <div><h3>Next up</h3>${comingUp.length ? `<ul>${comingUp.slice(0, 3).map((e) => `<li><strong>${esc(e.name)}</strong><span class="meta">${esc(e.when)}, ${inDays(e)} · ${esc(e.place)}. <a href="${esc(e.source)}">Details</a></span></li>`).join('')}</ul>` : '<p>No confirmed UK events in the calendar yet.</p>'}
 ${courtNews.length ? `<h3>New courts and clubs</h3><ul>${courtNews.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('')}</ul>` : ''}</div>
-<div><h3>Just played</h3>${justPlayed.length ? `<ul>${justPlayed.map((e) => `<li><strong>${esc(e.name)}</strong><span class="meta">${esc(e.when)} · ${esc(e.place)}. <a href="${esc(e.source)}">Results on the organiser's page</a></span></li>`).join('')}</ul>` : '<p>Nothing in the last ten days.</p>'}
+<div><h3>Just played</h3>${justPlayed.length ? `<ul>${justPlayed.map((e) => `<li><strong>${esc(e.name)}</strong><span class="meta">${esc(e.when)} · ${esc(e.place)}. ${playedLink(e)}</span></li>`).join('')}</ul>` : '<p>Nothing in the last ten days.</p>'}
 ${resultNews.length ? `<h3>Reported this week</h3><ul>${resultNews.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('')}</ul>` : ''}</div>
 </div><p><a href="/events/">The full calendar</a></p></section>`;
 write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: how to start, the rules with their sources, the latest UK padel news, and coaches with their own sites.',
@@ -330,10 +333,10 @@ ${findCoach()}
 </div>
 <section aria-labelledby="h-serve"><h2 id="h-serve">The serve, in four lines</h2>${factList(group('serve'))}</section>
 ${findCoach()}
-<section aria-labelledby="h-in"><h2 id="h-in">In play this week</h2><ul class="news">${ukItems.slice(0, 5).map(hl).join('')}</ul></section>`);
+${weekBlock()}`);
 
   // 4. Order of Play: a tournament programme. This week, then the news, then player notes.
-  designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">Official programme · UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, the news and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></header>
+  designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">A programme for UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, the news and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></header>
 ${weekBlock('h2', 'h-week-op', '<span>I.</span> ')}
 <section aria-labelledby="h-res"><h2 id="h-res"><span>II.</span> News from the UK game</h2><ol class="op-res">${ukItems.slice(0, 6).map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
 <section aria-labelledby="h-notes"><h2 id="h-notes"><span>III.</span> Player notes</h2><div class="op-notes">${['what', 'serve', 'walls'].map((g) => `<div><h3>${esc(group(g).title)}</h3><ul>${group(g).facts.slice(0, 3).map((f) => `<li>${esc(f.text)} <a href="${esc(S[f.src].url)}">Source</a></li>`).join('')}</ul></div>`).join('')}</div></section>

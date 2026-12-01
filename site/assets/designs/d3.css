@@ -12,3 +12,11 @@ body.d3{--turf:#1f5fae;--turf2:#1a529a;--glass:#bcd7f2}
 .d3 .cp-box:hover,.d3 .cp-box:focus-visible{background:#2a6fc4;outline:3px solid var(--ball);outline-offset:-3px}
 .d3 .cp-net{height:14px;background:repeating-linear-gradient(90deg,#14201c 0 4px,#fff 4px 8px)}
 @media (min-width:44rem){.d3 .cp-net{height:auto;background:repeating-linear-gradient(0deg,#14201c 0 4px,#fff 4px 8px)}}
+/* Below the first screen the court carries on: the week is the two service boxes, the coach box is the back wall. */
+.d3 .week{background:var(--turf);color:#fff;border:3px solid #fff;outline:12px solid var(--glass);border-radius:0;margin:2.4rem 12px}
+.d3 .week a,.d3 .week .meta,.d3 .week li .meta{color:#e4eefc}
+.d3 .week h2{color:#fff}
+.d3 .week h3{background:var(--turf2);margin:1rem -.4rem .4rem;padding:.3rem .5rem;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.d3 .week li{border-bottom:2px solid rgba(255,255,255,.5)}
+@media (min-width:44rem){.d3 .week-cols{grid-template-columns:1fr 14px 1fr;gap:0}.d3 .week-cols::before{content:"";grid-column:2;grid-row:1;background:repeating-linear-gradient(0deg,#14201c 0 4px,#fff 4px 8px)}.d3 .week-cols>div:first-child{grid-column:1;grid-row:1;padding-right:1rem}.d3 .week-cols>div:last-child{grid-column:3;grid-row:1;padding-left:1rem}}
+.d3 .findcoach{border:0;border-top:10px solid var(--glass);border-radius:0;background:var(--card)}

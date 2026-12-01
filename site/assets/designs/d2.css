@@ -25,3 +25,11 @@ body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23
 .d2 .nav a[aria-current="page"]{background:var(--accent);color:#05080a}
 .d2 .btn{background:var(--accent);color:#05080a}
 .d2 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--accent)}
+/* Below the first screen the board carries on: the week and the coach box are board panels too. */
+.d2 .week,.d2 .findcoach{border:2px solid var(--line);border-radius:6px;background:var(--card)}
+.d2 .week{border-top:6px solid var(--accent)}
+.d2 .findcoach{border-left:6px solid var(--accent)}
+.d2 .week h2,.d2 .findcoach h2{font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:1.2rem}
+.d2 .week h3{font:700 .8rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.d2 .week li{border-bottom:1px dashed var(--line)}
+.d2 .week li strong{font-family:ui-monospace,Menlo,Consolas,monospace}

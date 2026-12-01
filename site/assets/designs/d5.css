@@ -6,3 +6,6 @@ body.d5{--bg:#fff;--fg:#111;--muted:#444;--accent:#0645ad;--line:#ccc;background
 .d5 .br h2{font-size:1.25rem;margin:1.8rem 0 .3rem}
 .d5 .br li{margin:.25rem 0}
 @media print{body.d5{font-size:11pt;background:#fff;color:#000}.d5 .nav,.d5 footer.site nav{display:none}.d5 a{color:#000}.d5 .br a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all}}
+/* The brief stays plain all the way down: no cards. */
+.d5 .findcoach,.d5 .week{background:none;border:0;border-radius:0;padding:0;margin:1.4rem 0}
+.d5 .findcoach h2{font-size:1.25rem}
