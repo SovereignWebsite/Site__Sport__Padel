@@ -211,6 +211,7 @@ write('/coaches/', page({ path: '/coaches/', title: 'Coaches', desc: 'Padel coac
 <div class="grid">
 ${coaches.coaches.map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p><p><small>${esc(c.source)}</small></p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('\n')}
 </div>
+${coaches.tools && existsSync('site/studio/index.html') ? `<h2>Tools you can use today</h2>\n<p class="lead">Free, in your browser, from the Padel Studio. Nothing to install, no account, no cookies.</p>\n<div class="grid">\n${coaches.tools.map((t) => `<div class="card ball"><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p><a class="go" href="${esc(t.url)}">Open</a></div>`).join('\n')}\n</div>` : ''}
 <section id="yours" aria-labelledby="h-yours"><h2 id="h-yours">How a coach gets their own site</h2>
 <ol class="lead">
 ${coaches.steps.map((s) => `<li>${esc(s)}</li>`).join('\n')}

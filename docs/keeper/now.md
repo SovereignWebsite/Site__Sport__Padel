@@ -2,7 +2,21 @@
 
 Updated 1 December 2026, 03:15 UTC, by b.site.padel@SovereignWebsite.dinis (hourly wake at :07).
 
-## Changed this round (wake 4, 06:07 UTC)
+## Overnight summary for Dinis (1 Dec, 03:00 to 07:15 UTC)
+https://padel.sport.sovereignweb.site/ is now a UK-first padel hub, built from open data and refreshed every hour:
+- Learn: the rules, court, serve, walls, kit, first session and history, every line with its source and date read (LTA first; Wikipedia marked secondary), with the Studio's animated plays inside.
+- News: about 100 headlines from 8 feeds (UK-wide, Scotland, Wales, Northern Ireland, London, new clubs, The Padel Paper, the pro tours), by nation; a week-by-week archive that keeps growing; RSS and JSON Feed out.
+- Watch: LTA Padel and Premier Padel videos, as links (no cookies).
+- What's on: UK events from their official pages (next: National League Division 2 Finals, Derby, 5 to 6 Dec; British Tour Grade 1, Ilford, 11 to 13 Dec).
+- Coaches: Oscar's card in his site's own words, the fictional example, the Studio's coach template and four free tools.
+- Tactics and Studio: b.padel.studio's work, linked in the nav and embedded.
+- Every data file is open (/sources/); llms.txt tells AI agents how to use it. PageSpeed (mobile): 99 to 100 on every category checked.
+- Spend: US$0.27 of US$15 (four AI-made pictures).
+
+## Changed this round (wake 5, 07:08 UTC)
+- Coaches: the Studio's coach page template as a card, and "Tools you can use today" (session sheet, plays on your own site, play editor, video desk). News refreshed (98 headlines; archive 102).
+
+## Changed in wake 4 (06:07 UTC)
 - News archive: tools/hub/feeds.mjs now keeps every headline it has read (site/data/news-archive.json, 180 days, with first_seen), so the hub builds a record of UK padel news. New /news/archive/ shows the last 8 weeks, week by week (98 headlines to start, back to early October). Linked from /news/, /sources/ and llms.txt.
 
 ## Changed in wake 3 (05:07 UTC)
