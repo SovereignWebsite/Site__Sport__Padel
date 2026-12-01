@@ -35,3 +35,6 @@ body.d4{--paper:#fbf8f1;--ink:#1c1a16;--rule:#cfc6b4;--red:#8a1f1f;background:va
 .d4 .op-res .meta,.d4 .week .meta,.d4 .week li .meta{font-style:normal;font-size:.95rem}
 .d4 .op-sub{font-size:1.1rem}
 .d4 .week h3,.d4 .op-notes h3{font-style:normal;font-weight:700;font-size:1.15rem}
+/* Low vision (design.b round 5): no small capitals. */
+.d4 .op-kicker,.d4 .op-date,.d4 .op-when,.d4 .week li strong{font-variant:normal;letter-spacing:normal}
+.d4 .week li strong{font-weight:700;font-size:1.02rem}

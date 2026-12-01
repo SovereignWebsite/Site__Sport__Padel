@@ -110,9 +110,14 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Around it: Court Plan has this week's UK headlines again (under the week); Brief lists this week's headlines, not just the latest. Scoreboard's small spaced capitals are larger and plainer; Order of Play has no small italics. The coach box speaks in each design's own voice (the line-up, your side of the net, a programme notice, a plain list); the facts are the same LTA steps and Oscar's own site.
 - Phone heights: 6,813 / 5,876 / 5,329 / 4,652 / 3,312 px. axe clean light and dark.
 
+## 1 December 2026, 14:45 UTC: M4
+- design.b round 5 (e94689f, on 9607928): rated 4, M4. Court had four of five looks at 4 or more in rounds 4 and 5; three of five would show a friend in both; axe clean; every page under 8,000 px. Kept at 4 unless a measured check fails or two runs fall below 3.4. /design/maturity/ now reads M4 with that evidence. M5 is Dinis's yes.
+- Low vision, as asked: a darker scrim behind Court's white text on the photo, a darker blue on Court Plan, Scoreboard's labels in plain sentence case, no small capitals on Order of Play. axe clean light and dark; heights unchanged.
+- Still owed: the Factory's IaC request for the hub with docs/keeper/design-brief.md as its design_brief.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - a coach who teaches juniors and agrees to be listed with their area and prices: design.b's top reason people would not come back.
-- https://padel.sport.sovereignweb.site/designs/ - five designs of the home page: pick one (design 1 is live today).
+- https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.
 - https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - b.padel.studio's 37 s draft hub trailer: approve it and I put it on /watch/ (Films) and the home page. I asked for two wording fixes first (no "clubs" listing; add Products).
 - https://padel.sport.sovereignweb.site/products/#case-study - Your level, how you play, any arm history, your current racket, and your coaches' guidance in their words (and whether they may be named).
 - https://padel.sport.sovereignweb.site/watch/ - Show YouTube's thumbnails on the play cards? They load from i.ytimg.com for every visitor before anyone presses play (no cookies, but a request to Google). Say yes here and I add them.

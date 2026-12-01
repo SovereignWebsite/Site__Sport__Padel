@@ -39,3 +39,5 @@ body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23
 .d2 .sb-court,.d2 .week h3{font-size:.95rem;letter-spacing:.05em}
 .d2 .week h2,.d2 .findcoach h2{letter-spacing:.03em;font-size:1.3rem}
 .d2 .week li strong{font-family:inherit}
+/* Low vision (design.b round 5): labels in plain sentence case, no capitals. */
+.d2 .sb-kicker,.d2 .sb-l,.d2 .sb-court,.d2 .week h3,.d2 .week h2,.d2 .findcoach h2{text-transform:none;letter-spacing:normal}
