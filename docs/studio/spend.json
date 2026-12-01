@@ -53,6 +53,28 @@
    "quote_usd": 0.05,
    "actual_usd": 0.05,
    "actual_credits": 262
+  },
+  {
+   "at": "2026-12-01T19:12Z",
+   "service": "ElevenLabs",
+   "model": "eleven_multilingual_v2",
+   "voice": "Alice - Clear, Engaging Educator (premade)",
+   "what": "The spoken intro of the guided tour v0.4 (121 characters), asked by Dinis in this session; quoted and logged by elevenlabs.b first (about 120 credits). Labelled as an AI voice.",
+   "quote_usd": 0.02,
+   "quoted_by": "elevenlabs.b",
+   "actual_usd": 0.02,
+   "actual_credits": 122
+  },
+  {
+   "at": "2026-12-01T19:15Z",
+   "service": "ElevenLabs",
+   "model": "eleven_multilingual_v2",
+   "voice": "Alice - Clear, Engaging Educator (premade)",
+   "what": "The spoken end card of the guided tour v0.4 (80 characters), for commentary from start to end as Dinis asked; quoted and logged by elevenlabs.b first (about 80 credits). Labelled as an AI voice.",
+   "quote_usd": 0.015,
+   "quoted_by": "elevenlabs.b",
+   "actual_usd": 0.014,
+   "actual_credits": 79
   }
  ]
 }

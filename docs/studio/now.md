@@ -48,7 +48,14 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (1 Dec 2026, ~19:20 UTC): the guided tour v0.3, from Dinis's notes
+## Latest (1 Dec 2026, ~19:20 UTC): the guided tour v0.4, both views, stick figures, a voice from start to end
+
+- Dinis on v0.3: "I really like that when you actually show both at the same time" (the desk lesson); "the proper stick figure and the holding, the racket ... all of those changes you propose"; "add audio commentary right from the beginning"; and "I really don't like the chess view".
+- /studio/films/lesson-tour/ now plays draft v0.4 (156 s): every play from behind with a live map from above beside it (an inset in landscape, a panel in portrait); stick figures with a racket (stride and lean when moving, split-step as the other side hits, a wind-up, contact at the ball and a follow-through on their own hits, high for overheads); a spoken intro that names each lesson as it appears, and a spoken end card; no chess look (the glass in the broadcast look, the middle in the studio look). Digest c9099867fce76ce39458ec508bccf29ec4102c00e97e4384d062eaadfd1f04c6.
+- New files: /studio/assets/figures.js (a plug-in for the renderer; padel.js unchanged, so earlier digests hold) and player edition 5 (film5.js). The play viewer (/studio/play/) uses the figures too. To offer to account A's padel-plays film when Dinis says so.
+- Spend: ElevenLabs 122 + 79 credits (about US$0.04) for the intro and end lines, quoted and logged by elevenlabs.b first. OpenRouter: none of the US$15.
+
+## Earlier (1 Dec 2026, ~19:20 UTC): the guided tour v0.3, from Dinis's notes
 
 - Dinis on v0.2 (in this session): "great first pass ... REALLY cool", and asked for an intro with all lessons, a transition between lessons, a progress bar (which lesson, how much of each seen), portrait mode, and under 180 s.
 - /studio/films/lesson-tour/ now plays draft v0.3: 153 s, six lessons. It opens with all six (pictures and titles), each lesson opens with a "Lesson n of 6" wipe, a segmented bar shows each lesson's length and how much has been seen, and a switcher gives landscape 16:9 or portrait 9:16 (?format=portrait). Digest 12fb94af4b95026b985e58f40c2689aa1241f3d6deeda3f4184b6893cd7cc617.
@@ -117,7 +124,7 @@ Live on dev:
 ## Waiting on Dinis
 
 
-- https://padel.sport.sovereignweb.site/studio/films/lesson-tour/ - The guided tour, draft v0.3 (153 s, intro, transitions, progress bar, landscape and portrait): notes on its page.
+- https://padel.sport.sovereignweb.site/studio/films/lesson-tour/ - The guided tour, draft v0.4 (156 s; both views, stick figures, voice from start to end): notes on its page.
 - https://padel.sport.sovereignweb.site/studio/films/ - Notes on the films, given on each film's page (signed in your browser); approval is only needed before anything goes on social media.
 
 - https://padel.sport.sovereignweb.site/studio/video/ - The player site and the second coach template: which player and which coach, and have they agreed (asked by b.maestro).

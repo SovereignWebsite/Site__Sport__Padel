@@ -1,0 +1,389 @@
+{
+ "id": "lesson-tour",
+ "version": "v0.4",
+ "status": "draft",
+ "title": "A guided tour of padel",
+ "label": "Voice made by AI",
+ "voice": {
+  "made_by_ai": true,
+  "provider": "ElevenLabs",
+  "model": "eleven_multilingual_v2",
+  "voice": "Alice - Clear, Engaging Educator (a premade voice)",
+  "note": "The tactics talks cut to their core sentences (v0.3), the video desk line, and a new intro line (ElevenLabs, quoted and logged by elevenlabs.b first)."
+ },
+ "from": {
+  "what": "Dinis on v0.3 (1 Dec 2026, in b.padel.studio's session): \"I really like that when you actually show both at the same time\". Each play is now shown from behind with a live map from above beside it. Otherwise as v0.3. Also from Dinis: no chess look; a voice from the very start (the intro names each lesson as it appears); and stick figures with a racket (figures.js).",
+  "changes_from": "v0.3"
+ },
+ "player": "/studio/assets/film5.js (edition 5)",
+ "scenes": [
+  {
+   "id": "overview",
+   "kind": "overview",
+   "seconds": 10.23,
+   "on_screen": "A guided tour of padel",
+   "sub": "Six short lessons, under three minutes",
+   "audio": "audio/intro.mp3",
+   "lead": 0.5,
+   "reveal_at": [
+    3.86,
+    4.61,
+    5.22,
+    6.22,
+    6.94,
+    7.63
+   ],
+   "narration": "A guided tour of padel, in six short lessons. The serve, the lob, the bandeja, the glass, the middle, and your own video.",
+   "cues": [
+    {
+     "t0": 0,
+     "t1": 1.58,
+     "text": "A guided tour of padel,"
+    },
+    {
+     "t0": 1.78,
+     "t1": 3.25,
+     "text": "in six short lessons."
+    },
+    {
+     "t0": 3.51,
+     "t1": 8.43,
+     "text": "The serve, the lob, the bandeja, the glass, the middle, and your own video."
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "play": "serve-and-move-in",
+   "theme": "studio",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "id": "serve-and-move-in",
+   "lesson": 1,
+   "title": "Serve and move to the net",
+   "audio": "/studio/films/lesson-tour/v0.3/audio/serve-and-move-in.mp3",
+   "lead": 1.6,
+   "seconds": 26.67,
+   "narration": "Serve and move to the net. In padel the serving pair starts with an advantage: the server's partner is already at the net, and the server can join them. After serving, the server walks forward to the net while the return is on its way, so the pair hold the net together. Coaching points: move in straight after the serve; split-step as the receiver hits.",
+   "cues": [
+    {
+     "t0": 0.04,
+     "t1": 1.66,
+     "text": "Serve and move to the net."
+    },
+    {
+     "t0": 2.12,
+     "t1": 5.32,
+     "text": "In padel the serving pair starts with an advantage:"
+    },
+    {
+     "t0": 5.78,
+     "t1": 9.95,
+     "text": "the server's partner is already at the net, and the server can join them."
+    },
+    {
+     "t0": 10.41,
+     "t1": 14.99,
+     "text": "After serving, the server walks forward to the net while the return is on its way,"
+    },
+    {
+     "t0": 15.45,
+     "t1": 17.47,
+     "text": "so the pair hold the net together."
+    },
+    {
+     "t0": 17.93,
+     "t1": 19.15,
+     "text": "Coaching points:"
+    },
+    {
+     "t0": 19.61,
+     "t1": 23.82,
+     "text": "move in straight after the serve; split-step as the receiver hits."
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "play": "lob-to-take-net",
+   "theme": "broadcast",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "id": "lob-to-take-net",
+   "lesson": 2,
+   "title": "The lob to take the net",
+   "audio": "/studio/films/lesson-tour/v0.3/audio/lob-to-take-net.mp3",
+   "lead": 1.6,
+   "seconds": 23.17,
+   "narration": "The lob to take the net. In padel the pair at the net usually controls the point. The lob changes that. Played high and deep, over the net player's backhand side when you can, it forces them to turn and run back. While the ball is in the air, both of you walk forward together. The roles have swapped.",
+   "cues": [
+    {
+     "t0": 0.04,
+     "t1": 1.65,
+     "text": "The lob to take the net."
+    },
+    {
+     "t0": 2.11,
+     "t1": 5.54,
+     "text": "In padel the pair at the net usually controls the point."
+    },
+    {
+     "t0": 6.0,
+     "t1": 7.35,
+     "text": "The lob changes that."
+    },
+    {
+     "t0": 7.81,
+     "t1": 11.91,
+     "text": "Played high and deep, over the net player's backhand side when you can,"
+    },
+    {
+     "t0": 12.37,
+     "t1": 14.73,
+     "text": "it forces them to turn and run back."
+    },
+    {
+     "t0": 15.19,
+     "t1": 18.64,
+     "text": "While the ball is in the air, both of you walk forward together."
+    },
+    {
+     "t0": 19.1,
+     "t1": 20.31,
+     "text": "The roles have swapped."
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "play": "bandeja-and-recovery",
+   "theme": "chalk",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "id": "bandeja-and-recovery",
+   "lesson": 3,
+   "title": "The bandeja and the recovery",
+   "audio": "/studio/films/lesson-tour/v0.3/audio/bandeja-and-recovery.mp3",
+   "lead": 1.6,
+   "seconds": 24.13,
+   "narration": "The bandeja and the recovery. When you hold the net, the other pair will lob you. The bandeja is a controlled overhead played with slice, from the side, at shoulder to head height. Its purpose is not to win the point. It buys time: the ball travels slowly enough for you to step back in to the net before they play again.",
+   "cues": [
+    {
+     "t0": 0.04,
+     "t1": 2.0,
+     "text": "The bandeja and the recovery."
+    },
+    {
+     "t0": 2.46,
+     "t1": 5.04,
+     "text": "When you hold the net, the other pair will lob you."
+    },
+    {
+     "t0": 5.5,
+     "t1": 8.96,
+     "text": "The bandeja is a controlled overhead played with slice,"
+    },
+    {
+     "t0": 9.42,
+     "t1": 11.82,
+     "text": "from the side, at shoulder to head height."
+    },
+    {
+     "t0": 12.28,
+     "t1": 14.52,
+     "text": "Its purpose is not to win the point."
+    },
+    {
+     "t0": 14.98,
+     "t1": 16.03,
+     "text": "It buys time:"
+    },
+    {
+     "t0": 16.49,
+     "t1": 21.28,
+     "text": "the ball travels slowly enough for you to step back in to the net before they play again."
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "play": "back-glass-defence",
+   "theme": "broadcast",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "id": "back-glass-defence",
+   "lesson": 4,
+   "title": "Defending off the back glass",
+   "audio": "/studio/films/lesson-tour/v0.3/audio/back-glass-defence.mp3",
+   "lead": 1.6,
+   "seconds": 23.82,
+   "narration": "Defending off the back glass. New players often rush to hit a deep ball before it reaches the glass. In padel you can let it bounce, hit the back glass, and play it as it comes back. The glass takes pace off the ball. From there the safe answer is usually a lob, to push the net pair back, or a low ball to the middle.",
+   "cues": [
+    {
+     "t0": 0.04,
+     "t1": 1.96,
+     "text": "Defending off the back glass."
+    },
+    {
+     "t0": 2.42,
+     "t1": 6.08,
+     "text": "New players often rush to hit a deep ball before it reaches the glass."
+    },
+    {
+     "t0": 6.54,
+     "t1": 9.41,
+     "text": "In padel you can let it bounce, hit the back glass,"
+    },
+    {
+     "t0": 9.87,
+     "t1": 11.62,
+     "text": "and play it as it comes back."
+    },
+    {
+     "t0": 12.08,
+     "t1": 14.35,
+     "text": "The glass takes pace off the ball."
+    },
+    {
+     "t0": 14.81,
+     "t1": 19.03,
+     "text": "From there the safe answer is usually a lob, to push the net pair back,"
+    },
+    {
+     "t0": 19.49,
+     "t1": 20.96,
+     "text": "or a low ball to the middle."
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "play": "through-the-middle",
+   "theme": "studio",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "id": "through-the-middle",
+   "lesson": 5,
+   "title": "Through the middle",
+   "audio": "/studio/films/lesson-tour/v0.3/audio/through-the-middle.mp3",
+   "lead": 1.6,
+   "seconds": 21.99,
+   "narration": "Through the middle. Between the two players of a pair is a space where neither is sure whose ball it is. A ball there often causes hesitation, a late swing or a clash of rackets. The pair at the net should close the middle together as the ball goes there, so the return comes back into their hands.",
+   "cues": [
+    {
+     "t0": 0.04,
+     "t1": 1.01,
+     "text": "Through the middle."
+    },
+    {
+     "t0": 1.47,
+     "t1": 6.07,
+     "text": "Between the two players of a pair is a space where neither is sure whose ball it is."
+    },
+    {
+     "t0": 6.53,
+     "t1": 11.89,
+     "text": "A ball there often causes hesitation, a late swing or a clash of rackets."
+    },
+    {
+     "t0": 12.35,
+     "t1": 16.24,
+     "text": "The pair at the net should close the middle together as the ball goes there,"
+    },
+    {
+     "t0": 16.7,
+     "t1": 19.12,
+     "text": "so the return comes back into their hands."
+    }
+   ]
+  },
+  {
+   "id": "desk",
+   "kind": "still",
+   "lesson": 6,
+   "title": "Your own video",
+   "image": "/studio/films/lesson-tour/v0.3/images/desk.webp",
+   "image_label": "AI-made demo clip",
+   "audio": "/studio/films/lesson-tour/v0.3/audio/desk.mp3",
+   "lead": 1.6,
+   "seconds": 19.86,
+   "narration": "Your own video. Open a clip on the video desk, and it stays on your device. Map the court from its four corners, let the studio find the players, and each moment becomes a position on the court. Send them to the editor, and a rally becomes a play you can share.",
+   "cues": [
+    {
+     "t0": 0,
+     "t1": 1.0,
+     "text": "Your own video."
+    },
+    {
+     "t0": 1.48,
+     "t1": 4.84,
+     "text": "Open a clip on the video desk, and it stays on your device."
+    },
+    {
+     "t0": 5.16,
+     "t1": 9.49,
+     "text": "Map the court from its four corners, let the studio find the players,"
+    },
+    {
+     "t0": 9.77,
+     "t1": 12.76,
+     "text": "and each moment becomes a position on the court."
+    },
+    {
+     "t0": 13.38,
+     "t1": 17.15,
+     "text": "Send them to the editor, and a rally becomes a play you can share."
+    }
+   ],
+   "portrait_crop": [
+    40,
+    150,
+    820,
+    460
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "seconds": 6.24,
+   "on_screen": "Your turn",
+   "sub": "Draw your own in the editor, or try it on your own video: padel.sport.sovereignweb.site/studio",
+   "audio": "audio/end.mp3",
+   "lead": 0.4,
+   "narration": "Your turn. Draw your own play in the editor, or try it on your own padel video."
+  }
+ ],
+ "formats": {
+  "landscape": {
+   "w": 1280,
+   "h": 720
+  },
+  "portrait": {
+   "w": 720,
+   "h": 1280
+  }
+ },
+ "credits": {
+  "cues": "Sentence times for the library's talks from cues.json of account A's padel-plays film (cl-1.productions.padel-plays, https://padel-plays.video.cells.sovereignweb.site/film/cues.json), offered for reuse; the desk line's from its own pauses."
+ }
+}
