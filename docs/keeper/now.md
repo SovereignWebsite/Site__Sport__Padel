@@ -116,6 +116,7 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Still owed: the Factory's IaC request for the hub with docs/keeper/design-brief.md as its design_brief.
 
 ## Waits on Dinis
+- https://claude.ai/code/session_01Kw9UwBqEqrxrSBwvLEVJY6 - say "push 0ae5d09" to factory.b: it updates the hub's IaC request (keeper b.site.padel, design design.b, the design brief), which completes M0. It needs you because it moves the keeper from an account C agent.
 - https://padel.sport.sovereignweb.site/coaches/ - a coach who teaches juniors and agrees to be listed with their area and prices: design.b's top reason people would not come back.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.
 - https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - b.padel.studio's 37 s draft hub trailer: approve it and I put it on /watch/ (Films) and the home page. I asked for two wording fixes first (no "clubs" listing; add Products).

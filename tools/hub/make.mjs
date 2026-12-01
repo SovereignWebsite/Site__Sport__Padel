@@ -366,7 +366,7 @@ ${findCoach('h2', 'h-coach', '', { title: 'Coaches', how: 'LTA coach finder: fil
   const MM = 'https://github.com/SovereignWebsite/Site__Agent__Design/blob/dev/docs/maturity.md';
   const BRIEF = 'https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/docs/keeper/design-brief.md';
   const rows = [
-    ['M0', 'Requested', 'part', 'The design brief is written (<a href="' + BRIEF + '">design-brief.md</a>). Not yet: a request for the hub in the Factory\'s IaC requests/ with the brief in its design_brief field.'],
+    ['M0', 'Requested', 'part', 'The design brief is written (<a href="' + BRIEF + '">design-brief.md</a>). design.b hosts it at docs/briefs/padel.md (Site__Agent__Design 962be18). The IaC request (requests/2026-11-26__padel) is updated with keeper, design and design_brief in factory.b\'s commit 0ae5d09, waiting for Dinis to push it.'],
     ['M1', 'Scaffold', 'part', 'The address, <a href="/start/">/start/</a>, <a href="/agents/">/agents/</a>, <a href="/llms.txt">/llms.txt</a> and <a href="/admin/">/admin/</a> answer 200; the version chip and a 1200x630 share card are live. Registered in design.b\'s ratings.json on 1 December 2026 (commit 28af4ce), unrated. Not yet: listed on the hub\'s /building/ page.'],
     ['M2', 'First pass', 'part', 'Every fact has a source link and the date it was read (<a href="/sources/">sources</a>). No invented facts, prices or customers. Not yet: a draft notice saying the owner has not approved the words.'],
     ['M3', 'Five designs', 'yes', 'Five ideas from padel, each rebuilding the page, chosen from a picker with real screenshots (<a href="/designs/">all five</a>). Design rating 3 from design.b (round 1, 1 December 2026); all five personas told the five apart.'],
