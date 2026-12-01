@@ -75,6 +75,7 @@ git pull; node tools/hub/feeds.mjs; node tools/hub/make.mjs; bash tools/check.sh
 The proxy adds Google credentials: YouTube Data API v3 (find public padel videos to link, not copy), Knowledge Graph, Fact Check, PageSpeed Insights. Custom Search is refused. Cite source and date read.
 
 ## Waits on Dinis
+- https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - b.padel.studio's 37 s draft hub trailer: approve it and I put it on /watch/ (Films) and the home page. I asked for two wording fixes first (no "clubs" listing; add Products).
 - https://padel.sport.sovereignweb.site/products/#case-study - Your level, how you play, any arm history, your current racket, and your coaches' guidance in their words (and whether they may be named).
 - https://padel.sport.sovereignweb.site/watch/ - Show YouTube's thumbnails on the play cards? They load from i.ytimg.com for every visitor before anyone presses play (no cookies, but a request to Google). Say yes here and I add them.
 - https://padel.sport.sovereignweb.site/sources/ - data.padel: yes or no, and who creates its repo and agent.
