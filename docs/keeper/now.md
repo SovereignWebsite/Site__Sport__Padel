@@ -74,7 +74,15 @@ git pull; node tools/hub/feeds.mjs; node tools/hub/make.mjs; bash tools/check.sh
 ## Tools noted (b.maestro, 03:05 UTC)
 The proxy adds Google credentials: YouTube Data API v3 (find public padel videos to link, not copy), Knowledge Graph, Fact Check, PageSpeed Insights. Custom Search is refused. Cite source and date read.
 
+## 1 December 2026, afternoon: five designs and the maturity page
+- Five home-page designs, each a different idea from padel: 1 Court (today's home page), 2 Scoreboard (always dark), 3 Court Plan, 4 Order of Play, 5 Brief (plain, printable). All five use the same live data. Picker on the home page ("Choose a design", real phone screenshots, current one outlined); all five side by side at /designs/. Screenshots: node tools/hub/thumbs.mjs.
+- axe clean in all five; heights on a 390 px phone 6,427 / 3,352 / 2,740 / 3,156 / 2,533 px (under 8,000).
+- Design brief from design.b's template: docs/keeper/design-brief.md.
+- /design/maturity/: below M0 by the model's rule (no IaC request, not yet in ratings.json); evidence for M1 to M4 mostly in place. Design rating is design.b's to give.
+- Spend: US$0.27 of US$15 (no new images).
+
 ## Waits on Dinis
+- https://padel.sport.sovereignweb.site/designs/ - five designs of the home page: pick one (design 1 is live today).
 - https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - b.padel.studio's 37 s draft hub trailer: approve it and I put it on /watch/ (Films) and the home page. I asked for two wording fixes first (no "clubs" listing; add Products).
 - https://padel.sport.sovereignweb.site/products/#case-study - Your level, how you play, any arm history, your current racket, and your coaches' guidance in their words (and whether they may be named).
 - https://padel.sport.sovereignweb.site/watch/ - Show YouTube's thumbnails on the play cards? They load from i.ytimg.com for every visitor before anyone presses play (no cookies, but a request to Google). Say yes here and I add them.
