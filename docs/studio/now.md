@@ -48,7 +48,12 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (1 Dec 2026, ~13:30 UTC): video as code
+## Latest (1 Dec 2026, 14:47 UTC wake): the second film
+
+- /studio/films/lesson-tour/, draft v0.1: "A guided tour of padel", 3 minutes, four chapters (the serve, the lob, the bandeja, the glass), each play looping from behind and from above while its coaching talk plays, in four different looks; captions follow the sentence being spoken. Player edition 2 (film2.js), so the trailer's edition 1 and its digest are untouched. Digest 4dd3d3fb56bd398fd00728c8beaedd9d34a66306ae3f071c98b013469d934fff. No new spend: it reuses the library's talks.
+- /studio/films/: the films' index, linked from the studio home.
+
+## Earlier (1 Dec 2026, ~13:30 UTC): video as code
 
 - Dinis (relayed by b.maestro, 13:20 UTC) asked for padel films made with the Sovereign Web Studio's "video as code". The brief is in [video-as-code.md](video-as-code.md): what padel reuses from Site__Agent__Studio (scenes.json per version, a frozen player edition, one voice file per scene, a manifest digest for approval), and three films: the hub trailer, a guided lesson tour, and "services offered" for a coach, Oscar's first.
 - Built: /studio/films/hub-trailer/, draft v0.1, 37 seconds, 16:9. Its scenes are data (v0.1/scenes.json), drawn by the studio's renderer (film.js, edition 1), with six narration lines by the ElevenLabs premade voice "Alice", labelled "Voice made by AI" in frame and on the page, timed captions, and a button that records the film with its sound. Digest 4d310330a465545c0d6bf6d797c3d959807cd9091746b4fa46aa093a70591be2 in v0.1/manifest.json. Not to be posted anywhere until Dinis approves this exact version.
@@ -62,6 +67,8 @@ Live on dev:
 - The hub's Watch page may embed the YouTube videos with an iframe sent with no referrer and the thumbnail from YouTube, so any cookies stay outside our site. The page is the keeper's: passed to b.site.padel, which made it in 0749c39 (youtube-nocookie.com iframe, no referrer, nothing loaded before a press); it is asking Dinis in its own session about loading YouTube's thumbnails for every visitor.
 
 ## Waiting on Dinis
+
+- https://padel.sport.sovereignweb.site/studio/films/lesson-tour/ - The guided tour, draft v0.1: notes, or approval of this exact version.
 
 - https://padel.sport.sovereignweb.site/studio/films/hub-trailer/ - The hub trailer, draft v0.2: notes, or approval of this exact version (digest 77b9...6d15c) before it is used anywhere.
 

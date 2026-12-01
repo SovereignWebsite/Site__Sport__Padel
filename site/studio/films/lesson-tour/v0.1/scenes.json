@@ -1,0 +1,106 @@
+{
+ "id": "lesson-tour",
+ "version": "v0.1",
+ "status": "draft",
+ "title": "A guided tour of padel",
+ "format": {
+  "w": 1280,
+  "h": 720
+ },
+ "label": "Voice made by AI",
+ "voice": {
+  "made_by_ai": true,
+  "provider": "ElevenLabs",
+  "model": "eleven_multilingual_v2",
+  "voice": "Alice - Clear, Engaging Educator (a premade voice)",
+  "note": "The talks already made for the tactics library, reused: no new voice calls."
+ },
+ "from": {
+  "what": "Brief 2 in docs/studio/video-as-code.md (Dinis via b.maestro, 1 Dec 13:20 UTC): a guided lesson tour built from the plays. This draft has four chapters; the video desk chapter is for v0.2."
+ },
+ "player": "/studio/assets/film2.js (edition 2)",
+ "scenes": [
+  {
+   "id": "open",
+   "kind": "title",
+   "seconds": 4.5,
+   "on_screen": "A guided tour of padel",
+   "sub": "Four plays, from the serve to the glass"
+  },
+  {
+   "id": "serve-and-move-in",
+   "kind": "play",
+   "play": "serve-and-move-in",
+   "theme": "studio",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 40.49,
+   "on_screen": "1. Serve and move to the net",
+   "narration": "Serve and move to the net. In padel the serving pair starts with an advantage: the server's partner is already at the net, and the server can join them. The serve is underarm, after a bounce, hit at or below the waist, diagonally into the far service box. Depth and placement matter more than speed. After serving, the server walks forward to the net while the return is on its way, so the pair hold the net together. Coaching points. Aim deep, often to the receiver's glass or their body; move in straight after the serve; split-step as the receiver hits.",
+   "audio": "/tactics/audio/serve-and-move-in.mp3"
+  },
+  {
+   "id": "lob-to-take-net",
+   "kind": "play",
+   "play": "lob-to-take-net",
+   "theme": "broadcast",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 46.6,
+   "on_screen": "2. The lob to take the net",
+   "narration": "The lob to take the net. In padel the pair at the net usually controls the point. From the back of the court you rarely beat them with power: the glass gives them a second chance and the net player has the better angle. The lob changes that. Played high and deep, over the net player's backhand side when you can, it forces them to turn and run back. While the ball is in the air, both of you walk forward together. If the lob is good, they can only send back a defensive ball, and you volley from the net. The roles have swapped. Coaching points. Aim high and deep rather than close to the lines; move as a pair, not one at a time; stop and split-step as they hit.",
+   "audio": "/tactics/audio/lob-to-take-net.mp3"
+  },
+  {
+   "id": "bandeja-and-recovery",
+   "kind": "play",
+   "play": "bandeja-and-recovery",
+   "theme": "chalk",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 44.51,
+   "on_screen": "3. The bandeja and the recovery",
+   "narration": "The bandeja and the recovery. When you hold the net, the other pair will lob you. Smashing every lob is risky: a flat smash bounces high off the back glass and comes back. The bandeja is a controlled overhead played with slice, from the side, at shoulder to head height. It goes deep and stays low off the glass, so the far pair cannot attack it. Its purpose is not to win the point. It buys time: the ball travels slowly enough for you to step back in to the net before they play again. Coaching points. Turn side-on early; keep the ball in front of you; aim deep and to the side glass; recover forward straight after the hit.",
+   "audio": "/tactics/audio/bandeja-and-recovery.mp3"
+  },
+  {
+   "id": "back-glass-defence",
+   "kind": "play",
+   "play": "back-glass-defence",
+   "theme": "chess",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 40.33,
+   "on_screen": "4. Defending off the back glass",
+   "narration": "Defending off the back glass. New players often rush to hit a deep ball before it reaches the glass. In padel you can let it bounce, hit the back glass, and play it as it comes back. The glass takes pace off the ball. Waiting turns a hard attacking ball into a slower, easier one, and gives you time to choose your shot. From there the safe answer is usually a lob, to push the net pair back, or a low ball to the middle. Coaching points. Move back early and side-on; let the ball pass you; take it as it drops, in front of you; do not turn your back on it.",
+   "audio": "/tactics/audio/back-glass-defence.mp3"
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "seconds": 5,
+   "on_screen": "Your turn",
+   "sub": "Draw your own in the editor, or try it on your own video: padel.sport.sovereignweb.site/studio"
+  }
+ ]
+}

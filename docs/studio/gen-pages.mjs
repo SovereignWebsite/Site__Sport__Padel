@@ -77,6 +77,7 @@ out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animat
   <li class="card"><span class="meta">Editor</span><h2>Draw your own play</h2><p>Drag the players and the ball, add moments, write notes, and share the play as a link or a file.</p><a class="go" href="/studio/editor/">Open the editor</a></li>
   <li class="card"><span class="meta">Video desk</span><h2>Your own video</h2><p>Open a match video on your device, mark moments, draw on frames and link them to plays. The video never leaves your device.</p><a class="go" href="/studio/video/">Open the video desk</a></li>
   <li class="card"><span class="meta">Designs</span><h2>Five looks</h2><p>The studio as a chessboard, a TV broadcast, a chalkboard, a magazine and an arcade game.</p><a class="go" href="/studio/designs/">See the five designs</a></li>
+  <li class="card"><span class="meta">Films</span><h2>Made as code</h2><p>A trailer for the hub and a guided tour of padel, drawn by the studio itself.</p><a class="go" href="/studio/films/">Watch the films</a></li>
   <li class="card"><span class="meta">Session sheet</span><h2>Print a session</h2><p>A few plays as stills at their key moments, with your notes, ready to print.</p><a class="go" href="/studio/sheet/">Make a session sheet</a></li>
   <li class="card"><span class="meta">Templates</span><h2>Coach and player pages</h2><p>Two page templates built from the studio, for a coach or a player.</p><a class="go" href="/studio/templates/">See the templates</a></li>
   <li class="card"><span class="meta">Embed</span><h2>On your own site</h2><p>Show any play on a coach, club or player site with one line.</p><a class="go" href="/studio/embed/">Get the embed</a></li>
@@ -496,4 +497,26 @@ out('/studio/films/hub-trailer/', page({ path: '/studio/films/hub-trailer/', nav
 <p class="muted">About 40 seconds, made as code: the film is a list of scenes in <a href="/studio/films/hub-trailer/v0.2/scenes.json">scenes.json</a>, drawn by the studio's own renderer, with a voice track and captions. Press play, or record it as a video file in your browser.</p>
 <div id="film" data-src="/studio/films/hub-trailer/v0.2/scenes.json"></div>
 <p class="note">Voice made by AI (ElevenLabs, a premade voice called "Alice"). No real person appears or is heard. This is a draft for review: it is not to be posted anywhere until Dinis approves this exact version (its digest is in <a href="/studio/films/hub-trailer/v0.2/manifest.json">manifest.json</a>). The earlier draft, <a href="/studio/films/hub-trailer/v0.1/scenes.json">v0.1</a>, is kept as it was.</p>
+`}));
+out('/studio/films/lesson-tour/', page({ path: '/studio/films/lesson-tour/', nav: '/studio/', title: 'A guided tour of padel (draft film)',
+  desc: 'A three-minute guided tour of four padel plays, from the serve to the glass, made as code from the tactics library and its spoken talks.',
+  scripts: ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/film2.js', '/studio/assets/film-page.js'], body: `
+<div class="mark">Film · draft v0.1</div>
+<h1>A guided tour of padel</h1>
+<p class="muted">About three minutes: four plays from the <a href="/tactics/">tactics library</a>, each played round from behind and from above while the coaching talk explains it. Made as code: the film is <a href="/studio/films/lesson-tour/v0.1/scenes.json">scenes.json</a>, drawn by the studio's renderer.</p>
+<div id="film" data-src="/studio/films/lesson-tour/v0.1/scenes.json"></div>
+<p class="note">Voice made by AI (ElevenLabs, a premade voice called "Alice"), the same talks as in the tactics library. General coaching knowledge, not a claim about any real player. A draft for review, not to be posted anywhere until Dinis approves this exact version (its digest is in <a href="/studio/films/lesson-tour/v0.1/manifest.json">manifest.json</a>).</p>
+`}));
+out('/studio/films/', page({ path: '/studio/films/', nav: '/studio/', narrow: true, title: 'Padel Studio films',
+  desc: 'Films made as code by the Padel Studio: a trailer for the Padel UK hub and a guided tour of padel. Drafts for review.',
+  body: `
+<div class="mark">Films</div>
+<h1>Films, made as code</h1>
+<p>Each film is a list of scenes in a small data file, drawn by the studio's own court renderer, with a voice track and captions. A version is approved by its digest, so what is approved is exactly what is shown. The way of working comes from the Sovereign Web Studio's productions; the brief is in the repository (<a href="https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/docs/studio/video-as-code.md">video-as-code.md</a>).</p>
+<ul class="cards">
+  <li class="card"><span class="meta">Draft v0.2 · 38 s</span><h2>The hub's trailer</h2><p>Padel, the plays, five looks, your own video, and the hub in one place.</p><a class="go" href="/studio/films/hub-trailer/">Watch the trailer</a></li>
+  <li class="card"><span class="meta">Draft v0.1 · 3 min</span><h2>A guided tour of padel</h2><p>The serve, the lob, the bandeja and the glass, each with its coaching talk.</p><a class="go" href="/studio/films/lesson-tour/">Watch the tour</a></li>
+  <li class="card"><span class="meta">Briefed</span><h2>Services offered</h2><p>A coach's own film, starting with Oscar's: only with his words and approved pictures.</p></li>
+</ul>
+<p class="note">Voices made by AI (ElevenLabs premade voices), labelled in every film. Drafts are not posted anywhere until Dinis approves the exact version.</p>
 `}));
