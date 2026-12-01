@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embed a padel play on your own site</title>
+<meta name="description" content="Show an animated padel play on any coach, club or player site with one script tag and one element. No cookies, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Padel UK hub">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://padel.sport.sovereignweb.site/studio/embed/">
+<meta property="og:title" content="Embed a padel play on your own site">
+<meta property="og:description" content="Show an animated padel play on any coach, club or player site with one script tag and one element. No cookies, no tracking.">
+<meta property="og:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Padel UK hub: Padel Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Embed a padel play on your own site">
+<meta name="twitter:description" content="Show an animated padel play on any coach, club or player site with one script tag and one element. No cookies, no tracking.">
+<meta name="twitter:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://padel.sport.sovereignweb.site/studio/embed/">
+<link rel="stylesheet" href="/studio/assets/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Padel UK hub</a>
+  <nav class="own" aria-label="Padel Studio">
+    <a href="/studio/" aria-current="page">Studio</a>
+    <a href="/tactics/">Tactics</a>
+    <a href="/studio/editor/">Editor</a>
+    <a href="/studio/video/">Video desk</a>
+  </nav>
+</header>
+<main id="main" class="narrow">
+<div class="mark">Embed</div>
+<h1>Put a play on your own site</h1>
+<p>Any coach, club or player site can show the studio's animated plays: one element where the play goes, and one script tag. The play can be one from the <a href="/tactics/">library</a> or one you drew in the <a href="/studio/editor/">editor</a> (paste its link).</p>
+<pre tabindex="0"><code>&lt;div data-padel-play="chiquita" data-theme="chalk" data-view="top"&gt;&lt;/div&gt;
+&lt;script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer&gt;&lt;/script&gt;</code></pre>
+<h2>Live: the chiquita, on the chalkboard</h2>
+<div data-padel-play="chiquita" data-theme="chalk" data-view="top"></div>
+<h2>Live: the lob, as a broadcast replay</h2>
+<div data-padel-play="lob-to-take-net" data-theme="broadcast"></div>
+<h2>Options</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Options"><table><thead><tr><th scope="col">Attribute</th><th scope="col">Values</th></tr></thead><tbody>
+<tr><td><code>data-padel-play</code></td><td>A library id (<code>lob-to-take-net</code>, <code>bandeja-and-recovery</code>, <code>chiquita</code>, <code>back-glass-defence</code>, <code>serve-and-move-in</code>, <code>through-the-middle</code>), or a whole play link from the editor.</td></tr>
+<tr><td><code>data-theme</code></td><td><code>studio</code> (default), <code>chess</code>, <code>broadcast</code>, <code>chalk</code>, <code>print</code>, <code>arcade</code>: the looks of the <a href="/studio/designs/">five designs</a>.</td></tr>
+<tr><td><code>data-view</code></td><td><code>behind</code> (default) or <code>top</code>.</td></tr>
+<tr><td><code>data-autoplay</code></td><td><code>on</code> plays it in a loop (never when the visitor asks for reduced motion).</td></tr>
+<tr><td><code>data-controls</code></td><td><code>off</code> hides the buttons.</td></tr>
+</tbody></table></div>
+<p class="note">The script loads only the studio's own files, from this site. It sets no cookies and tracks nothing. Every embedded play carries a small credit line linking back to it.</p>
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/studio/how/">How the studio was made</a>
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+The Padel Studio runs in your browser: no server, no cookies, no tracking. Plays are general coaching knowledge, not claims about real players. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.
+</footer>
+</main>
+<script src="/studio/embed.js"></script>
+</body>
+</html>

@@ -77,6 +77,7 @@ out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animat
   <li class="card"><span class="meta">Editor</span><h2>Draw your own play</h2><p>Drag the players and the ball, add moments, write notes, and share the play as a link or a file.</p><a class="go" href="/studio/editor/">Open the editor</a></li>
   <li class="card"><span class="meta">Video desk</span><h2>Your own video</h2><p>Open a match video on your device, mark moments, draw on frames and link them to plays. The video never leaves your device.</p><a class="go" href="/studio/video/">Open the video desk</a></li>
   <li class="card"><span class="meta">Designs</span><h2>Five looks</h2><p>The studio as a chessboard, a TV broadcast, a chalkboard, a magazine and an arcade game.</p><a class="go" href="/studio/designs/">See the five designs</a></li>
+  <li class="card"><span class="meta">Embed</span><h2>On your own site</h2><p>Show any play on a coach, club or player site with one line.</p><a class="go" href="/studio/embed/">Get the embed</a></li>
   <li class="card"><span class="meta">Notation</span><h2>Plays as data</h2><p>A small, open JSON format for one padel point, so plays can be written by people and by programs.</p><a class="go" href="/studio/notation/">Read the notation</a></li>
 </ul>
 <h2>Private by design</h2>
@@ -357,3 +358,27 @@ out('/studio/designs/', page({ path: '/studio/designs/', nav: '/studio/', title:
 ${DESIGNS.map((d, i) => `  <li class="card"><img src="/studio/designs/${d.slug}/hero.webp" width="1536" height="860" alt="" style="width:100%;height:auto;border-radius:6px"><span class="meta">Design ${i + 1}</span><h2>${esc(d.name)}</h2><p>${esc(d.short)}</p><a class="go" href="/studio/designs/${d.slug}/">Open ${esc(d.name)}</a></li>`).join('\n')}
 </ul>
 <p class="muted">The pictures at the top of each design are AI-made (Higgsfield), labelled on each page. The court animations are drawn by the studio's own code.</p>`}));
+
+// ---- embed: the play player on any site
+out('/studio/embed/', page({ path: '/studio/embed/', nav: '/studio/', narrow: true, title: 'Embed a padel play on your own site',
+  desc: 'Show an animated padel play on any coach, club or player site with one script tag and one element. No cookies, no tracking.',
+  scripts: ['/studio/embed.js'], body: `
+<div class="mark">Embed</div>
+<h1>Put a play on your own site</h1>
+<p>Any coach, club or player site can show the studio's animated plays: one element where the play goes, and one script tag. The play can be one from the <a href="/tactics/">library</a> or one you drew in the <a href="/studio/editor/">editor</a> (paste its link).</p>
+<pre tabindex="0"><code>&lt;div data-padel-play="chiquita" data-theme="chalk" data-view="top"&gt;&lt;/div&gt;
+&lt;script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer&gt;&lt;/script&gt;</code></pre>
+<h2>Live: the chiquita, on the chalkboard</h2>
+<div data-padel-play="chiquita" data-theme="chalk" data-view="top"></div>
+<h2>Live: the lob, as a broadcast replay</h2>
+<div data-padel-play="lob-to-take-net" data-theme="broadcast"></div>
+<h2>Options</h2>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Options"><table><thead><tr><th scope="col">Attribute</th><th scope="col">Values</th></tr></thead><tbody>
+<tr><td><code>data-padel-play</code></td><td>A library id (${LIB.map((p) => `<code>${p.id}</code>`).join(', ')}), or a whole play link from the editor.</td></tr>
+<tr><td><code>data-theme</code></td><td><code>studio</code> (default), <code>chess</code>, <code>broadcast</code>, <code>chalk</code>, <code>print</code>, <code>arcade</code>: the looks of the <a href="/studio/designs/">five designs</a>.</td></tr>
+<tr><td><code>data-view</code></td><td><code>behind</code> (default) or <code>top</code>.</td></tr>
+<tr><td><code>data-autoplay</code></td><td><code>on</code> plays it in a loop (never when the visitor asks for reduced motion).</td></tr>
+<tr><td><code>data-controls</code></td><td><code>off</code> hides the buttons.</td></tr>
+</tbody></table></div>
+<p class="note">The script loads only the studio's own files, from this site. It sets no cookies and tracks nothing. Every embedded play carries a small credit line linking back to it.</p>
+`}));

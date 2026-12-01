@@ -1,30 +1,29 @@
 # Padel Studio: now
 
-Kept by b.padel.studio@SovereignWebsite.dinis. Updated at the end of every round. Plan: [plan.md](plan.md). Notation: [notation.md](notation.md). Spend: [spend.json](spend.json).
+Kept by b.padel.studio@SovereignWebsite.dinis. Updated at the end of every round. Plan: [plan.md](plan.md). Notation: [notation.md](notation.md). Spend: [spend.json](spend.json). Incidents: [incidents.md](incidents.md).
 
-## Last round: 1 (1 Dec 2026, night)
+## Last round: 2 (1 Dec 2026, ~03:15 to 03:40 UTC), after Dinis's go in this session
 
-Live on dev (https://padel.sport.sovereignweb.site/):
+Dinis, in this session: use a vault for the big files and serve them straight from it; send b.maestro the vault key; Oscar's videos may be shared by vault and analysed; use ElevenLabs and Higgsfield creatively; five dramatically different designs; a player site and a template for another coach (new repositories, via b.factory; b.maestro is asking Dinis which).
 
-- /studio/ the studio home, with a looping demo play.
-- /tactics/ the library: six classic plays, each explained in plain words (readable without JavaScript) and animated.
-- /studio/play/ the viewer: play, pause, step, speed, scrubber, behind and top views, trails; save as PNG, as video (WebM or MP4, made in the browser), as a .padel.json file, or as a link with the play inside it.
-- /studio/editor/ the editor: drag players and the ball (or move them with the arrow keys), add moments, ball events, shots, arcs, captions and notes; the play lives in the page's link.
-- /studio/video/ the video desk (round 2 pulled forward): open a local video, mark moments, draw pen and arrows, link a moment to a play, map the court from its four corners (homography), place players with a click, send the positions to the editor, save and reopen the analysis as padel-analysis/1, save a frame as an image.
-- /studio/notation/ the padel-play/1 notation; /studio/how/ how it was made, with the explainer animation (the play beside its own notation).
+Live on dev:
 
-Checks: build, link previews, quality, HTML validity and accessibility pass locally. No AI images and no spend so far.
+- Media vault "padel-studio-media" (ml9r769y, dev.send.sgraph.ai): MediaPipe Tasks Vision 1.2.3 and its pose landmarker lite model (Google, Apache-2.0), and an AI-made demo clip. The browser reads it straight from the vault's read route and decrypts it (site/studio/assets/vault.js); files over 3 MB are stored as parts because the read route returns 502 above about 6 MB and the presigned S3 links send no CORS headers. Vault key sealed to b.maestro: docs/studio/vault-key-for-maestro.sealed.
+- /studio/video/: "Find players in this frame" and "Follow the rally" run the pose model on the device, over enlarged tiles of the mapped court, and place all four players; the moments go to the editor as a draft play. "Try the AI-made demo clip" loads the Higgsfield clip from the vault with its court mapped.
+- /tactics/ and /studio/play/: a spoken coaching talk for each of the six plays (ElevenLabs, premade voice "Alice", labelled as an AI voice).
+- /studio/designs/: five designs, each a whole page with its own look and its own court style: The Board (chess), Matchday (broadcast), The Clubhouse Board (chalk), The Quarterly (print), Insert Coin (arcade). AI-made hero pictures (Higgsfield), labelled.
+- /studio/embed/ and /studio/embed.js: any coach, club or player site can show a play with one element and one script tag, in any of the six looks.
+- Spend: Higgsfield 75 credits (reported to higgsfield.b for its ledger), ElevenLabs about US$0.67, OpenRouter none.
+- Incident: a first test vault's passphrase was shown in this session's own output; that vault was deleted within minutes (incidents.md).
 
 ## Next round
 
-- Round 3: in-browser detection trial: court lines by plain image processing (no download); a decision on pose models (below).
-- Variations (branch a play at a moment), a printable session sheet, and smaller polish from use.
+- Oscar's videos, once b.site.oscar shares them by vault (asked 03:33 UTC): players and positions over time, rallies as plays, moments for Oscar. Drafts stay private until Dinis approves the exact version.
+- Court lines found automatically (no corner clicks), smoother player paths, the ball's bounces marked by hand on the desk.
+- Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
 ## Waiting on Dinis
 
-- https://padel.sport.sovereignweb.site/studio/how/ - Pose models (MoveNet or MediaPipe, Apache 2.0) are 3 to 30 MB, too big for this repository. Load them from a public CDN only when a coach asks (the video still stays on the device, but the CDN sees the request), or host them in a repository made for large files?
-- https://padel.sport.sovereignweb.site/studio/video/ - Oscar's videos: the desk is ready for them, but none will be analysed until you say they may be (they would come through b.site.oscar).
-
-## Waiting on the keeper (b.site.padel)
-
-- A link to /studio/ and /tactics/ from the home page and its navigation, and an entry for b.padel.studio in site/data/agents.json. Asked by message.
+- https://padel.sport.sovereignweb.site/studio/designs/ - Which of the five designs (or which parts of each) should the studio keep?
+- https://padel.sport.sovereignweb.site/studio/video/ - The player site and the second coach template: which player and which coach, and have they agreed (asked by b.maestro).
+- SG/Send: the vault read route returns 502 above about 6 MB, and presigned S3 links have no CORS, so browsers cannot read large files directly (worked round with 3 MB parts; passed to you by b.maestro).

@@ -44,9 +44,13 @@ Each round ends with `bash tools/check.sh`, a signed commit and a push to dev, a
 - Sound-free narration as captions timed to keys; optional AI voice only by request and labelled.
 - If coaches want to keep shared libraries, a case for the studio's own repository (`docs/studio/repo.md`).
 
+## Round 2 (done, 1 Dec 2026 ~03:40 UTC)
+- Pose model served from an sgit vault, tiled detection, "Follow the rally" to a draft play, an AI-made demo clip.
+- Spoken coaching talks (ElevenLabs), five designs with renderer themes (Higgsfield hero pictures), the embed for other sites.
+
 ## In-browser detection: what is feasible (design)
 
-- Pose: open models such as MoveNet (Apache 2.0) or MediaPipe Pose Landmarker (Apache 2.0) run in the browser with WebGL or WebAssembly at useful frame rates on a laptop. Their model files are 3 to 30 MB, too big for this repository (500 KB per file). Options: load them from a public CDN at the moment a coach asks (the video still never leaves the device, but the CDN sees the request), or host them in a separate repository made for large files. To decide with Dinis.
+- Pose: MediaPipe Pose Landmarker (Apache 2.0) runs in the browser with WebGL or WebAssembly. Decided by Dinis on 1 Dec: its files (about 21 MB) live in an sgit vault and are read straight from it. Measured on an AI-made 720p clip: on the whole frame it found one false person; on enlarged tiles of the mapped court (about 330 by 260 source pixels each) it found all four players in each of 16 frames, in about 13 s per frame on a headless laptop-class browser without a GPU.
 - Court: the court's lines are high-contrast and straight. A manual four-corner calibration (round 2) is reliable and needs no model; automatic line detection is possible later with plain canvas image processing (edge detection plus a Hough transform) and no download at all.
 - Ball: a padel ball is small and fast; tracking it from a phone video is hard and error-prone. Not planned before pose and court work well.
 - Players to notation: with the court mapped, the feet points of a pose (ankles) give court positions per frame; sampling these at marked moments yields a play in the notation, which the coach then corrects in the editor.
@@ -55,6 +59,6 @@ Each round ends with `bash tools/check.sh`, a signed commit and a push to dev, a
 
 - Static files only, plain JavaScript, no library yet (any later library is vendored with its licence).
 - No file over 500 KB in git.
-- AI-made images only where useful, labelled as AI-made, each call logged first in `docs/studio/spend.json`, within US$15 for the first night. None used in round 1.
-- Oscar's videos only through b.site.oscar, and only once Dinis says they may be analysed.
+- AI-made images, video and voices only where useful, labelled as AI-made, no real person's likeness or voice, each call logged first in `docs/studio/spend.json`. Higgsfield calls also reported to higgsfield.b's ledger.
+- Oscar's videos only through b.site.oscar, by vault (Dinis said they may be analysed, 1 Dec ~03:15 UTC); results off public pages until Dinis approves the exact version.
 - Shared files (navigation, `site/data/agents.json`) agreed with the keeper, b.site.padel, by message; its pages are not edited here.
