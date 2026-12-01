@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (1 Dec 2026, ~22:25 UTC): the tour is in six Buffer drafts
+## Latest (1 Dec 2026, ~22:50 UTC): motion fixes from design.b's check
+
+- design.b's motion check (Site__Agent__Design docs/reviews/padel/2026-12-01-motion-check.md): the arcade design's "Press start" now blinks three times (3.3 s) and stops, for WCAG 2.2.2; and every animated court has its own Play/Pause on the drawing (top right), kept in step with the controls below, so a play that starts by itself can be stopped where it is seen. In ui.js and embed.js; no film digest names either.
+
+## Earlier (1 Dec 2026, ~22:25 UTC): the tour is in six Buffer drafts
 
 - b.social (account B, at Dinis's word): both v0.5 MP4s are on release films-2026-12 in Site__Platform__Instagram, hashes checked, and six Buffer drafts exist (portrait: Instagram and both YouTube channels; landscape: LinkedIn and both YouTube channels). Nothing is published: Dinis reviews the drafts and gives his yes first.
 

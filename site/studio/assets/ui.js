@@ -9,6 +9,9 @@
     const n = ++uid;
     const canvas = el('canvas', { width: 960, height: 540, role: 'img', 'aria-label': 'Animated padel court' });
     stage.append(canvas);
+    // a Play/Pause on the drawing itself, so it can be stopped without scrolling to the controls (WCAG 2.2.2)
+    const onStage = el('button', { type: 'button', class: 'stage-toggle', 'aria-label': 'Play the animation' }, '▶ Play');
+    stage.append(onStage); stage.classList.add('has-toggle');
     const renderer = new Padel.Renderer(canvas, { view: opts.view || 'behind', theme: opts.theme });
     const playBtn = el('button', { type: 'button', class: 'primary', 'aria-label': 'Play' }, 'Play');
     const prev = el('button', { type: 'button', 'aria-label': 'Step back to the previous moment' }, '◀ Step');
@@ -33,11 +36,13 @@
       const d = ctrl.duration; if (document.activeElement !== scrub || ctrl.playing) scrub.value = String(Math.round((t / d) * 1000));
       time.textContent = `${t.toFixed(1)} / ${d.toFixed(1)} s`;
       playBtn.textContent = ctrl.playing ? 'Pause' : 'Play'; playBtn.setAttribute('aria-label', ctrl.playing ? 'Pause' : 'Play');
+      onStage.textContent = ctrl.playing ? '❚❚ Pause' : '▶ Play'; onStage.setAttribute('aria-label', ctrl.playing ? 'Pause the animation' : 'Play the animation');
       if (st && st.caption !== lastCaption) { lastCaption = st.caption; caption.textContent = st.caption; }
       if (opts.onTick) opts.onTick(t, st);
     });
     ctrl.loop = !!opts.loop;
     playBtn.addEventListener('click', () => ctrl.toggle());
+    onStage.addEventListener('click', () => ctrl.toggle());
     prev.addEventListener('click', () => ctrl.prev()); next.addEventListener('click', () => ctrl.next());
     scrub.addEventListener('input', () => { ctrl.pause(); ctrl.seek((Number(scrub.value) / 1000) * ctrl.duration); });
     speed.addEventListener('change', () => { ctrl.speed = Number(speed.value); });

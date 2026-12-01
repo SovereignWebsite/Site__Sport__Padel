@@ -92,3 +92,5 @@ table{border-collapse:collapse;font-size:.9rem;margin:.6rem 0 1rem}th,td{border:
 .stage.portrait{max-width:24rem;margin:0 auto}
 .stage.portrait canvas{aspect-ratio:9/16}
 .controls button,.controls .time{white-space:nowrap}
+/* Play/Pause on the drawing itself (ui.js) */
+.stage.has-toggle{position:relative}.stage.has-toggle .stage-toggle{position:absolute;margin:0;width:auto;height:auto;max-width:none;text-transform:none;letter-spacing:normal;box-shadow:none;text-shadow:none;top:.5rem;right:.5rem;min-height:32px;padding:.15rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.55);background:rgba(5,10,20,.78);color:#fff;font:600 .82rem/1.2 system-ui,sans-serif;cursor:pointer;z-index:2}.stage.has-toggle .stage-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px}
