@@ -87,6 +87,11 @@
         <div class="row"><label for="who">Move</label> <select id="who"></select> <span class="muted">then the arrow keys on the court (shift for bigger steps)</span></div>
       </fieldset>
     </section>
+    <section class="panel" aria-labelledby="h-checks" style="margin-top:1rem">
+      <h2 id="h-checks">Rules of thumb</h2>
+      <p class="muted" style="font-size:.9rem">Checked at each moment the other pair hits the ball: partners far apart, one up and one back, or a player caught between the volley zone and the service line. Prompts, not rules: a coach may break one on purpose.</p>
+      <ul class="steps" id="checks" aria-live="polite"></ul>
+    </section>
     <section class="panel" aria-labelledby="h-play" style="margin-top:1rem">
       <h2 id="h-play">The play</h2>
       <div class="row"><label for="ptitle">Title</label> <input type="text" id="ptitle" style="flex:1"></div>
@@ -114,6 +119,7 @@ The Padel Studio runs in your browser: no server, no cookies, no tracking. Plays
 <script src="/studio/assets/padel.js"></script>
 <script src="/tactics/plays.js"></script>
 <script src="/studio/assets/ui.js"></script>
+<script src="/studio/assets/checks.js"></script>
 <script src="/studio/assets/editor.js"></script>
 </body>
 </html>

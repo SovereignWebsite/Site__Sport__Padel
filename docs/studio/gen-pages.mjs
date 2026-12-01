@@ -128,7 +128,7 @@ out('/studio/play/', page({ path: '/studio/play/', nav: '/tactics/', title: 'Wat
 // ---- editor
 out('/studio/editor/', page({ path: '/studio/editor/', title: 'Padel play editor: Padel Studio',
   desc: 'Draw a padel play: drag the players and the ball, add moments, write notes, preview it and share it as a link or a file.',
-  scripts: [...CORE, '/studio/assets/editor.js'], body: `
+  scripts: [...CORE, '/studio/assets/checks.js', '/studio/assets/editor.js'], body: `
 <div class="mark">Editor</div>
 <h1>Draw a play</h1>
 <p class="muted">Pick a moment, drag the players and the ball to where they are at that moment, then add the next moment. The studio animates between them. Your play lives in this page's link: copy the link to keep it or share it.</p>
@@ -162,6 +162,11 @@ out('/studio/editor/', page({ path: '/studio/editor/', title: 'Padel play editor
         <legend>Move with the keyboard</legend>
         <div class="row"><label for="who">Move</label> <select id="who"></select> <span class="muted">then the arrow keys on the court (shift for bigger steps)</span></div>
       </fieldset>
+    </section>
+    <section class="panel" aria-labelledby="h-checks" style="margin-top:1rem">
+      <h2 id="h-checks">Rules of thumb</h2>
+      <p class="muted" style="font-size:.9rem">Checked at each moment the other pair hits the ball: partners far apart, one up and one back, or a player caught between the volley zone and the service line. Prompts, not rules: a coach may break one on purpose.</p>
+      <ul class="steps" id="checks" aria-live="polite"></ul>
     </section>
     <section class="panel" aria-labelledby="h-play" style="margin-top:1rem">
       <h2 id="h-play">The play</h2>

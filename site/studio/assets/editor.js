@@ -24,7 +24,7 @@
     by.append(Padel.el('option', { value: '' }, 'Nobody'));
     for (const pl of play.players) { who.append(Padel.el('option', { value: pl.id }, `Player ${pl.label || pl.id}`)); by.append(Padel.el('option', { value: pl.id }, pl.label || pl.id)); }
     who.append(Padel.el('option', { value: 'ball' }, 'The ball'));
-    ui.setPlay(play); select(0); if (msg) setStatus(msg);
+    ui.setPlay(play); select(0); renderChecks(); if (msg) setStatus(msg);
   }
   async function boot() {
     let got = null;
@@ -44,10 +44,17 @@
   }
   function changed(keepTime) {
     const t = keepTime ? ctrl.t : play.keys[sel].t;
-    renderer.setPlay(play); ctrl.seek(t); renderKeys(); save();
+    renderer.setPlay(play); ctrl.seek(t); renderKeys(); renderChecks(); save();
     const errs = Padel.validate(play); if (errs.length) setStatus('Check: ' + errs.slice(0, 2).join('; '));
   }
 
+  // ---------- rules of thumb (checks.js) ----------
+  function renderChecks() {
+    const ul = $('checks'); if (!ul || !Padel.checks) return; ul.textContent = '';
+    const found = Padel.checks.check(play);
+    if (!found.length) { ul.append(Padel.el('li', { class: 'muted' }, 'Nothing to flag at the moments where the ball is hit.')); return; }
+    for (const c of found) ul.append(Padel.el('li', {}, Padel.el('button', { type: 'button', class: 'steplink', onclick: () => select(c.i) }, `${c.t.toFixed(1)} s`), ' ', c.text));
+  }
   // ---------- moments (keys) ----------
   function renderKeys() {
     const ul = $('keys'); ul.textContent = '';
