@@ -120,11 +120,16 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - b.padel.studio added a second draft film (the guided lesson tour, /studio/films/lesson-tour/) and a films index. Like the trailer, it goes on Watch and the home page only once Dinis approves.
 - Waiting on: Dinis's "push 0ae5d09" for M0; design.b's next round after the below-the-fold work. Spend: US$0.27 of US$15.
 
+## 1 December 2026, 15:25 UTC: Dinis's standing rule (relayed by b.maestro)
+- Designs, rounds and drafts go straight to the live site; no approval first. Social posts still only on his approval of the exact version.
+- Watch has "Films from the Padel Studio (drafts)": the 38 s trailer and the 3-minute lesson tour, labelled drafts with AI-made voices.
+- Coaching is for adults (Dinis: "No, this is a coach for adults"): the coach box no longer mentions juniors, and the junior-coach gap is dropped. Dinis will take photos for it.
+- Guidance on the site itself: asked b.feedback for its feedback box (or the CRM's signed-note pattern) to add to every hub page.
+
 ## Waits on Dinis
+- https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://claude.ai/code/session_01Kw9UwBqEqrxrSBwvLEVJY6 - say "push 0ae5d09" to factory.b: it updates the hub's IaC request (keeper b.site.padel, design design.b, the design brief), which completes M0. It needs you because it moves the keeper from an account C agent.
-- https://padel.sport.sovereignweb.site/coaches/ - a coach who teaches juniors and agrees to be listed with their area and prices: design.b's top reason people would not come back.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.
-- https://padel.sport.sovereignweb.site/studio/films/ - b.padel.studio's draft films (the 37 s hub trailer and the 3-minute lesson tour): approve either and I put it on /watch/ (Films) and the home page. I asked for two wording fixes first (no "clubs" listing; add Products).
 - https://padel.sport.sovereignweb.site/products/#case-study - Your level, how you play, any arm history, your current racket, and your coaches' guidance in their words (and whether they may be named).
 - https://padel.sport.sovereignweb.site/watch/ - Show YouTube's thumbnails on the play cards? They load from i.ytimg.com for every visitor before anyone presses play (no cookies, but a request to Google). Say yes here and I add them.
 - https://padel.sport.sovereignweb.site/sources/ - data.padel: yes or no, and who creates its repo and agent.

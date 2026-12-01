@@ -112,9 +112,9 @@ const hero = (key, fallback) => { const m = media.images[key]; return m
 
 // Home
 // Find a coach: in every design (design.b round 1, fix 1). Only what is read: the LTA's finder and how to filter it,
-// and each coach's own site with what it does not list yet. No area, junior or price is invented.
+// and each coach's own site with what it does not list yet. No area or price is invented. Coaching here is for adults (Dinis, 1 December 2026).
 const F = coaches.find;
-const findCoach = (h = 'h2', id = 'h-coach', label = '', v = {}) => `<section class="findcoach" aria-labelledby="${id}"><${h} id="${id}">${label}${v.title || 'Find a coach near you, for adults or juniors'}</${h}>
+const findCoach = (h = 'h2', id = 'h-coach', label = '', v = {}) => `<section class="findcoach" aria-labelledby="${id}"><${h} id="${id}">${label}${v.title || 'Find a coach near you'}</${h}>
 <p><a href="${esc(F.url)}"><strong>${esc(F.name)}</strong></a>. ${esc(v.how || F.how)}</p>
 <p>${esc(v.juniors || F.juniors)}</p>
 <ul>${coaches.coaches.filter((c) => c.not_listed).map((c) => `<li><a href="${esc(c.url)}">${esc(c.name)}</a>: ${esc(v[c.id] || `${c.line} ${c.not_listed}`)}</li>`).join('')}</ul>
@@ -219,6 +219,13 @@ const vList = (items) => `<ul class="vids">\n${items.map((i) => { const id = ytI
 const vBy = (id) => videos.items.filter((i) => i.source === id);
 write('/watch/', page({ path: '/watch/', title: 'Watch padel', desc: 'The latest padel videos from the LTA\'s official padel channel and the Premier Padel tour, playing in place only when you press play.',
   body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Watch</span><h1 id="h1">Watch padel</h1><p>The newest videos from British padel's governing body and from the pro tour, read ${day(videos.read || news.read)}. Press play and the video plays here, from youtube-nocookie.com, without telling YouTube which page it is on. Nothing loads from YouTube until you press play, and this site sets no cookies.</p></div></section>
+${existsSync('site/studio/films/index.html') ? `<h2 id="films">Films from the Padel Studio (drafts)</h2>
+<p class="lead">Made as code by the hub's Padel Studio: the court is drawn by the studio's own renderer, and the voices are made by AI (ElevenLabs premade voices), labelled in every film. Both are drafts, shown here as they are made (Dinis, 1 December 2026).</p>
+<div class="grid">
+${existsSync('site/studio/films/hub-trailer/index.html') ? '<div class="card ball"><span class="kicker">Draft · 38 s</span><h3>The hub\'s trailer</h3><p>Padel, the plays, five looks, your own video, and the hub in one place.</p><a class="go" href="/studio/films/hub-trailer/">Watch the trailer</a></div>' : ''}
+${existsSync('site/studio/films/lesson-tour/index.html') ? '<div class="card ball"><span class="kicker">Draft · 3 min</span><h3>A guided tour of padel</h3><p>The serve, the lob, the bandeja and the glass, each with its coaching talk.</p><a class="go" href="/studio/films/lesson-tour/">Watch the tour</a></div>' : ''}
+</div>
+<p><a href="/studio/films/">All the Studio's films</a></p>` : ''}
 <h2>LTA Padel</h2>
 <p class="lead">The LTA's official padel channel: British events, tips and the national tour.</p>
 ${vList(vBy('yt-lta-padel'))}
@@ -319,7 +326,7 @@ ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s
 </div>
 <p class="btns"><a class="btn" href="/learn/">New to padel? Start here</a><a class="btn ghost" href="/learn/#court">How the court works</a></p></section>
 ${weekBlock()}
-${findCoach('h2', 'h-coach', '', { title: 'The line-up: find your coach', how: 'Accredited coaches near you, on the LTA\'s board. Set Qualification to Padel, then Level 2.', juniors: 'Juniors: ask the coach for ages, times and prices before you book. The hub shows no price it has not read.', oscar: '10+ years coaching padel and personal training. Area, juniors, prices: not on his site yet. Message him to ask.' })}
+${findCoach('h2', 'h-coach', '', { title: 'The line-up: find your coach', how: 'Accredited coaches near you, on the LTA\'s board. Set Qualification to Padel, then Level 2.', juniors: 'Ask the coach for times and prices before you book. The hub shows no price it has not read.', oscar: '10+ years coaching padel and personal training. Area and prices: not on his site yet. Message him to ask.' })}
 <section aria-labelledby="h-res"><h2 id="h-res">This week's UK headlines</h2><ol class="sb-res">${ukWeek.map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
 <nav class="sb-nav" aria-label="Sections"><h2>Courts</h2><ul>${navCards.map(([h, t, d], k) => `<li><a href="${h}"><span class="sb-court">Court ${k + 1}</span><strong>${t}</strong><span>${esc(d)}</span></a></li>`).join('')}</ul></nav>`);
 
@@ -332,7 +339,7 @@ ${findCoach('h2', 'h-coach', '', { title: 'The line-up: find your coach', how: '
 <div class="cp-half cp-follow"><p class="cp-side">Follow</p>${box(navCards[1])}${box(navCards[3])}${box(navCards[2])}<a class="cp-box" href="/news/archive/"><strong>Archive</strong><span>Every headline, week by week</span></a></div>
 </div>
 <section aria-labelledby="h-serve"><h2 id="h-serve">The serve, in four lines</h2>${factList(group('serve'))}</section>
-${findCoach('h2', 'h-coach', '', { title: 'Your side of the net: a coach', how: 'Every point starts on your side of the net, and a coach helps you hold it. The LTA\'s finder lists coaches near you: filter by Qualification, then Padel, then Level 2.', juniors: 'For a junior, ask the coach about ages, session times and prices; the hub lists none it has not read.', oscar: 'a padel coach and personal trainer with 10+ years of coaching. His site does not yet give an area, junior sessions or prices; message him to ask.' })}
+${findCoach('h2', 'h-coach', '', { title: 'Your side of the net: a coach', how: 'Every point starts on your side of the net, and a coach helps you hold it. The LTA\'s finder lists coaches near you: filter by Qualification, then Padel, then Level 2.', juniors: 'Ask the coach about session times and prices; the hub lists none it has not read.', oscar: 'a padel coach and personal trainer with 10+ years of coaching. His site does not yet give an area or prices; message him to ask.' })}
 ${weekBlock()}
 <section class="cp-news" aria-labelledby="h-in"><h2 id="h-in">In play this week: UK headlines</h2><ul class="news">${ukWeek.slice(0, 8).map(hl).join('')}</ul><p><a href="/news/">All the news</a></p></section>`);
 
@@ -341,7 +348,7 @@ ${weekBlock()}
 ${weekBlock('h2', 'h-week-op', '<span>I.</span> ')}
 <section aria-labelledby="h-res"><h2 id="h-res"><span>II.</span> News from the UK game</h2><ol class="op-res">${ukItems.slice(0, 6).map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
 <section aria-labelledby="h-notes"><h2 id="h-notes"><span>III.</span> Player notes</h2><div class="op-notes">${['what', 'serve', 'walls'].map((g) => `<div><h3>${esc(group(g).title)}</h3><ul>${group(g).facts.slice(0, 3).map((f) => `<li>${esc(f.text)} <a href="${esc(S[f.src].url)}">Source</a></li>`).join('')}</ul></div>`).join('')}</div></section>
-${findCoach('h2', 'h-coach-op', '<span>IV.</span> ', { title: 'Coaching: where to find it', how: 'Coaches accredited by the LTA are listed in its own finder. To see padel coaches, filter by Qualification, choose Padel, then Level 2.', juniors: 'Parents of juniors should ask each coach directly about ages, sessions and fees. No fee is printed here unless the coach has published it.', oscar: 'padel coach and personal trainer, with more than ten years of coaching. His site lists no area, junior sessions or fees as yet; enquiries by message.' })}
+${findCoach('h2', 'h-coach-op', '<span>IV.</span> ', { title: 'Coaching: where to find it', how: 'Coaches accredited by the LTA are listed in its own finder. To see padel coaches, filter by Qualification, choose Padel, then Level 2.', juniors: 'Ask each coach directly about sessions and fees. No fee is printed here unless the coach has published it.', oscar: 'padel coach and personal trainer, with more than ten years of coaching. His site lists no area or fees as yet; enquiries by message.' })}
 <section aria-labelledby="h-also"><h2 id="h-also"><span>V.</span> Also in this programme</h2><ul class="op-also">${navCards.filter(([h]) => !['/events/', '/news/'].includes(h)).map(([h, t, d]) => `<li><a href="${h}">${t}</a>: ${esc(d)}</li>`).join('')}</ul></section>`);
 
   // 5. Brief: plain, printable, text only.
@@ -349,7 +356,7 @@ ${findCoach('h2', 'h-coach-op', '<span>IV.</span> ', { title: 'Coaching: where t
 <p><strong>New to padel?</strong> <a href="/learn/">Start here: the rules, the court and your first game</a>.</p>
 <h2>What padel is</h2><ul>${group('what').facts.map((f) => `<li>${esc(f.text)} (<a href="${esc(S[f.src].url)}">${esc(S[f.src].name)}</a>)</li>`).join('')}</ul>
 <h2>Coming up in the UK</h2><ul>${up.map((e) => `<li>${esc(e.when)}: ${esc(e.name)}, ${esc(e.place)} (<a href="${esc(e.source)}">source</a>)</li>`).join('') || '<li>No confirmed events yet.</li>'}</ul>
-${findCoach('h2', 'h-coach', '', { title: 'Coaches', how: 'LTA coach finder: filter Qualification, then Padel, then Level 2.', juniors: 'Juniors: ask the coach for ages, times and prices. None are listed here.', oscar: '10+ years coaching. No area, junior or price details on his site yet.' })}
+${findCoach('h2', 'h-coach', '', { title: 'Coaches', how: 'LTA coach finder: filter Qualification, then Padel, then Level 2.', juniors: 'Ask the coach for times and prices. None are listed here.', oscar: '10+ years coaching. No area or price details on his site yet.' })}
 <h2>This week's UK headlines</h2><ul>${(ukWeek.length ? ukWeek : ukItems.slice(0, 6)).slice(0, 10).map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a>, ${esc(i.publisher)}, ${day(i.published)}</li>`).join('')}</ul>
 <h2>Everything else</h2><ul>${navCards.map(([h, t, d]) => `<li><a href="${h}">${t}</a>: ${esc(d)}</li>`).join('')}</ul></article>`);
 

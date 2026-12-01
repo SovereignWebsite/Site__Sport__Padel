@@ -11,7 +11,7 @@
    "text": "Oscar is a padel coach and personal trainer with 10+ years of coaching experience. Message him on Instagram.",
    "source": "In Oscar's own words, from his site's coach.json (github.com/SovereignWebsite/Site__Sport__Padel__Oscar), read 1 December 2026. Kept by its own agent.",
    "cta": "Visit Oscar's site",
-   "not_listed": "Area, junior coaching and prices are not on Oscar's site yet (it says: no online booking, no prices and no timetable yet). Message him to ask."
+   "not_listed": "Area and prices are not on Oscar's site yet (it says: no online booking, no prices and no timetable yet). Message him to ask."
   },
   {
    "id": "template",
@@ -66,7 +66,8 @@
   "name": "LTA: Find a tennis and padel coach",
   "url": "https://www.lta.org.uk/play/find-a-coach/",
   "how": "Search near you, then filter by \"Qualification\", choose \"Padel\" and \"Level 2\" (the LTA's own instructions). Each profile is the coach's own, with how to get in touch.",
-  "juniors": "Ask the coach directly about junior sessions, ages and prices: the hub does not list prices it has not read on the coach's own page.",
-  "read": "2026-12-01"
+  "juniors": "Ask the coach directly about session times and prices: the hub does not list prices it has not read on the coach's own page.",
+  "read": "2026-12-01",
+  "focus": "The hub's coaching focus is adults (Dinis, 1 December 2026)."
  }
 }
