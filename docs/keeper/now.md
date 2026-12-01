@@ -142,6 +142,10 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - News: two new UK headlines (Rocket Padel raises £6.8 million for two London clubs; the East of England's largest padel club opening in Peterborough). 97 headlines, 127 in the archive.
 - Watch plays the approved tour v0.5 in place (6f5a0fc). Spend: US$0.27 of US$15.
 
+## 1 December 2026, 21:20 UTC: the Studio's stick figures adopted (Dinis asked)
+- Dinis: "can we adopt it (since they look better than the ones we had) ... we still need to improve them". Every play the hub embeds now draws the Studio's stick figures with a racket (data-figures="on", b.padel.studio's 6872e20), in the view from behind: the lob on Home, the serve and the back-glass defence on Learn (Learn's two were top-down; now behind).
+- axe clean light and dark (now including /learn/); Home 6,812 px on a phone. design.b's next round should see the change on Court.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.
