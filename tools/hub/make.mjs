@@ -17,7 +17,7 @@ const famCss = (seed.match(/\/\* The Sovereign Website credit[\s\S]*?@media prin
 const famHtml = (seed.match(/<details class="family-credit">[\s\S]*?<\/details>/) || [''])[0];
 if (!famCss || !famHtml) throw new Error('could not find the family credit in site/admin/index.html');
 
-const NAV = [['/', 'Home'], ['/learn/', 'Learn'], ['/news/', 'News'], ['/coaches/', 'Coaches'], ...(studio ? [[studio, 'Tactics']] : []), ['/sources/', 'Sources']];
+const NAV = [['/', 'Home'], ['/learn/', 'Learn'], ['/news/', 'News'], ['/coaches/', 'Coaches'], ...(existsSync('site/tactics/index.html') ? [['/tactics/', 'Tactics']] : []), ...(existsSync('site/studio/index.html') ? [['/studio/', 'Studio']] : []), ['/sources/', 'Sources']];
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
 
 function page({ path, title, desc, body, card }) {
@@ -87,6 +87,8 @@ function write(path, html) { const f = `site${path}index.html`; mkdirSync(`site$
 const S = facts.sources;
 const srcLink = (id) => { const s = S[id]; return `<a href="${esc(s.url)}">${esc(s.name)}</a>${s.primary ? '' : '<span class="badge">secondary source</span>'}, read ${day(facts.read)}`; };
 const factList = (g) => `<ul class="facts">\n${g.facts.map((f) => `<li>${esc(f.text)}<span class="src">Source: ${srcLink(f.src)}</span></li>`).join('\n')}\n</ul>`;
+const PLAYS = { serve: [['serve-and-move-in', 'Serve and move in']], walls: [['back-glass-defence', 'Defending off the back glass'], ['bandeja-and-recovery', 'The bandeja and recovery']], what: [['lob-to-take-net', 'The lob to take the net'], ['chiquita', 'The chiquita'], ['through-the-middle', 'Through the middle']] };
+const plays = (id) => existsSync('site/studio/play/index.html') && PLAYS[id] ? `<p>See it played in the Studio: ${PLAYS[id].map(([k, t]) => `<a href="/studio/play/?id=${k}">${t}</a>`).join(', ')}.</p>` : '';
 const group = (id) => facts.groups.find((g) => g.id === id);
 const newsList = (items) => `<ul class="news">\n${items.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('\n')}\n</ul>`;
 const ukItems = news.items.filter((i) => sources.sources.find((s) => s.id === i.source)?.region === 'UK');
@@ -116,7 +118,7 @@ ${newsList(ukItems.slice(0, 8))}
 <div class="grid">
 ${coaches.coaches.map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('\n')}
 </div>
-${studio ? `<h2>Tactics</h2>\n<p class="lead">The Padel Studio draws plays on a court you can step through.</p>\n<p><a class="btn" href="${studio}">Open the tactics</a></p>` : ''}
+${studio ? `<h2>Tactics as animated plays</h2>\n<p class="lead">The Padel Studio draws classic plays on a court you can step through: the bandeja, the lob to take the net, the chiquita, defending off the back glass.</p>\n<div class="btns"><a class="btn" href="/tactics/">See the plays</a><a class="btn ghost" href="/studio/">Open the Studio</a></div>` : ''}
 <h2>Quick facts</h2>
 ${factList(group('what'))}
 <p><a href="/learn/">Everything about how padel is played</a></p>` }));
@@ -125,7 +127,7 @@ ${factList(group('what'))}
 write('/learn/', page({ path: '/learn/', title: 'Learn padel', desc: 'What padel is, the court, the serve, the walls, the kit and how to play your first session in the UK. Every fact with its source.',
   body: `${hero('learn', `<div class="in"><span class="tag">Learn</span><h1 id="h1">How padel is played</h1><p>From your first session to the Star Point. Every line links to the page it was read on, ${day(facts.read)}.</p></div>`)}
 <ul class="toc">${facts.groups.map((g) => `<li><a href="#${g.id}">${esc(g.title)}</a></li>`).join('')}</ul>
-${facts.groups.map((g) => `<section aria-labelledby="g-${g.id}" id="${g.id}"><h2 id="g-${g.id}">${esc(g.title)}</h2>${g.id === 'court' ? court() : ''}\n${factList(g)}</section>`).join('\n')}
+${facts.groups.map((g) => `<section aria-labelledby="g-${g.id}" id="${g.id}"><h2 id="g-${g.id}">${esc(g.title)}</h2>${g.id === 'court' ? court() : ''}\n${factList(g)}${plays(g.id)}</section>`).join('\n')}
 <div class="note"><p><strong>The full rules.</strong> The International Padel Federation publishes the official Rules of Padel. Its site refused our automated reader on ${day(facts.read)}, so we quote nothing from it: read it yourself at <a href="https://www.padelfip.com/">padelfip.com</a>. The LTA's plain-English version is <a href="${esc(S['lta-rules'].url)}">here</a>.</p></div>` }));
 
 function court() {

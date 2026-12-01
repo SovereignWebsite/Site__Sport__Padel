@@ -10,6 +10,13 @@
    "session": "https://claude.ai/code/session_01Kw9UwCEX4ucpEMxsCaNFKP",
    "key": "/keys/b.site.padel.json",
    "since": "2026-12-01"
+  },
+  {
+   "name": "b.padel.studio@SovereignWebsite.dinis",
+   "role": "studio: /studio/ and /tactics/ (play notation, animated tactics, editor, video desk)",
+   "session": "https://claude.ai/code/session_01Kw9UwBp4tvtXAT7tuVPFTa",
+   "key": "/keys/b.padel.studio.json",
+   "since": "2026-12-01"
   }
  ]
 }
