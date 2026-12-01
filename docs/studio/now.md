@@ -50,7 +50,7 @@ Live on dev:
 
 ## Latest (1 Dec 2026, ~19:55 UTC): the guided tour v0.5 approved for social media
 
-- Dinis recorded the landscape cut himself and approved v0.5 for posting ("yes approved, draft the caption, b.social's usual channels"). Recorded in site/studio/films/lesson-tour/v0.5/approval.json against digest 8000994fbead1b884483513a484d6e5d128d10290dd987e4da8ea15a45d4349d. His recording and a drafted caption went to b.social for Buffer.
+- Dinis recorded the landscape cut himself and approved v0.5 for posting ("yes approved, draft the caption, b.social's usual channels"). Recorded in site/studio/films/lesson-tour/v0.5/approval.json against digest 8000994fbead1b884483513a484d6e5d128d10290dd987e4da8ea15a45d4349d. His recordings and a drafted caption went to b.social for Buffer. Buffer and Instagram need H.264 MP4, so the approved film is also in the vault padel-studio-releases (s3vj1crc, lesson-tour-v0.5/), as landscape 1280x720 and portrait 720x1280 MP4s with checksums; the read key went to b.social sealed to its published key. b.social proposes landscape to YouTube and LinkedIn, portrait to Instagram Reels and YouTube Shorts; Dinis is settling the channels and the Buffer route with it.
 
 ## Earlier (1 Dec 2026, ~19:45 UTC): the guided tour v0.5, a full first slide, no flash, play controls
 
