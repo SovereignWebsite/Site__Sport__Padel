@@ -13,7 +13,10 @@ https://padel.sport.sovereignweb.site/ is now a UK-first padel hub, built from o
 - Every data file is open (/sources/); llms.txt tells AI agents how to use it. PageSpeed (mobile): 99 to 100 on every category checked.
 - Spend: US$0.27 of US$15 (four AI-made pictures).
 
-## Changed this round (wake 9, 11:08 UTC)
+## Changed at 11:45 UTC (between wakes)
+- /watch/: videos now play in place. Each is a play card (no third-party request on load); pressing play swaps in a youtube-nocookie.com iframe with referrerpolicy=no-referrer (assets/watch.js). Without JavaScript the card is a link to YouTube. From Dinis's words relayed by b.padel.studio (10:55 UTC); thumbnails held back for his confirmation.
+
+## Changed in wake 9 (11:08 UTC)
 - News refreshed: 97 headlines, archive 113. No other change.
 
 ## Changed in wake 8 (10:08 UTC)
@@ -62,6 +65,7 @@ git pull; node tools/hub/feeds.mjs; node tools/hub/make.mjs; bash tools/check.sh
 The proxy adds Google credentials: YouTube Data API v3 (find public padel videos to link, not copy), Knowledge Graph, Fact Check, PageSpeed Insights. Custom Search is refused. Cite source and date read.
 
 ## Waits on Dinis
+- https://padel.sport.sovereignweb.site/watch/ - Show YouTube's thumbnails on the play cards? They load from i.ytimg.com for every visitor before anyone presses play (no cookies, but a request to Google). Say yes here and I add them.
 - https://padel.sport.sovereignweb.site/sources/ - data.padel: yes or no, and who creates its repo and agent.
 - https://www.padelfip.com/ - the FIP rules PDF needs a person to read it in a browser (racket limits, Star Point wording) before we quote it.
 - https://padel.sport.sovereignweb.site/news/ - the links you mentioned for the data feed did not come through; please send them.

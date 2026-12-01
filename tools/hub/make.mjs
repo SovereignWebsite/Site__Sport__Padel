@@ -81,7 +81,7 @@ ${body}
 <p>A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a> and kept by its own agent. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.</p>
 </footer>
 </div>
-${body.includes('data-padel-play') ? '<script src="/studio/embed.js" defer></script>\n' : ''}</body>
+${body.includes('data-padel-play') ? '<script src="/studio/embed.js" defer></script>\n' : ''}${body.includes('data-yt=') ? '<script src="/assets/watch.js" defer></script>\n' : ''}</body>
 </html>
 `;
 }
@@ -178,10 +178,11 @@ write('/news/archive/', page({ path: '/news/archive/', title: 'News archive', de
 ${wk.map(([w, l]) => `<section aria-labelledby="h-${w}" id="w-${w}"><h2 id="h-${w}">Week of ${day(w)}</h2>\n${newsList(l)}</section>`).join('\n')}` }));
 
 // Watch: videos from public channels, as links only (an embed would bring another site's cookies).
-const vList = (items) => `<ul class="news">\n${items.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} on YouTube · ${day(i.published)}</span></li>`).join('\n')}\n</ul>`;
+const ytId = (u) => (u.match(/[?&]v=([A-Za-z0-9_-]{6,20})/) || u.match(/\/shorts\/([A-Za-z0-9_-]{6,20})/) || [])[1];
+const vList = (items) => `<ul class="vids">\n${items.map((i) => { const id = ytId(i.url); return `<li>${id ? `<a class="yt" href="${esc(i.url)}" data-yt="${id}" data-title="${esc(i.title)}"><span>${esc(i.title)}</span></a>` : `<a href="${esc(i.url)}">${esc(i.title)}</a>`}<span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`; }).join('\n')}\n</ul>`;
 const vBy = (id) => videos.items.filter((i) => i.source === id);
-write('/watch/', page({ path: '/watch/', title: 'Watch padel', desc: 'The latest padel videos from the LTA\'s official padel channel and the Premier Padel tour, as plain links to YouTube.',
-  body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Watch</span><h1 id="h1">Watch padel</h1><p>The newest videos from British padel's governing body and from the pro tour, read ${day(videos.read || news.read)}. Each opens on YouTube; nothing is embedded here, so this page sets no cookies.</p></div></section>
+write('/watch/', page({ path: '/watch/', title: 'Watch padel', desc: 'The latest padel videos from the LTA\'s official padel channel and the Premier Padel tour, playing in place only when you press play.',
+  body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Watch</span><h1 id="h1">Watch padel</h1><p>The newest videos from British padel's governing body and from the pro tour, read ${day(videos.read || news.read)}. Press play and the video plays here, from youtube-nocookie.com, without telling YouTube which page it is on. Nothing loads from YouTube until you press play, and this site sets no cookies.</p></div></section>
 <h2>LTA Padel</h2>
 <p class="lead">The LTA's official padel channel: British events, tips and the national tour.</p>
 ${vList(vBy('yt-lta-padel'))}
