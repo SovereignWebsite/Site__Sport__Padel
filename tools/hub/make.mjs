@@ -79,7 +79,7 @@ ${body}
 <p>A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a> and kept by its own agent. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.</p>
 </footer>
 </div>
-</body>
+${body.includes('data-padel-play') ? '<script src="/studio/embed.js" defer></script>\n' : ''}</body>
 </html>
 `;
 }
@@ -89,7 +89,9 @@ const S = facts.sources;
 const srcLink = (id) => { const s = S[id]; return `<a href="${esc(s.url)}">${esc(s.name)}</a>${s.primary ? '' : '<span class="badge">secondary source</span>'}, read ${day(facts.read)}`; };
 const factList = (g) => `<ul class="facts">\n${g.facts.map((f) => `<li>${esc(f.text)}<span class="src">Source: ${srcLink(f.src)}</span></li>`).join('\n')}\n</ul>`;
 const PLAYS = { serve: [['serve-and-move-in', 'Serve and move in']], walls: [['back-glass-defence', 'Defending off the back glass'], ['bandeja-and-recovery', 'The bandeja and recovery']], what: [['lob-to-take-net', 'The lob to take the net'], ['chiquita', 'The chiquita'], ['through-the-middle', 'Through the middle']] };
-const plays = (id) => existsSync('site/studio/play/index.html') && PLAYS[id] ? `<p>See it played in the Studio: ${PLAYS[id].map(([k, t]) => `<a href="/studio/play/?id=${k}">${t}</a>`).join(', ')}.</p>` : '';
+const EMBED = existsSync('site/studio/embed.js');
+const embed = (id, theme = 'studio', view = 'top') => EMBED ? `<figure class="play"><div data-padel-play="${id}" data-theme="${theme}" data-view="${view}"></div><noscript><p><a href="/studio/play/?id=${id}">Open this play in the Studio</a>.</p></noscript></figure>` : '';
+const plays = (id) => existsSync('site/studio/play/index.html') && PLAYS[id] ? `${['serve', 'walls'].includes(id) ? `<h3>See it played: ${PLAYS[id][0][1]}</h3>${embed(PLAYS[id][0][0])}` : ''}<p>${['serve', 'walls'].includes(id) ? 'More' : 'See it played'} in the Studio: ${PLAYS[id].slice(['serve', 'walls'].includes(id) ? 1 : 0).map(([k, t]) => `<a href="/studio/play/?id=${k}">${t}</a>`).join(', ') || `<a href="/tactics/">all the plays</a>`}.</p>` : '';
 const group = (id) => facts.groups.find((g) => g.id === id);
 const newsList = (items) => `<ul class="news">\n${items.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('\n')}\n</ul>`;
 const ukItems = news.items.filter((i) => sources.sources.find((s) => s.id === i.source)?.region === 'UK');
@@ -121,7 +123,7 @@ ${videos.items.length ? `<h2>Watch</h2>\n<p class="lead">The newest padel videos
 <div class="grid">
 ${coaches.coaches.map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('\n')}
 </div>
-${studio ? `<h2>Tactics as animated plays</h2>\n<p class="lead">The Padel Studio draws classic plays on a court you can step through: the bandeja, the lob to take the net, the chiquita, defending off the back glass.</p>\n<div class="btns"><a class="btn" href="/tactics/">See the plays</a><a class="btn ghost" href="/studio/">Open the Studio</a></div>` : ''}
+${studio ? `<h2>Tactics as animated plays</h2>\n<p class="lead">The Padel Studio draws classic plays on a court you can step through: the bandeja, the lob to take the net, the chiquita, defending off the back glass. Here is the lob, as a replay.</p>\n${embed('lob-to-take-net', 'broadcast', 'behind')}\n<div class="btns"><a class="btn" href="/tactics/">See the plays</a><a class="btn ghost" href="/studio/">Open the Studio</a></div>` : ''}
 <h2>Quick facts</h2>
 ${factList(group('what'))}
 <p><a href="/learn/">Everything about how padel is played</a></p>` }));

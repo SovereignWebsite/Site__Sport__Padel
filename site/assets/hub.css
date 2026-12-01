@@ -56,3 +56,5 @@ footer.site nav a{display:inline-block;min-height:24px;font-weight:600}
 main a,main code{overflow-wrap:anywhere}
 .court-svg{width:100%;max-width:40rem;height:auto;display:block;margin:1rem 0}
 @media print{.nav,.hero img{display:none}}
+figure.play{margin:1rem 0 1.4rem;max-width:44rem}
+section > h3{margin-top:1.6rem}
