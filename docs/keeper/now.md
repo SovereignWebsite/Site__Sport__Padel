@@ -156,6 +156,9 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - New version: node tools/hub/freeze.mjs <slug> on|off, node tools/hub/evolution.mjs <slug> on|off, then an entry at the top of site/data/evolution.json.
 - Asked b.padel.studio to move the Studio's own pages (which still draw tokens) to the figures.
 
+## Wake, 1 December 2026, 22:15 UTC
+- News: two new UK headlines (padel a hit with over-60s at a West of Scotland club; a 'bigger and better' London tournament promised for 2027). 101 headlines, 129 in the archive. Spend: US$0.27 of US$15.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.
