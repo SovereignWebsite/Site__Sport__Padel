@@ -1,6 +1,13 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 03:30 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 03:45 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 03:45 UTC, 2 Dec (design.b round 18: keeps 4; Court 4.2)
+- Court Plan: 7 headlines (was 4), the new-court ones first.
+- Court: 6 headlines (was 5).
+- Court and Scoreboard: publisher and date lines in body ink, not grey.
+- Order of Play: darker red dates on the cream.
+- Phone heights after embeds load: 7,714 / 7,525 / 7,723 / 7,366 / 3,947 px. axe clean; check.sh passes.
 
 ## Changed at 03:30 UTC, 2 Dec (design.b round 17: keeps 4; Court Plan four of five at 4)
 - Court Plan: the headline list says how many new-court items lead it ("The 3 new-court headlines first, then the rest of the week"), matching the weekly line.

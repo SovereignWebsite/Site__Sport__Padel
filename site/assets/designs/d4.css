@@ -73,3 +73,6 @@ body.d4{color-scheme:light}
 .d4 main,.d4 main p,.d4 main li{color:var(--ink)}
 /* design.b round 15: one calm link style: ink text, a thin ink underline. */
 .d4 a,.d4 main a,.d4 .op-res a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}
+/* design.b round 18: darker red for dates on the cream. */
+@media (prefers-color-scheme:light){body.d4{--red:#5a0e0e}}
+.d4 .op-when,.d4 .op-date{color:var(--red);font-weight:600}

@@ -200,7 +200,7 @@ write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: h
 </div>
 <h2>UK padel this week</h2>
 <p class="lead">Headlines from UK publishers, newest first. Read ${day(news.read)}. Follow them yourself: <a href="/feeds/news.xml">RSS</a> or <a href="/feeds/news.json">JSON Feed</a>.</p>
-${newsList(ukItems.slice(0, 5))}
+${newsList(ukItems.slice(0, 6))}
 <p><a class="btn ghost" href="/news/">All the news</a></p>
 ${weekBlock()}
 <h2>Coaches with their own sites</h2>
@@ -413,7 +413,7 @@ ${weekBlock('h2', 'h-week', '', 'board')}
 </div>
 ${findCoach('h2', 'h-coach', '', { kind: 'sides', title: 'Your side of the net: a coach', how: 'Every point starts on your side of the net, and a coach helps you hold it. The LTA\'s finder lists coaches near you: filter by Qualification, then Padel, then Level 2.', juniors: 'Ask the coach about session times and prices; the hub lists none it has not read.', oscar: 'a padel coach and personal trainer with 10+ years of coaching. His site does not yet give an area or prices; message him to ask.' })}
 ${weekBlock('h2', 'h-week', '', 'sides')}
-<section class="cp-news" aria-labelledby="h-in"><h2 id="h-in">${courtNews.length ? `The ${courtNews.length} new-court headline${courtNews.length > 1 ? 's' : ''} first, then the rest of the week` : 'This week\'s UK headlines'}</h2><ul class="news">${[...courtNews, ...ukWeek.filter((i) => !courtNews.includes(i))].slice(0, 4).map(hl).join('')}</ul><p><a href="/news/">All the news</a></p></section>`);
+<section class="cp-news" aria-labelledby="h-in"><h2 id="h-in">${courtNews.length ? `The ${courtNews.length} new-court headline${courtNews.length > 1 ? 's' : ''} first, then the rest of the week` : 'This week\'s UK headlines'}</h2><ul class="news">${[...courtNews, ...ukWeek.filter((i) => !courtNews.includes(i))].slice(0, 7).map(hl).join('')}</ul><p><a href="/news/">All the news</a></p></section>`);
 
   // 4. Order of Play: a tournament programme. This week, then the news, then player notes.
   designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">A programme for UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, the news and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></header>
