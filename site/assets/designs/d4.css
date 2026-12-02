@@ -68,3 +68,6 @@ body.d4{color-scheme:light}
 .d4 a,.d4 main a,.d4 .op-res a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
 .d4 .op-res .meta,.d4 .week .meta,.d4 .week li .meta,.d4 table{font-size:1rem}
 .d4 .week > .meta,.d4 .op-date{font-size:1.15rem}
+/* design.b round 14: no italic standfirst; body text in full ink. */
+.d4 .op-sub{font-style:normal;color:var(--ink)}
+.d4 main,.d4 main p,.d4 main li{color:var(--ink)}

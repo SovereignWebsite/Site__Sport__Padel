@@ -129,7 +129,7 @@ const coachCards = () => `<div class="grid coachcards">${coaches.coaches.filter(
 const findCoach = (h = 'h2', id = 'h-coach', label = '', v = {}) => `<section class="findcoach" aria-labelledby="${id}"><${h} id="${id}">${label}${v.title || 'Find a coach near you'}</${h}>
 <p><a href="${esc(F.url)}"><strong>${esc(F.name)}</strong></a>. ${esc(v.how || F.how)}</p>
 <p>${esc(v.juniors || F.juniors)}</p>
-${!v.kind || v.kind === 'card' ? `<ul>${coaches.coaches.filter((c) => c.not_listed).map((c) => `<li><a href="${esc(c.url)}">${esc(c.name)}</a>: ${esc(v[c.id] || `${c.line} ${c.not_listed}`)}</li>`).join('')}</ul>` : coachCards()}
+${!v.kind || v.kind === 'card' ? '' : false ? `<ul>${coaches.coaches.filter((c) => c.not_listed).map((c) => `<li><a href="${esc(c.url)}">${esc(c.name)}</a>: ${esc(v[c.id] || `${c.line} ${c.not_listed}`)}</li>`).join('')}</ul>` : coachCards()}
 ${coachHelp(v.kind)}
 <p class="meta"><small>Read ${day(F.read)}. <a href="/coaches/">All coaches on the hub</a></small></p></section>`;
 // This week in UK padel (design.b round 2, fix 2): a reason to come back each week. Only dated, sourced things:
@@ -401,13 +401,13 @@ ${weekBlock('h2', 'h-week', '', 'board')}
   // 3. Court Plan: the page drawn as a court from above. Play on one side of the net, follow on the other.
   const box = ([h, t, d]) => `<a class="cp-box" href="${h}"><strong>${t}</strong><span>${esc(d)}</span></a>`;
   designPage(3, `<section class="cp-head" aria-labelledby="h1"><h1 id="h1">Padel UK, drawn as a court</h1><p>Seen from above: everything for playing on one side of the net, everything to follow on the other. Every fact links to where it came from.</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></section>
-<section class="cp-lab" aria-label="Court lab"><div data-padel-shots data-heading="2"></div></section>
+<section aria-labelledby="h-serve"><h2 id="h-serve">Start with the serve: four lines</h2>${factList(group('serve'))}</section>
+<section class="cp-lab" aria-label="Court lab: four shots for later"><div data-padel-shots data-heading="2"></div></section>
 <div class="cp-court" role="group" aria-label="The hub drawn as a padel court">
 <div class="cp-half cp-play"><p class="cp-side">Play</p>${box(navCards[0])}${box(navCards[6])}${box(navCards[4])}${box(navCards[5])}</div>
 <div class="cp-net" aria-hidden="true"></div>
 <div class="cp-half cp-follow"><p class="cp-side">Follow</p>${box(navCards[1])}${box(navCards[3])}${box(navCards[2])}<a class="cp-box" href="/news/archive/"><strong>Archive</strong><span>Every headline, week by week</span></a></div>
 </div>
-<section aria-labelledby="h-serve"><h2 id="h-serve">The serve, in four lines</h2>${factList(group('serve'))}</section>
 ${findCoach('h2', 'h-coach', '', { kind: 'sides', title: 'Your side of the net: a coach', how: 'Every point starts on your side of the net, and a coach helps you hold it. The LTA\'s finder lists coaches near you: filter by Qualification, then Padel, then Level 2.', juniors: 'Ask the coach about session times and prices; the hub lists none it has not read.', oscar: 'a padel coach and personal trainer with 10+ years of coaching. His site does not yet give an area or prices; message him to ask.' })}
 ${weekBlock('h2', 'h-week', '', 'sides')}
 <section class="cp-news" aria-labelledby="h-in"><h2 id="h-in">New courts first: this week's UK headlines</h2><ul class="news">${[...courtNews, ...ukWeek.filter((i) => !courtNews.includes(i))].slice(0, 5).map(hl).join('')}</ul><p><a href="/news/">All the news</a></p></section>`);

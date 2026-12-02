@@ -153,3 +153,5 @@ table{font-size:1rem}
 /* design.b round 13: every page 16 px or more, header and footer included. */
 .nav a,footer.site,footer.site a,footer.site p,.family-credit,.family-credit *,.picker summary,.picker .pname,.picker .pidea,.picker *,main .src,main .src a,main .badge{font-size:1rem!important}
 html body .padel-embed .time,html body .padel-film .time{font-size:1.15rem}
+/* design.b round 14: /designs/ blurbs and film credits at 1rem. */
+.dz span,main .padel-embed .credit,main .padel-film .credit,main .padel-film .credit a,main .padel-embed .credit a{font-size:1rem!important}

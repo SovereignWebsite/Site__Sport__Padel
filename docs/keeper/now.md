@@ -1,6 +1,13 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 02:40 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 02:50 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 02:50 UTC, 2 Dec (design.b round 14: Scoreboard reaches 4 beside Court)
+- Court Plan: "Start with the serve" comes before the court lab's four advanced shots.
+- Order of Play: no italic standfirst; body text in full ink.
+- Court: the coach line shows once (the card), not again in the finder box.
+- /designs/ blurbs and film credits at 1rem.
+- Phone heights after embeds load: 7,359 / 7,445 / 7,693 / 7,366 / 3,947 px. axe clean; check.sh passes.
 
 ## Changed at 02:40 UTC, 2 Dec (design.b round 13: keeps 4; Scoreboard four of five at 4)
 - Order of Play: an "Interval" after the film, the bandeja play to step through, to break the long read.
