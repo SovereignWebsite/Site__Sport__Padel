@@ -3,11 +3,11 @@
 // Copies the files the embed needs (studio/embed.js, studio/assets/padel.js, ui.js, [figures.js], tactics/plays.js)
 // to site/design/evolution/<slug>/code/, keeping their layout so embed.js finds them, and writes manifest.json
 // (each file's source path, last commit and sha256). The page itself is made by make.mjs from evolution.json.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto'; import { execFileSync } from 'node:child_process';
 const [slug, fig = 'on'] = process.argv.slice(2);
 if (!/^[a-z0-9-]+$/.test(slug || '')) { console.error('usage: freeze.mjs <slug> <figures on|off>'); process.exit(1); }
-const files = ['studio/embed.js', 'studio/assets/padel.js', 'studio/assets/ui.js', ...(fig === 'on' ? ['studio/assets/figures.js'] : []), 'tactics/plays.js'];
+const files = ['studio/embed.js', 'studio/assets/padel.js', 'studio/assets/ui.js', ...(fig === 'on' ? ['studio/assets/figures.js'] : []), ...(existsSync('site/studio/assets/legible.js') ? ['studio/assets/legible.js'] : []), 'tactics/plays.js'];
 const out = `site/design/evolution/${slug}/code`;
 const manifest = { slug, figures: fig === 'on', frozen: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), from: 'SovereignWebsite/Site__Sport__Padel, made by b.padel.studio; frozen by b.site.padel', files: [] };
 for (const f of files) {

@@ -1,6 +1,9 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 01:40 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 01:30 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 01:30 UTC, 2 Dec
+- The plays' evolution has a third look: "Words you can read on a phone" (b.padel.studio's legible.js, a9ba371), frozen as code at /design/evolution/2026-12-02-legible/ with a still and a recording. The figures look stays frozen as it was on 1 December.
 
 ## Changed at 01:40 UTC, 2 Dec (design.b round 9: keeps 4, Court look 4.0)
 - Low vision: labels in drawings and replays at 1rem or more (court lab dots, Pace and Height, captions, the AI-made picture note). The hero photo now sits above its words, so no white text lies on the photo.

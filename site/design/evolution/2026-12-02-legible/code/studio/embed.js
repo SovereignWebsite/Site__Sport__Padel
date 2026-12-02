@@ -1,0 +1,41 @@
+/* Padel Studio embed: show an animated padel play on any page, with one script tag and one element.
+     <div data-padel-play="lob-to-take-net" data-theme="chalk" data-view="top"></div>
+     <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
+   data-padel-play: a library play id, or a whole play link (https://.../studio/play/#p=...).
+   data-theme: studio (default), chess, broadcast, chalk, print or arcade.  data-view: behind (default) or top.
+   data-figures="on" draws the players as stick figures with a racket (figures.js; on one element, it applies to every play on the page).
+   Words drawn on the court stay at 1rem or more on any screen (legible.js).
+   data-controls="off" hides the buttons; data-autoplay="on" plays it in a loop (not when the visitor prefers reduced motion).
+   No cookies, no tracking: the script loads the studio's own files from the same place it came from. Made by b.padel.studio. */
+(function () {
+  'use strict';
+  const me = document.currentScript; const base = new URL('.', me ? me.src : location.href).href; // .../studio/
+  const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  const css = `.padel-embed{font:15px/1.5 system-ui,sans-serif;max-width:100%}
+.padel-embed .stage{border-radius:10px;overflow:hidden;background:#0d1b24}.padel-embed canvas{display:block;width:100%;height:auto}
+.padel-embed .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;padding:.5rem 0}
+.padel-embed .controls .grow{flex:1 1 8rem;display:flex;align-items:center;gap:.4rem}.padel-embed input[type=range]{width:100%}
+.padel-embed button,.padel-embed select,.padel-embed .btn{white-space:nowrap;font:inherit;font-size:.85rem;min-height:32px;padding:.2rem .6rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.padel-embed .time{font:12px ui-monospace,monospace;white-space:nowrap}.padel-embed .caption,.padel-embed .status{margin:.2rem 0;font-size:.9rem}
+.padel-embed .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.padel-embed .credit{font-size:.8rem;margin:.2rem 0 0}.padel-embed .stage.has-toggle{position:relative}.padel-embed .stage.has-toggle .stage-toggle{position:absolute;margin:0;width:auto;height:auto;max-width:none;text-transform:none;letter-spacing:normal;box-shadow:none;text-shadow:none;top:.5rem;right:.5rem;min-height:32px;padding:.15rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.55);background:rgba(5,10,20,.78);color:#fff;font:600 .82rem/1.2 system-ui,sans-serif;cursor:pointer;z-index:2}.padel-embed .stage.has-toggle .stage-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px}.padel-embed[data-controls=off] .controls,.padel-embed[data-controls=off] .caption{display:none}`;
+  async function main() {
+    const els = [...document.querySelectorAll('[data-padel-play]')]; if (!els.length) return;
+    if (!window.Padel || !window.Padel.Renderer) { await load(base + 'assets/padel.js'); await load(new URL('../tactics/plays.js', base).href); await load(base + 'assets/ui.js'); }
+    if (els.some((e) => e.dataset.figures === 'on') && !window.Padel.Renderer.prototype._figures) await load(base + 'assets/figures.js');
+    if (!window.Padel.Renderer.prototype._legible) await load(base + 'assets/legible.js'); // words on the court stay 1rem or more on phones (design.b round 9)
+    const st = document.createElement('style'); st.textContent = css; document.head.append(st);
+    for (const el of els) {
+      const ref = el.dataset.padelPlay; let play = Padel.LIBRARY.find((p) => p.id === ref);
+      if (!play && /#p=/.test(ref)) { try { play = await Padel.decode(ref.split('#p=')[1]); if (Padel.validate(play).length) play = null; } catch (e) { play = null; } }
+      el.classList.add('padel-embed');
+      if (!play) { el.textContent = 'This padel play could not be found.'; continue; }
+      const stage = document.createElement('div'); stage.className = 'stage'; el.append(stage);
+      const ui = Padel.mount(stage, { play, theme: el.dataset.theme, view: el.dataset.view || 'behind', loop: el.dataset.autoplay === 'on', exports: false });
+      const link = play.id ? `${base}play/?id=${play.id}` : `${base}play/#p=${ref.split('#p=')[1]}`;
+      el.append(Object.assign(document.createElement('p'), { className: 'credit', innerHTML: `Animated with the <a href="${link}">Padel Studio</a>. ${play.id ? 'General coaching knowledge, not a claim about a real player.' : ''}` }));
+      if (el.dataset.autoplay === 'on' && !matchMedia('(prefers-reduced-motion: reduce)').matches) ui.ctrl.play();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main); else main();
+})();

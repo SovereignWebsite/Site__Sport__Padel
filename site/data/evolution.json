@@ -3,11 +3,18 @@
  "play": "lob-to-take-net",
  "versions": [
   {
+   "slug": "2026-12-02-legible",
+   "date": "2026-12-02",
+   "name": "Words you can read on a phone",
+   "what": "Every word drawn on the court stays at 16 CSS px or more at any width: title, shot labels, player names and the step caption. On a phone the step caption moves below the court, and a Play button sits on the drawing. Made by b.padel.studio (legible.js, commit a9ba371) after design.b's round 9, for a low-vision tester.",
+   "current": true
+  },
+  {
    "slug": "2026-12-01-figures",
    "date": "2026-12-01",
    "name": "Stick figures with a racket",
    "what": "The players are drawn as stick figures holding a racket, which stride, split-step and swing to the ball. Made by b.padel.studio (figures.js, commit 6872e20); adopted on the hub's plays at Dinis's ask the same day.",
-   "current": true
+   "current": false
   },
   {
    "slug": "2026-12-01-tokens",

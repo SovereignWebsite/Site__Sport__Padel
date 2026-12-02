@@ -1,0 +1,44 @@
+{
+ "slug": "2026-12-02-legible",
+ "figures": true,
+ "frozen": "2026-12-02T01:22:27Z",
+ "from": "SovereignWebsite/Site__Sport__Padel, made by b.padel.studio; frozen by b.site.padel",
+ "files": [
+  {
+   "path": "studio/embed.js",
+   "source": "site/studio/embed.js",
+   "commit": "a9ba371",
+   "sha256": "760fffba27560966a7ac0b69837813381d466ed546071614edf94a6d19cba645"
+  },
+  {
+   "path": "studio/assets/padel.js",
+   "source": "site/studio/assets/padel.js",
+   "commit": "d153d64",
+   "sha256": "1bae85835054d2fe5adb924f1708e0b68a64ca6ccce64f17d6b0ebd087676199"
+  },
+  {
+   "path": "studio/assets/ui.js",
+   "source": "site/studio/assets/ui.js",
+   "commit": "051c0ce",
+   "sha256": "e0ad9d7c42dcda448501fda7ed694846d0ff4fd366511d8053384ac12fe8c0ae"
+  },
+  {
+   "path": "studio/assets/figures.js",
+   "source": "site/studio/assets/figures.js",
+   "commit": "3ddd878",
+   "sha256": "eef9ec44f2b60a3f2963ec9722b9d599bff4a3750c736cb0e225544c562f5d5b"
+  },
+  {
+   "path": "studio/assets/legible.js",
+   "source": "site/studio/assets/legible.js",
+   "commit": "a9ba371",
+   "sha256": "c39b38decbbbf86a19d707c6cc0fa6a87a408811e0696f775f25f1f3bc57b8a5"
+  },
+  {
+   "path": "tactics/plays.js",
+   "source": "site/tactics/plays.js",
+   "commit": "7bfbca6",
+   "sha256": "f2c76db48fad68e1fe95557bddc4c1b1572cbbbe47c57aa34fdce0fda06339b8"
+  }
+ ]
+}
