@@ -37,7 +37,28 @@
   proto.token = function (q, r, team, label) { const k = this._k || 1; return token.call(this, q, label ? Math.max(r, (this._name || 20) * k * 0.9) : r, team, label); };
   // while a player is drawn, their name gets the larger minimum
   const drawPlayer = proto.drawPlayer;
-  proto.drawPlayer = function (v, p) { this._min = this._name || 20; try { return drawPlayer.call(this, v, p); } finally { this._min = MIN; } };
+  // the Play/Pause button over the drawing, in canvas pixels (null when there is none)
+  function toggleBox(r) {
+    const st = r.canvas.closest('.stage'), tb = st && st.querySelector('.stage-toggle'); if (!tb || !tb.getClientRects().length) return null;
+    const cr = r.canvas.getBoundingClientRect(), br = tb.getBoundingClientRect(), sx = r.canvas.width / (cr.width || 1), sy = r.canvas.height / (cr.height || 1), m = 6 * (r._k || 1);
+    return [(br.left - cr.left) * sx - m, (br.top - cr.top) * sy - m, (br.right - cr.left) * sx + m, (br.bottom - cr.top) * sy + m];
+  }
+  // while a player is drawn, their name gets the larger minimum, and a name that would sit under the Play/Pause
+  // button is moved inward, beside the button, or else below it (design.b round 17)
+  proto.drawPlayer = function (v, p) {
+    this._min = this._name || 20; const c = this.ctx, box = toggleBox(this), own = Object.getOwnPropertyDescriptor(c, 'fillText');
+    if (box) c.fillText = function (t, x, y) {
+      const m = this.measureText(t), w = m.width, a = (m.actualBoundingBoxAscent || 0) + (m.actualBoundingBoxDescent || 0);
+      const left = this.textAlign === 'center' ? x - w / 2 : this.textAlign === 'right' || this.textAlign === 'end' ? x - w : x;
+      const top = this.textBaseline === 'bottom' ? y - a : this.textBaseline === 'middle' ? y - a / 2 : y;
+      if (left < box[2] && left + w > box[0] && top < box[3] && top + a > box[1]) {
+        const dx = box[0] - (left + w); // move left until clear of the button
+        if (left + dx >= 2) x += dx; else y += box[3] - top + 2;
+      }
+      return CanvasRenderingContext2D.prototype.fillText.call(this, t, x, y);
+    };
+    try { return drawPlayer.call(this, v, p); } finally { this._min = MIN; if (box) { if (own) Object.defineProperty(c, 'fillText', own); else delete c.fillText; } }
+  };
 
   const draw = proto.draw;
   proto.draw = function (t) { this._k = scale(this); this._name = nameMin(this); this._large = isLarge(this); this._t = t; floorFonts(this); return draw.call(this, t); };
