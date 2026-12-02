@@ -13,9 +13,9 @@
   const css = `.pcl{font:inherit;max-width:48rem}.pcl .shots{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .8rem}
 .pcl button{font:inherit;min-height:44px;padding:.35rem .9rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .pcl .shots button[aria-pressed=true]{background:#d6f23a;color:#14201c;border-color:#d6f23a;font-weight:700}
-.pcl svg{width:100%;height:auto;display:block;border-radius:10px;background:#1b4f9c}.pcl .nm{font-weight:700;font-size:1.1rem;margin:.8rem 0 .2rem}.pcl .meta{display:grid;grid-template-columns:auto 1fr;gap:.2rem .7rem;align-items:center;margin:.6rem 0;max-width:22rem}
+.pcl svg{width:100%;height:auto;display:block;border-radius:10px;background:#1b4f9c}.pcl svg.tall{width:auto;max-width:100%;height:min(70vh,36rem);aspect-ratio:108/208;margin:0 auto}.pcl .nm{font-weight:700;font-size:1.1rem;margin:.8rem 0 .2rem}.pcl .meta{display:grid;grid-template-columns:auto 1fr;gap:.2rem .7rem;align-items:center;margin:.6rem 0;max-width:22rem}
 .pcl .bar{height:.6rem;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden}.pcl .bar i{display:block;height:100%;background:#d6f23a}
-.pcl .small{font-size:.85rem;opacity:.85}.pcl .go{margin:.5rem 0}`;
+.pcl .small{font-size:.95rem}.pcl .go{margin:.5rem 0}`;
   function seg(g, u) { const [x0, y0] = g.from, [x1, y1] = g.to, c = g.curve || 0; const x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u + c * 4 * u * (1 - u);
     const bu = g.bounceAt ? Math.min(u / g.bounceAt, 1) : u; const h = g.h * 4 * bu * (1 - bu); return [x, y, h]; }
   async function mount(el) {
@@ -26,17 +26,20 @@
     const id = 'pcl' + Math.random().toString(36).slice(2, 7);
     el.classList.add('pcl');
     el.innerHTML = `<${hn} id="${id}-h">${t.title}</${hn}><div class="shots" role="group" aria-label="${t.pick}"></div><div class="court"></div><p class="small">${t.legend}</p><p><button type="button" class="go"></button></p><div class="meta"><span>${t.pace}</span><span class="bar"><i class="p"></i></span><span>${t.height}</span><span class="bar"><i class="h"></i></span></div><p class="nm"></p><p class="tx"></p><p class="rt"></p>${reduce ? `<p class="small">${t.still}</p>` : ''}`;
-    const svg = sv('svg', { viewBox: '-4 -4 208 108', role: 'img', 'aria-label': t.svg });
-    const line = (a) => svg.append(sv('line', { stroke: '#fff', 'stroke-width': .8, ...a }));
-    svg.append(sv('rect', { x: 0, y: 0, width: 200, height: 100, fill: '#2a64bd', stroke: '#bcd7f2', 'stroke-width': 2.5 }));
+    // On a phone the court stands upright, so the drawing is about twice the size (design.b round 7).
+    const tall = el.dataset.orient !== 'wide' && matchMedia('(max-width: 36rem)').matches;
+    const svg = sv('svg', { viewBox: tall ? '-4 -4 108 208' : '-4 -4 208 108', role: 'img', 'aria-label': t.svg, class: tall ? 'tall' : 'wide' });
+    const cv = sv('g', tall ? { transform: 'translate(100 0) rotate(90)' } : {}); svg.append(cv);
+    const line = (a) => cv.append(sv('line', { stroke: '#fff', 'stroke-width': .8, ...a }));
+    cv.append(sv('rect', { x: 0, y: 0, width: 200, height: 100, fill: '#2a64bd', stroke: '#bcd7f2', 'stroke-width': 2.5 }));
     line({ x1: 30.5, y1: 0, x2: 30.5, y2: 100 }); line({ x1: 169.5, y1: 0, x2: 169.5, y2: 100 }); line({ x1: 30.5, y1: 50, x2: 169.5, y2: 50 });
-    svg.append(sv('line', { x1: 100, y1: -3, x2: 100, y2: 103, stroke: '#14201c', 'stroke-width': 2, 'stroke-dasharray': '2 1.2' }));
-    const trail = sv('path', { fill: 'none', stroke: '#d6f23a', 'stroke-width': 1, 'stroke-dasharray': '2 1.5', opacity: .9 }); svg.append(trail);
-    const marks = sv('g'), pl = sv('g'); svg.append(marks, pl);
-    const shadow = sv('ellipse', { rx: 2, ry: 1, fill: 'rgba(0,0,0,.35)' }), ball = sv('circle', { r: 1.8, fill: '#d6f23a', stroke: '#14201c', 'stroke-width': .4 }); svg.append(shadow, ball);
+    cv.append(sv('line', { x1: 100, y1: -3, x2: 100, y2: 103, stroke: '#14201c', 'stroke-width': 2, 'stroke-dasharray': '2 1.2' }));
+    const trail = sv('path', { fill: 'none', stroke: '#d6f23a', 'stroke-width': 1, 'stroke-dasharray': '2 1.5', opacity: .9 }); cv.append(trail);
+    const marks = sv('g'), pl = sv('g'); cv.append(marks, pl);
+    const shadow = sv('ellipse', { rx: 2, ry: 1, fill: 'rgba(0,0,0,.35)' }), ball = sv('circle', { r: 1.8, fill: '#d6f23a', stroke: '#14201c', 'stroke-width': .4 }); cv.append(shadow, ball);
     el.querySelector('.court').append(svg);
     const go = el.querySelector('.go'), box = el.querySelector('.shots'); let cur = D.shots[0], raf = 0;
-    const place = (x, y, h) => { ball.setAttribute('cx', x); ball.setAttribute('cy', y - h * 6); ball.setAttribute('r', (1.6 + h * 2.2).toFixed(2)); shadow.setAttribute('cx', x); shadow.setAttribute('cy', y + 1); };
+    const place = (x, y, h) => { ball.setAttribute('cx', tall ? x - h * 6 : x); ball.setAttribute('cy', tall ? y : y - h * 6); ball.setAttribute('r', (1.6 + h * 2.2).toFixed(2)); shadow.setAttribute('cx', x); shadow.setAttribute('cy', y + 1); };
     const end = () => { const g = cur.path[cur.path.length - 1]; place(g.to[0], g.to[1], 0); };
     function draw() {
       cancelAnimationFrame(raf); pl.innerHTML = ''; marks.innerHTML = '';

@@ -25,7 +25,7 @@ Only what a public source says, each fact with its link and the date it was read
 - [x] No private person's details without consent
 - [x] Share card 1200x630; /start/, /agents/, /admin/, llms.txt
 - [x] axe clean in all five designs, light and dark, 390 and 1366 px (tools/hub/axe.mjs and tools/check.sh, 1 December 2026)
-- [x] Under 8,000 px on a phone: 6,813 / 5,851 / 5,329 / 4,647 / 3,312 px at 390 px wide (1 December 2026, after design.b round 5)
+- [x] Under 8,000 px on a phone: 7,364 / 6,884 / 6,852 / 5,590 / 3,497 px at 390 px wide (2 December 2026, after design.b round 7)
 - [x] The wayfinder (family strip); the agent's area current
 - [ ] security.b: reviewed (date, commit)
 

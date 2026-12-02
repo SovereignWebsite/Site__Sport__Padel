@@ -48,3 +48,9 @@ body.d4{font-size:18px}
 .d4 main{font-weight:450}
 .d4 main a{font-weight:600;text-decoration-thickness:2px;text-underline-offset:3px}
 @media (prefers-color-scheme:light){body.d4{--red:#7a1414}}
+/* Low vision (design.b round 7): the film's labels and buttons at reading size, and links that hold on cream. */
+.d4 .padel-film .time{font-size:1rem;font-weight:600}
+.d4 .padel-film .credit{font-size:1rem}
+.d4 .padel-film button,.d4 .padel-film select{min-height:44px;font-size:1rem;font-weight:600;border:2px solid var(--ink);color:var(--ink)}
+.d4 .op-feature p,.d4 .op-feature figcaption{font-size:1.05rem}
+.d4 main a{font-weight:700;text-decoration-thickness:3px}

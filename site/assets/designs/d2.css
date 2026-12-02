@@ -53,3 +53,4 @@ body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23
 /* No empty black band beside the replay on a wide screen: the screen hugs the drawing. */
 @media (min-width:44rem){.d2 .sb .sb-screen{max-width:46rem;margin:0 auto 1rem}}
 .d2 .sb-screen{background:#0b1210}
+.d2 .sb-start{margin:1rem 0 0}

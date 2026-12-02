@@ -113,3 +113,17 @@ main p,main li,main dd,main h3{overflow-wrap:anywhere}
 .ai{font-size:.95rem}
 main .padel-embed .caption,main .padel-embed .status,main .padel-film .caption{font-size:1.05rem;line-height:1.45}
 main .padel-embed .credit,main .padel-film .credit{font-size:.9rem}
+/* Coach help and each design's own week (design.b round 7, fix 3). */
+.coachhelp{display:grid;gap:0 1.6rem;margin:.6rem 0}
+@media (min-width:44rem){.coachhelp{grid-template-columns:1fr 1fr}}
+.coachhelp>div{min-width:0}
+.coachhelp ol{padding-left:1.4rem}.coachhelp li{margin:.25rem 0}
+.coachhelp h3{font-size:1.05rem;margin:.8rem 0 .3rem}
+.week-board table{width:100%;border-collapse:collapse;margin:.6rem 0 1rem}
+.week-board caption{text-align:left;font-weight:700;font-size:1.1rem;padding:.4rem 0}
+.week-board th,.week-board td{text-align:left;vertical-align:top;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
+.week-board .tablewrap{overflow:visible}
+@media (max-width:36rem){.week-board thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.week-board tr,.week-board td{display:block;padding:.15rem 0;border:0}.week-board tr{padding:.5rem 0;border-bottom:1px solid var(--line)}}
+.week-order .op-fixtures{padding-left:1.6rem}.week-order .op-fixtures li{padding:.5rem 0;border-bottom:1px solid var(--line);list-style:decimal}
+.week-order .op-when{display:block;font-variant:small-caps;letter-spacing:.04em}

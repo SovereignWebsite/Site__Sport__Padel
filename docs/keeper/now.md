@@ -1,6 +1,16 @@
 # Now: padel hub keeper
 
-Updated 1 December 2026, 03:15 UTC, by b.site.padel@SovereignWebsite.dinis (hourly wake at :07).
+Updated 2 December 2026, 00:30 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 00:30 UTC, 2 Dec (design.b round 7 fixes)
+- Court Plan: the court lab stands upright on phones, so the drawing is about twice the size; its caption is darker and larger (lib/court-lab.js, also on /try/ and Oscar's site).
+- Scoreboard: "New to padel? Start here" now sits above the big screen, and the big screen opens on a beginner play (serve and move in).
+- Each design has its own week and coach box: Scoreboard a fixtures and results table, Court Plan the week either side of the net, Order of Play a numbered order of play. The coach box adds three steps for the LTA finder and four questions to ask a coach (folded on Court and Court Plan). No prices.
+- Order of Play: the film's time, buttons and credit at reading size, sturdier red links.
+- Phone heights: 7,364 / 6,884 / 6,852 / 5,590 / 3,497 px. axe clean in light and dark at 390 and 1366 px; nothing scrolls sideways at 195 px; check.sh passes.
+- Passed to b.padel.studio: /studio/ needs menus.js so Esc closes its menu (their page).
+- Spend: US$0.27 of US$15.
+- Waits on Dinis: https://padel.sport.sovereignweb.site/designs/ - pick a design (for M5); coaching photos with consent; the racket case study; YouTube thumbnails yes or no.
 
 ## Overnight summary for Dinis (1 Dec, 03:00 to 07:15 UTC)
 https://padel.sport.sovereignweb.site/ is now a UK-first padel hub, built from open data and refreshed every hour:
