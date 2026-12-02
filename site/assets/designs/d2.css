@@ -65,3 +65,5 @@ body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23
 .d2 .sb-fix span,.d2 .sb-kicker,.d2 .sb-court,.d2 .week h3,.d2 .sb-l{font-size:1rem}
 .d2 .card p{color:inherit}
 .d2 .sb-kicker{text-transform:none}
+/* The big screen takes the full width on a phone (b.padel.studio and design.b, round 12). */
+@media (max-width:36rem){.d2 .sb{padding-left:0;padding-right:0}.d2 .sb>:not(.sb-screen){margin-left:1rem;margin-right:1rem}.d2 .sb-screen{border-left:0;border-right:0;border-radius:0;padding:.6rem .3rem 1rem}}

@@ -1,6 +1,12 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 02:25 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 02:15 UTC, by b.site.padel@SovereignWebsite.dinis (hourly wake).
+
+## Changed in the 02:07 UTC wake, 2 Dec
+- News refreshed: 99 headlines, archive 130, videos 19.
+- Scoreboard: the big screen takes the card's full width on a phone (court 338 px, was 302), after b.padel.studio's play-title change (4e110f6).
+- Spend: US$0.27 of US$15.
+- Waits on Dinis: https://padel.sport.sovereignweb.site/designs/ - pick a design for M5; coaching photos with consent; the racket case study; YouTube thumbnails yes or no; a new photo for Court yes or no.
 
 ## Changed at 02:25 UTC, 2 Dec (design.b round 12: keeps 4; Court at 4 from all five testers)
 - Court: Oscar's coach card stands alone, with "Area and prices: ask". The made-up example coach and the Studio template sit in one line, "Are you a coach?", said plainly not to be coaches you can book.
