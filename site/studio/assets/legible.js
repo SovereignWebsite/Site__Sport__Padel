@@ -9,6 +9,7 @@
   const P = window.Padel; if (!P || !P.Renderer || P.Renderer.prototype._legible) return;
   const proto = P.Renderer.prototype; proto._legible = true;
   const MIN = 16; // CSS pixels
+  const NAME = 20; // players' names (A1, B2) are short, so they get more: 1.25rem (design.b round 11)
   // canvas pixels per CSS pixel, as shown now (1 when the canvas is not on screen, e.g. while recording a film)
   function scale(r) { const w = r.canvas.clientWidth; return w > 0 ? Math.max(1, r.canvas.width / w) : 1; }
   // every font set while drawing gets at least MIN CSS pixels
@@ -18,7 +19,7 @@
     Object.defineProperty(c, 'font', {
       configurable: true,
       get() { return d.get.call(this); },
-      set(v) { const k = r._k || 1; d.set.call(this, String(v).replace(/(\d+(?:\.\d+)?)px/, (m, n) => `${Math.max(Number(n), Math.ceil(MIN * k))}px`)); },
+      set(v) { const k = r._k || 1, min = r._min || MIN; d.set.call(this, String(v).replace(/(\d+(?:\.\d+)?)px/, (m, n) => `${Math.max(Number(n), Math.ceil(min * k))}px`)); },
     });
   }
   function wrap(c, text, max, n) { const words = String(text).split(/\s+/); const lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (c.measureText(t).width > max && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines.slice(0, n); }
@@ -28,7 +29,10 @@
 
   // in the top view a player's name is written inside their disc, so the disc grows with the name
   const token = proto.token;
-  proto.token = function (q, r, team, label) { const k = this._k || 1; return token.call(this, q, label ? Math.max(r, MIN * k * 0.9) : r, team, label); };
+  proto.token = function (q, r, team, label) { const k = this._k || 1; return token.call(this, q, label ? Math.max(r, NAME * k * 0.9) : r, team, label); };
+  // while a player is drawn, their name gets the larger minimum
+  const drawPlayer = proto.drawPlayer;
+  proto.drawPlayer = function (v, p) { this._min = NAME; try { return drawPlayer.call(this, v, p); } finally { this._min = MIN; } };
 
   const draw = proto.draw;
   proto.draw = function (t) { this._k = scale(this); this._t = t; floorFonts(this); return draw.call(this, t); };
@@ -42,8 +46,8 @@
     // put the label where it covers no player (their name, head, body or disc): try beside the ball on each side, then above and below
     const W = this.canvas.width, H = this.canvas.height, st = P.sample && this.play ? P.sample(this.play, this._t || 0) : null, boxes = [];
     if (st) for (const p of Object.values(st.players || {})) {
-      if (v.name === 'top') { const pq = v.p(p.x, p.y, 0), R = Math.max(10, v.s * 0.42, MIN * k * 0.9) + 4; boxes.push([pq[0] - R, pq[1] - R, pq[0] + R, pq[1] + R]); }
-      else { const f = v.p(p.x, p.y, 0), hd = v.p(p.x, p.y, 1.75), r = Math.max(5, v.r(p.x, p.y, 1.75) * 0.24), half = Math.max(fs * 1.1, r * 3); boxes.push([hd[0] - half, hd[1] - r - 4 - fs * 1.1, hd[0] + half, f[1] + 4]); }
+      if (v.name === 'top') { const pq = v.p(p.x, p.y, 0), R = Math.max(10, v.s * 0.42, NAME * k * 0.9) + 4; boxes.push([pq[0] - R, pq[1] - R, pq[0] + R, pq[1] + R]); }
+      else { const f = v.p(p.x, p.y, 0), hd = v.p(p.x, p.y, 1.75), r = Math.max(5, v.r(p.x, p.y, 1.75) * 0.24), half = Math.max(NAME * k * 1.4, r * 3); boxes.push([hd[0] - half, hd[1] - r - 4 - NAME * k * 1.2, hd[0] + half, f[1] + 4]); }
     }
     const g = 12 * k, cands = [[q[0] + g + w / 2, q[1]], [q[0] - g - w / 2, q[1]], [q[0], q[1] - g - h], [q[0], q[1] + g + h], [q[0] + g + w / 2, q[1] - g - h], [q[0] - g - w / 2, q[1] - g - h]];
     const cover = ([cx, cy]) => { let s = 0; for (const [x1, y1, x2, y2] of boxes) { const ox = Math.min(x2, cx + w / 2) - Math.max(x1, cx - w / 2), oy = Math.min(y2, cy + h / 2) - Math.max(y1, cy - h / 2); if (ox > 0 && oy > 0) s += ox * oy; } if (cx - w / 2 < 2 || cx + w / 2 > W - 2 || cy - h / 2 < 2 || cy + h / 2 > H - 2) s += w * h; return s; };
