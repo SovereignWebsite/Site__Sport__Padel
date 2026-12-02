@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (2 Dec 2026, ~02:40 UTC): design.b rounds 12 to 14
+## Latest (2 Dec 2026, ~03:15 UTC): design.b rounds 15 and 16
+
+- The version stamp is 1rem on Studio pages. embed.js takes data-size="large" (1.15rem controls in 48 px buttons), and the keeper now uses it on the Scoreboard (e1af19d). Shot tags search the drawing for the nearest spot clear of players, names and the Play button: 0 covered tags on the live Scoreboard and Court, against 43 to 87% before (b645ac2, v0.1.120). design.b will judge it by eye in round 17. No spend.
+
+## Earlier (2 Dec 2026, ~02:40 UTC): design.b rounds 12 to 14
 
 - The film embed lists the film's lessons as page text under the film (d9bb37e). Shot tags are as large as the players' names and keep clear of the on-drawing Play button (8385c84, 19e577c). The timer is 1.15rem. Every /studio/ and /tactics/ page now has no visible text under 16 px: kickers, notes, footer, menus, forms, tables and code are at 1rem (19e577c). Live in v0.1.113; design.b confirmed it, and round 15 will scan the whole site. No spend.
 
