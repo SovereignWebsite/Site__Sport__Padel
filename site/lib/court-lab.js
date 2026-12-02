@@ -6,8 +6,8 @@
 (function () {
   'use strict';
   const me = document.currentScript; const base = new URL('..', me ? me.src : location.href).href;
-  const W = { en: { title: 'Court lab: four shots', pick: 'Choose a shot', play: 'Play the shot', again: 'Play it again', pace: 'Pace', height: 'Height', still: 'Your device asks for less motion, so the ball is shown where it ends.', svg: 'A padel court from above, 20 by 10 metres, with the chosen shot\'s path. Your pair is orange, on the left; the opponents are white.', legend: 'Orange Y: your pair. White O: the opponents. A cross marks a bounce or the glass.', you: 'Y', opp: 'O' },
-              pt: { title: 'Laboratório do campo: quatro pancadas', pick: 'Escolha uma pancada', play: 'Jogar a pancada', again: 'Jogar outra vez', pace: 'Ritmo', height: 'Altura', still: 'O seu dispositivo pede menos movimento, por isso a bola aparece onde acaba.', svg: 'Um campo de padel visto de cima, 20 por 10 metros, com o percurso da pancada escolhida. A sua dupla é laranja, à esquerda; os adversários são brancos.', legend: 'Laranja N: a sua dupla (nós). Branco A: os adversários. Uma cruz marca um ressalto ou o vidro.', you: 'N', opp: 'A' } };
+  const W = { en: { title: 'Court lab: four shots', pick: 'Choose a shot', play: 'Play the shot', again: 'Play it again', pace: 'Pace', height: 'Height', still: 'Your device asks for less motion, so the ball is shown where it ends.', svg: 'A padel court from above, 20 by 10 metres, with the chosen shot\'s path. Your pair is orange, on the left; the opponents are white.', legend: 'Orange circles, Y: your pair. White squares, O: the opponents. A cross marks a bounce or the glass.', you: 'Y', opp: 'O' },
+              pt: { title: 'Laboratório do campo: quatro pancadas', pick: 'Escolha uma pancada', play: 'Jogar a pancada', again: 'Jogar outra vez', pace: 'Ritmo', height: 'Altura', still: 'O seu dispositivo pede menos movimento, por isso a bola aparece onde acaba.', svg: 'Um campo de padel visto de cima, 20 por 10 metros, com o percurso da pancada escolhida. A sua dupla é laranja, à esquerda; os adversários são brancos.', legend: 'Círculos laranja, N: a sua dupla (nós). Quadrados brancos, A: os adversários. Uma cruz marca um ressalto ou o vidro.', you: 'N', opp: 'A' } };
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
   const css = `.pcl{font:inherit;max-width:48rem}.pcl .shots{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .8rem}
@@ -34,7 +34,7 @@
     cv.append(sv('rect', { x: 0, y: 0, width: 200, height: 100, fill: '#2a64bd', stroke: '#bcd7f2', 'stroke-width': 2.5 }));
     line({ x1: 30.5, y1: 0, x2: 30.5, y2: 100 }); line({ x1: 169.5, y1: 0, x2: 169.5, y2: 100 }); line({ x1: 30.5, y1: 50, x2: 169.5, y2: 50 });
     cv.append(sv('line', { x1: 100, y1: -3, x2: 100, y2: 103, stroke: '#14201c', 'stroke-width': 2, 'stroke-dasharray': '2 1.2' }));
-    const trail = sv('path', { fill: 'none', stroke: '#d6f23a', 'stroke-width': 1, 'stroke-dasharray': '2 1.5', opacity: .9 }); cv.append(trail);
+    const trail = sv('path', { fill: 'none', stroke: '#d6f23a', 'stroke-width': 1.8, 'stroke-dasharray': '3.5 2', opacity: 1 }); cv.append(trail);
     const marks = sv('g'), pl = sv('g'); cv.append(marks, pl);
     const shadow = sv('ellipse', { rx: 2, ry: 1, fill: 'rgba(0,0,0,.35)' }), ball = sv('circle', { r: 1.8, fill: '#d6f23a', stroke: '#14201c', 'stroke-width': .4 }); cv.append(shadow, ball);
     el.querySelector('.court').append(svg);
@@ -43,12 +43,12 @@
     const end = () => { const g = cur.path[cur.path.length - 1]; place(g.to[0], g.to[1], 0); };
     function draw() {
       cancelAnimationFrame(raf); pl.innerHTML = ''; marks.innerHTML = '';
-      const dot = (x, y, fill, ink, ch) => { pl.append(sv('circle', { cx: x, cy: y, r: 5.4, fill, stroke: ink, 'stroke-width': .5 }));
+      const dot = (x, y, fill, ink, ch, sq) => { pl.append(sq ? sv('rect', { x: x - 5, y: y - 5, width: 10, height: 10, rx: 1.2, fill, stroke: ink, 'stroke-width': .7 }) : sv('circle', { cx: x, cy: y, r: 5.4, fill, stroke: ink, 'stroke-width': .5 }));
         const tx = sv('text', { x, y: y + 2.2, 'text-anchor': 'middle', 'font-size': 6.4, 'font-weight': 700, fill: ink, 'font-family': 'system-ui,sans-serif', transform: tall ? `rotate(-90 ${x} ${y})` : '' }); tx.textContent = ch; pl.append(tx); };
       cur.us.forEach(([x, y]) => dot(x, y, '#f08a43', '#3a1a05', t.you));
-      cur.them.forEach(([x, y]) => dot(x, y, '#f1f6f4', '#0a3b3a', t.opp));
+      cur.them.forEach(([x, y]) => dot(x, y, '#f1f6f4', '#0a3b3a', t.opp, true));
       let d = ''; cur.path.forEach((g, i) => { for (let k = 0; k <= 24; k++) { const [x, y] = seg(g, k / 24); d += `${i || k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)} `; } }); trail.setAttribute('d', d);
-      cur.path.forEach((g) => { if (g.bounce || g.glass) { const p = g.bounceAt ? seg(g, g.bounceAt) : g.to; marks.append(sv('path', { d: `M${p[0] - 2} ${p[1] - 2}L${p[0] + 2} ${p[1] + 2}M${p[0] + 2} ${p[1] - 2}L${p[0] - 2} ${p[1] + 2}`, stroke: '#f7c56a', 'stroke-width': .9 })); } });
+      cur.path.forEach((g) => { if (g.bounce || g.glass) { const p = g.bounceAt ? seg(g, g.bounceAt) : g.to; marks.append(sv('path', { d: `M${p[0] - 2} ${p[1] - 2}L${p[0] + 2} ${p[1] + 2}M${p[0] + 2} ${p[1] - 2}L${p[0] - 2} ${p[1] + 2}`, stroke: '#f7c56a', 'stroke-width': 1.6 })); } });
       const g0 = cur.path[0]; place(g0.from[0], g0.from[1], 0);
       el.querySelector('.p').style.width = cur.pace + '%'; el.querySelector('.h').style.width = cur.height + '%';
       el.querySelector('.nm').textContent = `${L(cur.name)}: ${L(cur.kind)}`; el.querySelector('.tx').textContent = L(cur.text); el.querySelector('.rt').textContent = L(cur.route);

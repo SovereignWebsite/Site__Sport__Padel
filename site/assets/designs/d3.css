@@ -32,3 +32,4 @@ body.d3{--turf:#17457f;--turf2:#123866;--glass:#bcd7f2}
 @media (max-width:36rem){.d3 .cp-head h1{margin-top:.4rem}.d3 .cp-head p:first-of-type{margin-bottom:.6rem}.d3 .cp-lab{margin-top:1rem}}
 @media (max-width:36rem){.d3 .cp-lab{padding-top:.1rem}.d3 .cp-lab h2{margin:.5rem 0}.d3 .cp-head p:first-of-type{font-size:1rem;line-height:1.45}}
 .d3 .results-note{background:transparent;color:#fff;border-left-color:var(--ball)}
+.d3 .week h3{font-size:1rem;letter-spacing:.04em}main .src,main .src a{font-size:1rem!important}

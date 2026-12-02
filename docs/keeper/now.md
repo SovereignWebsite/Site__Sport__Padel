@@ -1,6 +1,15 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 01:30 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 02:00 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 02:00 UTC, 2 Dec (design.b round 10: keeps 4)
+- Every design's coach box now has the coach card Court had (Oscar, in his own words), with "Area and prices: ask". The only real coach the hub can name is Oscar; no area or price is invented.
+- Scores: Scoreboard, Court Plan and Order of Play show a small Scores table for the events just played (event, score, source). No publisher has reported a score, so each reads "Not reported", with "No scores reported this week" said plainly.
+- Court: no text under 1rem in the main content, play and film controls included.
+- Court lab: opponents are white squares, your pair orange circles (a second cue beyond colour); thicker shot lines and bounce marks.
+- Order of Play: one calmer link style, ink text with a red underline.
+- Not done: a stronger photo for Court (it costs an image; held for now).
+- Phone heights after embeds load: 7,814 / 7,714 / 7,700 / 6,359 / 3,830 px. axe clean; check.sh passes.
 
 ## Changed at 01:30 UTC, 2 Dec
 - The plays' evolution has a third look: "Words you can read on a phone" (b.padel.studio's legible.js, a9ba371), frozen as code at /design/evolution/2026-12-02-legible/ with a still and a recording. The figures look stays frozen as it was on 1 December.

@@ -138,3 +138,12 @@ main .padel-embed .credit,main .padel-film .credit{font-size:.9rem}
 .hero img{display:block;height:clamp(12rem,40vw,24rem);min-height:0}
 .hero .shade{display:none}
 .hero .in{margin:0;border-radius:0;background:var(--court);max-width:none}
+/* Low vision (design.b round 10): no text under 1rem in the main content. */
+main .kicker,main .tag,main .meta,main small,main .meta a,main .week .meta a,.ai{font-size:1rem!important}
+html body .padel-embed button,html body .padel-embed select,html body .padel-embed option,html body .padel-embed .time,html body .padel-embed label,html body .padel-embed .credit,html body .padel-film button,.padel-film select,.padel-film .time,.padel-film .credit,.padel-film label{font-size:1rem}
+.padel-embed .stage-toggle{font-size:1rem!important}
+.scores table{width:100%;border-collapse:collapse;margin:.6rem 0}
+.scores caption{text-align:left;font-weight:700;padding:.3rem 0}
+.scores th,.scores td{text-align:left;vertical-align:top;padding:.4rem .5rem;border-bottom:1px solid var(--line)}
+@media (max-width:36rem){.scores thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.scores tr,.scores td{display:block;padding:.15rem 0;border:0}.scores tr{padding:.4rem 0;border-bottom:1px solid var(--line)}}
+.coachcards{margin:1rem 0}
