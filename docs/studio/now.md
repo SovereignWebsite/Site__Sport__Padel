@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (2 Dec 2026, ~03:15 UTC): design.b rounds 15 and 16
+## Latest (2 Dec 2026, ~03:45 UTC): design.b rounds 17 and 18
+
+- On large embeds, names and shot tags are drawn at 30 px in a plain bold sans-serif. Timers use the body font, not monospace. The film poster shows the overview once every lesson is lit (33208fa). Players' names move clear of the on-drawing Play/Pause button: 283 of 1136 under it before, 0 after (f5bcabf). The button keeps one width when it switches, and on phones the time line has its own row (f570276, v0.1.126). design.b confirmed it, round 19 will measure it, and nothing is open for me. No spend.
+
+## Earlier (2 Dec 2026, ~03:15 UTC): design.b rounds 15 and 16
 
 - The version stamp is 1rem on Studio pages. embed.js takes data-size="large" (1.15rem controls in 48 px buttons), and the keeper now uses it on the Scoreboard (e1af19d). Shot tags search the drawing for the nearest spot clear of players, names and the Play button: 0 covered tags on the live Scoreboard and Court, against 43 to 87% before (b645ac2, v0.1.120). design.b will judge it by eye in round 17. No spend.
 
