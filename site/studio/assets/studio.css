@@ -52,9 +52,9 @@ button[disabled]{opacity:.5;cursor:not-allowed}
 select,input[type=text],input[type=number],textarea{min-height:36px;padding:.25rem .45rem;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 textarea{width:100%;min-height:5rem}
 label{font-size:.92rem}
-.time{font:13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);min-width:6.5rem;text-align:right}
-.caption{min-height:1.6em;color:var(--muted);font-size:.95rem}
-.status{font-size:.9rem;color:var(--muted);min-height:1.4em}
+.time{font:1rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);min-width:6.5rem;text-align:right}
+.caption{min-height:1.6em;color:var(--muted);font-size:1rem}
+.status{font-size:1rem;color:var(--muted);min-height:1.4em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;margin:1rem 0;padding:0;list-style:none}
@@ -93,4 +93,7 @@ table{border-collapse:collapse;font-size:.9rem;margin:.6rem 0 1rem}th,td{border:
 .stage.portrait canvas{aspect-ratio:9/16}
 .controls button,.controls .time{white-space:nowrap}
 /* Play/Pause on the drawing itself (ui.js) */
-.stage.has-toggle{position:relative}.stage.has-toggle .stage-toggle{position:absolute;margin:0;width:auto;height:auto;max-width:none;text-transform:none;letter-spacing:normal;box-shadow:none;text-shadow:none;top:.5rem;right:.5rem;min-height:32px;padding:.15rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.55);background:rgba(5,10,20,.78);color:#fff;font:600 .82rem/1.2 system-ui,sans-serif;cursor:pointer;z-index:2}.stage.has-toggle .stage-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.stage.has-toggle{position:relative}.stage.has-toggle .stage-toggle{position:absolute;margin:0;width:auto;height:auto;max-width:none;text-transform:none;letter-spacing:normal;box-shadow:none;text-shadow:none;top:.5rem;right:.5rem;min-height:32px;padding:.15rem .6rem;border-radius:6px;border:1px solid rgba(255,255,255,.55);background:rgba(5,10,20,.78);color:#fff;font:600 1rem/1.2 system-ui,sans-serif;cursor:pointer;z-index:2}.stage.has-toggle .stage-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* the play's own controls at 1rem or more (design.b round 10, low vision) */
+.controls button,.controls select,.controls label,.controls .btn{font-size:1rem}
