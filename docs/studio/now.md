@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (1 Dec 2026, ~22:50 UTC): motion fixes from design.b's check
+## Latest (2 Dec 2026, ~00:35 UTC): Esc closes the menu on /studio/
+
+- design.b round 7 (via the keeper): every /studio/ and /tactics/ page now loads the hub's /assets/menus.js (added in the page() template of gen-pages.mjs), so Esc closes the "Sovereign Website" menu and puts focus back on its button. Commit fae5818; checked in Playwright; keeper and design.b told. Earlier the same evening: the film embed's controls wrap on phones (91631a0).
+
+## Earlier (1 Dec 2026, ~22:50 UTC): motion fixes from design.b's check
 
 - design.b's motion check (Site__Agent__Design docs/reviews/padel/2026-12-01-motion-check.md): the arcade design's "Press start" now blinks three times (3.3 s) and stops, for WCAG 2.2.2; and every animated court has its own Play/Pause on the drawing (top right), kept in step with the controls below, so a play that starts by itself can be stopped where it is seen. In ui.js and embed.js; no film digest names either.
 
