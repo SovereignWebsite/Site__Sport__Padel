@@ -31,16 +31,26 @@
   proto.token = function (q, r, team, label) { const k = this._k || 1; return token.call(this, q, label ? Math.max(r, MIN * k * 0.9) : r, team, label); };
 
   const draw = proto.draw;
-  proto.draw = function (t) { this._k = scale(this); floorFonts(this); return draw.call(this, t); };
+  proto.draw = function (t) { this._k = scale(this); this._t = t; floorFonts(this); return draw.call(this, t); };
 
   proto.drawEvent = function (v, e) {
     const c = this.ctx, T = this.th, k = this._k || 1, q = v.p(e.x, e.y, e.z), a = 1 - Math.min(1, Math.abs(e.age) / 0.3);
     c.globalAlpha = 0.9 * a; c.strokeStyle = T.marks; c.lineWidth = 2 * Math.min(k, 2); c.beginPath(); c.arc(q[0], q[1], 8 + 18 * (1 - a), 0, Math.PI * 2); c.stroke();
     const txt = e.ev === 'hit' ? (e.shot || 'hit') : e.ev === 'wall' ? 'glass' : e.ev;
     const fs = Math.max(14, Math.ceil(MIN * k)); c.font = `600 ${fs}px ${T.font}`; c.textAlign = 'center'; c.textBaseline = 'middle';
-    const w = c.measureText(txt).width + fs * 0.8, h = fs * 1.35, y = q[1] - 30 - h / 2;
-    c.globalAlpha = a; c.fillStyle = T.labelBg; c.fillRect(q[0] - w / 2, y - h / 2, w, h);
-    c.fillStyle = T.labelInk; c.fillText(txt, q[0], y + 1); c.globalAlpha = 1;
+    const w = c.measureText(txt).width + fs * 0.8, h = fs * 1.35;
+    // put the label where it covers no player (their name, head, body or disc): try beside the ball on each side, then above and below
+    const W = this.canvas.width, H = this.canvas.height, st = P.sample && this.play ? P.sample(this.play, this._t || 0) : null, boxes = [];
+    if (st) for (const p of Object.values(st.players || {})) {
+      if (v.name === 'top') { const pq = v.p(p.x, p.y, 0), R = Math.max(10, v.s * 0.42, MIN * k * 0.9) + 4; boxes.push([pq[0] - R, pq[1] - R, pq[0] + R, pq[1] + R]); }
+      else { const f = v.p(p.x, p.y, 0), hd = v.p(p.x, p.y, 1.75), r = Math.max(5, v.r(p.x, p.y, 1.75) * 0.24), half = Math.max(fs * 1.1, r * 3); boxes.push([hd[0] - half, hd[1] - r - 4 - fs * 1.1, hd[0] + half, f[1] + 4]); }
+    }
+    const g = 12 * k, cands = [[q[0] + g + w / 2, q[1]], [q[0] - g - w / 2, q[1]], [q[0], q[1] - g - h], [q[0], q[1] + g + h], [q[0] + g + w / 2, q[1] - g - h], [q[0] - g - w / 2, q[1] - g - h]];
+    const cover = ([cx, cy]) => { let s = 0; for (const [x1, y1, x2, y2] of boxes) { const ox = Math.min(x2, cx + w / 2) - Math.max(x1, cx - w / 2), oy = Math.min(y2, cy + h / 2) - Math.max(y1, cy - h / 2); if (ox > 0 && oy > 0) s += ox * oy; } if (cx - w / 2 < 2 || cx + w / 2 > W - 2 || cy - h / 2 < 2 || cy + h / 2 > H - 2) s += w * h; return s; };
+    let best = cands[0], bs = Infinity; for (const cd of cands) { const sc = cover(cd); if (sc < bs - 1) { bs = sc; best = cd; } }
+    const x = Math.min(W - w / 2 - 2, Math.max(w / 2 + 2, best[0])), y = Math.min(H - h / 2 - 2, Math.max(h / 2 + 2, best[1]));
+    c.globalAlpha = a; c.fillStyle = T.labelBg; c.fillRect(x - w / 2, y - h / 2, w, h);
+    c.fillStyle = T.labelInk; c.fillText(txt, x, y + 1); c.globalAlpha = 1;
   };
 
   proto.drawOverlay = function (st, t) {
