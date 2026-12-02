@@ -58,6 +58,7 @@ The Padel Studio runs in your browser: no server, no cookies, no tracking. Plays
 </footer>
 </main>
 ${scripts.map((s) => `<script src="${s}"></script>`).join('\n')}
+<script src="/assets/menus.js" defer></script>
 </body>
 </html>
 `;
