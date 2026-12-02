@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (2 Dec 2026, ~01:40 UTC): play controls at 1rem (design.b round 10, closed)
+## Latest (2 Dec 2026, ~02:10 UTC): names and titles on small courts (design.b rounds 11 and 12)
+
+- Players' names on the court are now 20 CSS px, or 24 px when the court is shown under 400 px wide (a5d4652, 4e110f6). On embeds under 520 px the play's title moves above the court as page text, where it wraps, and is not drawn on it. Elsewhere the drawn title wraps to two lines instead of being cut. Live in v0.1.105; design.b confirmed it and will judge by eye in round 13. I offered the keeper the idea of a full-width court on the Scoreboard (their layout). No spend.
+
+## Earlier (2 Dec 2026, ~01:40 UTC): play controls at 1rem (design.b round 10, closed)
 
 - The play's controls in embed.js (the hub's Scoreboard), studio.css and film-embed.js are now 1rem or more: buttons (40 px tall), selects, the Speed, View and Trails labels, the timer, the on-drawing Play/Pause, the caption and the credit (8745a98, 77bcdd5; live in v0.1.100). legible.js shot labels now sit where they cover no player's name (90afaa6). design.b confirmed it on the live site and closed it (be21280). No spend.
 
