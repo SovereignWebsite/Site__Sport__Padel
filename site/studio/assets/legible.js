@@ -48,14 +48,21 @@
     const W = this.canvas.width, H = this.canvas.height, st = P.sample && this.play ? P.sample(this.play, this._t || 0) : null, boxes = [];
     if (st) for (const p of Object.values(st.players || {})) {
       if (v.name === 'top') { const pq = v.p(p.x, p.y, 0), R = Math.max(10, v.s * 0.42, (this._name || 20) * k * 0.9) + 4; boxes.push([pq[0] - R, pq[1] - R, pq[0] + R, pq[1] + R]); }
-      else { const f = v.p(p.x, p.y, 0), hd = v.p(p.x, p.y, 1.75), r = Math.max(5, v.r(p.x, p.y, 1.75) * 0.24), half = Math.max((this._name || 20) * k * 1.4, r * 3); boxes.push([hd[0] - half, hd[1] - r - 4 - (this._name || 20) * k * 1.2, hd[0] + half, f[1] + 4]); }
+      else { const f = v.p(p.x, p.y, 0), hd = v.p(p.x, p.y, 1.75), r = Math.max(5, v.r(p.x, p.y, 1.75) * 0.24), half = Math.max((this._name || 20) * k * 0.75, r * 2.2); boxes.push([hd[0] - half, hd[1] - r - 4 - (this._name || 20) * k * 1.2, hd[0] + half, f[1] + 4]); }
     }
     // and keep clear of the Play/Pause button drawn over the court (design.b round 14)
     const stg = this.canvas.closest('.stage'), tb = stg && stg.querySelector('.stage-toggle');
     if (tb && tb.getClientRects().length) { const cr = this.canvas.getBoundingClientRect(), br = tb.getBoundingClientRect(), sx = W / (cr.width || W), sy = H / (cr.height || H); boxes.push([(br.left - cr.left) * sx - 6 * k, (br.top - cr.top) * sy - 6 * k, (br.right - cr.left) * sx + 6 * k, (br.bottom - cr.top) * sy + 6 * k]); }
-    const g = 12 * k, cands = [[q[0] + g + w / 2, q[1]], [q[0] - g - w / 2, q[1]], [q[0], q[1] - g - h], [q[0], q[1] + g + h], [q[0] + g + w / 2, q[1] - g - h], [q[0] - g - w / 2, q[1] - g - h]];
-    const cover = ([cx, cy]) => { let s = 0; for (const [x1, y1, x2, y2] of boxes) { const ox = Math.min(x2, cx + w / 2) - Math.max(x1, cx - w / 2), oy = Math.min(y2, cy + h / 2) - Math.max(y1, cy - h / 2); if (ox > 0 && oy > 0) s += ox * oy; } if (cx - w / 2 < 2 || cx + w / 2 > W - 2 || cy - h / 2 < 2 || cy + h / 2 > H - 2) s += w * h; return s; };
-    let best = cands[0], bs = Infinity; for (const cd of cands) { const sc = cover(cd); if (sc < bs - 1) { bs = sc; best = cd; } }
+    // search the whole drawing for the spot nearest the ball that covers nothing (design.b round 16); overlap always
+    // costs more than distance, so the tag only sits on something when no clear spot exists
+    const over = (cx, cy) => { let s = 0; for (const [x1, y1, x2, y2] of boxes) { const ox = Math.min(x2, cx + w / 2) - Math.max(x1, cx - w / 2), oy = Math.min(y2, cy + h / 2) - Math.max(y1, cy - h / 2); if (ox > 0 && oy > 0) s += ox * oy; } return s; };
+    const sx0 = w / 2 + 2, sx1 = W - w / 2 - 2, sy0 = h / 2 + 2, sy1 = H - h / 2 - 2, stepX = Math.max(8, w / 4), stepY = Math.max(6, h / 3);
+    let best = [Math.min(sx1, Math.max(sx0, q[0])), Math.min(sy1, Math.max(sy0, q[1] - h))], bs = Infinity, bo = 0;
+    for (let cy = sy0; cy <= sy1; cy += stepY) for (let cx = sx0; cx <= sx1; cx += stepX) {
+      const o = over(cx, cy), d = Math.hypot(cx - q[0], cy - q[1]), sc = o * 1000 + d;
+      if (sc < bs) { bs = sc; best = [cx, cy]; bo = o; }
+    }
+    this._tagCover = bo; // 0 when the tag covers no player, name or button (for checks)
     const x = Math.min(W - w / 2 - 2, Math.max(w / 2 + 2, best[0])), y = Math.min(H - h / 2 - 2, Math.max(h / 2 + 2, best[1]));
     c.globalAlpha = a; c.fillStyle = T.labelBg; c.fillRect(x - w / 2, y - h / 2, w, h);
     c.fillStyle = T.labelInk; c.fillText(txt, x, y + 1); c.globalAlpha = 1;
