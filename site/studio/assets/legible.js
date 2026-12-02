@@ -10,7 +10,11 @@
   const proto = P.Renderer.prototype; proto._legible = true;
   const MIN = 16; // CSS pixels
   // players' names (A1, B2) and the shot tags ("volley", "bounce") are short, so they get more: 1.25rem (design.b round 11), and 1.5rem when the court is shown small (round 12)
-  const nameMin = (r) => { const w = r.canvas.clientWidth; return w > 0 && w < 400 ? 24 : 20; };
+  // on an embed with data-size="large" (for readers who need it, design.b round 17) names and tags are larger again,
+  // and every word on the court is drawn in a plain bold sans-serif rather than the theme's condensed face
+  const isLarge = (r) => !!r.canvas.closest('[data-size="large"]');
+  const nameMin = (r) => { const w = r.canvas.clientWidth, small = w > 0 && w < 400; return isLarge(r) ? (small ? 30 : 26) : (small ? 24 : 20); };
+  const PLAIN = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
   // canvas pixels per CSS pixel, as shown now (1 when the canvas is not on screen, e.g. while recording a film)
   function scale(r) { const w = r.canvas.clientWidth; return w > 0 ? Math.max(1, r.canvas.width / w) : 1; }
   // every font set while drawing gets at least MIN CSS pixels
@@ -20,7 +24,7 @@
     Object.defineProperty(c, 'font', {
       configurable: true,
       get() { return d.get.call(this); },
-      set(v) { const k = r._k || 1, min = r._min || MIN; d.set.call(this, String(v).replace(/(\d+(?:\.\d+)?)px/, (m, n) => `${Math.max(Number(n), Math.ceil(min * k))}px`)); },
+      set(v) { const k = r._k || 1, min = r._min || MIN; let f = String(v).replace(/(\d+(?:\.\d+)?)px/, (m, n) => `${Math.max(Number(n), Math.ceil(min * k))}px`); if (r._large) f = f.replace(/^(.*?\d+(?:\.\d+)?px)\s.*$/, (m, head) => `${/\b(600|700|800|900|bold)\b/.test(head) ? head : '700 ' + head} ${PLAIN}`); d.set.call(this, f); },
     });
   }
   function wrap(c, text, max, n) { const words = String(text).split(/\s+/); const lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (c.measureText(t).width > max && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines.slice(0, n); }
@@ -36,7 +40,7 @@
   proto.drawPlayer = function (v, p) { this._min = this._name || 20; try { return drawPlayer.call(this, v, p); } finally { this._min = MIN; } };
 
   const draw = proto.draw;
-  proto.draw = function (t) { this._k = scale(this); this._name = nameMin(this); this._t = t; floorFonts(this); return draw.call(this, t); };
+  proto.draw = function (t) { this._k = scale(this); this._name = nameMin(this); this._large = isLarge(this); this._t = t; floorFonts(this); return draw.call(this, t); };
 
   proto.drawEvent = function (v, e) {
     const c = this.ctx, T = this.th, k = this._k || 1, q = v.p(e.x, e.y, e.z), a = 1 - Math.min(1, Math.abs(e.age) / 0.3);
