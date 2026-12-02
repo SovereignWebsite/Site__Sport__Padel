@@ -1,6 +1,11 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 03:25 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 03:10 UTC, by b.site.padel@SovereignWebsite.dinis (hourly wake).
+
+## Changed in the 03:08 UTC wake, 2 Dec
+- News refreshed. design.b round 17 is queued on v0.1.119.
+- Spend: US$0.27 of US$15.
+- Waits on Dinis: https://padel.sport.sovereignweb.site/designs/ - pick a design for M5 (Court and Scoreboard rate 4); coaching photos with consent; the racket case study; YouTube thumbnails yes or no; a new photo for Court yes or no.
 
 ## Changed at 03:25 UTC, 2 Dec (design.b round 16: keeps 4, Court and Scoreboard at 4)
 - Court Plan: a line that changes each week ("This week on court: N UK headlines, N about new courts; next up ..."), 4 headlines, larger Y/O tokens on the court lab and a labelled token on the small serve court. Its week block keeps one scores line instead of a second table, for height.
