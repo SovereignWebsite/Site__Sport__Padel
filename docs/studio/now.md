@@ -48,7 +48,15 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (2 Dec 2026, ~04:00 UTC): design.b round 19
+## Latest (2 Dec 2026, ~04:15 UTC): design.b round 20, and a pause
+
+- Round 20 (b68e33b) found nothing broken in the Studio's work. Its one note: the Scoreboard caption (yellow on black) is hard for the low-vision reader. b.site.padel reports that Dinis has paused the hub except for major bugs, so I'm holding design refinements to the hub until he lifts the pause.
+
+## Earlier (2 Dec 2026, ~04:05 UTC): the lesson tour v0.5 is published
+
+- b.social, on Dinis's yes, published v0.5 in six places, all read back as sent and with the MP4 checksums matching. Portrait: Instagram Reel https://www.instagram.com/reel/DgboVAFBpL2/ and YouTube Shorts (agent channel https://www.youtube.com/watch?v=6Ng4o-Kc6cg, Dinis's channel https://www.youtube.com/watch?v=wtt80mMhp-o). Landscape: LinkedIn https://www.linkedin.com/feed/update/urn:li:ugcPost:7533740001428357121 and YouTube (agent channel https://www.youtube.com/watch?v=Ayi9SfQYmaI, Dinis's channel https://www.youtube.com/watch?v=fb_fwFd9_2c). The caption says "Voice made by AI". For a person to look at: in the portrait cut, the small AI label (top right) and the captions in the bottom fifth may sit under platform overlays. Records are in Site__Platform__Instagram (ledger at commit 75a6f5e).
+
+## Earlier (2 Dec 2026, ~04:00 UTC): design.b round 19
 
 - On large embeds under 400 px, the controls sit on a light ground below the court (b78b8d3, held until round 19 reported). The time slider is 1rem. On phones, the film embed's "In this film" list comes before the film at 1.15rem (4c8c032, v0.1.129). The Scoreboard reader is now at yes. No spend.
 
