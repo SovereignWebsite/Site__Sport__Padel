@@ -1,6 +1,13 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 03:45 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 04:05 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 04:05 UTC, 2 Dec (design.b round 19: keeps 4; Court 4.0, Scoreboard 3.8)
+- Scoreboard (and Court Plan): "Scores appear here when organisers publish them", in place of "No scores reported this week".
+- Court Plan: intro in body ink; thicker Pace and Height bars; larger O squares on the court lab.
+- Court: a small drawn picture on each "Try it yourself" tile (level bars, a court with a shot, a court with a play, a play button), in the tile's corner so the page does not grow.
+- Order of Play: body text a step larger; the plain scores line instead of a table of "Not reported".
+- Phone heights after embeds load: see the commit message. axe clean; check.sh passes.
 
 ## Changed at 03:45 UTC, 2 Dec (design.b round 18: keeps 4; Court 4.2)
 - Court Plan: 7 headlines (was 4), the new-court ones first.

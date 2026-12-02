@@ -170,7 +170,7 @@ ${SCORES_LINE()}
   if (kind === 'order') return `<section class="week week-order" aria-labelledby="${id}"><${h} id="${id}">${label}This week's order of play</${h}><p class="meta">Week of ${day(new Date().toISOString())}. Changes every week.</p>
 <ol class="op-fixtures">${comingUp.slice(0, 4).map((e) => `<li><span class="op-when">${esc(e.when)}</span> <strong>${esc(e.name)}</strong>, ${esc(e.place)}. Starts ${inDays(e)}. <a href="${esc(e.source)}">Details</a></li>`).join('') || '<li>No confirmed UK events yet.</li>'}</ol>
 <h3>Played</h3><ol class="op-fixtures">${justPlayed.map((e) => `<li><span class="op-when">${esc(e.when)}</span> <strong>${esc(e.name)}</strong>, ${esc(e.place)}. ${playedLink(e)}</li>`).join('') || '<li>Nothing in the last ten days.</li>'}</ol>
-${RESULTS_NOTE()}
+${SCORES_LINE()}
 <p><a href="/events/">The full calendar</a></p></section>`;
   if (kind === 'sides') return `<section class="week week-sides" aria-labelledby="${id}"><${h} id="${id}">${label}This week, either side of the net</${h}><p class="meta">Week of ${day(new Date().toISOString())}. Changes every week.</p>
 <div class="week-cols"><div class="ws-half"><h3>Next up</h3>${comingUp.length ? `<ul>${comingUp.slice(0, 3).map((e) => `<li><strong>${esc(e.name)}</strong><span class="meta">${esc(e.when)}, ${inDays(e)} · ${esc(e.place)}. <a href="${esc(e.source)}">Details</a></span></li>`).join('')}</ul>` : '<p>No confirmed UK events yet.</p>'}</div>
@@ -193,10 +193,10 @@ write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: h
 </div>
 <h2>Try it yourself</h2>
 <div class="grid tryrow">
-<a class="card court tryc" href="/try/#level"><span class="kicker">2 minutes</span><h3>Find your level</h3></a>
-<a class="card court tryc" href="/try/#court-lab"><span class="kicker">Court lab</span><h3>Watch four shots</h3></a>
-<a class="card ball tryc" href="/studio/editor/"><span class="kicker">Editor</span><h3>Draw your own play</h3></a>
-<a class="card ball tryc" href="/studio/video/"><span class="kicker">Video desk</span><h3>Map a rally</h3></a>
+<a class="card court tryc" href="/try/#level"><span class="tryhead"><svg class="tryicon" viewBox="0 0 44 40" width="44" height="40" aria-hidden="true" fill="currentColor"><rect x="3" y="26" width="7" height="9"/><rect x="13" y="19" width="7" height="16"/><rect x="23" y="12" width="7" height="23"/><rect x="33" y="5" width="7" height="30" fill="#d6f23a"/></svg><span class="kicker">2 minutes</span></span><h3>Find your level</h3></a>
+<a class="card court tryc" href="/try/#court-lab"><span class="tryhead"><svg class="tryicon" viewBox="0 0 44 40" width="44" height="40" aria-hidden="true" fill="currentColor"><rect x="2" y="8" width="40" height="24" rx="2" fill="#2a64bd"/><line x1="22" y1="6" x2="22" y2="34" stroke="#14201c" stroke-width="2" stroke-dasharray="2 2"/><path d="M8 26 Q 20 4 36 14" fill="none" stroke="#d6f23a" stroke-width="2.5"/><circle cx="36" cy="14" r="2.5" fill="#d6f23a"/></svg><span class="kicker">Court lab</span></span><h3>Watch four shots</h3></a>
+<a class="card ball tryc" href="/studio/editor/"><span class="tryhead"><svg class="tryicon" viewBox="0 0 44 40" width="44" height="40" aria-hidden="true" fill="currentColor"><rect x="2" y="8" width="40" height="24" rx="2" fill="#2a64bd"/><circle cx="12" cy="24" r="3.5" fill="#f08a43"/><circle cx="30" cy="15" r="3.5" fill="#fff"/><path d="M14 22 L27 16" stroke="#d6f23a" stroke-width="2.5" marker-end="none"/><path d="M33 4 l6 6 -10 10 -7 1 1 -7z" fill="#d6f23a" stroke="#14201c" stroke-width="1"/></svg><span class="kicker">Editor</span></span><h3>Draw your own play</h3></a>
+<a class="card ball tryc" href="/studio/video/"><span class="tryhead"><svg class="tryicon" viewBox="0 0 44 40" width="44" height="40" aria-hidden="true" fill="currentColor"><rect x="2" y="6" width="40" height="28" rx="4" fill="#14201c"/><path d="M18 13 L30 20 L18 27z" fill="#d6f23a"/></svg><span class="kicker">Video desk</span></span><h3>Map a rally</h3></a>
 </div>
 <h2>UK padel this week</h2>
 <p class="lead">Headlines from UK publishers, newest first. Read ${day(news.read)}. Follow them yourself: <a href="/feeds/news.xml">RSS</a> or <a href="/feeds/news.json">JSON Feed</a>.</p>
