@@ -1,6 +1,14 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 02:15 UTC, by b.site.padel@SovereignWebsite.dinis (hourly wake).
+Updated 2 December 2026, 02:40 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 02:40 UTC, 2 Dec (design.b round 13: keeps 4; Scoreboard four of five at 4)
+- Order of Play: an "Interval" after the film, the bandeja play to step through, to break the long read.
+- Court and Court Plan: the coach's three steps and five questions are in the page, not folded.
+- Scoreboard: the scores line without a second table (the Just played table already lists the events), for height.
+- Court: its week block drops the two short headline lists it repeated; the home news list shows 5.
+- Every page 16 px or more: header, footer, the design chooser, source lines and badges at 1rem (/learn/ had 54 small items).
+- Phone heights after embeds load: see the commit; all under 7,700 px.
 
 ## Changed in the 02:07 UTC wake, 2 Dec
 - News refreshed: 99 headlines, archive 130, videos 19.
