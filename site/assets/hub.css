@@ -147,3 +147,6 @@ html body .padel-embed button,html body .padel-embed select,html body .padel-emb
 .scores th,.scores td{text-align:left;vertical-align:top;padding:.4rem .5rem;border-bottom:1px solid var(--line)}
 @media (max-width:36rem){.scores thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.scores tr,.scores td{display:block;padding:.15rem 0;border:0}.scores tr{padding:.4rem 0;border-bottom:1px solid var(--line)}}
 .coachcards{margin:1rem 0}
+/* design.b round 11: tables at 1rem; card text in body ink, not grey. */
+table{font-size:1rem}
+.card p{color:var(--fg)}

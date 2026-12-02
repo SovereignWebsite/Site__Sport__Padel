@@ -66,3 +66,4 @@ body.d4{color-scheme:light}
 .d4 .results-note{background:transparent;border-left-color:var(--red)}
 /* design.b round 10: one calmer link style: ink text with a red underline. */
 .d4 a,.d4 main a,.d4 .op-res a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.d4 .op-res .meta,.d4 .week .meta,.d4 .week li .meta,.d4 table{font-size:1rem}

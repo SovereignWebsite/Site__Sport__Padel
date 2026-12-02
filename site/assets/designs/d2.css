@@ -61,3 +61,6 @@ body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23
 .d2 .results-note{background:transparent;color:inherit}
 @media (min-width:44rem){.d2 .sb-board{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:43.99rem){.d2 .sb-board .sb-cell:last-child{grid-column:1/-1}}
+/* design.b round 11: no text under 1rem on Scoreboard. */
+.d2 .sb-fix span,.d2 .sb-kicker,.d2 .sb-court,.d2 .week h3,.d2 .sb-l{font-size:1rem}
+.d2 .card p{color:inherit}

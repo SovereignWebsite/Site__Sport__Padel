@@ -1,6 +1,12 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 02:00 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 02:10 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 02:10 UTC, 2 Dec (design.b round 11: keeps 4; parent yes on four designs)
+- No text under 1rem on Scoreboard, Court Plan and Order of Play (tables, kickers, meta lines); card text in body ink, not grey.
+- Scoreboard: the coach line-up now comes before the fixtures; its Courts list keeps titles only.
+- Height margin: Court shows 4 headlines (was 6) and Court Plan 5 (was 6). Phone heights after embeds load: 7,632 / 7,621 / 7,610 / 6,372 / 3,830 px.
+- Not done: more volume on Court, Court Plan and Order of Play for the sceptic; it needs room the 8,000 px limit does not leave, so it waits for a design choice.
 
 ## Changed at 02:00 UTC, 2 Dec (design.b round 10: keeps 4)
 - Every design's coach box now has the coach card Court had (Oscar, in his own words), with "Area and prices: ask". The only real coach the hub can name is Oscar; no area or price is invented.
