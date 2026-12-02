@@ -11,7 +11,7 @@
   async function main() {
     const els = [...document.querySelectorAll('[data-padel-film]')]; if (!els.length) return;
     if (!window.Padel || !window.Padel.Renderer) { await load(base + 'assets/padel.js'); await load(new URL('../tactics/plays.js', base).href); await load(base + 'assets/ui.js'); }
-    const st = document.createElement('style'); st.textContent = '.padel-film .stage{border-radius:10px;overflow:hidden;background:#0b1420}.padel-film canvas{display:block;width:100%;height:auto}.padel-film .stage.portrait{max-width:24rem;margin:0 auto}.padel-film .controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem 0}.padel-film .controls .grow{flex:1 1 8rem;min-width:0;display:flex}.padel-film .controls input[type=range]{width:100%}.padel-film select{max-width:100%}.padel-film button{white-space:nowrap;font:inherit;min-height:32px;padding:.2rem .7rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer}.padel-film .time{font:1rem/1.2 ui-monospace,monospace;white-space:nowrap}.padel-film .credit{font-size:.8rem;margin:.2rem 0 0}'; document.head.append(st);
+    const st = document.createElement('style'); st.textContent = '.padel-film .stage{border-radius:10px;overflow:hidden;background:#0b1420}.padel-film canvas{display:block;width:100%;height:auto}.padel-film .stage.portrait{max-width:24rem;margin:0 auto}.padel-film .controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem 0}.padel-film .controls .grow{flex:1 1 8rem;min-width:0;display:flex}.padel-film .controls input[type=range]{width:100%}.padel-film select{max-width:100%}.padel-film button{white-space:nowrap;font:inherit;min-height:32px;padding:.2rem .7rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer}.padel-film .time{font:1rem/1.2 ui-monospace,monospace;white-space:nowrap}.padel-film .credit{font-size:1rem;margin:.2rem 0 0}.padel-film .lessons-head{font-weight:700;margin:.6rem 0 .2rem;font-size:1rem}.padel-film .lessons{margin:0 0 .4rem;padding-left:1.6rem;font-size:1rem;line-height:1.5}.padel-film .lessons button{font:inherit;min-height:40px;padding:.1rem .2rem;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.padel-film button{font-size:1rem;min-height:40px}'; document.head.append(st);
     for (const el of els) {
       const src = new URL(el.dataset.padelFilm, base).href; const film = await (await fetch(src)).json();
       el.classList.add('padel-film'); let f;
@@ -21,6 +21,18 @@
         const edition = /film3\.js/.test(film.player || '') ? 'film3.js' : /film2\.js/.test(film.player || '') ? 'film2.js' : 'film.js';
         if (!window.Padel.film || window.Padel.filmEdition !== edition) { await load(base + 'assets/' + edition); window.Padel.filmEdition = edition; }
         f = await window.Padel.film.mount(el, src); f.frame(1.5); // a poster frame: frame 0 is still fading in
+      }
+      // the lessons as page text under the film, so their titles can be read at any size (design.b round 12); each jumps to its lesson
+      let t0 = 0; const lessons = (film.scenes || []).map((x) => { const o = { ...x, start: t0 }; t0 += Number(x.seconds) || 0; return o; }).filter((x) => x.lesson && x.title);
+      if (lessons.length) {
+        const ol = document.createElement('ol'); ol.className = 'lessons'; ol.setAttribute('aria-label', 'Lessons in this film');
+        for (const x of lessons) {
+          const li = document.createElement('li');
+          if (f && f.seek && t0 > 0) { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: x.title }); b.addEventListener('click', () => f.seek(x.start + 0.01)); li.append(b); }
+          else li.textContent = x.title;
+          ol.append(li);
+        }
+        el.append(Object.assign(document.createElement('p'), { className: 'lessons-head', textContent: 'In this film' }), ol);
       }
       const page = src.replace(/v[0-9.]+\/scenes\.json$/, '');
       const approved = await fetch(new URL('approval.json', src).href).then((r) => r.ok).catch(() => false); // approved versions carry approval.json
