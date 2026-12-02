@@ -1,6 +1,13 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 03:05 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 03:25 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 03:25 UTC, 2 Dec (design.b round 16: keeps 4, Court and Scoreboard at 4)
+- Court Plan: a line that changes each week ("This week on court: N UK headlines, N about new courts; next up ..."), 4 headlines, larger Y/O tokens on the court lab and a labelled token on the small serve court. Its week block keeps one scores line instead of a second table, for height.
+- Scoreboard: "Fixtures", not "Fixtures and results", until results exist.
+- Order of Play: the Interval play in the darker studio theme.
+- Court: its own headline, "Your first game of padel, and the UK game around it".
+- Phone heights after embeds load: 7,394 / 7,525 / 7,377 / 7,366 / 3,947 px. axe clean; check.sh passes.
 
 ## Changed at 03:05 UTC, 2 Dec (design.b round 15: keeps 4; Scoreboard on the line)
 - Scoreboard: Play and Step at 1.15rem and 48 px, the timer 1.3rem bold. No "big screen" for a board without scores: the heading is "UK padel this week: news, fixtures, plays", and the play is "Step through it".
