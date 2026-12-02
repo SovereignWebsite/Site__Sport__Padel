@@ -11,11 +11,11 @@
   'use strict';
   const me = document.currentScript; const base = new URL('.', me ? me.src : location.href).href; // .../studio/
   const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
-  const css = `.padel-embed{font:15px/1.5 system-ui,sans-serif;max-width:100%}
+  const css = `.padel-embed{font:1rem/1.5 system-ui,sans-serif;max-width:100%}
 .padel-embed .stage{border-radius:10px;overflow:hidden;background:#0d1b24}.padel-embed canvas{display:block;width:100%;height:auto}
 .padel-embed .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;padding:.5rem 0}
 .padel-embed .controls .grow{flex:1 1 10rem;display:flex;align-items:center;gap:.4rem}.padel-embed input[type=range]{width:100%}
-.padel-embed button,.padel-embed select,.padel-embed .btn{white-space:nowrap;font:inherit;font-size:1rem;min-height:40px;padding:.2rem .6rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.padel-embed label{font-size:1rem}.padel-embed button,.padel-embed select,.padel-embed .btn{white-space:nowrap;font:inherit;font-size:1rem;min-height:40px;padding:.2rem .6rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
 .padel-embed .time{font:1rem/1.2 ui-monospace,monospace;white-space:nowrap}.padel-embed .caption,.padel-embed .status{margin:.2rem 0;font-size:1rem}
 .padel-embed .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .padel-embed .credit{font-size:1rem;margin:.2rem 0 0}.padel-embed .stage.has-toggle{position:relative}.padel-embed .stage.has-toggle .stage-toggle{position:absolute;margin:0;width:auto;height:auto;max-width:none;text-transform:none;letter-spacing:normal;box-shadow:none;text-shadow:none;top:.5rem;right:.5rem;min-height:40px;padding:.15rem .7rem;border-radius:6px;border:1px solid rgba(255,255,255,.55);background:rgba(5,10,20,.78);color:#fff;font:600 1rem/1.2 system-ui,sans-serif;cursor:pointer;z-index:2}.padel-embed .stage.has-toggle .stage-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px}.padel-embed[data-controls=off] .controls,.padel-embed[data-controls=off] .caption{display:none}`;
