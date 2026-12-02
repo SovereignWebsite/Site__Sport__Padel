@@ -16,7 +16,7 @@
 .padel-embed .play-title{margin:0 0 .35rem;font-weight:700;font-size:1.05rem;line-height:1.3}@container (min-width:520px){.padel-embed .play-title{display:none}}
 .padel-embed .stage{border-radius:10px;overflow:hidden;background:#0d1b24}.padel-embed canvas{display:block;width:100%;height:auto}
 .padel-embed .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;padding:.5rem 0}
-.padel-embed .controls .grow{flex:1 1 10rem;display:flex;align-items:center;gap:.4rem}.padel-embed input[type=range]{width:100%}
+.padel-embed .controls .grow{flex:1 1 10rem;display:flex;align-items:center;gap:.4rem}.padel-embed input[type=range]{width:100%;font-size:1rem}
 .padel-embed label{font-size:1rem}.padel-embed button,.padel-embed select,.padel-embed .btn{white-space:nowrap;font:inherit;font-size:1rem;min-height:40px;padding:.2rem .6rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
 .padel-embed .time{font:600 1.15rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.padel-embed .caption,.padel-embed .status{margin:.2rem 0;font-size:1rem}
 .padel-embed .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
