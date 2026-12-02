@@ -102,3 +102,6 @@ table{border-collapse:collapse;font-size:.9rem;margin:.6rem 0 1rem}th,td{border:
 html body :is(.mark,.meta,.note,.muted,.d-draft,.ssource,footer,.site-links a,.own a,.family-credit summary,.family-credit a,.d-switch,.d-switch a,.d-switch span,.card p,label,button,.btn,select,input,textarea,legend,th,td,figcaption,pre,.steplink,.d-bug span,p code,li code,td code,pre code,code a){font-size:1rem}
 /* the build's version stamp at 1rem on Studio pages (design.b round 15) */
 html body .sws-version{font-size:1rem}
+/* the on-drawing Play/Pause keeps one width when it switches, and on a phone the time line gets a row of its own (design.b round 18) */
+.stage.has-toggle .stage-toggle{min-width:6.8em;text-align:center;white-space:nowrap}
+@media (max-width:400px){.controls .grow{flex-basis:100%}.controls{row-gap:.6rem}}
