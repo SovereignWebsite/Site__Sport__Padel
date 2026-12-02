@@ -6,8 +6,8 @@
 (function () {
   'use strict';
   const me = document.currentScript; const base = new URL('..', me ? me.src : location.href).href;
-  const W = { en: { title: 'Court lab: four shots', pick: 'Choose a shot', play: 'Play the shot', again: 'Play it again', pace: 'Pace', height: 'Height', still: 'Your device asks for less motion, so the ball is shown where it ends.', svg: 'A padel court from above, 20 by 10 metres, with the chosen shot\'s path. Your pair is orange, on the left; the opponents are white.', legend: 'Orange: your pair. White: the opponents. A cross marks a bounce or the glass.' },
-              pt: { title: 'Laboratório do campo: quatro pancadas', pick: 'Escolha uma pancada', play: 'Jogar a pancada', again: 'Jogar outra vez', pace: 'Ritmo', height: 'Altura', still: 'O seu dispositivo pede menos movimento, por isso a bola aparece onde acaba.', svg: 'Um campo de padel visto de cima, 20 por 10 metros, com o percurso da pancada escolhida. A sua dupla é laranja, à esquerda; os adversários são brancos.', legend: 'Laranja: a sua dupla. Branco: os adversários. Uma cruz marca um ressalto ou o vidro.' } };
+  const W = { en: { title: 'Court lab: four shots', pick: 'Choose a shot', play: 'Play the shot', again: 'Play it again', pace: 'Pace', height: 'Height', still: 'Your device asks for less motion, so the ball is shown where it ends.', svg: 'A padel court from above, 20 by 10 metres, with the chosen shot\'s path. Your pair is orange, on the left; the opponents are white.', legend: 'Orange Y: your pair. White O: the opponents. A cross marks a bounce or the glass.', you: 'Y', opp: 'O' },
+              pt: { title: 'Laboratório do campo: quatro pancadas', pick: 'Escolha uma pancada', play: 'Jogar a pancada', again: 'Jogar outra vez', pace: 'Ritmo', height: 'Altura', still: 'O seu dispositivo pede menos movimento, por isso a bola aparece onde acaba.', svg: 'Um campo de padel visto de cima, 20 por 10 metros, com o percurso da pancada escolhida. A sua dupla é laranja, à esquerda; os adversários são brancos.', legend: 'Laranja N: a sua dupla (nós). Branco A: os adversários. Uma cruz marca um ressalto ou o vidro.', you: 'N', opp: 'A' } };
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
   const css = `.pcl{font:inherit;max-width:48rem}.pcl .shots{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .8rem}
@@ -25,7 +25,7 @@
     const hn = /^[2-6]$/.test(el.dataset.heading || '') ? 'h' + el.dataset.heading : 'h3';
     const id = 'pcl' + Math.random().toString(36).slice(2, 7);
     el.classList.add('pcl');
-    el.innerHTML = `<${hn} id="${id}-h">${t.title}</${hn}><div class="shots" role="group" aria-label="${t.pick}"></div><div class="court"></div><p class="small">${t.legend}</p><p><button type="button" class="go"></button></p><div class="meta"><span>${t.pace}</span><span class="bar"><i class="p"></i></span><span>${t.height}</span><span class="bar"><i class="h"></i></span></div><p class="nm"></p><p class="tx"></p><p class="rt"></p>${reduce ? `<p class="small">${t.still}</p>` : ''}`;
+    el.innerHTML = `<${hn} id="${id}-h">${t.title}</${hn}><div class="court"></div><div class="shots" role="group" aria-label="${t.pick}"></div><p class="small">${t.legend}</p><p><button type="button" class="go"></button></p><div class="meta"><span>${t.pace}</span><span class="bar"><i class="p"></i></span><span>${t.height}</span><span class="bar"><i class="h"></i></span></div><p class="nm"></p><p class="tx"></p><p class="rt"></p>${reduce ? `<p class="small">${t.still}</p>` : ''}`;
     // On a phone the court stands upright, so the drawing is about twice the size (design.b round 7).
     const tall = el.dataset.orient !== 'wide' && matchMedia('(max-width: 36rem)').matches;
     const svg = sv('svg', { viewBox: tall ? '-4 -4 108 208' : '-4 -4 208 108', role: 'img', 'aria-label': t.svg, class: tall ? 'tall' : 'wide' });
@@ -43,8 +43,10 @@
     const end = () => { const g = cur.path[cur.path.length - 1]; place(g.to[0], g.to[1], 0); };
     function draw() {
       cancelAnimationFrame(raf); pl.innerHTML = ''; marks.innerHTML = '';
-      cur.us.forEach(([x, y]) => pl.append(sv('circle', { cx: x, cy: y, r: 4.2, fill: '#f08a43', stroke: '#3a1a05', 'stroke-width': .5 })));
-      cur.them.forEach(([x, y]) => pl.append(sv('circle', { cx: x, cy: y, r: 4.2, fill: '#f1f6f4', stroke: '#0a3b3a', 'stroke-width': .5 })));
+      const dot = (x, y, fill, ink, ch) => { pl.append(sv('circle', { cx: x, cy: y, r: 4.6, fill, stroke: ink, 'stroke-width': .5 }));
+        const tx = sv('text', { x, y: y + 1.9, 'text-anchor': 'middle', 'font-size': 5.2, 'font-weight': 700, fill: ink, 'font-family': 'system-ui,sans-serif', transform: tall ? `rotate(-90 ${x} ${y})` : '' }); tx.textContent = ch; pl.append(tx); };
+      cur.us.forEach(([x, y]) => dot(x, y, '#f08a43', '#3a1a05', t.you));
+      cur.them.forEach(([x, y]) => dot(x, y, '#f1f6f4', '#0a3b3a', t.opp));
       let d = ''; cur.path.forEach((g, i) => { for (let k = 0; k <= 24; k++) { const [x, y] = seg(g, k / 24); d += `${i || k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)} `; } }); trail.setAttribute('d', d);
       cur.path.forEach((g) => { if (g.bounce || g.glass) { const p = g.bounceAt ? seg(g, g.bounceAt) : g.to; marks.append(sv('path', { d: `M${p[0] - 2} ${p[1] - 2}L${p[0] + 2} ${p[1] + 2}M${p[0] + 2} ${p[1] - 2}L${p[0] - 2} ${p[1] + 2}`, stroke: '#f7c56a', 'stroke-width': .9 })); } });
       const g0 = cur.path[0]; place(g0.from[0], g0.from[1], 0);

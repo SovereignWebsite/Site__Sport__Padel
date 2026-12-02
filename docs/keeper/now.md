@@ -1,6 +1,14 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 00:30 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 01:00 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 01:00 UTC, 2 Dec (design.b round 8: keeps 4, Scoreboard the round's winner)
+- Fix first: Order of Play's film select in dark mode had light text on the browser's light default (1.05:1). It now takes the programme's own paper and ink, with color-scheme set. The hub's axe check now waits for the embeds to draw their controls, so it would have caught this.
+- Court Plan: larger text on the Play and Follow tiles; the court lab's dots are labelled (Y your pair, O the opponents); the drawing comes straight after its heading, so it starts on the first screen.
+- One headline list per page: Scoreboard, Court Plan and Order of Play no longer repeat headlines in their week. Court Plan lists new courts first; Order of Play lists reported results first. Home no longer shows a headline twice.
+- Coach box: a fifth question, about juniors.
+- Own headlines: Scoreboard "UK padel, on the big screen"; Court Plan "Padel UK, drawn as a court".
+- Phone heights: 7,364 / 6,467 / 6,290 / 5,151 / 3,525 px. check.sh passes.
 
 ## Changed at 00:30 UTC, 2 Dec (design.b round 7 fixes)
 - Court Plan: the court lab stands upright on phones, so the drawing is about twice the size; its caption is darker and larger (lib/court-lab.js, also on /try/ and Oscar's site).

@@ -54,3 +54,8 @@ body.d4{font-size:18px}
 .d4 .padel-film button,.d4 .padel-film select{min-height:44px;font-size:1rem;font-weight:600;border:2px solid var(--ink);color:var(--ink)}
 .d4 .op-feature p,.d4 .op-feature figcaption{font-size:1.05rem}
 .d4 main a{font-weight:700;text-decoration-thickness:3px}
+/* design.b round 8, fix first: the film's select and buttons take the programme's own paper, light and dark. */
+body.d4{color-scheme:light}
+@media (prefers-color-scheme:dark){body.d4{color-scheme:dark}}
+.d4 .padel-film select,.d4 .padel-film button{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.d4 select{background:var(--paper);color:var(--ink)}
