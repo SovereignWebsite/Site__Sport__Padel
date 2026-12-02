@@ -1,6 +1,14 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 02:10 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 02:25 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 02:25 UTC, 2 Dec (design.b round 12: keeps 4; Court at 4 from all five testers)
+- Court: Oscar's coach card stands alone, with "Area and prices: ask". The made-up example coach and the Studio template sit in one line, "Are you a coach?", said plainly not to be coaches you can book.
+- Scoreboard: the kicker names what the board holds ("this week's board: news, fixtures, videos"), not "live board".
+- Brief: the questions to ask a coach are a list.
+- Order of Play: "Week of" and the programme date larger. The film poster's drawn captions are b.padel.studio's; passed on.
+- /try/: the level finder's estimate and note at 1rem.
+- Phone heights after embeds load: 7,320 / 7,637 / 7,610 / 6,372 / 3,947 px. axe clean; check.sh passes.
 
 ## Changed at 02:10 UTC, 2 Dec (design.b round 11: keeps 4; parent yes on four designs)
 - No text under 1rem on Scoreboard, Court Plan and Order of Play (tables, kickers, meta lines); card text in body ink, not grey.

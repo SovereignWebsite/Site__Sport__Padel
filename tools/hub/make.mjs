@@ -121,7 +121,7 @@ const F = coaches.find;
 const ASK = ['Do you coach adults who are new to padel?', 'Is it a group or a one-to-one session, and for how long?', 'What does a session cost, and is the court hire included?', 'Can I borrow a racket for the first session?', 'Do you also coach juniors, or can you suggest someone who does?'];
 const STEPS = [`Open the <a href="${esc(F.url)}">${esc(F.name)}</a>.`, 'Filter by Qualification, then Padel, then Level 2.', 'Pick two or three near you and ask them the questions below.'];
 const coachHelp = (kind = 'card') => kind === 'brief'
-  ? `<p>To ask a coach: ${ASK.map(esc).join(' ')}</p>`
+  ? `<p>To ask a coach:</p><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
   : kind === 'card' ? `<details class="playfold coachfold"><summary>How to choose a coach: three steps and five questions</summary><div class="coachhelp"><ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>`
   : `<div class="coachhelp coachhelp-${kind}"><div><h3>${kind === 'board' ? 'How to book: three moves' : kind === 'order' ? 'Procedure' : 'Three steps'}</h3><ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol></div><div><h3>${kind === 'order' ? 'Questions for the coach' : 'Ask before you book'}</h3><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
 // Court's coach cards in every design (design.b round 10): the coaches the hub can name, each in its own words. No area or price that the coach has not published.
@@ -203,8 +203,9 @@ ${weekBlock()}
 <h2>Coaches with their own sites</h2>
 <p class="lead">Each one is a Sovereign Website: the coach owns it, and its own AI agent keeps it.</p>
 <div class="grid">
-${coaches.coaches.map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('\n')}
+${coaches.coaches.filter((c) => c.not_listed).map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><p><strong>Area and prices: ask.</strong> ${esc(c.not_listed)}</p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('\n')}
 </div>
+<p><strong>Are you a coach?</strong> Two sites show what your own could hold. Neither is a coach you can book: ${coaches.coaches.filter((c) => !c.not_listed).map((c) => `<a href="${esc(c.url)}">${esc(c.id === 'template' ? 'a made-up example coach' : 'the Studio\'s template')}</a>`).join(' and ')}.</p>
 ${findCoach('h3', 'h-coach-home')}
 ${studio ? `<h2>Tactics as animated plays</h2>\n<p class="lead">The Padel Studio draws classic plays on a court you can step through: the bandeja, the lob to take the net, the chiquita, defending off the back glass. Here is the lob, as a replay.</p>\n${embed('lob-to-take-net', 'broadcast', 'behind')}\n<div class="btns"><a class="btn" href="/tactics/">See the plays</a><a class="btn ghost" href="/studio/">Open the Studio</a></div>` : ''}
 <div class="btns"><a class="btn ghost" href="/learn/">How padel is played, with every source</a><a class="btn ghost" href="/watch/">Videos to watch</a></div>` }));
@@ -381,7 +382,7 @@ ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s
   designPage(1, HOME_BODY);
 
   // 2. Scoreboard: dark first. Real counts as the score; a results board of headlines; the next fixture.
-  designPage(2, `<section class="sb" aria-labelledby="h1"><p class="sb-kicker">Padel UK hub · live board</p><h1 id="h1">UK padel, on the big screen</h1>
+  designPage(2, `<section class="sb" aria-labelledby="h1"><p class="sb-kicker">Padel UK hub · this week's board: news, fixtures, videos</p><h1 id="h1">UK padel, on the big screen</h1>
 <p class="btns sb-start"><a class="btn" href="/learn/">New to padel? Start here</a></p>
 <div class="sb-screen" role="group" aria-labelledby="h-screen"><p class="sb-screen-h" id="h-screen">On the big screen: your first serve, then move in to the net</p>${embed('serve-and-move-in', 'broadcast')}</div>
 <div class="sb-board" role="list">

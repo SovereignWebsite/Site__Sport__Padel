@@ -64,3 +64,4 @@ body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23
 /* design.b round 11: no text under 1rem on Scoreboard. */
 .d2 .sb-fix span,.d2 .sb-kicker,.d2 .sb-court,.d2 .week h3,.d2 .sb-l{font-size:1rem}
 .d2 .card p{color:inherit}
+.d2 .sb-kicker{text-transform:none}
