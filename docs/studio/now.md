@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (2 Dec 2026, ~01:40 UTC): words on the court at 1rem or more
+## Latest (2 Dec 2026, ~01:40 UTC): play controls at 1rem (design.b round 10, closed)
+
+- The play's controls in embed.js (the hub's Scoreboard), studio.css and film-embed.js are now 1rem or more: buttons (40 px tall), selects, the Speed, View and Trails labels, the timer, the on-drawing Play/Pause, the caption and the credit (8745a98, 77bcdd5; live in v0.1.100). legible.js shot labels now sit where they cover no player's name (90afaa6). design.b confirmed it on the live site and closed it (be21280). No spend.
+
+## Earlier (2 Dec 2026, ~01:20 UTC): words on the court at 1rem or more
 
 - design.b round 9 (via the keeper), for the low-vision tester: new plug-in site/studio/assets/legible.js keeps every word drawn on the court (title, shot labels, player names, the step caption) at 16 CSS pixels or more at any displayed width; on a phone the step caption is left to the caption under the court, top-view discs grow to hold the name, and the small "Padel Studio · time" line gives way to the on-drawing Play/Pause. Loaded by every generated Studio page and by embed.js. padel.js, figures.js and the films are untouched (no digest changes). Measured on a 390 px phone: smallest text 16.3 px. No spend.
 
