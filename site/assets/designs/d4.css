@@ -59,3 +59,8 @@ body.d4{color-scheme:light}
 @media (prefers-color-scheme:dark){body.d4{color-scheme:dark}}
 .d4 .padel-film select,.d4 .padel-film button{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
 .d4 select{background:var(--paper);color:var(--ink)}
+/* design.b round 9: no italics and sturdier links for low vision. */
+.d4 main *{font-style:normal}
+.d4 .op-res a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}
+.d4 a{text-decoration-thickness:3px}
+.d4 .results-note{background:transparent;border-left-color:var(--red)}

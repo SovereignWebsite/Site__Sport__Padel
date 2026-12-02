@@ -127,3 +127,14 @@ main .padel-embed .credit,main .padel-film .credit{font-size:.9rem}
 .week-board tr,.week-board td{display:block;padding:.15rem 0;border:0}.week-board tr{padding:.5rem 0;border-bottom:1px solid var(--line)}}
 .week-order .op-fixtures{padding-left:1.6rem}.week-order .op-fixtures li{padding:.5rem 0;border-bottom:1px solid var(--line);list-style:decimal}
 .week-order .op-when{display:block;font-variant:small-caps;letter-spacing:.04em}
+/* Low vision (design.b round 9): labels in drawings and replays at 1rem or more; no white text straight on a photo. */
+.ai{font-size:1rem;color:var(--fg)}
+.padel-embed .caption,.padel-embed .status,.padel-film .caption{font-size:1rem}
+.hero .in{background:rgba(8,25,60,.94);border-radius:14px;margin:clamp(.6rem,3vw,1.6rem);padding:clamp(1rem,3vw,2rem)}
+.pcl .meta,.pcl .small,.pcl .nm,.pcl .tx,.pcl .rt{font-size:1rem}
+.results-note{border-left:4px solid var(--ball);padding:.4rem .8rem;margin:.8rem 0;background:var(--soft);color:var(--fg)}
+/* The photo and the words side by side in the flow, not on top of each other (design.b round 9). */
+.hero{display:block;background:var(--court)}
+.hero img{display:block;height:clamp(12rem,40vw,24rem);min-height:0}
+.hero .shade{display:none}
+.hero .in{margin:0;border-radius:0;background:var(--court);max-width:none}

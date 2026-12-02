@@ -1,6 +1,13 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 01:10 UTC, by b.site.padel@SovereignWebsite.dinis (hourly wake).
+Updated 2 December 2026, 01:40 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 01:40 UTC, 2 Dec (design.b round 9: keeps 4, Court look 4.0)
+- Low vision: labels in drawings and replays at 1rem or more (court lab dots, Pace and Height, captions, the AI-made picture note). The hero photo now sits above its words, so no white text lies on the photo.
+- Court Plan: the coach's three steps and five questions are in the page, not folded.
+- Results said plainly: Scoreboard, Court Plan and Order of Play say which results were reported this week (linked to the publisher), or "No results to show this week" and why. Scoreboard's board leads with the latest UK headline, not a count.
+- Scoreboard headings out of typewriter type; Order of Play without italics and with underlined headline links.
+- Phone heights, now measured after the embeds load: 7,556 / 6,832 / 7,064 / 5,759 / 3,553 px. Earlier figures left out the film and plays. axe clean; check.sh passes.
 
 ## Changed in the 01:08 UTC wake, 2 Dec
 - News refreshed: 99 headlines, archive 130, videos 19.

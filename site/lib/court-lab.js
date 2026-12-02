@@ -15,7 +15,7 @@
 .pcl .shots button[aria-pressed=true]{background:#d6f23a;color:#14201c;border-color:#d6f23a;font-weight:700}
 .pcl svg{width:100%;height:auto;display:block;border-radius:10px;background:#1b4f9c}.pcl svg.tall{width:auto;max-width:100%;height:min(70vh,36rem);aspect-ratio:108/208;margin:0 auto}.pcl .nm{font-weight:700;font-size:1.1rem;margin:.8rem 0 .2rem}.pcl .meta{display:grid;grid-template-columns:auto 1fr;gap:.2rem .7rem;align-items:center;margin:.6rem 0;max-width:22rem}
 .pcl .bar{height:.6rem;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden}.pcl .bar i{display:block;height:100%;background:#d6f23a}
-.pcl .small{font-size:.95rem}.pcl .go{margin:.5rem 0}`;
+.pcl .small{font-size:1rem}.pcl .go{margin:.5rem 0}`;
   function seg(g, u) { const [x0, y0] = g.from, [x1, y1] = g.to, c = g.curve || 0; const x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u + c * 4 * u * (1 - u);
     const bu = g.bounceAt ? Math.min(u / g.bounceAt, 1) : u; const h = g.h * 4 * bu * (1 - bu); return [x, y, h]; }
   async function mount(el) {
@@ -43,8 +43,8 @@
     const end = () => { const g = cur.path[cur.path.length - 1]; place(g.to[0], g.to[1], 0); };
     function draw() {
       cancelAnimationFrame(raf); pl.innerHTML = ''; marks.innerHTML = '';
-      const dot = (x, y, fill, ink, ch) => { pl.append(sv('circle', { cx: x, cy: y, r: 4.6, fill, stroke: ink, 'stroke-width': .5 }));
-        const tx = sv('text', { x, y: y + 1.9, 'text-anchor': 'middle', 'font-size': 5.2, 'font-weight': 700, fill: ink, 'font-family': 'system-ui,sans-serif', transform: tall ? `rotate(-90 ${x} ${y})` : '' }); tx.textContent = ch; pl.append(tx); };
+      const dot = (x, y, fill, ink, ch) => { pl.append(sv('circle', { cx: x, cy: y, r: 5.4, fill, stroke: ink, 'stroke-width': .5 }));
+        const tx = sv('text', { x, y: y + 2.2, 'text-anchor': 'middle', 'font-size': 6.4, 'font-weight': 700, fill: ink, 'font-family': 'system-ui,sans-serif', transform: tall ? `rotate(-90 ${x} ${y})` : '' }); tx.textContent = ch; pl.append(tx); };
       cur.us.forEach(([x, y]) => dot(x, y, '#f08a43', '#3a1a05', t.you));
       cur.them.forEach(([x, y]) => dot(x, y, '#f1f6f4', '#0a3b3a', t.opp));
       let d = ''; cur.path.forEach((g, i) => { for (let k = 0; k <= 24; k++) { const [x, y] = seg(g, k / 24); d += `${i || k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)} `; } }); trail.setAttribute('d', d);
