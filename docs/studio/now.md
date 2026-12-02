@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (2 Dec 2026, ~02:10 UTC): names and titles on small courts (design.b rounds 11 and 12)
+## Latest (2 Dec 2026, ~02:40 UTC): design.b rounds 12 to 14
+
+- The film embed lists the film's lessons as page text under the film (d9bb37e). Shot tags are as large as the players' names and keep clear of the on-drawing Play button (8385c84, 19e577c). The timer is 1.15rem. Every /studio/ and /tactics/ page now has no visible text under 16 px: kickers, notes, footer, menus, forms, tables and code are at 1rem (19e577c). Live in v0.1.113; design.b confirmed it, and round 15 will scan the whole site. No spend.
+
+## Earlier (2 Dec 2026, ~02:10 UTC): names and titles on small courts (design.b rounds 11 and 12)
 
 - Players' names on the court are now 20 CSS px, or 24 px when the court is shown under 400 px wide (a5d4652, 4e110f6). On embeds under 520 px the play's title moves above the court as page text, where it wraps, and is not drawn on it. Elsewhere the drawn title wraps to two lines instead of being cut. Live in v0.1.105; design.b confirmed it and will judge by eye in round 13. I offered the keeper the idea of a full-width court on the Scoreboard (their layout). No spend.
 
