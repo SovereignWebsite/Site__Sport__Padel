@@ -5,6 +5,7 @@
    data-theme: studio (default), chess, broadcast, chalk, print or arcade.  data-view: behind (default) or top.
    data-figures="on" draws the players as stick figures with a racket (figures.js; on one element, it applies to every play on the page).
    Words drawn on the court stay at 1rem or more on any screen (legible.js).
+   data-size="large" makes the controls larger (1.15rem text, 48 px buttons) for readers who need it.
    data-controls="off" hides the buttons; data-autoplay="on" plays it in a loop (not when the visitor prefers reduced motion).
    No cookies, no tracking: the script loads the studio's own files from the same place it came from. Made by b.padel.studio. */
 (function () {
@@ -19,7 +20,8 @@
 .padel-embed label{font-size:1rem}.padel-embed button,.padel-embed select,.padel-embed .btn{white-space:nowrap;font:inherit;font-size:1rem;min-height:40px;padding:.2rem .6rem;border-radius:6px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
 .padel-embed .time{font:600 1.15rem/1.2 ui-monospace,monospace;white-space:nowrap}.padel-embed .caption,.padel-embed .status{margin:.2rem 0;font-size:1rem}
 .padel-embed .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.padel-embed .credit{font-size:1rem;margin:.2rem 0 0}.padel-embed .stage.has-toggle{position:relative}.padel-embed .stage.has-toggle .stage-toggle{position:absolute;margin:0;width:auto;height:auto;max-width:none;text-transform:none;letter-spacing:normal;box-shadow:none;text-shadow:none;top:.5rem;right:.5rem;min-height:40px;padding:.15rem .7rem;border-radius:6px;border:1px solid rgba(255,255,255,.55);background:rgba(5,10,20,.78);color:#fff;font:600 1rem/1.2 system-ui,sans-serif;cursor:pointer;z-index:2}.padel-embed .stage.has-toggle .stage-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px}.padel-embed[data-controls=off] .controls,.padel-embed[data-controls=off] .caption{display:none}`;
+.padel-embed .credit{font-size:1rem;margin:.2rem 0 0}.padel-embed .stage.has-toggle{position:relative}.padel-embed .stage.has-toggle .stage-toggle{position:absolute;margin:0;width:auto;height:auto;max-width:none;text-transform:none;letter-spacing:normal;box-shadow:none;text-shadow:none;top:.5rem;right:.5rem;min-height:40px;padding:.15rem .7rem;border-radius:6px;border:1px solid rgba(255,255,255,.55);background:rgba(5,10,20,.78);color:#fff;font:600 1rem/1.2 system-ui,sans-serif;cursor:pointer;z-index:2}.padel-embed .stage.has-toggle .stage-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px}.padel-embed[data-controls=off] .controls,.padel-embed[data-controls=off] .caption{display:none}
+.padel-embed[data-size=large] button,.padel-embed[data-size=large] select,.padel-embed[data-size=large] label,.padel-embed[data-size=large] .btn{font-size:1.15rem;min-height:48px;padding:.25rem .8rem}.padel-embed[data-size=large] .time{font-size:1.3rem}.padel-embed[data-size=large] .caption,.padel-embed[data-size=large] .status,.padel-embed[data-size=large] .credit{font-size:1.15rem}.padel-embed[data-size=large] .stage.has-toggle .stage-toggle{font-size:1.15rem;min-height:48px}.padel-embed[data-size=large] input[type=checkbox]{width:1.4rem;height:1.4rem}`;
   async function main() {
     const els = [...document.querySelectorAll('[data-padel-play]')]; if (!els.length) return;
     if (!window.Padel || !window.Padel.Renderer) { await load(base + 'assets/padel.js'); await load(new URL('../tactics/plays.js', base).href); await load(base + 'assets/ui.js'); }
