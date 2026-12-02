@@ -1,6 +1,12 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 02:50 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 03:05 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 03:05 UTC, 2 Dec (design.b round 15: keeps 4; Scoreboard on the line)
+- Scoreboard: Play and Step at 1.15rem and 48 px, the timer 1.3rem bold. No "big screen" for a board without scores: the heading is "UK padel this week: news, fixtures, plays", and the play is "Step through it".
+- Court Plan: a small court drawn from above beside the serve lines (the serve path, from behind the service line, diagonally across the net), so the first screen still shows a court. Headlines down to 3 for height.
+- Order of Play: one calm link style, ink text with a thin ink underline (no heavy red).
+- Phone heights after embeds load: 7,359 / 7,453 / 7,639 / 7,366 / 3,947 px. axe clean; check.sh passes.
 
 ## Changed at 02:50 UTC, 2 Dec (design.b round 14: Scoreboard reaches 4 beside Court)
 - Court Plan: "Start with the serve" comes before the court lab's four advanced shots.

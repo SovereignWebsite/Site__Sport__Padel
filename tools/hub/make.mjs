@@ -383,9 +383,9 @@ ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s
   designPage(1, HOME_BODY);
 
   // 2. Scoreboard: dark first. Real counts as the score; a results board of headlines; the next fixture.
-  designPage(2, `<section class="sb" aria-labelledby="h1"><p class="sb-kicker">Padel UK hub · this week's board: news, fixtures, videos</p><h1 id="h1">UK padel, on the big screen</h1>
+  designPage(2, `<section class="sb" aria-labelledby="h1"><p class="sb-kicker">Padel UK hub · this week's board: news, fixtures, videos</p><h1 id="h1">UK padel this week: news, fixtures, plays</h1>
 <p class="btns sb-start"><a class="btn" href="/learn/">New to padel? Start here</a></p>
-<div class="sb-screen" role="group" aria-labelledby="h-screen"><p class="sb-screen-h" id="h-screen">On the big screen: your first serve, then move in to the net</p>${embed('serve-and-move-in', 'broadcast')}</div>
+<div class="sb-screen" role="group" aria-labelledby="h-screen"><p class="sb-screen-h" id="h-screen">Step through it: your first serve, then move in to the net</p>${embed('serve-and-move-in', 'broadcast')}</div>
 <div class="sb-board" role="list">
 <div class="sb-cell sb-latest" role="listitem"><span class="sb-l">Latest UK headline</span>${ukWeek[0] ? `<a href="${esc(ukWeek[0].url)}">${esc(ukWeek[0].title)}</a><span class="sb-l">${esc(ukWeek[0].publisher)} · ${day(ukWeek[0].published)} · one of ${ukWeek.length} this week</span>` : '<span>No UK headlines yet this week.</span>'}</div>
 <div class="sb-cell" role="listitem"><span class="sb-n">${up.length}</span><span class="sb-l">UK events coming up</span></div>
@@ -401,7 +401,7 @@ ${weekBlock('h2', 'h-week', '', 'board')}
   // 3. Court Plan: the page drawn as a court from above. Play on one side of the net, follow on the other.
   const box = ([h, t, d]) => `<a class="cp-box" href="${h}"><strong>${t}</strong><span>${esc(d)}</span></a>`;
   designPage(3, `<section class="cp-head" aria-labelledby="h1"><h1 id="h1">Padel UK, drawn as a court</h1><p>Seen from above: everything for playing on one side of the net, everything to follow on the other. Every fact links to where it came from.</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></section>
-<section aria-labelledby="h-serve"><h2 id="h-serve">Start with the serve: four lines</h2>${factList(group('serve'))}</section>
+<section class="cp-serve" aria-labelledby="h-serve"><h2 id="h-serve">Start with the serve: four lines</h2><svg class="cp-serve-court" viewBox="-4 -4 208 108" role="img" aria-label="A padel court from above: you serve from behind the line on the right of your side, underarm, diagonally into the box across the net."><rect x="0" y="0" width="200" height="100" fill="#2a64bd" stroke="#bcd7f2" stroke-width="3"/><g stroke="#fff" stroke-width="1.4"><line x1="30" y1="0" x2="30" y2="100"/><line x1="170" y1="0" x2="170" y2="100"/><line x1="30" y1="50" x2="170" y2="50"/></g><line x1="100" y1="-3" x2="100" y2="103" stroke="#14201c" stroke-width="3" stroke-dasharray="3 2"/><circle cx="12" cy="74" r="6" fill="#f08a43" stroke="#3a1a05"/><path d="M18 72 Q 90 30 140 26" fill="none" stroke="#d6f23a" stroke-width="3" stroke-dasharray="5 3"/><path d="M134 21 L142 30 M142 21 L134 30" stroke="#f7c56a" stroke-width="3"/></svg>${factList(group('serve'))}</section>
 <section class="cp-lab" aria-label="Court lab: four shots for later"><div data-padel-shots data-heading="2"></div></section>
 <div class="cp-court" role="group" aria-label="The hub drawn as a padel court">
 <div class="cp-half cp-play"><p class="cp-side">Play</p>${box(navCards[0])}${box(navCards[6])}${box(navCards[4])}${box(navCards[5])}</div>
@@ -410,7 +410,7 @@ ${weekBlock('h2', 'h-week', '', 'board')}
 </div>
 ${findCoach('h2', 'h-coach', '', { kind: 'sides', title: 'Your side of the net: a coach', how: 'Every point starts on your side of the net, and a coach helps you hold it. The LTA\'s finder lists coaches near you: filter by Qualification, then Padel, then Level 2.', juniors: 'Ask the coach about session times and prices; the hub lists none it has not read.', oscar: 'a padel coach and personal trainer with 10+ years of coaching. His site does not yet give an area or prices; message him to ask.' })}
 ${weekBlock('h2', 'h-week', '', 'sides')}
-<section class="cp-news" aria-labelledby="h-in"><h2 id="h-in">New courts first: this week's UK headlines</h2><ul class="news">${[...courtNews, ...ukWeek.filter((i) => !courtNews.includes(i))].slice(0, 5).map(hl).join('')}</ul><p><a href="/news/">All the news</a></p></section>`);
+<section class="cp-news" aria-labelledby="h-in"><h2 id="h-in">New courts first: this week's UK headlines</h2><ul class="news">${[...courtNews, ...ukWeek.filter((i) => !courtNews.includes(i))].slice(0, 3).map(hl).join('')}</ul><p><a href="/news/">All the news</a></p></section>`);
 
   // 4. Order of Play: a tournament programme. This week, then the news, then player notes.
   designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">A programme for UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, the news and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></header>

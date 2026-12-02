@@ -33,3 +33,6 @@ body.d3{--turf:#17457f;--turf2:#123866;--glass:#bcd7f2}
 @media (max-width:36rem){.d3 .cp-lab{padding-top:.1rem}.d3 .cp-lab h2{margin:.5rem 0}.d3 .cp-head p:first-of-type{font-size:1rem;line-height:1.45}}
 .d3 .results-note{background:transparent;color:#fff;border-left-color:var(--ball)}
 .d3 .week h3{font-size:1rem;letter-spacing:.04em}main .src,main .src a{font-size:1rem!important}
+/* design.b round 15: the serve with a small court beside it, so the first screen still says "court". */
+.d3 .cp-serve-court{display:block;width:100%;max-width:18rem;height:auto;border-radius:6px;background:var(--glass);margin:.2rem 0 .6rem}
+@media (min-width:44rem){.d3 .cp-serve{display:grid;grid-template-columns:minmax(0,22rem) 1fr;gap:0 1.4rem;align-items:start}.d3 .cp-serve h2{grid-column:1/-1}}
