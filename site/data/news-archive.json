@@ -1,7 +1,7 @@
 {
  "about": "Every padel headline the hub has read, kept 180 days: headline, link, publisher, date, and when we first saw it. Read by tools/hub/feeds.mjs.",
- "read": "2026-12-01T22:15:57Z",
- "count": 129,
+ "read": "2026-12-02T01:08:10Z",
+ "count": 130,
  "items": [
   {
    "id": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQ0Jhc2lhVkgtaTlsOFlpUHRHWTEwbDVRNEMzOGhaQWluOUJfaEdnQ3RFdXJoaHNJUlZ4Sloza1dEQ29ieDV3LXBUam1TNmZwanczeG1JMGpIOW5LRHhKSTlETW90N2pfZXlCeUtPSTZGdWloaEF2ZldzV3pMSTN0akIyd1V5c1o2cEFJ?oc=5",
@@ -10,7 +10,7 @@
    "publisher": "UK Property Forums",
    "source": "gnews-padel-uk",
    "published": "2026-12-01T17:39:42Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T12:08:23Z"
   },
   {
@@ -20,8 +20,18 @@
    "publisher": "The Padel Paper",
    "source": "gnews-padel-uk",
    "published": "2026-12-01T14:46:39Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T15:08:37Z"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQjdYdm5PYzZ0dDlwS1luNVYyaXV4d1NkUmZla2tOT3pJYnViQVRrOG0zOFJIOWd1RzdYempzc2pFWDdsNTVyUG5pRmN2MVFVYXRmMkc4cklYZ1BVUjBhMVVsUm14eENCaHFoVjN5M3ZvbnV6dW40YWctaktmbW1rUnJlX2lYNW5jTG94SWpvNVVTZEl4bTJvclZLMnk?oc=5",
+   "title": "Peterborough Powerleague to open four covered padel courts in £860,000 investment",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQjdYdm5PYzZ0dDlwS1luNVYyaXV4d1NkUmZla2tOT3pJYnViQVRrOG0zOFJIOWd1RzdYempzc2pFWDdsNTVyUG5pRmN2MVFVYXRmMkc4cklYZ1BVUjBhMVVsUm14eENCaHFoVjN5M3ZvbnV6dW40YWctaktmbW1rUnJlX2lYNW5jTG94SWpvNVVTZEl4bTJvclZLMnk?oc=5",
+   "publisher": "Wisbech Standard",
+   "source": "gnews-padel-uk",
+   "published": "2026-12-01T14:26:00Z",
+   "read": "2026-12-02T01:08:10Z",
+   "first_seen": "2026-12-02T01:08:10Z"
   },
   {
    "id": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeV9Oby0wajRvTm5JeHEyT2k5YVhzR0dTUHRxbURzLTJLVmJNdGFLTWpyMmZBZnRZVVd0YTJWZi1ZR014d05Ob2FnRHNRZDZMal9uR3h2WWcxaURBLUVYZWV2Y0RFaDA3bUcwTFN3V0NsUWh5Y2lFSlRndEpMbHZ5d3pKY255NE01SWdn0gGQAUFVX3lxTE0tSVF6NGhEcEh5NWdEd2NLbGVmc1NuYkpkYjR3eTljQlktYklvcGRFOHM3TTJlWGtCVHhieHNFajEyNWZWeHpNMHBNZlhMTHFBOWJRUXktLUFVLVY0QnB0Qm1WZU5qcHlmTTl6WkUwRTBPZmtUdVNMQmxhRnJjQ3Z5cGlyM3lPcC1zZXFZdFRVYg?oc=5",
@@ -34,13 +44,23 @@
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
+   "id": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQQWU3WTY3Ry1CNUlOcVdGNkl4TWlZTi1VUkdfbkNxUEJ0YWJrQ3h6Y3FtX0twYlk3eG50cklBSnhFLVpTbVR0YkRvb3hhNlNBci11dllTMktRMy1UdnRleG80UXdYSGlpcW9VREt0QjdvTVgxejhmdVVFSnJOaGNtNmlnNnRENHBacTVZcDBnUHVfTGd3WlE1WXRHRGo2c2ZQdTdfWm5iM2EydldHS1Z4RC1VTHNiT28?oc=5",
+   "title": "Application for new padel court in Northamptonshire village approved",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQQWU3WTY3Ry1CNUlOcVdGNkl4TWlZTi1VUkdfbkNxUEJ0YWJrQ3h6Y3FtX0twYlk3eG50cklBSnhFLVpTbVR0YkRvb3hhNlNBci11dllTMktRMy1UdnRleG80UXdYSGlpcW9VREt0QjdvTVgxejhmdVVFSnJOaGNtNmlnNnRENHBacTVZcDBnUHVfTGd3WlE1WXRHRGo2c2ZQdTdfWm5iM2EydldHS1Z4RC1VTHNiT28?oc=5",
+   "publisher": "Northampton Chronicle and Echo",
+   "source": "gnews-padel-uk",
+   "published": "2026-11-30T16:31:00Z",
+   "read": "2026-12-02T01:08:10Z",
+   "first_seen": "2026-12-01T05:08:58Z"
+  },
+  {
    "id": "https://thepadelpaper.com/aimee-gibson-fip-bronze-roeselare-11th-title/?utm_source=rss&utm_medium=rss&utm_campaign=aimee-gibson-fip-bronze-roeselare-11th-title",
    "title": "Aimee Gibson ends “toughest year” on a high with 11th FIP title",
    "url": "https://thepadelpaper.com/aimee-gibson-fip-bronze-roeselare-11th-title/?utm_source=rss&utm_medium=rss&utm_campaign=aimee-gibson-fip-bronze-roeselare-11th-title",
    "publisher": "The Padel Paper",
    "source": "padel-paper",
    "published": "2026-11-30T12:45:36Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -54,13 +74,13 @@
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
-   "id": "https://thepadelpaper.com/social-sports-society-enters-administration-padel/?utm_source=rss&utm_medium=rss&utm_campaign=social-sports-society-enters-administration-padel",
+   "id": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQN1JBZmdMZkJuR0RXOS1hcXJKVFlRSVhFM0ZOU2o4aVlnWjFJZm5DSXcxdlRUTk1UVWJkN0xwWFpsSDdQV1paY3BQRWhlaVhWQXJmOHpOX25hTnZ6TnpKR2xNbEJja0Vha3ZzUS05X0ZmNkJDWks0VnZENld4OEpDUG1n?oc=5",
    "title": "Social Sports Ltd is first UK padel operator to enter administration",
-   "url": "https://thepadelpaper.com/social-sports-society-enters-administration-padel/?utm_source=rss&utm_medium=rss&utm_campaign=social-sports-society-enters-administration-padel",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQN1JBZmdMZkJuR0RXOS1hcXJKVFlRSVhFM0ZOU2o4aVlnWjFJZm5DSXcxdlRUTk1UVWJkN0xwWFpsSDdQV1paY3BQRWhlaVhWQXJmOHpOX25hTnZ6TnpKR2xNbEJja0Vha3ZzUS05X0ZmNkJDWks0VnZENld4OEpDUG1n?oc=5",
    "publisher": "The Padel Paper",
-   "source": "padel-paper",
+   "source": "gnews-padel-uk",
    "published": "2026-11-30T12:11:22Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -84,33 +104,13 @@
    "first_seen": "2026-12-01T15:08:37Z"
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNV3R5dm9ZLWFrc1RJTXIxZEhwY1ZZeEhsdjU1bk1hYlR3Y0RrX0drTHdJNWtsaUpEVmZrcFh0RWJGbXQ0cmJWcW40YW8ydjZCazJ1VW9td2JiQ1hHLW9scUd5b3VQb0h3Sk1iRDBDdEprUjVZYnF3V1Z5V2ZYbFFHQVFVaGdncjR2ZWYxUmxfNDVfZ21ocl9VZ2xVelVhQUZXSmdJekRQSzkwQkJZd21HNjdoZTZjVmhUb2c?oc=5",
-   "title": "Application for new padel court in Northamptonshire village approved",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNV3R5dm9ZLWFrc1RJTXIxZEhwY1ZZeEhsdjU1bk1hYlR3Y0RrX0drTHdJNWtsaUpEVmZrcFh0RWJGbXQ0cmJWcW40YW8ydjZCazJ1VW9td2JiQ1hHLW9scUd5b3VQb0h3Sk1iRDBDdEprUjVZYnF3V1Z5V2ZYbFFHQVFVaGdncjR2ZWYxUmxfNDVfZ21ocl9VZ2xVelVhQUZXSmdJekRQSzkwQkJZd21HNjdoZTZjVmhUb2c?oc=5",
-   "publisher": "Northamptonshire Telegraph",
-   "source": "gnews-padel-uk",
-   "published": "2026-11-29T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
-   "first_seen": "2026-12-01T05:08:58Z"
-  },
-  {
    "id": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPN2JIMllpbHJONHhKTVVoa2dLTUNlY255UmlMTm5sdmdrUzkwYXBhU0M4cGJGRmNzbjFTWFZ0SVFlcVNMVjZQc2NDaFU4aDY2dFZUNFVjOUlfVDNhc1BxLS1TR2FnZjhfM0lOY3h6QTNZblVWNHBEVm9ZNjlkdVVpUS1EOUxpZzJGZnV6cnVmc0JqUElUaXA1N0tvUUZ6UkZxbDFRSFJXVQ?oc=5",
    "title": "Work progresses on Warrington hotel's 66-bedroom extension and padel courts",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPN2JIMllpbHJONHhKTVVoa2dLTUNlY255UmlMTm5sdmdrUzkwYXBhU0M4cGJGRmNzbjFTWFZ0SVFlcVNMVjZQc2NDaFU4aDY2dFZUNFVjOUlfVDNhc1BxLS1TR2FnZjhfM0lOY3h6QTNZblVWNHBEVm9ZNjlkdVVpUS1EOUxpZzJGZnV6cnVmc0JqUElUaXA1N0tvUUZ6UkZxbDFRSFJXVQ?oc=5",
    "publisher": "Warrington Guardian",
    "source": "gnews-padel-uk",
    "published": "2026-11-28T17:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
-   "first_seen": "2026-12-01T05:08:58Z"
-  },
-  {
-   "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdmlRYXRnOENGNnRER0w3a2dKMWtuVUx5Wi1MWll3eDU4c1ZEb1FFRzdfdURjRHFFeWQ1d3JzWEVDS1lOQWJpT0ZLUDdLLWJJc09XcmRzWEtUeTZEenZzMERSaWdCc2hrTzl1cEk4WUxxWXNyQTFYWkU1ZmF3X1NRMGxDakllWWlSck8zN3pDSC04QlRPRmxUa0FYdjVMSHc0MnlneXVn?oc=5",
-   "title": "Three London parks getting brand new padel and pickleball courts",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdmlRYXRnOENGNnRER0w3a2dKMWtuVUx5Wi1MWll3eDU4c1ZEb1FFRzdfdURjRHFFeWQ1d3JzWEVDS1lOQWJpT0ZLUDdLLWJJc09XcmRzWEtUeTZEenZzMERSaWdCc2hrTzl1cEk4WUxxWXNyQTFYWkU1ZmF3X1NRMGxDakllWWlSck8zN3pDSC04QlRPRmxUa0FYdjVMSHc0MnlneXVn?oc=5",
-   "publisher": "London Evening Standard",
-   "source": "gnews-london",
-   "published": "2026-11-28T09:32:04Z",
-   "read": "2026-12-01T15:08:37Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -121,6 +121,16 @@
    "source": "gnews-wales",
    "published": "2026-11-27T13:50:41Z",
    "read": "2026-12-01T20:08:15Z",
+   "first_seen": "2026-12-01T05:08:58Z"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdmlRYXRnOENGNnRER0w3a2dKMWtuVUx5Wi1MWll3eDU4c1ZEb1FFRzdfdURjRHFFeWQ1d3JzWEVDS1lOQWJpT0ZLUDdLLWJJc09XcmRzWEtUeTZEenZzMERSaWdCc2hrTzl1cEk4WUxxWXNyQTFYWkU1ZmF3X1NRMGxDakllWWlSck8zN3pDSC04QlRPRmxUa0FYdjVMSHc0MnlneXVn?oc=5",
+   "title": "Three London parks getting brand new padel and pickleball courts",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdmlRYXRnOENGNnRER0w3a2dKMWtuVUx5Wi1MWll3eDU4c1ZEb1FFRzdfdURjRHFFeWQ1d3JzWEVDS1lOQWJpT0ZLUDdLLWJJc09XcmRzWEtUeTZEenZzMERSaWdCc2hrTzl1cEk4WUxxWXNyQTFYWkU1ZmF3X1NRMGxDakllWWlSck8zN3pDSC04QlRPRmxUa0FYdjVMSHc0MnlneXVn?oc=5",
+   "publisher": "London Evening Standard",
+   "source": "gnews-london",
+   "published": "2026-11-27T13:32:03Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -180,7 +190,7 @@
    "publisher": "The Padel Paper",
    "source": "padel-paper",
    "published": "2026-11-26T11:29:16Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -200,7 +210,7 @@
    "publisher": "The Herald",
    "source": "gnews-scotland",
    "published": "2026-11-25T16:36:36Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -230,7 +240,7 @@
    "publisher": "The Padel Paper",
    "source": "padel-paper",
    "published": "2026-11-25T11:18:22Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -240,7 +250,7 @@
    "publisher": "The Padel Paper",
    "source": "padel-paper",
    "published": "2026-11-24T11:16:36Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -320,7 +330,7 @@
    "publisher": "The Padel Paper",
    "source": "padel-paper",
    "published": "2026-11-19T06:18:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -330,7 +340,7 @@
    "publisher": "The Padel Paper",
    "source": "padel-paper",
    "published": "2026-11-18T18:55:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -340,7 +350,7 @@
    "publisher": "Belfast Telegraph",
    "source": "gnews-ni",
    "published": "2026-11-18T08:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -350,7 +360,7 @@
    "publisher": "Boise Dev",
    "source": "gnews-new-clubs",
    "published": "2026-11-18T08:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T08:08:50Z"
   },
   {
@@ -360,7 +370,7 @@
    "publisher": "The Padel Paper",
    "source": "padel-paper",
    "published": "2026-11-18T06:12:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -370,7 +380,7 @@
    "publisher": "The Padel Paper",
    "source": "padel-paper",
    "published": "2026-11-17T12:37:59Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -430,7 +440,7 @@
    "publisher": "Padel Addict (English)",
    "source": "padel-addict",
    "published": "2026-11-15T19:20:38Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -470,7 +480,7 @@
    "publisher": "Padel Addict (English)",
    "source": "padel-addict",
    "published": "2026-11-12T09:00:20Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -480,7 +490,7 @@
    "publisher": "The Edinburgh Reporter",
    "source": "gnews-scotland",
    "published": "2026-11-12T08:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -520,7 +530,7 @@
    "publisher": "Padel Addict (English)",
    "source": "padel-addict",
    "published": "2026-11-08T14:21:25Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -530,7 +540,7 @@
    "publisher": "Padel Addict (English)",
    "source": "padel-addict",
    "published": "2026-11-07T22:36:05Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -540,7 +550,7 @@
    "publisher": "Padel Addict (English)",
    "source": "padel-addict",
    "published": "2026-11-07T16:43:07Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -550,7 +560,7 @@
    "publisher": "Padel Addict (English)",
    "source": "padel-addict",
    "published": "2026-11-06T23:15:47Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -560,7 +570,7 @@
    "publisher": "Padel Addict (English)",
    "source": "padel-addict",
    "published": "2026-11-06T20:26:18Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -570,7 +580,7 @@
    "publisher": "Padel Addict (English)",
    "source": "padel-addict",
    "published": "2026-11-06T18:41:16Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -620,7 +630,7 @@
    "publisher": "The Edinburgh Reporter",
    "source": "gnews-scotland",
    "published": "2026-11-02T08:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -630,7 +640,7 @@
    "publisher": "The Telegraph",
    "source": "gnews-padel-uk",
    "published": "2026-10-31T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -660,7 +670,7 @@
    "publisher": "Peterborough Telegraph",
    "source": "gnews-new-clubs",
    "published": "2026-10-26T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T06:08:15Z"
   },
   {
@@ -670,7 +680,7 @@
    "publisher": "Belfast Telegraph",
    "source": "gnews-ni",
    "published": "2026-10-23T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T06:08:15Z"
   },
   {
@@ -740,7 +750,7 @@
    "publisher": "City AM",
    "source": "gnews-london",
    "published": "2026-10-12T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -750,7 +760,7 @@
    "publisher": "LTA",
    "source": "gnews-padel-uk",
    "published": "2026-10-12T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -760,7 +770,7 @@
    "publisher": "Bloomberg.com",
    "source": "gnews-padel-uk",
    "published": "2026-10-09T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -770,7 +780,7 @@
    "publisher": "Chester Standard",
    "source": "gnews-new-clubs",
    "published": "2026-10-08T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -780,7 +790,7 @@
    "publisher": "Bournemouth Echo",
    "source": "gnews-new-clubs",
    "published": "2026-10-04T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -800,7 +810,7 @@
    "publisher": "Destination Milton Keynes",
    "source": "gnews-padel-uk",
    "published": "2026-10-01T10:10:02Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -860,7 +870,7 @@
    "publisher": "LTA",
    "source": "gnews-scotland",
    "published": "2026-09-17T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -890,7 +900,7 @@
    "publisher": "About Manchester",
    "source": "gnews-new-clubs",
    "published": "2026-09-15T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T06:08:15Z"
   },
   {
@@ -920,7 +930,7 @@
    "publisher": "Ardrossan and Saltcoats Herald",
    "source": "gnews-scotland",
    "published": "2026-09-07T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T09:08:20Z"
   },
   {
@@ -930,7 +940,7 @@
    "publisher": "The Guardian",
    "source": "gnews-padel-uk",
    "published": "2026-09-06T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -940,7 +950,7 @@
    "publisher": "ScottishNews.com",
    "source": "gnews-scotland",
    "published": "2026-09-02T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -950,7 +960,7 @@
    "publisher": "LTA",
    "source": "gnews-scotland",
    "published": "2026-09-02T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -960,7 +970,7 @@
    "publisher": "Planning Geek",
    "source": "gnews-padel-uk",
    "published": "2026-09-02T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T09:08:20Z"
   },
   {
@@ -990,7 +1000,7 @@
    "publisher": "Insider Media Ltd",
    "source": "gnews-ni",
    "published": "2026-08-18T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1000,7 +1010,7 @@
    "publisher": "The Padel Paper",
    "source": "gnews-padel-uk",
    "published": "2026-08-17T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T09:08:20Z"
   },
   {
@@ -1010,7 +1020,7 @@
    "publisher": "The Padel Paper",
    "source": "gnews-scotland",
    "published": "2026-08-12T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1020,7 +1030,7 @@
    "publisher": "Red Bull",
    "source": "gnews-london",
    "published": "2026-08-10T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1030,7 +1040,7 @@
    "publisher": "ESPN",
    "source": "gnews-london",
    "published": "2026-08-09T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1050,7 +1060,7 @@
    "publisher": "The Independent",
    "source": "gnews-london",
    "published": "2026-08-08T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T22:15:57Z"
   },
   {
@@ -1060,7 +1070,7 @@
    "publisher": "The Guardian",
    "source": "gnews-london",
    "published": "2026-08-06T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1070,7 +1080,7 @@
    "publisher": "The Padel Paper",
    "source": "gnews-london",
    "published": "2026-08-06T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1080,7 +1090,7 @@
    "publisher": "BBC",
    "source": "gnews-padel-uk",
    "published": "2026-08-06T07:00:00Z",
-   "read": "2026-12-01T21:08:25Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1090,7 +1100,7 @@
    "publisher": "TNT Sports",
    "source": "gnews-london",
    "published": "2026-08-05T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1100,7 +1110,7 @@
    "publisher": "Channel 4",
    "source": "gnews-padel-uk",
    "published": "2026-08-04T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T09:08:20Z"
   },
   {
@@ -1110,7 +1120,7 @@
    "publisher": "LTA",
    "source": "gnews-scotland",
    "published": "2026-08-03T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1130,7 +1140,7 @@
    "publisher": "BBC",
    "source": "gnews-london",
    "published": "2026-08-01T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1140,7 +1150,7 @@
    "publisher": "Derbyshire Times",
    "source": "gnews-new-clubs",
    "published": "2026-07-31T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T06:08:15Z"
   },
   {
@@ -1150,7 +1160,7 @@
    "publisher": "Destination Chesterfield",
    "source": "gnews-new-clubs",
    "published": "2026-07-30T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1190,7 +1200,7 @@
    "publisher": "Sports News Blitz",
    "source": "gnews-ni",
    "published": "2026-07-13T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1200,7 +1210,7 @@
    "publisher": "BBC",
    "source": "gnews-ni",
    "published": "2026-07-08T07:17:14Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1210,7 +1220,7 @@
    "publisher": "citybiz",
    "source": "gnews-ni",
    "published": "2026-07-08T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1230,7 +1240,7 @@
    "publisher": "NorthernIrelandWorld",
    "source": "gnews-ni",
    "published": "2026-06-30T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T05:08:58Z"
   },
   {
@@ -1240,7 +1250,7 @@
    "publisher": "The National Scot",
    "source": "gnews-scotland",
    "published": "2026-06-27T07:00:00Z",
-   "read": "2026-12-01T21:08:25Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T12:08:23Z"
   },
   {
@@ -1250,7 +1260,7 @@
    "publisher": "The Courier",
    "source": "gnews-scotland",
    "published": "2026-06-27T07:00:00Z",
-   "read": "2026-12-01T21:08:25Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T13:08:13Z"
   },
   {
@@ -1260,7 +1270,7 @@
    "publisher": "Bucks Herald",
    "source": "gnews-new-clubs",
    "published": "2026-06-25T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T06:08:15Z"
   },
   {
@@ -1270,7 +1280,7 @@
    "publisher": "The Bury Times",
    "source": "gnews-new-clubs",
    "published": "2026-06-16T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T06:08:15Z"
   },
   {
@@ -1280,7 +1290,7 @@
    "publisher": "Bromsgrove District Council",
    "source": "gnews-padel-uk",
    "published": "2026-06-15T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T09:08:20Z"
   },
   {
@@ -1290,7 +1300,7 @@
    "publisher": "BBC",
    "source": "gnews-padel-uk",
    "published": "2026-06-12T07:00:00Z",
-   "read": "2026-12-01T22:15:57Z",
+   "read": "2026-12-02T01:08:10Z",
    "first_seen": "2026-12-01T09:08:20Z"
   }
  ]

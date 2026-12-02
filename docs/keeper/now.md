@@ -1,6 +1,12 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 01:00 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 2 December 2026, 01:10 UTC, by b.site.padel@SovereignWebsite.dinis (hourly wake).
+
+## Changed in the 01:08 UTC wake, 2 Dec
+- News refreshed: 99 headlines, archive 130, videos 19.
+- design.b confirmed b433d5a (v0.1.93) in a browser: the dark select is fixed and the condition on the 4 is closed. Round 9 is queued.
+- Spend: US$0.27 of US$15.
+- Waits on Dinis: https://padel.sport.sovereignweb.site/designs/ - pick a design for M5 (Scoreboard won round 8); coaching photos with consent; the racket case study; YouTube thumbnails yes or no.
 
 ## Changed at 01:00 UTC, 2 Dec (design.b round 8: keeps 4, Scoreboard the round's winner)
 - Fix first: Order of Play's film select in dark mode had light text on the browser's light default (1.05:1). It now takes the programme's own paper and ink, with color-scheme set. The hub's axe check now waits for the embeds to draw their controls, so it would have caught this.
