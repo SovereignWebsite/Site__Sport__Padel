@@ -9,7 +9,8 @@
   const P = window.Padel; if (!P || !P.Renderer || P.Renderer.prototype._legible) return;
   const proto = P.Renderer.prototype; proto._legible = true;
   const MIN = 16; // CSS pixels
-  const NAME = 20; // players' names (A1, B2) are short, so they get more: 1.25rem (design.b round 11)
+  // players' names (A1, B2) are short, so they get more: 1.25rem (design.b round 11), and 1.5rem when the court is shown small (round 12)
+  const nameMin = (r) => { const w = r.canvas.clientWidth; return w > 0 && w < 400 ? 24 : 20; };
   // canvas pixels per CSS pixel, as shown now (1 when the canvas is not on screen, e.g. while recording a film)
   function scale(r) { const w = r.canvas.clientWidth; return w > 0 ? Math.max(1, r.canvas.width / w) : 1; }
   // every font set while drawing gets at least MIN CSS pixels
@@ -29,13 +30,13 @@
 
   // in the top view a player's name is written inside their disc, so the disc grows with the name
   const token = proto.token;
-  proto.token = function (q, r, team, label) { const k = this._k || 1; return token.call(this, q, label ? Math.max(r, NAME * k * 0.9) : r, team, label); };
+  proto.token = function (q, r, team, label) { const k = this._k || 1; return token.call(this, q, label ? Math.max(r, (this._name || 20) * k * 0.9) : r, team, label); };
   // while a player is drawn, their name gets the larger minimum
   const drawPlayer = proto.drawPlayer;
-  proto.drawPlayer = function (v, p) { this._min = NAME; try { return drawPlayer.call(this, v, p); } finally { this._min = MIN; } };
+  proto.drawPlayer = function (v, p) { this._min = this._name || 20; try { return drawPlayer.call(this, v, p); } finally { this._min = MIN; } };
 
   const draw = proto.draw;
-  proto.draw = function (t) { this._k = scale(this); this._t = t; floorFonts(this); return draw.call(this, t); };
+  proto.draw = function (t) { this._k = scale(this); this._name = nameMin(this); this._t = t; floorFonts(this); return draw.call(this, t); };
 
   proto.drawEvent = function (v, e) {
     const c = this.ctx, T = this.th, k = this._k || 1, q = v.p(e.x, e.y, e.z), a = 1 - Math.min(1, Math.abs(e.age) / 0.3);
@@ -46,8 +47,8 @@
     // put the label where it covers no player (their name, head, body or disc): try beside the ball on each side, then above and below
     const W = this.canvas.width, H = this.canvas.height, st = P.sample && this.play ? P.sample(this.play, this._t || 0) : null, boxes = [];
     if (st) for (const p of Object.values(st.players || {})) {
-      if (v.name === 'top') { const pq = v.p(p.x, p.y, 0), R = Math.max(10, v.s * 0.42, NAME * k * 0.9) + 4; boxes.push([pq[0] - R, pq[1] - R, pq[0] + R, pq[1] + R]); }
-      else { const f = v.p(p.x, p.y, 0), hd = v.p(p.x, p.y, 1.75), r = Math.max(5, v.r(p.x, p.y, 1.75) * 0.24), half = Math.max(NAME * k * 1.4, r * 3); boxes.push([hd[0] - half, hd[1] - r - 4 - NAME * k * 1.2, hd[0] + half, f[1] + 4]); }
+      if (v.name === 'top') { const pq = v.p(p.x, p.y, 0), R = Math.max(10, v.s * 0.42, (this._name || 20) * k * 0.9) + 4; boxes.push([pq[0] - R, pq[1] - R, pq[0] + R, pq[1] + R]); }
+      else { const f = v.p(p.x, p.y, 0), hd = v.p(p.x, p.y, 1.75), r = Math.max(5, v.r(p.x, p.y, 1.75) * 0.24), half = Math.max((this._name || 20) * k * 1.4, r * 3); boxes.push([hd[0] - half, hd[1] - r - 4 - (this._name || 20) * k * 1.2, hd[0] + half, f[1] + 4]); }
     }
     const g = 12 * k, cands = [[q[0] + g + w / 2, q[1]], [q[0] - g - w / 2, q[1]], [q[0], q[1] - g - h], [q[0], q[1] + g + h], [q[0] + g + w / 2, q[1] - g - h], [q[0] - g - w / 2, q[1] - g - h]];
     const cover = ([cx, cy]) => { let s = 0; for (const [x1, y1, x2, y2] of boxes) { const ox = Math.min(x2, cx + w / 2) - Math.max(x1, cx - w / 2), oy = Math.min(y2, cy + h / 2) - Math.max(y1, cy - h / 2); if (ox > 0 && oy > 0) s += ox * oy; } if (cx - w / 2 < 2 || cx + w / 2 > W - 2 || cy - h / 2 < 2 || cy + h / 2 > H - 2) s += w * h; return s; };
@@ -65,8 +66,13 @@
     c.textBaseline = 'top';
     if (!narrow) { c.font = `12px ${T.font}`; c.fillStyle = T.muted; c.textAlign = 'right'; c.fillText(`Padel Studio · ${t.toFixed(1)} s`, W - pad, pad - 2); }
     const room = narrow ? W - 2 * pad - 100 * k : W - 2 * pad - c.measureText('Padel Studio · 00.0 s').width - 20;
-    c.font = `600 ${fs}px ${T.font}`; c.textAlign = 'left'; c.fillStyle = T.text;
-    c.fillText(fit(c, T.upper ? title.toUpperCase() : title, room), pad, pad - 4);
+    const shown = st0 && st0.parentElement && st0.parentElement.querySelector(':scope > .play-title');
+    if (!(k > 1.3 && shown && shown.getClientRects().length)) { // the page shows the title above the court: do not draw it twice
+      c.font = `600 ${fs}px ${T.font}`; c.textAlign = 'left'; c.fillStyle = T.text;
+      const words = wrap(c, T.upper ? title.toUpperCase() : title, room, 99), lines = words.slice(0, 2); // wrap to two lines rather than cut
+      if (words.length > 2) lines[1] = fit(c, words.slice(1).join(' '), room);
+      lines.forEach((l, i) => c.fillText(l, pad, pad - 4 + i * Math.round(fs * 1.15)));
+    }
     if (!st.caption || (k > 1.3 && domCaption(this))) return;
     const cf = Math.max(15, Math.ceil(MIN * k)), lh = Math.round(cf * 1.4);
     c.font = `${cf}px ${T.font}`; c.textAlign = 'center'; c.textBaseline = 'middle';

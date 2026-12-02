@@ -11,7 +11,8 @@
   'use strict';
   const me = document.currentScript; const base = new URL('.', me ? me.src : location.href).href; // .../studio/
   const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
-  const css = `.padel-embed{font:1rem/1.5 system-ui,sans-serif;max-width:100%}
+  const css = `.padel-embed{font:1rem/1.5 system-ui,sans-serif;max-width:100%;container-type:inline-size}
+.padel-embed .play-title{margin:0 0 .35rem;font-weight:700;font-size:1.05rem;line-height:1.3}@container (min-width:520px){.padel-embed .play-title{display:none}}
 .padel-embed .stage{border-radius:10px;overflow:hidden;background:#0d1b24}.padel-embed canvas{display:block;width:100%;height:auto}
 .padel-embed .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;padding:.5rem 0}
 .padel-embed .controls .grow{flex:1 1 10rem;display:flex;align-items:center;gap:.4rem}.padel-embed input[type=range]{width:100%}
@@ -30,6 +31,8 @@
       if (!play && /#p=/.test(ref)) { try { play = await Padel.decode(ref.split('#p=')[1]); if (Padel.validate(play).length) play = null; } catch (e) { play = null; } }
       el.classList.add('padel-embed');
       if (!play) { el.textContent = 'This padel play could not be found.'; continue; }
+      // on a small embed the play's title is shown above the court, where it can wrap, instead of on the drawing (design.b round 12)
+      el.append(Object.assign(document.createElement('p'), { className: 'play-title', textContent: play.title || 'Untitled play' }));
       const stage = document.createElement('div'); stage.className = 'stage'; el.append(stage);
       const ui = Padel.mount(stage, { play, theme: el.dataset.theme, view: el.dataset.view || 'behind', loop: el.dataset.autoplay === 'on', exports: false });
       const link = play.id ? `${base}play/?id=${play.id}` : `${base}play/#p=${ref.split('#p=')[1]}`;
