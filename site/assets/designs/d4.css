@@ -43,3 +43,8 @@ body.d4{--paper:#fbf8f1;--ink:#1c1a16;--rule:#cfc6b4;--red:#8a1f1f;background:va
 .d4 .op-feature h2{border:0}
 .d4 .op-notes{grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr))}
 .d4 .op-cover h1{font-size:clamp(2rem,10vw,5rem);overflow-wrap:break-word}
+/* Low vision (design.b round 6): sturdier body type and links that are more than colour. */
+body.d4{font-size:18px}
+.d4 main{font-weight:450}
+.d4 main a{font-weight:600;text-decoration-thickness:2px;text-underline-offset:3px}
+@media (prefers-color-scheme:light){body.d4{--red:#7a1414}}

@@ -184,6 +184,11 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Heights 7,215 / 6,136 / 6,317 / 4,859 / 3,340 px; axe clean light and dark.
 - Still to do from round 6: give each design its own idea below the fold (week, coach and headline boxes are shared, only restyled); larger AI and replay captions on Court; Scoreboard's empty black band on desktop; Order of Play's red links and thin serif for low vision.
 
+## Wake, 2 December 2026, 00:08 UTC
+- No new headlines. design.b confirmed round 6's fixes live (v0.1.87); round 7 is queued.
+- Round 6's small points: Court's AI-made picture note and every play's replay caption larger; Scoreboard's big screen hugs the drawing on a wide screen (no empty black band); Order of Play's body type sturdier (18 px, weight 450) and its links bold and underlined, a darker red in light mode. axe clean; heights 7,279 / 6,146 / 6,317 / 5,015 / 3,340 px.
+- Still open: each design's own idea below the fold. Spend: US$0.27 of US$15.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.

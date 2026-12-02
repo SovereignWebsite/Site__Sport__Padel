@@ -50,3 +50,6 @@ body.d2{--bg:#05080a;--card:#0d1418;--fg:#f2f5f0;--muted:#a9b5b0;--accent:#d6f23
 .d2 .sb-cell{min-width:0}.d2 .sb-n{font-size:clamp(1.6rem,9vw,4rem)}.d2 .sb-l{overflow-wrap:anywhere}
 @media (max-width:260px){.d2 .sb-board{grid-template-columns:1fr}}
 .d2 .sb-nav ul{grid-template-columns:repeat(auto-fill,minmax(min(14rem,100%),1fr))}
+/* No empty black band beside the replay on a wide screen: the screen hugs the drawing. */
+@media (min-width:44rem){.d2 .sb .sb-screen{max-width:46rem;margin:0 auto 1rem}}
+.d2 .sb-screen{background:#0b1210}
