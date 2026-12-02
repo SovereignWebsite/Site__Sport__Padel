@@ -169,7 +169,7 @@ out('/studio/editor/', page({ path: '/studio/editor/', title: 'Padel play editor
     </section>
     <section class="panel" aria-labelledby="h-checks" style="margin-top:1rem">
       <h2 id="h-checks">Rules of thumb</h2>
-      <p class="muted" style="font-size:.9rem">Checked at each moment the other pair hits the ball: partners far apart, one up and one back, or a player caught between the volley zone and the service line. Prompts, not rules: a coach may break one on purpose.</p>
+      <p class="muted">Checked at each moment the other pair hits the ball: partners far apart, one up and one back, or a player caught between the volley zone and the service line. Prompts, not rules: a coach may break one on purpose.</p>
       <ul class="steps" id="checks" aria-live="polite"></ul>
     </section>
     <section class="panel" aria-labelledby="h-play" style="margin-top:1rem">
@@ -318,7 +318,7 @@ out('/studio/how/', page({ path: '/studio/how/', nav: '/studio/', title: 'How th
 `}));
 
 // ---- the five designs
-const AI = (what) => `<p class="muted" style="font-size:.85rem;margin-top:.4rem">Picture: AI-made with Higgsfield (GPT Image 2.6), ${what}. No real person or place.</p>`;
+const AI = (what) => `<p class="muted" style="margin-top:.4rem">Picture: AI-made with Higgsfield (GPT Image 2.6), ${what}. No real person or place.</p>`;
 const DESIGNS = [
   { slug: 'board', theme: 'chess', play: 'lob-to-take-net', name: 'The Board', short: 'Padel as a game of chess: walnut and cream, a serif voice, and every play written down like a game score.',
     body: (d) => `<div class="mark">Design 1 of 5 · The Board</div>
@@ -519,7 +519,7 @@ out('/studio/films/lesson-tour/', page({ path: '/studio/films/lesson-tour/', nav
 <h1>A guided tour of padel</h1>
 <p class="muted">Six short lessons in about two and a half minutes: five plays from the <a href="/tactics/">tactics library</a>, each played round from behind and from above while the coach explains it, then the <a href="/studio/video/">video desk</a>. Each play is shown from behind with a live map from above beside it. It opens with all six lessons, moves between them with a title, and a bar shows which lesson you are in and how much of each you have seen. Landscape for the site, portrait for phones. Made as code: the film is <a href="/studio/films/lesson-tour/v0.5/scenes.json">scenes.json</a>, drawn by the studio's renderer.</p>
 <div id="film6" data-src="/studio/films/lesson-tour/v0.5/scenes.json"></div>
-<p class="muted" style="font-size:.9rem">Keys on the film: space to play or pause, the arrows for 5 seconds back or forward, Shift and the arrows for the lessons. "Record the film" saves it once through, with its sound, as a video file made in your browser.</p>
+<p class="muted">Keys on the film: space to play or pause, the arrows for 5 seconds back or forward, Shift and the arrows for the lessons. "Record the film" saves it once through, with its sound, as a video file made in your browser.</p>
 <p class="note">Voice made by AI (ElevenLabs, a premade voice called "Alice"), the tactics library's talks, cut to their core sentences, and the video desk line. The desk lesson shows the studio's AI-made demo rally (Higgsfield), labelled in the frame; no real person appears. General coaching knowledge, not a claim about any real player. Draft, published for viewing; not posted on social media until Dinis approves this exact version (its digest is in <a href="/studio/films/lesson-tour/v0.5/manifest.json">manifest.json</a>). Sentence times for the captions come from account A's padel-plays film, with thanks. The earlier drafts, <a href="/studio/films/lesson-tour/v0.4/scenes.json">v0.4</a>, <a href="/studio/films/lesson-tour/v0.3/scenes.json">v0.3</a>, <a href="/studio/films/lesson-tour/v0.2/scenes.json">v0.2</a> and <a href="/studio/films/lesson-tour/v0.1/scenes.json">v0.1</a>, are kept as they were.</p>
 <div data-review data-version="/studio/films/lesson-tour/v0.5/"></div>
 `}));

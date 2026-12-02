@@ -60,7 +60,7 @@ label{font-size:.92rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;margin:1rem 0;padding:0;list-style:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:0;display:flex;flex-direction:column;gap:.4rem}
 .card h2,.card h3{margin:0;font-size:1.08rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
-.card .meta{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.card .meta{font-size:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .card a.go{margin-top:auto;font-weight:600}
 .two{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem}
 @media (min-width:60rem){.two{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
@@ -82,7 +82,7 @@ table{border-collapse:collapse;font-size:.9rem;margin:.6rem 0 1rem}th,td{border:
 .sheet-paper h2{color:#111}.sheet-paper .muted,.sheet-paper figcaption,.sheet-paper .ssource{color:#444}
 @media print{.top,.family-credit,.no-print,footer,.skip,.sws-version{display:none!important}main{padding:0;max-width:none}.sheet-paper{border:0;padding:0}.sgrid{grid-template-columns:repeat(2,1fr)}body{background:#fff}}
 .steps{padding-left:0;list-style:none;display:grid;gap:.35rem}.steps li{color:var(--muted)}
-.steps .steplink{min-height:30px;padding:.1rem .5rem;font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
+.steps .steplink{min-height:30px;padding:.1rem .5rem;font:1rem ui-monospace,SFMono-Regular,Menlo,monospace}
 .steps .steplink[aria-current="step"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 /* the switcher between designs, on each design page */
 .d-switch{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;font:600 .9rem/1.4 system-ui,sans-serif;margin:0 0 .4rem}
@@ -97,3 +97,6 @@ table{border-collapse:collapse;font-size:.9rem;margin:.6rem 0 1rem}th,td{border:
 
 /* the play's own controls at 1rem or more (design.b round 10, low vision) */
 .controls button,.controls select,.controls label,.controls .btn{font-size:1rem}
+/* Nothing on a Studio page under 1rem (design.b round 14, for the low-vision reader): kickers, notes, footer, menus,
+   form labels and buttons, tables and code all read at 16 px or more. Code stays monospace. */
+html body :is(.mark,.meta,.note,.muted,.d-draft,.ssource,footer,.site-links a,.own a,.family-credit summary,.family-credit a,.d-switch,.d-switch a,.d-switch span,.card p,label,button,.btn,select,input,textarea,legend,th,td,figcaption,pre,.steplink,.d-bug span,p code,li code,td code,pre code,code a){font-size:1rem}

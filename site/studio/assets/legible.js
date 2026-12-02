@@ -50,6 +50,9 @@
       if (v.name === 'top') { const pq = v.p(p.x, p.y, 0), R = Math.max(10, v.s * 0.42, (this._name || 20) * k * 0.9) + 4; boxes.push([pq[0] - R, pq[1] - R, pq[0] + R, pq[1] + R]); }
       else { const f = v.p(p.x, p.y, 0), hd = v.p(p.x, p.y, 1.75), r = Math.max(5, v.r(p.x, p.y, 1.75) * 0.24), half = Math.max((this._name || 20) * k * 1.4, r * 3); boxes.push([hd[0] - half, hd[1] - r - 4 - (this._name || 20) * k * 1.2, hd[0] + half, f[1] + 4]); }
     }
+    // and keep clear of the Play/Pause button drawn over the court (design.b round 14)
+    const stg = this.canvas.closest('.stage'), tb = stg && stg.querySelector('.stage-toggle');
+    if (tb && tb.getClientRects().length) { const cr = this.canvas.getBoundingClientRect(), br = tb.getBoundingClientRect(), sx = W / (cr.width || W), sy = H / (cr.height || H); boxes.push([(br.left - cr.left) * sx - 6 * k, (br.top - cr.top) * sy - 6 * k, (br.right - cr.left) * sx + 6 * k, (br.bottom - cr.top) * sy + 6 * k]); }
     const g = 12 * k, cands = [[q[0] + g + w / 2, q[1]], [q[0] - g - w / 2, q[1]], [q[0], q[1] - g - h], [q[0], q[1] + g + h], [q[0] + g + w / 2, q[1] - g - h], [q[0] - g - w / 2, q[1] - g - h]];
     const cover = ([cx, cy]) => { let s = 0; for (const [x1, y1, x2, y2] of boxes) { const ox = Math.min(x2, cx + w / 2) - Math.max(x1, cx - w / 2), oy = Math.min(y2, cy + h / 2) - Math.max(y1, cy - h / 2); if (ox > 0 && oy > 0) s += ox * oy; } if (cx - w / 2 < 2 || cx + w / 2 > W - 2 || cy - h / 2 < 2 || cy + h / 2 > H - 2) s += w * h; return s; };
     let best = cands[0], bs = Infinity; for (const cd of cands) { const sc = cover(cd); if (sc < bs - 1) { bs = sc; best = cd; } }
