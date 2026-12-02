@@ -140,7 +140,7 @@ main .padel-embed .credit,main .padel-film .credit{font-size:.9rem}
 .hero .in{margin:0;border-radius:0;background:var(--court);max-width:none}
 /* Low vision (design.b round 10): no text under 1rem in the main content. */
 main .kicker,main .tag,main .meta,main small,main .meta a,main .week .meta a,.ai{font-size:1rem!important}
-html body .padel-embed button,html body .padel-embed select,html body .padel-embed option,html body .padel-embed .time,html body .padel-embed label,html body .padel-embed .credit,html body .padel-film button,.padel-film select,.padel-film .time,.padel-film .credit,.padel-film label{font-size:1rem}
+html body .padel-embed button,html body .padel-embed select,html body .padel-embed option,html body .padel-embed label,html body .padel-embed .credit,html body .padel-film button,.padel-film select,.padel-film .credit,.padel-film label{font-size:1rem}
 .padel-embed .stage-toggle{font-size:1rem!important}
 .scores table{width:100%;border-collapse:collapse;margin:.6rem 0}
 .scores caption{text-align:left;font-weight:700;padding:.3rem 0}
@@ -152,3 +152,4 @@ table{font-size:1rem}
 .card p{color:var(--fg)}
 /* design.b round 13: every page 16 px or more, header and footer included. */
 .nav a,footer.site,footer.site a,footer.site p,.family-credit,.family-credit *,.picker summary,.picker .pname,.picker .pidea,.picker *,main .src,main .src a,main .badge{font-size:1rem!important}
+html body .padel-embed .time,html body .padel-film .time{font-size:1.15rem}
