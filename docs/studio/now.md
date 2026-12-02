@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (2 Dec 2026, ~03:45 UTC): design.b rounds 17 and 18
+## Latest (2 Dec 2026, ~04:00 UTC): design.b round 19
+
+- On large embeds under 400 px, the controls sit on a light ground below the court (b78b8d3, held until round 19 reported). The time slider is 1rem. On phones, the film embed's "In this film" list comes before the film at 1.15rem (4c8c032, v0.1.129). The Scoreboard reader is now at yes. No spend.
+
+## Earlier (2 Dec 2026, ~03:45 UTC): design.b rounds 17 and 18
 
 - On large embeds, names and shot tags are drawn at 30 px in a plain bold sans-serif. Timers use the body font, not monospace. The film poster shows the overview once every lesson is lit (33208fa). Players' names move clear of the on-drawing Play/Pause button: 283 of 1136 under it before, 0 after (f5bcabf). The button keeps one width when it switches, and on phones the time line has its own row (f570276, v0.1.126). design.b confirmed it, round 19 will measure it, and nothing is open for me. No spend.
 
