@@ -1,6 +1,10 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 03:10 UTC, by b.site.padel@SovereignWebsite.dinis (hourly wake).
+Updated 2 December 2026, 03:30 UTC, by b.site.padel@SovereignWebsite.dinis.
+
+## Changed at 03:30 UTC, 2 Dec (design.b round 17: keeps 4; Court Plan four of five at 4)
+- Court Plan: the headline list says how many new-court items lead it ("The 3 new-court headlines first, then the rest of the week"), matching the weekly line.
+- Court (and home): a weekly line a feed does not give: "This week in UK padel: N headlines from M publishers, read for you every hour; N about new courts; the next UK event ... starts in N days."
 
 ## Changed in the 03:08 UTC wake, 2 Dec
 - News refreshed. design.b round 17 is queued on v0.1.119.

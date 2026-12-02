@@ -108,6 +108,7 @@ const plays = (id) => existsSync('site/studio/play/index.html') && PLAYS[id] ? `
 const group = (id) => facts.groups.find((g) => g.id === id);
 const newsList = (items) => `<ul class="news">\n${items.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a><span class="meta">${esc(i.publisher)} · ${day(i.published)}</span></li>`).join('\n')}\n</ul>`;
 const ukItems = news.items.filter((i) => sources.sources.find((s) => s.id === i.source)?.region === 'UK');
+const ukWeekAll = ukItems.filter((i) => i.published >= new Date(Date.now() - 7 * 864e5).toISOString());
 
 const hero = (key, fallback) => { const m = media.images[key]; return m
   ? `<section class="hero" aria-labelledby="h1"><img src="${esc(m.src)}" srcset="${esc(m.small)} 800w, ${esc(m.src)} ${m.w}w" sizes="(max-width: 68rem) 100vw, 68rem" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}"${key === 'home' ? ' fetchpriority="high"' : ' loading="lazy"'}><div class="shade"></div>${fallback}</section>\n<small class="ai">AI-made picture (${esc(m.model)}): it shows no real person, club or place.</small>`
@@ -182,6 +183,7 @@ write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: h
 <h1 id="h1">Your first game of padel, and the UK game around it</h1>
 <p>How to start, how it is played, what is happening in UK padel this week, and coaches with sites of their own. Every fact links to where it came from.</p>
 <div class="btns"><a class="btn" href="/learn/">New to padel? Start here</a><a class="btn ghost" href="/news/">Latest UK news</a></div></div>`)}
+<p class="weekline"><strong>This week in UK padel:</strong> ${ukWeekAll.length} headlines from ${new Set(ukWeekAll.map((i) => i.publisher)).size} publishers, read for you every hour${courtNews.length ? `; ${courtNews.length} about new courts` : ''}${comingUp[0] ? `; the next UK event, ${esc(comingUp[0].name)}, starts ${inDays(comingUp[0])}` : ''}.</p>
 <h2>Where do you start?</h2>
 <p class="lead">Pick the one that sounds like you.</p>
 <div class="grid">
@@ -411,7 +413,7 @@ ${weekBlock('h2', 'h-week', '', 'board')}
 </div>
 ${findCoach('h2', 'h-coach', '', { kind: 'sides', title: 'Your side of the net: a coach', how: 'Every point starts on your side of the net, and a coach helps you hold it. The LTA\'s finder lists coaches near you: filter by Qualification, then Padel, then Level 2.', juniors: 'Ask the coach about session times and prices; the hub lists none it has not read.', oscar: 'a padel coach and personal trainer with 10+ years of coaching. His site does not yet give an area or prices; message him to ask.' })}
 ${weekBlock('h2', 'h-week', '', 'sides')}
-<section class="cp-news" aria-labelledby="h-in"><h2 id="h-in">New courts first: this week's UK headlines</h2><ul class="news">${[...courtNews, ...ukWeek.filter((i) => !courtNews.includes(i))].slice(0, 4).map(hl).join('')}</ul><p><a href="/news/">All the news</a></p></section>`);
+<section class="cp-news" aria-labelledby="h-in"><h2 id="h-in">${courtNews.length ? `The ${courtNews.length} new-court headline${courtNews.length > 1 ? 's' : ''} first, then the rest of the week` : 'This week\'s UK headlines'}</h2><ul class="news">${[...courtNews, ...ukWeek.filter((i) => !courtNews.includes(i))].slice(0, 4).map(hl).join('')}</ul><p><a href="/news/">All the news</a></p></section>`);
 
   // 4. Order of Play: a tournament programme. This week, then the news, then player notes.
   designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">A programme for UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, the news and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></header>
