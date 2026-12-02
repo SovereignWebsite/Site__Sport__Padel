@@ -41,3 +41,5 @@ body.d4{--paper:#fbf8f1;--ink:#1c1a16;--rule:#cfc6b4;--red:#8a1f1f;background:va
 /* The feature presentation: the programme's film, framed like a printed plate. */
 .d4 .op-feature{border-top:4px double var(--ink);border-bottom:4px double var(--ink);padding:.4rem 0 1rem;margin:2rem 0}
 .d4 .op-feature h2{border:0}
+.d4 .op-notes{grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr))}
+.d4 .op-cover h1{font-size:clamp(2rem,10vw,5rem);overflow-wrap:break-word}

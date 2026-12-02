@@ -94,3 +94,18 @@ a.tryc{color:var(--fg);text-decoration:none}a.tryc:hover,a.tryc:focus-visible{ou
 a.tryc h3{color:var(--accent)}
 .tryrow{grid-template-columns:repeat(2,1fr);gap:.6rem}@media (min-width:44rem){.tryrow{grid-template-columns:repeat(4,1fr)}}
 a.tryc{padding:.7rem .8rem}a.tryc h3{font-size:1rem;margin:0}
+/* The Studio's film and play controls wrap on narrow screens (design.b round 6: Order of Play scrolled sideways). */
+main .padel-film .controls,main .padel-embed .controls{flex-wrap:wrap}
+main .padel-film select,main .padel-embed select{max-width:100%}
+main .padel-film .controls .grow{flex:1 1 8rem;min-width:0}
+/* Reflow at 200% zoom (about 195 px wide): grids and cards may shrink below their usual minimum. */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr))}
+.vids{grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr))}
+.dz{grid-template-columns:repeat(auto-fill,minmax(min(11rem,100%),1fr))}
+.evo{grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr))}
+footer.site a,footer.site p{overflow-wrap:anywhere}
+.hero h1{overflow-wrap:break-word;hyphens:auto}
+.hero .in{min-width:0}
+.week-cols>div{min-width:0}
+main small,main .meta{overflow-wrap:anywhere}
+main p,main li,main dd,main h3{overflow-wrap:anywhere}

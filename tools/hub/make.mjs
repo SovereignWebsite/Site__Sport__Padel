@@ -58,6 +58,7 @@ function page({ path, title, desc, body, card, css, bodyClass, design }) {
 <link rel="alternate" type="application/feed+json" title="Padel news, UK first (JSON Feed)" href="/feeds/news.json">
 <link rel="alternate" type="application/rss+xml" title="Padel news, UK first (RSS)" href="/feeds/news.xml">
 <link rel="stylesheet" href="/assets/hub.css">
+<script src="/assets/menus.js" defer></script>
 ${cur ? '<link rel="stylesheet" href="/assets/picker.css">\n' : ''}${css ? `<link rel="stylesheet" href="${css}">\n` : ''}<style>
 ${famCss}
 </style>
@@ -349,6 +350,7 @@ ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s
 
   // 2. Scoreboard: dark first. Real counts as the score; a results board of headlines; the next fixture.
   designPage(2, `<section class="sb" aria-labelledby="h1"><p class="sb-kicker">Padel UK hub · live board</p><h1 id="h1">Everything padel, in one place</h1>
+<div class="sb-screen" role="group" aria-labelledby="h-screen"><p class="sb-screen-h" id="h-screen">On the big screen: defending off the back glass</p>${embed('back-glass-defence', 'broadcast')}</div>
 <div class="sb-board" role="list">
 <div class="sb-cell" role="listitem"><span class="sb-n">${ukWeek.length}</span><span class="sb-l">UK headlines this week</span></div>
 <div class="sb-cell" role="listitem"><span class="sb-n">${up.length}</span><span class="sb-l">UK events coming up</span></div>
@@ -356,7 +358,6 @@ ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s
 <div class="sb-cell" role="listitem"><span class="sb-n">${facts.groups.reduce((t, g) => t + g.facts.length, 0)}</span><span class="sb-l">sourced facts</span></div>
 </div>
 <p class="btns"><a class="btn" href="/learn/">New to padel? Start here</a><a class="btn ghost" href="/learn/#court">How the court works</a></p></section>
-<section class="sb-screen" aria-labelledby="h-screen"><h2 id="h-screen">On the big screen: defending off the back glass</h2>${embed('back-glass-defence', 'broadcast')}</section>
 ${weekBlock()}
 ${findCoach('h2', 'h-coach', '', { title: 'The line-up: find your coach', how: 'Accredited coaches near you, on the LTA\'s board. Set Qualification to Padel, then Level 2.', juniors: 'Ask the coach for times and prices before you book. The hub shows no price it has not read.', oscar: '10+ years coaching padel and personal training. Area and prices: not on his site yet. Message him to ask.' })}
 <section aria-labelledby="h-res"><h2 id="h-res">This week's UK headlines</h2><ol class="sb-res">${ukWeek.map(hl).join('')}</ol><p><a href="/news/">All the news</a></p></section>
@@ -365,12 +366,12 @@ ${findCoach('h2', 'h-coach', '', { title: 'The line-up: find your coach', how: '
   // 3. Court Plan: the page drawn as a court from above. Play on one side of the net, follow on the other.
   const box = ([h, t, d]) => `<a class="cp-box" href="${h}"><strong>${t}</strong><span>${esc(d)}</span></a>`;
   designPage(3, `<section class="cp-head" aria-labelledby="h1"><h1 id="h1">Everything padel, in one place</h1><p>Seen from above: everything for playing on one side of the net, everything to follow on the other. Every fact links to where it came from.</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></section>
+<section class="cp-lab" aria-label="Court lab"><div data-padel-shots data-heading="2"></div></section>
 <div class="cp-court" role="group" aria-label="The hub drawn as a padel court">
 <div class="cp-half cp-play"><p class="cp-side">Play</p>${box(navCards[0])}${box(navCards[6])}${box(navCards[4])}${box(navCards[5])}</div>
 <div class="cp-net" aria-hidden="true"></div>
 <div class="cp-half cp-follow"><p class="cp-side">Follow</p>${box(navCards[1])}${box(navCards[3])}${box(navCards[2])}<a class="cp-box" href="/news/archive/"><strong>Archive</strong><span>Every headline, week by week</span></a></div>
 </div>
-<section class="cp-lab" aria-label="Court lab"><div data-padel-shots data-heading="2"></div></section>
 <section aria-labelledby="h-serve"><h2 id="h-serve">The serve, in four lines</h2>${factList(group('serve'))}</section>
 ${findCoach('h2', 'h-coach', '', { title: 'Your side of the net: a coach', how: 'Every point starts on your side of the net, and a coach helps you hold it. The LTA\'s finder lists coaches near you: filter by Qualification, then Padel, then Level 2.', juniors: 'Ask the coach about session times and prices; the hub lists none it has not read.', oscar: 'a padel coach and personal trainer with 10+ years of coaching. His site does not yet give an area or prices; message him to ask.' })}
 ${weekBlock()}

@@ -23,3 +23,5 @@ body.d3{--turf:#17457f;--turf2:#123866;--glass:#bcd7f2}
 .d3 .cp-news{border-top:10px solid var(--glass);padding-top:.4rem}
 /* The court lab sits under the court plan: the same court, from above, with a shot on it. */
 .d3 .cp-lab{background:var(--card);border-top:10px solid var(--glass);padding:.4rem 1rem 1rem;margin:2rem 0}
+.d3 .cp-half{min-width:0}.d3 .cp-box{min-width:0;overflow-wrap:anywhere}
+@media (max-width:260px){.d3 .cp-half{grid-template-columns:1fr}}

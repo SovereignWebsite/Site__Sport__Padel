@@ -17,3 +17,5 @@
 .pidea{font-size:.85rem;opacity:.85}
 .pall{display:inline-flex;align-items:center;min-height:44px;margin-top:.6rem;font-weight:700;color:inherit}
 @media print{.pbar{display:none}}
+.pcard{min-width:0}.pcard img{max-width:100%}
+@media (max-width:260px){.ppanel ul{grid-template-columns:1fr}.pbar{padding-right:0}}

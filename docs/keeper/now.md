@@ -176,6 +176,14 @@ The proxy adds Google credentials: YouTube Data API v3 (find public padel videos
 - Each design gets a moving centrepiece in its own idea: Scoreboard "On the big screen" (a live play, broadcast look), Court Plan the court lab under the court plan, Order of Play a "Feature" plate with the approved tour v0.5. Court has the "Try it yourself" row; Brief stays plain on purpose. All start only on Play.
 - Phone heights 7,062 / 6,187 / 6,304 / 4,861 / 3,340 px; axe clean light and dark. Spend: US$0.27 of US$15.
 
+## 2 December 2026, 00:20 UTC: design.b round 6 (d84c0ea)
+- Keeps 4, M4. Court Plan had all five personas at 4+ for the first time. On "very text based", only Court's first phone screen had much picture.
+- Fixed, the hard rule first: Order of Play scrolled sideways (the film's control row did not wrap). The hub now wraps the Studio's film and play controls, and every page reflows at 195 px wide (200 per cent zoom): grids and cards may shrink, and long addresses wrap. Checked on 16 pages: no sideways scroll.
+- Esc now closes "Choose a design" and "Sovereign Website" and returns focus (assets/menus.js, the pattern from Oscar's site), on every page make.mjs builds.
+- Each design's play now starts on its first phone screen: Scoreboard's big screen sits under the title (477 px), Court Plan's court lab above the plan (769), Order of Play's film after the cover (796).
+- Heights 7,215 / 6,136 / 6,317 / 4,859 / 3,340 px; axe clean light and dark.
+- Still to do from round 6: give each design its own idea below the fold (week, coach and headline boxes are shared, only restyled); larger AI and replay captions on Court; Scoreboard's empty black band on desktop; Order of Play's red links and thin serif for low vision.
+
 ## Waits on Dinis
 - https://padel.sport.sovereignweb.site/coaches/ - photos you take for the coaching section (adults), with consent from anyone in them.
 - https://padel.sport.sovereignweb.site/designs/ - the hub is at M4, ready for you: look at the five designs, correct any fact, and pick one (design 1, Court, is live and rated 4). Your yes moves it to M5.
