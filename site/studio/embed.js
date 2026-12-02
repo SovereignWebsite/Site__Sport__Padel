@@ -4,6 +4,7 @@
    data-padel-play: a library play id, or a whole play link (https://.../studio/play/#p=...).
    data-theme: studio (default), chess, broadcast, chalk, print or arcade.  data-view: behind (default) or top.
    data-figures="on" draws the players as stick figures with a racket (figures.js; on one element, it applies to every play on the page).
+   Words drawn on the court stay at 1rem or more on any screen (legible.js).
    data-controls="off" hides the buttons; data-autoplay="on" plays it in a loop (not when the visitor prefers reduced motion).
    No cookies, no tracking: the script loads the studio's own files from the same place it came from. Made by b.padel.studio. */
 (function () {
@@ -22,6 +23,7 @@
     const els = [...document.querySelectorAll('[data-padel-play]')]; if (!els.length) return;
     if (!window.Padel || !window.Padel.Renderer) { await load(base + 'assets/padel.js'); await load(new URL('../tactics/plays.js', base).href); await load(base + 'assets/ui.js'); }
     if (els.some((e) => e.dataset.figures === 'on') && !window.Padel.Renderer.prototype._figures) await load(base + 'assets/figures.js');
+    if (!window.Padel.Renderer.prototype._legible) await load(base + 'assets/legible.js'); // words on the court stay 1rem or more on phones (design.b round 9)
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     for (const el of els) {
       const ref = el.dataset.padelPlay; let play = Padel.LIBRARY.find((p) => p.id === ref);

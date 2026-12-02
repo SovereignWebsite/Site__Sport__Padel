@@ -64,7 +64,7 @@ ${scripts.map((s) => `<script src="${s}"></script>`).join('\n')}
 `;
 }
 const out = (p, html) => { const f = `site${p}index.html`; mkdirSync(f.replace(/index\.html$/, ''), { recursive: true }); writeFileSync(f, html); console.log('wrote', f); };
-const CORE = ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/figures.js']; // the Studio's own pages draw stick figures (Dinis, 1 Dec); film pages list their own scripts
+const CORE = ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/figures.js', '/studio/assets/legible.js']; // the Studio's own pages draw stick figures (Dinis, 1 Dec); film pages list their own scripts
 
 // ---- studio home
 out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animated plays',

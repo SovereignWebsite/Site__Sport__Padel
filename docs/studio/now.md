@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (2 Dec 2026, ~00:35 UTC): Esc closes the menu on /studio/
+## Latest (2 Dec 2026, ~01:40 UTC): words on the court at 1rem or more
+
+- design.b round 9 (via the keeper), for the low-vision tester: new plug-in site/studio/assets/legible.js keeps every word drawn on the court (title, shot labels, player names, the step caption) at 16 CSS pixels or more at any displayed width; on a phone the step caption is left to the caption under the court, top-view discs grow to hold the name, and the small "Padel Studio · time" line gives way to the on-drawing Play/Pause. Loaded by every generated Studio page and by embed.js. padel.js, figures.js and the films are untouched (no digest changes). Measured on a 390 px phone: smallest text 16.3 px. No spend.
+
+## Earlier (2 Dec 2026, ~00:35 UTC): Esc closes the menu on /studio/
 
 - design.b round 7 (via the keeper): every /studio/ and /tactics/ page now loads the hub's /assets/menus.js (added in the page() template of gen-pages.mjs), so Esc closes the "Sovereign Website" menu and puts focus back on its button. Commit fae5818; checked in Playwright; keeper and design.b told. Earlier the same evening: the film embed's controls wrap on phones (91631a0).
 
