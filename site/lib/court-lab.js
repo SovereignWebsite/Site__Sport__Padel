@@ -43,7 +43,7 @@
     const end = () => { const g = cur.path[cur.path.length - 1]; place(g.to[0], g.to[1], 0); };
     function draw() {
       cancelAnimationFrame(raf); pl.innerHTML = ''; marks.innerHTML = '';
-      const dot = (x, y, fill, ink, ch, sq) => { pl.append(sq ? sv('rect', { x: x - 6.2, y: y - 6.2, width: 12.4, height: 12.4, rx: 1.2, fill, stroke: ink, 'stroke-width': .7 }) : sv('circle', { cx: x, cy: y, r: 6.6, fill, stroke: ink, 'stroke-width': .6 }));
+      const dot = (x, y, fill, ink, ch, sq) => { pl.append(sq ? sv('rect', { x: x - 7.4, y: y - 7.4, width: 14.8, height: 14.8, rx: 1.2, fill, stroke: ink, 'stroke-width': .7 }) : sv('circle', { cx: x, cy: y, r: 6.6, fill, stroke: ink, 'stroke-width': .6 }));
         const tx = sv('text', { x, y: y + 2.7, 'text-anchor': 'middle', 'font-size': 7.8, 'font-weight': 700, fill: ink, 'font-family': 'system-ui,sans-serif', transform: tall ? `rotate(-90 ${x} ${y})` : '' }); tx.textContent = ch; pl.append(tx); };
       cur.us.forEach(([x, y]) => dot(x, y, '#f08a43', '#3a1a05', t.you));
       cur.them.forEach(([x, y]) => dot(x, y, '#f1f6f4', '#0a3b3a', t.opp, true));

@@ -76,3 +76,4 @@ body.d4{color-scheme:light}
 /* design.b round 18: darker red for dates on the cream. */
 @media (prefers-color-scheme:light){body.d4{--red:#5a0e0e}}
 .d4 .op-when,.d4 .op-date{color:var(--red);font-weight:600}
+.d4 main{font-size:1.2rem}
