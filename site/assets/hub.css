@@ -155,3 +155,6 @@ table{font-size:1rem}
 html body .padel-embed .time,html body .padel-film .time{font-size:1.15rem}
 /* design.b round 14: /designs/ blurbs and film credits at 1rem. */
 .dz span,main .padel-embed .credit,main .padel-film .credit,main .padel-film .credit a,main .padel-embed .credit a{font-size:1rem!important}
+/* b.padel.studio's large embed (data-size="large", Scoreboard): let its 1.15rem controls and captions through. */
+[data-size=large] .stage-toggle,[data-size=large].padel-embed .stage-toggle,[data-size=large] .caption,[data-size=large] .status,[data-size=large] .credit,[data-size=large] button,[data-size=large] select,[data-size=large] label{font-size:1.15rem!important}
+[data-size=large] .time{font-size:1.3rem!important}

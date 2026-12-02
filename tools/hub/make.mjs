@@ -385,7 +385,7 @@ ${Object.values(S).map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>${s
   // 2. Scoreboard: dark first. Real counts as the score; a results board of headlines; the next fixture.
   designPage(2, `<section class="sb" aria-labelledby="h1"><p class="sb-kicker">Padel UK hub · this week's board: news, fixtures, videos</p><h1 id="h1">UK padel this week: news, fixtures, plays</h1>
 <p class="btns sb-start"><a class="btn" href="/learn/">New to padel? Start here</a></p>
-<div class="sb-screen" role="group" aria-labelledby="h-screen"><p class="sb-screen-h" id="h-screen">Step through it: your first serve, then move in to the net</p>${embed('serve-and-move-in', 'broadcast')}</div>
+<div class="sb-screen" role="group" aria-labelledby="h-screen"><p class="sb-screen-h" id="h-screen">Step through it: your first serve, then move in to the net</p>${embed('serve-and-move-in', 'broadcast').replace('data-padel-play=', 'data-size="large" data-padel-play=')}</div>
 <div class="sb-board" role="list">
 <div class="sb-cell sb-latest" role="listitem"><span class="sb-l">Latest UK headline</span>${ukWeek[0] ? `<a href="${esc(ukWeek[0].url)}">${esc(ukWeek[0].title)}</a><span class="sb-l">${esc(ukWeek[0].publisher)} · ${day(ukWeek[0].published)} · one of ${ukWeek.length} this week</span>` : '<span>No UK headlines yet this week.</span>'}</div>
 <div class="sb-cell" role="listitem"><span class="sb-n">${up.length}</span><span class="sb-l">UK events coming up</span></div>
