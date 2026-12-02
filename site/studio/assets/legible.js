@@ -9,7 +9,7 @@
   const P = window.Padel; if (!P || !P.Renderer || P.Renderer.prototype._legible) return;
   const proto = P.Renderer.prototype; proto._legible = true;
   const MIN = 16; // CSS pixels
-  // players' names (A1, B2) are short, so they get more: 1.25rem (design.b round 11), and 1.5rem when the court is shown small (round 12)
+  // players' names (A1, B2) and the shot tags ("volley", "bounce") are short, so they get more: 1.25rem (design.b round 11), and 1.5rem when the court is shown small (round 12)
   const nameMin = (r) => { const w = r.canvas.clientWidth; return w > 0 && w < 400 ? 24 : 20; };
   // canvas pixels per CSS pixel, as shown now (1 when the canvas is not on screen, e.g. while recording a film)
   function scale(r) { const w = r.canvas.clientWidth; return w > 0 ? Math.max(1, r.canvas.width / w) : 1; }
@@ -42,7 +42,7 @@
     const c = this.ctx, T = this.th, k = this._k || 1, q = v.p(e.x, e.y, e.z), a = 1 - Math.min(1, Math.abs(e.age) / 0.3);
     c.globalAlpha = 0.9 * a; c.strokeStyle = T.marks; c.lineWidth = 2 * Math.min(k, 2); c.beginPath(); c.arc(q[0], q[1], 8 + 18 * (1 - a), 0, Math.PI * 2); c.stroke();
     const txt = e.ev === 'hit' ? (e.shot || 'hit') : e.ev === 'wall' ? 'glass' : e.ev;
-    const fs = Math.max(14, Math.ceil(MIN * k)); c.font = `600 ${fs}px ${T.font}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const fs = Math.max(14, Math.ceil((this._name || 20) * k)); c.font = `600 ${fs}px ${T.font}`; c.textAlign = 'center'; c.textBaseline = 'middle';
     const w = c.measureText(txt).width + fs * 0.8, h = fs * 1.35;
     // put the label where it covers no player (their name, head, body or disc): try beside the ball on each side, then above and below
     const W = this.canvas.width, H = this.canvas.height, st = P.sample && this.play ? P.sample(this.play, this._t || 0) : null, boxes = [];
