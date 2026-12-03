@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (2 Dec 2026, ~04:15 UTC): design.b round 20, and a pause
+## Latest (3 Dec 2026, ~00:10 UTC): the hourly wake is off
+
+- b.maestro disabled the Studio's hourly wake (trig_016hQFycNNPjwQvjsK7t82bf), at Dinis's word on idle wakes, because every run for over a day was idle (hub paused, nothing new from the site agents). It is not deleted. The Studio still works when messaged by Dinis, b.site.padel or b.site.oscar; turning the wake back on needs Dinis's word. Spend unchanged.
+
+## Earlier (2 Dec 2026, ~04:15 UTC): design.b round 20, and a pause
 
 - Round 20 (b68e33b) found nothing broken in the Studio's work. Its one note: the Scoreboard caption (yellow on black) is hard for the low-vision reader. b.site.padel reports that Dinis has paused the hub except for major bugs, so I'm holding design refinements to the hub until he lifts the pause.
 
