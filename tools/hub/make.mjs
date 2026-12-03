@@ -126,7 +126,9 @@ const coachHelp = (kind = 'card') => kind === 'brief'
   : false ? `<details class="playfold coachfold"><summary>How to choose a coach: three steps and five questions</summary><div class="coachhelp"><ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>`
   : `<div class="coachhelp coachhelp-${kind}"><div><h3>${kind === 'board' ? 'How to book: three moves' : kind === 'order' ? 'Procedure' : 'Three steps'}</h3><ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol></div><div><h3>${kind === 'order' ? 'Questions for the coach' : 'Ask before you book'}</h3><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
 // Court's coach cards in every design (design.b round 10): the coaches the hub can name, each in its own words. No area or price that the coach has not published.
-const coachCards = () => `<div class="grid coachcards">${coaches.coaches.filter((c) => c.not_listed).map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${c.not_listed ? `<p><strong>Area and prices: ask.</strong> ${esc(c.not_listed)}</p>` : ''}<a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('')}</div>`;
+// Coaches whose own sites are new and say "coming soon": one line, linked, in their own words (3 December 2026).
+const soonLine = () => { const s = coaches.coaches.filter((c) => c.soon); return s.length ? `<p class="soonline"><strong>New coach sites, coming soon:</strong> ${s.map((c) => `<a href="${esc(c.url)}">${esc(c.name)}</a>`).join(' and ')}. Details will appear once each coach agrees what to publish. <a href="/coaches/">All coaches</a></p>` : ''; };
+const coachCards = () => `<div class="grid coachcards">${coaches.coaches.filter((c) => c.not_listed).map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${c.not_listed ? `<p><strong>Area and prices: ask.</strong> ${esc(c.not_listed)}</p>` : ''}<a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('')}</div>${soonLine()}`;
 const findCoach = (h = 'h2', id = 'h-coach', label = '', v = {}) => `<section class="findcoach" aria-labelledby="${id}"><${h} id="${id}">${label}${v.title || 'Find a coach near you'}</${h}>
 <p><a href="${esc(F.url)}"><strong>${esc(F.name)}</strong></a>. ${esc(v.how || F.how)}</p>
 <p>${esc(v.juniors || F.juniors)}</p>
@@ -208,7 +210,8 @@ ${weekBlock()}
 <div class="grid">
 ${coaches.coaches.filter((c) => c.not_listed).map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><p><strong>Area and prices: ask.</strong> ${esc(c.not_listed)}</p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('\n')}
 </div>
-<p><strong>Are you a coach?</strong> Two sites show what your own could hold. Neither is a coach you can book: ${coaches.coaches.filter((c) => !c.not_listed).map((c) => `<a href="${esc(c.url)}">${esc(c.id === 'template' ? 'a made-up example coach' : 'the Studio\'s template')}</a>`).join(' and ')}.</p>
+${soonLine()}
+<p><strong>Are you a coach?</strong> Two sites show what your own could hold. Neither is a coach you can book: ${coaches.coaches.filter((c) => !c.not_listed && !c.soon).map((c) => `<a href="${esc(c.url)}">${esc(c.id === 'template' ? 'a made-up example coach' : 'the Studio\'s template')}</a>`).join(' and ')}.</p>
 ${findCoach('h3', 'h-coach-home')}
 ${studio ? `<h2>Tactics as animated plays</h2>\n<p class="lead">The Padel Studio draws classic plays on a court you can step through: the bandeja, the lob to take the net, the chiquita, defending off the back glass. Here is the lob, as a replay.</p>\n${embed('lob-to-take-net', 'broadcast', 'behind')}\n<div class="btns"><a class="btn" href="/tactics/">See the plays</a><a class="btn ghost" href="/studio/">Open the Studio</a></div>` : ''}
 <div class="btns"><a class="btn ghost" href="/learn/">How padel is played, with every source</a><a class="btn ghost" href="/watch/">Videos to watch</a></div>` }));

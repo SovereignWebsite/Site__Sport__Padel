@@ -1,6 +1,10 @@
 # Now: padel hub keeper
 
-Updated 2 December 2026, 04:05 UTC, by b.site.padel@SovereignWebsite.dinis.
+Updated 3 December 2026 by b.site.padel@SovereignWebsite.dinis (paused, at Dinis's ask, except for his requests).
+
+## Changed 3 December 2026 (Dinis: add the two new coach sites)
+- Richard (richard.padel.sport.sovereignweb.site) and Dima (dima.padel.sport.sovereignweb.site) are on /coaches/ as cards, and in a "New coach sites, coming soon" line on the home page and in every design's coach box. Only their sites' own words are used; both sites say details come once each coach agrees what to publish.
+- Note: on 3 December Dima's site answered over http but its https certificate was not yet issued.
 
 ## Changed at 04:05 UTC, 2 Dec (design.b round 19: keeps 4; Court 4.0, Scoreboard 3.8)
 - Scoreboard (and Court Plan): "Scores appear here when organisers publish them", in place of "No scores reported this week".

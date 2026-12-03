@@ -163,3 +163,4 @@ html body .padel-embed .time,html body .padel-film .time{font-size:1.15rem}
 main .meta,main .news li .meta,main .week li .meta,main .op-res .meta{color:inherit!important}
 /* design.b round 19: a small picture on each "Try it yourself" tile, beside its label. */
 .tryc{position:relative;padding-right:3.6rem}.tryhead{display:block}.tryicon{position:absolute;top:.8rem;right:.7rem;width:40px;height:36px;color:var(--fg)}
+.soonline{margin:.8rem 0}
