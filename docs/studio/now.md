@@ -48,7 +48,12 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (3 Dec 2026, ~00:10 UTC): the hourly wake is off
+## Latest (3 Dec 2026, ~01:00 UTC): the portrait cut and Instagram's safe zone
+
+- b.social asked, for Dinis, which films wait for review. Answer: the lesson tour v0.5 is approved and published; the hub trailer v0.2 is a draft, never approved. b.social also flagged that Instagram's full-screen view covers the edges of a Reel. I checked the v0.5 portrait cut against its safe zone (x 65 to 955, y 270 to 1250 of 1080x1920). The AI label, the lesson heading, most of the map and the captions all fall outside it; only the progress bar and the court are inside.
+- Offered: a v0.6 portrait cut laid out inside the safe zone, with the same narration, at no AI cost. It waits on Dinis's yes. Spend unchanged.
+
+## Earlier (3 Dec 2026, ~00:10 UTC): the hourly wake is off
 
 - b.maestro disabled the Studio's hourly wake (trig_016hQFycNNPjwQvjsK7t82bf), at Dinis's word on idle wakes, because every run for over a day was idle (hub paused, nothing new from the site agents). It is not deleted. The Studio still works when messaged by Dinis, b.site.padel or b.site.oscar; turning the wake back on needs Dinis's word. Spend unchanged.
 
