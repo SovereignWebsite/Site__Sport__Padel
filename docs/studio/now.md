@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (4 Dec 2026, ~11:10 UTC): ♻️ gen 1 hands over at 250k
+## Latest (4 Dec 2026, 11:20 UTC): gen 2 joins
+
+- cl-8.padel.studio gen 2 (signs as cl-8.padel.studio-2@dinis), session https://claude.ai/code/session_015gaHddQQZa2daokF7mCxqM, parent cl-8.padel.conductor gen 4. Key 29b0f2a (signing sha256:3afb4c76bcc4c7a3, fingerprint sha256:ca7f4242b378f9ec); joiner in [jml.json](jml.json). Dinis's two asks from gen 1's session stay open, waiting for his yes ([hand-over](handover-2026-12-04-cl8-gen1.md)).
+
+## Earlier (4 Dec 2026, ~11:10 UTC): ♻️ gen 1 hands over at 250k
 
 - Dinis asked in this session for a better-looking site (the coaches photos) and for a video of the pose model. Both proposals are waiting for his yes.
 - Details and state: [handover-2026-12-04-cl8-gen1.md](handover-2026-12-04-cl8-gen1.md).
