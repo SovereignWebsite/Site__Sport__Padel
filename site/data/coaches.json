@@ -1,6 +1,6 @@
 {
  "about": "The coaches shown on the padel hub. Each card uses only the coach's own site's words, copied from its data file, with the date read. Nothing about a real person goes here without that person's consent.",
- "read": "2026-12-03",
+ "read": "2026-12-04",
  "coaches": [
   {
    "id": "oscar",
@@ -11,29 +11,47 @@
    "text": "Oscar is a padel coach and personal trainer with 10+ years of coaching experience. Message him on Instagram.",
    "source": "In Oscar's own words, from his site's coach.json (github.com/SovereignWebsite/Site__Sport__Padel__Oscar), read 1 December 2026. Kept by its own agent.",
    "cta": "Visit Oscar's site",
-   "not_listed": "Area and prices are not on Oscar's site yet (it says: no online booking, no prices and no timetable yet). Message him to ask."
+   "not_listed": "Area and prices are not on Oscar's site yet (it says: no online booking, no prices and no timetable yet). Message him to ask.",
+   "photo": "/assets/coaches/oscar.jpg",
+   "photo_alt": "Oscar in a gym, in a lunge stretch, wearing a light blue training top.",
+   "photo_credit": "Photo from Oscar's public Instagram, used with his agreement, as his site says.",
+   "designs": "https://oscar.padel.sport.sovereignweb.site/designs/",
+   "coach": true,
+   "photo_pos": "30% 30%"
   },
   {
    "id": "richard",
    "name": "Richard, padel coach",
    "kind": "Coach's own site",
    "url": "https://richard.padel.sport.sovereignweb.site/",
-   "line": "Richard's own site as a padel coach. Coming soon.",
-   "text": "Richard's own site as a padel coach. Coming soon: This site is being put together with Richard. Details of coaching, sessions and how to get in touch will appear once Richard has agreed what to publish.",
-   "source": "In the words of Richard's own site (github.com/SovereignWebsite/Site__Sport__Padel__Richard), read 3 December 2026. Kept by its own agent.",
+   "line": "Padel coach. Details of his coaching will appear in his own words once agreed.",
+   "text": "Richard's own site as a padel coach: \"Every point starts on the board.\" What he offers, for whom and where will appear in his own words once agreed. For now it shows animated plays from the Padel Studio.",
+   "source": "In the words of Richard's own site (github.com/SovereignWebsite/Site__Sport__Padel__Richard), read 4 December 2026. Kept by its own agent.",
    "cta": "Visit Richard's site",
-   "soon": true
+   "not_listed": "No area, prices or sessions published yet. His site will add a public way to reach him once he chooses one.",
+   "photo": "/assets/coaches/richard.webp",
+   "photo_alt": "Richard, padel coach",
+   "photo_credit": "Photo: @richardbrooks_ on Instagram, as credited on Richard's site.",
+   "designs": "https://richard.padel.sport.sovereignweb.site/designs/",
+   "coach": true,
+   "photo_pos": "center 30%"
   },
   {
    "id": "dima",
    "name": "Dima, padel coach",
    "kind": "Coach's own site",
    "url": "https://dima.padel.sport.sovereignweb.site/",
-   "line": "Dima's own site as a padel coach. Coming soon.",
-   "text": "Dima's own site as a padel coach. Coming soon: This site is being set up with Dima. Details of coaching, sessions and how to get in touch will appear once Dima has agreed what to publish.",
-   "source": "In the words of Dima's own site (github.com/SovereignWebsite/Site__Sport__Padel__Dima), read 3 December 2026. Kept by its own agent.",
+   "line": "Coaches padel and tennis at Rocks Lane in London.",
+   "text": "Dima coaches padel and tennis at Rocks Lane in London. His site does not list prices until he sets them; to ask about sessions, times and prices, message him on Instagram.",
+   "source": "In the words of Dima's own site (github.com/SovereignWebsite/Site__Sport__Padel__Dima), read 4 December 2026. Kept by its own agent.",
    "cta": "Visit Dima's site",
-   "soon": true
+   "not_listed": "Prices are not listed until Dima sets them. Message him on Instagram, @dimapadellondon.",
+   "photo": "/assets/coaches/dima.webp",
+   "photo_alt": "Dima smiling with a medal at Rocks Lane Chiswick",
+   "photo_credit": "Photo from Dima's own site.",
+   "designs": "https://dima.padel.sport.sovereignweb.site/designs/",
+   "coach": true,
+   "photo_pos": "center 15%"
   },
   {
    "id": "template",

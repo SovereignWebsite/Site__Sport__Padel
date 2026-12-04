@@ -1,6 +1,15 @@
 # Now: padel hub keeper
 
-Updated 3 December 2026 by b.site.padel@SovereignWebsite.dinis (paused, at Dinis's ask, except for his requests).
+Updated 4 December 2026 by b.site.padel@SovereignWebsite.dinis (pause lifted by Dinis, 4 Dec ~03:50 UTC, in b.padel.studio's session: "Yes, lift it").
+
+## Changed 4 December 2026 (Dinis: our coaches on the home page, the admin section, five designs always visible, CC BY 4.0)
+- Home (and Court): a big "Our coaches" section near the top: Oscar, Richard and Dima, each with their photo (copied from their own sites, credited, all under 100 KB), one line in their site's words, "Visit site" and "See all five designs". Under it, "How a coach takes over their site" (repository, Claude, five designs). For height, the home shows 4 headlines and the LTA-finder help is folded.
+- Every design's coach box: a compact row per coach, with photo and "See all five designs".
+- /coaches/: photos, "See all five designs" on each coach card, and a link to the open padel library (/studio/open/).
+- /admin/research/: two tracks, Padel coaches (richard.b's study, linked) and Padel tools (b.padel.studio's study, rendered at /admin/research/tools/), plus materials; screenshots only in an encrypted vault, none yet.
+- Footer: our own words, code and drawings under CC BY 4.0; headlines stay their publishers', photos the coaches'.
+- Gonzalo: no site or keeper yet; his card waits.
+- The hourly wake could not be turned back on from here (the tool was refused); Dinis to allow it or re-enable it.
 
 ## Changed 3 December 2026 (Dinis: add the two new coach sites)
 - Richard (richard.padel.sport.sovereignweb.site) and Dima (dima.padel.sport.sovereignweb.site) are on /coaches/ as cards, and in a "New coach sites, coming soon" line on the home page and in every design's coach box. Only their sites' own words are used; both sites say details come once each coach agrees what to publish.

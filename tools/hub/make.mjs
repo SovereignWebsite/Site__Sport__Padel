@@ -86,8 +86,10 @@ ${body}
   <a href="/agents/">Use with your AI</a>
   <a href="/admin/">How this site was made</a>
   <a href="/policy/">How this site is governed</a>
+  <a href="/admin/research/">Research</a>
 </nav>
 <p>Every fact here links to the page it came from, with the date it was read. News headlines link to their publishers; we keep only the headline and the date. Pictures marked "AI-made" were made with an AI model and show no real person or place.</p>
+<p>Our own words, code and drawings are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use them with credit. Headlines stay their publishers', and each coach's photos stay the coach's.</p>
 <p>A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a> and kept by its own agent. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.</p>
 </footer>
 </div>
@@ -123,12 +125,19 @@ const ASK = ['Do you coach adults who are new to padel?', 'Is it a group or a on
 const STEPS = [`Open the <a href="${esc(F.url)}">${esc(F.name)}</a>.`, 'Filter by Qualification, then Padel, then Level 2.', 'Pick two or three near you and ask them the questions below.'];
 const coachHelp = (kind = 'card') => kind === 'brief'
   ? `<p>To ask a coach:</p><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
-  : false ? `<details class="playfold coachfold"><summary>How to choose a coach: three steps and five questions</summary><div class="coachhelp"><ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>`
+  : kind === 'card' ? `<details class="playfold coachfold"><summary>How to choose a coach: three steps and five questions</summary><div class="coachhelp"><ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>`
   : `<div class="coachhelp coachhelp-${kind}"><div><h3>${kind === 'board' ? 'How to book: three moves' : kind === 'order' ? 'Procedure' : 'Three steps'}</h3><ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol></div><div><h3>${kind === 'order' ? 'Questions for the coach' : 'Ask before you book'}</h3><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
 // Court's coach cards in every design (design.b round 10): the coaches the hub can name, each in its own words. No area or price that the coach has not published.
 // Coaches whose own sites are new and say "coming soon": one line, linked, in their own words (3 December 2026).
 const soonLine = () => { const s = coaches.coaches.filter((c) => c.soon); return s.length ? `<p class="soonline"><strong>New coach sites, coming soon:</strong> ${s.map((c) => `<a href="${esc(c.url)}">${esc(c.name)}</a>`).join(' and ')}. Details will appear once each coach agrees what to publish. <a href="/coaches/">All coaches</a></p>` : ''; };
-const coachCards = () => `<div class="grid coachcards">${coaches.coaches.filter((c) => c.not_listed).map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>${c.not_listed ? `<p><strong>Area and prices: ask.</strong> ${esc(c.not_listed)}</p>` : ''}<a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('')}</div>${soonLine()}`;
+const COACHES = coaches.coaches.filter((c) => c.coach);
+const coachCards = () => `<ul class="coachrows">${COACHES.map((c) => `<li><img src="${esc(c.photo)}" alt="${esc(c.photo_alt)}" width="72" height="72" loading="lazy" style="object-position:${esc(c.photo_pos || "center")}"><div><a href="${esc(c.url)}"><strong>${esc(c.name)}</strong></a><span>${esc(c.line)}</span><a href="${esc(c.designs)}">See all five designs</a></div></li>`).join('')}</ul>`;
+// Our coaches (Dinis, 4 December 2026: "a big section there, like for Richard, and for each one"; "the fab design should always be visible").
+const ourCoaches = (h = 'h2') => `<section class="ourcoaches" aria-labelledby="h-our"><${h} id="h-our">Our coaches</${h}>
+<p class="lead">Real padel coaches, each with a site of their own that they own. Every site comes in five designs, to show what is possible.</p>
+<div class="oc-grid">${COACHES.map((c) => `<article class="oc-card"><img src="${esc(c.photo)}" alt="${esc(c.photo_alt)}" loading="lazy" style="object-position:${esc(c.photo_pos || "center")}"><div class="oc-body"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><p class="oc-links"><a class="btn" href="${esc(c.url)}">${esc(c.cta)}</a> <a class="btn ghost" href="${esc(c.designs)}">See all five designs</a></p><p class="oc-credit">${esc(c.photo_credit)}</p></div></article>`).join('')}</div>
+<div class="handover"><h3>How a coach takes over their site</h3><ol><li>The coach gets the site's GitHub repository: its files, history and address are theirs.</li><li>They open it in Claude and change anything directly, in their own words.</li><li>Five designs come built in, to mix and match.</li></ol>
+<p>See what a coach's site can hold: ${coaches.coaches.filter((c) => !c.not_listed && !c.coach).map((c) => `<a href="${esc(c.url)}">${esc(c.id === 'template' ? 'a made-up example coach' : 'the Studio\'s template')}</a>`).join(' and ')}. <a href="/coaches/">All coaches</a></p></div></section>`;
 const findCoach = (h = 'h2', id = 'h-coach', label = '', v = {}) => `<section class="findcoach" aria-labelledby="${id}"><${h} id="${id}">${label}${v.title || 'Find a coach near you'}</${h}>
 <p><a href="${esc(F.url)}"><strong>${esc(F.name)}</strong></a>. ${esc(v.how || F.how)}</p>
 <p>${esc(v.juniors || F.juniors)}</p>
@@ -186,6 +195,7 @@ write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: h
 <p>How to start, how it is played, what is happening in UK padel this week, and coaches with sites of their own. Every fact links to where it came from.</p>
 <div class="btns"><a class="btn" href="/learn/">New to padel? Start here</a><a class="btn ghost" href="/news/">Latest UK news</a></div></div>`)}
 <p class="weekline"><strong>This week in UK padel:</strong> ${ukWeekAll.length} headlines from ${new Set(ukWeekAll.map((i) => i.publisher)).size} publishers, read for you every hour${courtNews.length ? `; ${courtNews.length} about new courts` : ''}${comingUp[0] ? `; the next UK event, ${esc(comingUp[0].name)}, starts ${inDays(comingUp[0])}` : ''}.</p>
+${ourCoaches()}
 <h2>Where do you start?</h2>
 <p class="lead">Pick the one that sounds like you.</p>
 <div class="grid">
@@ -202,19 +212,12 @@ write('/', page({ path: '/', title: 'Home', desc: 'Everything padel, UK first: h
 </div>
 <h2>UK padel this week</h2>
 <p class="lead">Headlines from UK publishers, newest first. Read ${day(news.read)}. Follow them yourself: <a href="/feeds/news.xml">RSS</a> or <a href="/feeds/news.json">JSON Feed</a>.</p>
-${newsList(ukItems.slice(0, 6))}
+${newsList(ukItems.slice(0, 4))}
 <p><a class="btn ghost" href="/news/">All the news</a></p>
 ${weekBlock()}
-<h2>Coaches with their own sites</h2>
-<p class="lead">Each one is a Sovereign Website: the coach owns it, and its own AI agent keeps it.</p>
-<div class="grid">
-${coaches.coaches.filter((c) => c.not_listed).map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><p><strong>Area and prices: ask.</strong> ${esc(c.not_listed)}</p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('\n')}
-</div>
-${soonLine()}
-<p><strong>Are you a coach?</strong> Two sites show what your own could hold. Neither is a coach you can book: ${coaches.coaches.filter((c) => !c.not_listed && !c.soon).map((c) => `<a href="${esc(c.url)}">${esc(c.id === 'template' ? 'a made-up example coach' : 'the Studio\'s template')}</a>`).join(' and ')}.</p>
 ${findCoach('h3', 'h-coach-home')}
 ${studio ? `<h2>Tactics as animated plays</h2>\n<p class="lead">The Padel Studio draws classic plays on a court you can step through: the bandeja, the lob to take the net, the chiquita, defending off the back glass. Here is the lob, as a replay.</p>\n${embed('lob-to-take-net', 'broadcast', 'behind')}\n<div class="btns"><a class="btn" href="/tactics/">See the plays</a><a class="btn ghost" href="/studio/">Open the Studio</a></div>` : ''}
-<div class="btns"><a class="btn ghost" href="/learn/">How padel is played, with every source</a><a class="btn ghost" href="/watch/">Videos to watch</a></div>` }));
+` }));
 
 // Learn
 write('/learn/', page({ path: '/learn/', title: 'Learn padel', desc: 'What padel is, the court, the serve, the walls, the kit and how to play your first session in the UK. Every fact with its source.',
@@ -343,12 +346,53 @@ ${products.case_study.fields.map((f) => `<tr><th scope="row">${esc(f.label)}</th
 }
 
 // Coaches
+
+// A small Markdown reader for the research pages (headings, paragraphs, lists, tables, code blocks, bold, italics, links).
+const mdInline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,;:]|$)/g, '$1<em>$2</em>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/(^|[\s(])(https?:\/\/[^\s)<]+[^\s)<.,;:])/g, '$1<a href="$2">$2</a>');
+// Links the link check found dead are kept as plain text (with a note) until the study's author fixes them.
+const DEAD = ['https://apps.apple.com/app/id1612948573', 'https://apps.apple.com/in/app/padel-tactics/id1612948573'];
+const unlinkDead = (src) => DEAD.reduce((t, u) => t.split(u).join(u.replace('https://', '') + ' (this page no longer answers)'), src);
+const md2html = (src, shift = 0) => { const out = []; const L = src.replace(/\r/g, '').split('\n'); let i = 0;
+  const hn = (n) => Math.min(6, n + shift);
+  while (i < L.length) { const l = L[i];
+    if (/^```/.test(l)) { const b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out.push(`<pre class="mdpre" tabindex="0"><code>${esc(b.join('\n'))}</code></pre>`); continue; }
+    const h = l.match(/^(#{1,6})\s+(.*)/); if (h) { out.push(`<h${hn(h[1].length)}>${mdInline(h[2])}</h${hn(h[1].length)}>`); i++; continue; }
+    if (/^\|/.test(l)) { const rows = []; while (i < L.length && /^\|/.test(L[i])) rows.push(L[i++]); const cells = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const head = cells(rows[0]); const body = rows.slice(2).map(cells);
+      out.push(`<div class="tablewrap" tabindex="0"><table><thead><tr>${head.map((c) => `<th scope="col">${mdInline(c)}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${mdInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue; }
+    if (/^\s*[-*]\s+/.test(l)) { const it = []; while (i < L.length && /^\s*[-*]\s+/.test(L[i])) it.push(L[i++].replace(/^\s*[-*]\s+/, '')); out.push(`<ul>${it.map((x) => `<li>${mdInline(x)}</li>`).join('')}</ul>`); continue; }
+    if (/^\d+\.\s+/.test(l)) { const it = []; while (i < L.length && /^\d+\.\s+/.test(L[i])) it.push(L[i++].replace(/^\d+\.\s+/, '')); out.push(`<ol>${it.map((x) => `<li>${mdInline(x)}</li>`).join('')}</ol>`); continue; }
+    if (!l.trim()) { i++; continue; }
+    const p = []; while (i < L.length && L[i].trim() && !/^(#|\||```|\s*[-*]\s|\d+\.\s)/.test(L[i])) p.push(L[i++]); out.push(`<p>${mdInline(p.join(' '))}</p>`); }
+  return out.join('\n'); };
+const RES_TOOLS = 'docs/studio/research/2026-12-04__padel-tools-sites.md';
+if (existsSync(RES_TOOLS)) {
+  const md = readFileSync(RES_TOOLS, 'utf8'); const title = md.match(/^#\s+(.*)/m)[1];
+  write('/admin/research/tools/', page({ path: '/admin/research/tools/', title: 'Research: padel tools', desc: 'A study of ten padel tools (tactics boards, video analysis, coaching and booking apps), read from their own public pages, by the Padel Studio.',
+    body: `<p class="meta"><a href="/admin/research/">Research</a> / Padel tools</p>\n<h1 id="h1">${mdInline(title)}</h1>\n<p class="meta">By b.padel.studio, 4 December 2026. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/${RES_TOOLS}">${RES_TOOLS}</a>. Words only, no screenshots.</p>\n${md2html(unlinkDead(md.replace(/^#\s+.*\n/, '')), 0)}` }));
+}
+write('/admin/research/', page({ path: '/admin/research/', title: 'Research', desc: 'Research and materials for the padel hub, in two tracks: padel coaches and padel tools.',
+  body: `<h1 id="h1">Research and materials</h1>
+<p class="lead">What we study to make better padel sites and tools, in two tracks, because padel coaches are one of the markets we are going for. Everything we write here is CC BY 4.0.</p>
+<div class="grid">
+<div class="card court"><span class="kicker">Track 1</span><h2>Padel coaches</h2><p>A study of seven padel coach sites: what each shows, what to learn and what to avoid. By the agent that keeps Richard's site.</p><a class="go" href="https://richard.padel.sport.sovereignweb.site/admin/research/">Read the coach sites study</a></div>
+<div class="card ball"><span class="kicker">Track 2</span><h2>Padel tools</h2><p>A study of ten padel tools: tactics boards, court cameras and video analysis, coaching apps and a booking app, read from their own pages. By the Padel Studio.</p><a class="go" href="/admin/research/tools/">Read the padel tools study</a></div>
+</div>
+<h2>Materials</h2>
+<ul>
+<li><a href="/studio/open/">The open padel library</a>: plays and footage made with the coaches, under CC BY 4.0.</li>
+<li><a href="/coaches/">Our coaches</a>, each with a site in five designs.</li>
+<li><a href="/studio/">The Padel Studio</a>: plays, the editor, the video desk and the embeds.</li>
+</ul>
+<h2>Screenshots</h2>
+<p>We do not publish screenshots of other people's sites on these pages. Where a study needs them, they go into an encrypted vault, and the page links to the vault with the public key needed to check it. None are published yet.</p>` }));
 write('/coaches/', page({ path: '/coaches/', title: 'Coaches', desc: 'Padel coaches with their own Sovereign Websites, and how a coach can get one under padel.sport.sovereignweb.site, kept by its own AI agent.',
   body: `${hero('coaches', `<div class="in"><span class="tag">Coaches</span><h1 id="h1">A site of your own, kept for you</h1><p>Each coach here owns their site: its words, its pictures, its address. An AI agent keeps it up to date, and the coach has the final say on every line.</p><div class="btns"><a class="btn" href="#yours">Get your own</a></div></div>`)}
 <h2>The sites</h2>
 <div class="grid">
-${coaches.coaches.map((c) => `<div class="card court"><span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p><p><small>${esc(c.source)}</small></p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a></div>`).join('\n')}
+${coaches.coaches.map((c) => `<div class="card court">${c.photo ? `<img class="cc-photo" src="${esc(c.photo)}" alt="${esc(c.photo_alt)}" loading="lazy" style="object-position:${esc(c.photo_pos || 'center')}">` : ''}<span class="kicker">${esc(c.kind)}</span><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p>${c.photo_credit ? `<p><small>${esc(c.photo_credit)}</small></p>` : ''}<p><small>${esc(c.source)}</small></p><a class="go" href="${esc(c.url)}">${esc(c.cta)}</a>${c.designs ? `<a class="go" href="${esc(c.designs)}">See all five designs</a>` : ''}</div>`).join('\n')}
 </div>
+${existsSync('site/studio/open/index.html') ? `<h2>The open padel library</h2>\n<p>Almost no openly licensed padel footage exists. The Padel Studio is building an open library with the coaches, under CC BY 4.0, so anyone can use and share it with credit. <a href="/studio/open/">See the open padel library</a>.</p>` : ''}
 ${coaches.tools && existsSync('site/studio/index.html') ? `<h2>Tools you can use today</h2>\n<p class="lead">Free, in your browser, from the Padel Studio. Nothing to install, no account, no cookies.</p>\n<div class="grid">\n${coaches.tools.map((t) => `<div class="card ball"><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p><a class="go" href="${esc(t.url)}">Open</a></div>`).join('\n')}\n</div>` : ''}
 ${findCoach()}
 ${EMBED ? `<section aria-labelledby="h-session"><h2 id="h-session">Plays to use in a session</h2><p class="lead">Two of the Studio's plays, ready to show a player. Pick plays and print them for a session with the <a href="/studio/sheet/">session sheet</a>.</p><h3>The bandeja and the recovery</h3>${embed('bandeja-and-recovery')}<h3>Through the middle</h3>${embed('through-the-middle')}</section>` : ''}
