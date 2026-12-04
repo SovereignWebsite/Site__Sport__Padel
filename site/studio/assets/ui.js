@@ -16,6 +16,9 @@
     // in the top view the court fills the frame, so the Play/Pause sits in a strip above it, not over a player (design.b)
     stage.classList.toggle('view-top', renderer.view === 'top');
     stage.style.background = renderer.th.bg[0]; // the strip above the court takes the theme's own ground, not a dark band
+    // a site that places Play elsewhere with its own CSS (not position:absolute) gets no empty strip above the court (design.b)
+    const placed = () => stage.classList.toggle('toggle-moved', getComputedStyle(onStage).position !== 'absolute');
+    requestAnimationFrame(placed); addEventListener('resize', placed);
     const playBtn = el('button', { type: 'button', class: 'primary', 'aria-label': 'Play' }, 'Play');
     const prev = el('button', { type: 'button', 'aria-label': 'Step back to the previous moment' }, '◀ Step');
     const next = el('button', { type: 'button', 'aria-label': 'Step on to the next moment' }, 'Step ▶');
