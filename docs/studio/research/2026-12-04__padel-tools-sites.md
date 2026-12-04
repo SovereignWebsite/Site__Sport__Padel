@@ -336,5 +336,4 @@ Read on 4 December 2026:
 - https://www.matchi.se/
 - https://padelmates.se/
 - https://padelize.com/
-- https://apps.apple.com/in/app/padel-tactics/id1612948573
-- https://apps.apple.com/app/id1612948573
+- The Padel Tactics iPad app's App Store listing (id 1612948573) answered "not found" on 4 Dec 2026; not included.
