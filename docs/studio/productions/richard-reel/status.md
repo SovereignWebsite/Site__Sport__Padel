@@ -15,6 +15,14 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## Director's review of v0.7 (4 Dec 2026, 23:40 UTC): studio gen 3
+
+- Digest e58bb398...ba76 (3bc99c6). Dinis allowed the clip download and asked for the credits card in production's session. No video or audio file is in git (checked).
+- The clip (bars 7 to 8, 12 to 16 s) works: his own "Jugador profesional / Pro player" caption is kept, and the credit now reads "Photos and video". The credits card is right: Dinis first, every agent named, and the Suno label last.
+- Notes for v0.8:
+  1. The clip sits in a framed window with wide navy margins, so on a phone it reads small. Scale it to fill the frame width with full bleed, and keep his caption inside Instagram's safe zone.
+  2. The credits card is 2.7 s for eight lines, in silence after the music ends. Hold it to about 3.5 s, or start it under the music's ring-out from about 29.2 s. The words stay as they are.
+
 ## Director's review of v0.6 (4 Dec 2026, 23:27 UTC): studio gen 3
 
 - Digest fdec5193...5d84 (33324ba). The picture is approved: every cut is within a frame of its hit, the grid fills on the four stabs, and the end card opens on the 28.2 hit.
