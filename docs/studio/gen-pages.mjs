@@ -1,9 +1,9 @@
 // Writes the studio's static pages from data and templates. Run from the repository root: node docs/studio/gen-pages.mjs
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 const ORIGIN = 'https://padel.sport.sovereignweb.site';
 const credit = readFileSync('docs/studio/credit.html', 'utf8').trim();
-const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(readFileSync('site/tactics/plays.js', 'utf8'), ctx); vm.runInContext(readFileSync('site/tactics/variations.js', 'utf8'), ctx);
+const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(readFileSync('site/tactics/plays.js', 'utf8'), ctx); vm.runInContext(readFileSync('site/tactics/variations.js', 'utf8'), ctx); vm.runInContext(readFileSync('site/tactics/plays-more.js', 'utf8'), ctx);
 const LIB = ctx.window.Padel.LIBRARY; const VARS = ctx.window.Padel.VARIATIONS || [];
 const varsOf = (id) => VARS.filter((v) => v.of === id);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -64,7 +64,7 @@ ${scripts.map((s) => `<script src="${s}"></script>`).join('\n')}
 `;
 }
 const out = (p, html) => { const f = `site${p}index.html`; mkdirSync(f.replace(/index\.html$/, ''), { recursive: true }); writeFileSync(f, html); console.log('wrote', f); };
-const CORE = ['/studio/assets/padel.js', '/tactics/plays.js', '/studio/assets/ui.js', '/studio/assets/figures.js', '/studio/assets/legible.js']; // the Studio's own pages draw stick figures (Dinis, 1 Dec); film pages list their own scripts
+const CORE = ['/studio/assets/padel.js', '/tactics/plays.js', '/tactics/plays-more.js', '/studio/assets/ui.js', '/studio/assets/figures.js', '/studio/assets/legible.js']; // the Studio's own pages draw stick figures (Dinis, 1 Dec); film pages list their own scripts
 
 // ---- studio home
 out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animated plays',
@@ -94,7 +94,7 @@ out('/studio/', page({ path: '/studio/', title: 'Padel Studio: tactics as animat
 const cards = LIB.map((p) => `  <li class="card"><span class="meta">${esc(p.level)}</span><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p>${varsOf(p.id).length ? `<p>Also: ${varsOf(p.id).map((v) => esc(v.title.charAt(0).toLowerCase() + v.title.slice(1))).join('; ')}.</p>` : ''}<a class="go" href="/studio/play/?id=${p.id}">Watch it animated</a></li>`).join('\n');
 const sections = LIB.map((p) => `<section id="${p.id}" aria-labelledby="h-${p.id}">
 <h2 id="h-${p.id}">${esc(p.title)}</h2>
-<p><audio controls preload="none" src="/tactics/audio/${p.id}.mp3" aria-label="The coach's talk on ${esc(p.title)}"></audio><br><span class="muted">Listen: an AI voice (ElevenLabs) reading this explanation.</span></p>
+${existsSync(`site/tactics/audio/${p.id}.mp3`) ? `<p><audio controls preload="none" src="/tactics/audio/${p.id}.mp3" aria-label="The coach's talk on ${esc(p.title)}"></audio><br><span class="muted">Listen: an AI voice (ElevenLabs) reading this explanation.</span></p>` : ''}
 ${p.explanation.map((x) => `<p>${esc(x)}</p>`).join('\n')}
 ${varsOf(p.id).map((v) => `<h3>Variation: ${esc(v.title)}</h3>\n${v.explanation.map((x) => `<p>${esc(x)}</p>`).join('\n')}`).join('\n')}
 <p><a href="/studio/play/?id=${p.id}">Watch ${esc(p.title.replace(/^The /, 'the '))} animated</a> · <a href="/studio/editor/?id=${p.id}">Change it in the editor</a></p>
