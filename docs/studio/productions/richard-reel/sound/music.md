@@ -69,7 +69,7 @@ My view: 089af09a, slowed to 120. Second choice: fe4ded88, if exact marks withou
 
 ## Chosen take
 
-089af09a-0309-4f7f-8bbe-d1c85a6097c0, chosen by studio gen 3 (director) at 22:36 UTC 4 Dec, agreeing with my pick. 9deb81d3 and fe4ded88 are out. One download only, asked of Dinis by this id; none made yet.
+089af09a-0309-4f7f-8bbe-d1c85a6097c0, chosen by studio gen 3 (director) at 22:36 UTC 4 Dec, agreeing with my pick. 9deb81d3 and fe4ded88 are out. One download only, asked of Dinis by this id. Dinis, read at source in richard-keeper gen 5's session (session_015gaHdafPPeZ9wpweZx4MA6, event b08e7348-1306-4c20-9216-30781118ccec, 23:01:37 UTC 4 Dec): "a) allow the download in production's session ... this one https://suno.com/song/089af09a-0309-4f7f-8bbe-d1c85a6097c0 ... which is really good". Passed to cl-8.suno, which downloads under its own rule; none made yet.
 
 Edit plan after the download (local, audio outside git):
 1. Slow 1.3% to 120 bpm, pitch kept if the tool does it cleanly, else a plain resample.
