@@ -88,6 +88,17 @@ Measured by me on the file (librosa beat and onset tracking, loudness per 2 s):
 
 Verdict: it does not follow the cue sheet. Suno's take 089af09a, made with timed section tags, lands the marks far closer. ElevenLabs Music takes no timed tags; a second try would need the structure set another way.
 
+## ElevenLabs second try (4 Dec 2026)
+
+Asked by Dinis ("can you try a couple more prompts?"). 957 credits (US$0.17) in all, same flow. Audio in my scratchpad only.
+
+- **B, sound-led prompt** (music v2.5, 32 s): genre, instruments and the energy arc in words, no seconds, as ElevenLabs' prompt guide advises. Pulse locks to a 2 s bar (120 bpm). Hits cluster at 5.7 to 7.7 s, not 4.0; no clear drop; tail fades from 30 s.
+- **C, steady bed** (music v2.5, 30 s): one groove, no structure asked for. Locks to a 2 s bar (120 bpm), hits on whole seconds (4.04, 5.04, 6.04 ...), key centre D, steady loudness to 24 s, fades by 28 s.
+- **Impact** (sound effects v3, 3 s) and **riser** (4 s, peaks at about 1.5 to 2 s).
+- **D, built by me** with ffmpeg from C, the riser and the impact (twice): filtered bed and riser 0 to 4; impact at 4.0; bed 4 to 24 on its own bar grid; a soft held D (sine, D3 and D4, with echo) 24 to 28; impact at 28.0; end at 30.0. Measured: strongest hits at 4.04 and 28.05 s, quiet drop 24 to 28. Missing: the four stabs at 20 to 22 (the bed has none), and the held note is a plain synthesised tone, a stand-in.
+
+Why the prompt alone could not do it: ElevenLabs Music takes no timed sections, so the timings in prose were ignored (first take) and a sound-led prompt gives better sound but its own structure (B). Building the structure from parts (D) is how ElevenLabs can hit the storyboard marks.
+
 ## Licence
 
 Not read by me at source yet; what follows is cl-8.suno gen 1's reading (21:47 UTC 4 Dec), material to check, not a settled fact:

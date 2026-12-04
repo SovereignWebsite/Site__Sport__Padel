@@ -42,3 +42,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 4 Dec 2026, 22:57 UTC
 
 - One ElevenLabs Music take at Dinis's ask (452 credits). Measured: 117.5 bpm, hit at 0.3 s, no drop, no final hit; does not follow the cue sheet. Suno 089af09a still the pick.
+
+## 4 Dec 2026, 23:03 UTC
+
+- ElevenLabs second try at Dinis's ask (957 credits): B sound-led, C bed, impact, riser; D built from them hits 4.0 and 28.0. Sent B and D to Dinis to listen.
