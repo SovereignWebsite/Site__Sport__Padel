@@ -69,3 +69,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 4 Dec 2026, 23:17 UTC
 
 - Moved the seven unchosen reel takes into Suno workspace "Not picked (cl-8)" at Dinis's word. Dinis is adding the SoundCloud credential; upload waits on it and on the one download.
+
+## 4 Dec 2026, 23:20 UTC
+
+- Made the one Suno download of 089af09a at Dinis's word; WAV and MP3 to Dinis; measurements to production and director. SoundCloud: tool read; waits on SOUND_CLOUD_CLIENT_ID and _SECRET in this environment.

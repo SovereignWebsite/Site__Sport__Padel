@@ -83,6 +83,17 @@ After the download (Dinis, 4 Dec, in this session):
 - Done at Dinis's word ("move them to a different environment so I don't see them"): the seven other reel takes (9deb81d3, 987900b8, b15b007d, f57b172f, f2fb9ce3, 6532ec61, fe4ded88) moved into Suno workspace "Not picked (cl-8)" (519a4e99-5845-46ea-8510-6424c8d2f240), none skipped. The connector has no delete; Dinis can bin them there on suno.com. 089af09a and the F-0004 takes untouched.
 - Archive the chosen track on SoundCloud, public, so any session can reuse it. Waits on Dinis connecting SoundCloud. Title without Richard's name ("Padel Reel Cue v1"), credited as made with Suno; nothing about Richard goes with it before his consent.
 
+## The downloaded file (4 Dec 2026)
+
+Downloaded once, by me, at Dinis's word in this session; 1 Suno download credit (120 left before). WAV, 48 kHz stereo, 32.000 s, sha256 2988c81dff7fedb3e677b60506ff0c078bc390a7fac15432030cff32350d8fa3. Given to Dinis as WAV and a 320k MP3 copy; outside git.
+
+Measured on the waveform (librosa onset peaks, hop 5.8 ms):
+- First hit 4.04 s; final hit 28.23 s. Unclipped (peak 0.55).
+- Bar period about 1.98 s (about 121 bpm).
+- Stab onsets 19.39, 20.25, 20.63, 21.12 s: more than 2 frames from the planned cuts at 20.0, 20.5, 21.0, 21.5, so production moves those cuts onto the stabs.
+- No real drop at 24: loudness stays about -20 dB from 21 to 28.5 s (the listening tool's "drop 23.5" is not borne out). Offered the director a volume dip 24 to 28 in the edit.
+- Tail falls from -22 dB at 28.5 to -32 dB at 29.5.
+
 ## ElevenLabs comparison take (4 Dec 2026)
 
 Asked by Dinis in this session. ElevenLabs Music v2.5, 30.0 s, instrumental, one take, 452 credits (US$0.08). Flow 5EOOVj3bym6601wkYz5B, generation SVIlaqrHYHoGs0jJTLz3. Prompt: the cue sheet in prose (riser, hit at 4, drive, lift at 16, stabs 20 to 22, drop 24 to 28, final hit 28). The audio is in my scratchpad only, not in git (sha256 starts f69be3b02b727081).
