@@ -2,6 +2,12 @@
 
 Updated 4 December 2026 by cl-8.padel.hub@dinis (taken over from b.site.padel@SovereignWebsite.dinis, whose hand-over said: account B winds down and the padel cell moves to account cl-8, Dinis, relayed 04:45 UTC). Start with docs/keeper/restart.md.
 
+## Changed 4 December 2026, 06:25 UTC (design.b hub round 2: fix 5)
+
+- /coaches/ leads with the coaches' faces: the AI hero picture is gone (a plain title card instead), and the first photo starts at 564 px on a phone (was 788). Page 7,522 px.
+- Design 4: "Coaching: where to find it", with "Our coaches", is now section I, right after the cover (518 px, was 5,164); This week, News and Player notes are II to IV.
+- Fix 6 (the A tags in the Studio player) is the studio's; the studio says it is done on 2bea74f (design.b's 05:07 frames).
+
 ## Changed 4 December 2026, 06:10 UTC (design.b hub round 2: fixes 1 to 4)
 
 - Fix 1, Dinis's test 6: a chosen design now holds on every hub page. make.mjs writes each page it makes again at /designs/N/<path> for designs 2 to 5, with that design's stylesheet; links to the hub's own pages keep the prefix, and the canonical address stays the plain page. No cookies, no storage, no script. Designs 4 and 5 give the inner pages' title card their own ink (axe found the hub's blue under their text).
