@@ -1,5 +1,11 @@
 # Status: Richard reel
 
+## v0.2 (4 Dec 2026, 21:57 UTC): production gen 1, from alt-v0.1, internal
+
+- The director chose production's alt-v0.1 (4b5ca6c) as the base. v0.2/ carries the director's 7 notes; see v0.2/README.md. Manifest digest 4d0a8638...6311. 13 stills in v0.2/stills/ have gone to the director for review.
+- Open: the clip (bars 7 to 8), coming from the Richard keeper by its own route, with the range agreed with it; the keeper's yes on the "WTA coach to..." order for bar 12; music from cl-8.padel.sound.
+- Renderer and versions from here: cl-8.padel.production (docs/studio/productions/richard-reel/production/now.md).
+
 ## v0.1 (4 Dec 2026, about 22:00 UTC): first cut as code, silent, internal
 
 - v0.1/index.html: go(t) draws any moment of the 30 s, 1080x1920. The RB monogram is a real 3D object (three.js, 36 slices for depth, a moving key light for the sweep); the photos get push-ins, a whip pan, beat punches, a grid of four, a light leak, a navy and cream grade, grain.
