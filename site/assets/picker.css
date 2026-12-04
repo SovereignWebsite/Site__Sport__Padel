@@ -19,3 +19,14 @@
 @media print{.pbar{display:none}}
 .pcard{min-width:0}.pcard img{max-width:100%}
 @media (max-width:260px){.ppanel ul{grid-template-columns:1fr}.pbar{padding-right:0}}
+/* design.b coach round 1, fix 3: the picker is a fixed "5 designs" button, bottom right, always in view, as on Oscar's and Dima's sites.
+   Its panel opens upwards. The page ends with room for it, so it never sits over the last control. */
+.pbar{position:fixed;top:auto;left:auto;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:70;min-height:0;padding:0;background:none;border:0}
+.picker>summary{min-height:48px;padding:0 1.1rem;border-radius:999px;background:#101820;color:#fff;border:2px solid #d4f53c;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.picker>summary:hover,.picker>summary:focus-visible{background:#1f2d3d}
+.picker>summary:focus-visible{outline:3px solid #1b4f9c;outline-offset:2px}
+.picker>summary::after{transform:rotate(225deg) translateY(-2px)}
+.picker[open]>summary::after{transform:rotate(45deg) translateY(-2px)}
+.ppanel{left:auto;right:0;top:auto;bottom:calc(100% + 10px);width:min(52rem,calc(100vw - 24px));max-height:min(75vh,40rem);border:1px solid var(--line,#dde2dc);border-radius:14px}
+body{padding-bottom:5rem}
+@media (max-width:260px){.pbar{right:6px;bottom:6px}.picker>summary{padding:0 .7rem}}

@@ -2,6 +2,15 @@
 
 Updated 4 December 2026 by b.site.padel@SovereignWebsite.dinis (pause lifted by Dinis, 4 Dec ~03:50 UTC, in b.padel.studio's session: "Yes, lift it").
 
+## Changed 4 December 2026, later (design.b coach round 1 for the hub, 3c2d2f8: keeps 4, two breakages and three ranked fixes)
+
+- Breakage 1: Esc now closes "How to choose a coach" (and every coach help box and the handover box), on every design and /coaches/.
+- Breakage 2: /coaches/ is about 7,660 px on a phone (was 8,444): "How a coach gets their own site" folds behind one button.
+- Fix 3: the picker is now a fixed "5 designs" button, bottom right, as on Oscar's and Dima's sites. Esc or a tap outside closes it, and the page ends with room for it.
+- Fix 4: "Our coaches" uses the /coaches/ photo cards (4:3, full width on a phone) on all five designs, with one credit line under the cards. The coach help is folded on every design, and its juniors note moved inside it.
+- Fix 5: on phones the main links fold behind one Menu button (links stay visible without the script). Chrome before content: about 95 px (was about 275).
+- Heights at 390 px (mine): Court 7,678, Scoreboard 7,414, Court Plan 7,777 (four headlines, was seven), Order of Play 7,617, Brief 5,089, /coaches/ 7,662.
+
 ## Changed 4 December 2026 (Dinis: our coaches on the home page, the admin section, five designs always visible, CC BY 4.0)
 - Home (and Court): a big "Our coaches" section near the top: Oscar, Richard and Dima, each with their photo (copied from their own sites, credited, all under 100 KB), one line in their site's words, "Visit site" and "See all five designs". Under it, "How a coach takes over their site" (repository, Claude, five designs). For height, the home shows 4 headlines and the LTA-finder help is folded.
 - Every design's coach box: a compact row per coach, with photo and "See all five designs".

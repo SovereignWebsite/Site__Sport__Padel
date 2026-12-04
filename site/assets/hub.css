@@ -180,3 +180,19 @@ main .meta,main .news li .meta,main .week li .meta,main .op-res .meta{color:inhe
 .coachrows div{display:flex;flex-direction:column;min-width:0}.coachrows span{overflow-wrap:anywhere}
 @media (max-width:36rem){.oc-card{display:grid;grid-template-columns:7.5rem 1fr}.oc-card img{aspect-ratio:auto;height:100%;min-height:9rem}.oc-body{padding:.6rem .8rem}.oc-links .btn{padding:.35rem .7rem;font-size:1rem}}
 .cc-photo{display:block;width:calc(100% + 2.4rem);margin:-1.1rem -1.2rem .6rem;aspect-ratio:4/3;object-fit:cover;border-radius:14px 14px 0 0}
+/* design.b coach round 1, fix 5: on phones the main links fold behind one Menu button (only when the script runs). */
+.menubtn{display:none}
+@media (max-width:44rem){
+  .menujs .menubtn{display:inline-flex;align-items:center;gap:.45rem;margin-left:auto;min-height:44px;padding:0 1rem;border-radius:999px;border:2px solid var(--fg);background:var(--card);color:var(--fg);font:700 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+  .menujs .menubtn::before{content:"";width:1rem;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+  .menujs .menubtn[aria-expanded="true"]{background:var(--fg);color:var(--bg)}
+  .menujs .nav{display:none}
+  .menujs .nav.open{display:flex}
+  .top{padding-top:1.8rem}
+}
+/* Photo cards on every design (fix 4): 4:3 photo, full width on a phone. */
+.oc-card h3 a{color:inherit}
+.oc-credit{margin:.6rem 0 0}
+@media (max-width:36rem){.oc-card{display:flex}.oc-card img{aspect-ratio:4/3;height:auto;min-height:0}.oc-body{padding:.7rem .9rem .9rem}}
+.coachfold>.coachhelp{margin-top:.6rem}
+.coachhelp .cjr{grid-column:1/-1;margin:0 0 .4rem}

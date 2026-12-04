@@ -1,11 +1,29 @@
-// Esc closes an open menu ("Choose a design", "Sovereign Website") and puts focus back on its button.
-// The pattern of Oscar's site (b.site.oscar), for design.b round 6, 1 Dec 2026. No cookies, no requests.
+// Esc closes an open menu ("5 designs", "Sovereign Website", the phone "Menu") or the coach help, and puts focus back on its button.
+// A tap outside closes the menus too. The pattern of Oscar's and Dima's sites. No cookies, no storage, no requests.
+// The phone menu (design.b coach round 1, fix 5): without this script the links simply stay visible.
 'use strict';
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  for (const d of document.querySelectorAll('details.picker[open], details.family-credit[open]')) {
-    d.open = false;
-    const s = d.querySelector('summary');
-    if (s && d.contains(document.activeElement)) s.focus();
+(() => {
+  const btn = document.querySelector('.menubtn');
+  const nav = document.getElementById('mainnav');
+  const setNav = (open) => { if (!btn) return; btn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); };
+  if (btn && nav) {
+    document.documentElement.classList.add('menujs');
+    btn.hidden = false;
+    btn.addEventListener('click', () => setNav(btn.getAttribute('aria-expanded') !== 'true'));
   }
-});
+  const menus = () => document.querySelectorAll('details.picker[open], details.family-credit[open]');
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const d of [...menus(), ...document.querySelectorAll('details.coachfold[open], details.handover[open]')]) {
+      const inside = d.contains(document.activeElement);
+      d.open = false;
+      const s = d.querySelector('summary');
+      if (s && inside) s.focus();
+    }
+    if (btn && btn.getAttribute('aria-expanded') === 'true') { const inside = nav.contains(document.activeElement); setNav(false); if (inside) btn.focus(); }
+  });
+  document.addEventListener('click', (e) => {
+    for (const d of menus()) if (!d.contains(e.target)) d.open = false;
+    if (btn && btn.getAttribute('aria-expanded') === 'true' && !nav.contains(e.target) && !btn.contains(e.target)) setNav(false);
+  });
+})();

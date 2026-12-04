@@ -26,7 +26,7 @@ const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric',
 
 let HOME_BODY = '';
 const DESIGNS = [[1, 'Court', 'The photo-led front door: one big picture, then the way in.'], [2, 'Scoreboard', 'Dark first. The hub as a match scoreboard: real counts as the score, headlines on the ticker.'], [3, 'Court Plan', 'The page drawn as a court from above: play on one side of the net, follow on the other.'], [4, 'Order of Play', 'A tournament programme: this week first, then the news, then the player notes.'], [5, 'Brief', 'Plain and printable, for people in a hurry.']];
-const picker = (cur) => `<aside class="pbar" aria-label="Design picker"><details class="picker"><summary>Choose a design</summary><div class="ppanel"><ul>${DESIGNS.map(([n, t, i]) => `<li><a class="pcard" href="/designs/${n}/"${n === cur ? ' aria-current="page"' : ''}><img src="/assets/designs/d${n}.webp" width="234" height="506" alt="Design ${n}, ${t}: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">${n}. ${t}${n === 1 ? ' (current default)' : ''}</span><span class="pidea">${i}</span></a></li>`).join('')}</ul><a class="pall" href="/designs/">All five, side by side</a></div></details></aside>`;
+const picker = (cur) => `<aside class="pbar" aria-label="Design picker"><details class="picker"><summary>5 designs</summary><div class="ppanel"><ul>${DESIGNS.map(([n, t, i]) => `<li><a class="pcard" href="/designs/${n}/"${n === cur ? ' aria-current="page"' : ''}><img src="/assets/designs/d${n}.webp" width="234" height="506" alt="Design ${n}, ${t}: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">${n}. ${t}${n === 1 ? ' (current default)' : ''}</span><span class="pidea">${i}</span></a></li>`).join('')}</ul><a class="pall" href="/designs/">All five, side by side</a></div></details></aside>`;
 function page({ path, title, desc, body, card, css, bodyClass, design }) {
   if (path === '/') HOME_BODY = body;
   const cur = path === '/' ? 1 : design;
@@ -69,7 +69,8 @@ ${cur ? picker(cur) + '\n' : ''}${famHtml}
 <div class="wrap">
 <header class="top">
   <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>${NAME}</a>
-  <nav class="nav" aria-label="Main">
+  <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav" hidden>Menu</button>
+  <nav class="nav" id="mainnav" aria-label="Main">
     ${nav}
   </nav>
 </header>
@@ -123,26 +124,30 @@ const F = coaches.find;
 // More help in the coach box (design.b round 7, fix 3): how to use the finder and what to ask. Questions, not claims; no prices.
 const ASK = ['Do you coach adults who are new to padel?', 'Is it a group or a one-to-one session, and for how long?', 'What does a session cost, and is the court hire included?', 'Can I borrow a racket for the first session?', 'Do you also coach juniors, or can you suggest someone who does?'];
 const STEPS = [`Open the <a href="${esc(F.url)}">${esc(F.name)}</a>.`, 'Filter by Qualification, then Padel, then Level 2.', 'Pick two or three near you and ask them the questions below.'];
-const coachHelp = (kind = 'card') => kind === 'brief'
+const coachHelp = (kind = 'card', jr = '') => kind === 'brief'
   ? `<p>To ask a coach:</p><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
-  : kind === 'card' ? `<details class="playfold coachfold"><summary>How to choose a coach: three steps and five questions</summary><div class="coachhelp"><ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>`
-  : `<div class="coachhelp coachhelp-${kind}"><div><h3>${kind === 'board' ? 'How to book: three moves' : kind === 'order' ? 'Procedure' : 'Three steps'}</h3><ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol></div><div><h3>${kind === 'order' ? 'Questions for the coach' : 'Ask before you book'}</h3><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
+  : kind === 'card' ? `<details class="playfold coachfold"><summary>How to choose a coach: three steps and five questions</summary><div class="coachhelp">${jr ? `<p>${esc(jr)}</p>` : ''}<ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>`
+  : `<details class="playfold coachfold coachfold-${kind}"><summary>${kind === 'board' ? 'How to book a coach: three moves and five questions' : kind === 'order' ? 'Procedure, and questions for the coach' : 'How to choose a coach: three steps and five questions'}</summary><div class="coachhelp coachhelp-${kind}">${jr ? `<p class="cjr">${esc(jr)}</p>` : ''}<div><h3>${kind === 'board' ? 'How to book: three moves' : kind === 'order' ? 'Procedure' : 'Three steps'}</h3><ol>${STEPS.map((x) => `<li>${x}</li>`).join('')}</ol></div><div><h3>${kind === 'order' ? 'Questions for the coach' : 'Ask before you book'}</h3><ul>${ASK.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></details>`;
 // Court's coach cards in every design (design.b round 10): the coaches the hub can name, each in its own words. No area or price that the coach has not published.
 // Coaches whose own sites are new and say "coming soon": one line, linked, in their own words (3 December 2026).
 const soonLine = () => { const s = coaches.coaches.filter((c) => c.soon); return s.length ? `<p class="soonline"><strong>New coach sites, coming soon:</strong> ${s.map((c) => `<a href="${esc(c.url)}">${esc(c.name)}</a>`).join(' and ')}. Details will appear once each coach agrees what to publish. <a href="/coaches/">All coaches</a></p>` : ''; };
 const COACHES = coaches.coaches.filter((c) => c.coach);
+// Photo cards (design.b coach round 1, fix 4): the /coaches/ card, 4:3 photo full width, in "Our coaches" on all five designs.
+// One credit line under the cards instead of one per card, to keep each design under 8,000 px on a phone.
+const ocCards = (h = 'h3') => `<div class="oc-grid">${COACHES.map((c) => `<article class="oc-card"><img src="${esc(c.photo)}" alt="${esc(c.photo_alt)}" width="356" height="267" loading="lazy" style="object-position:${esc(c.photo_pos || "center 25%")}"><div class="oc-body"><${h}><a href="${esc(c.url)}">${esc(c.name)}</a></${h}><p>${esc(c.line)}</p><p class="oc-links"><a class="btn" href="${esc(c.url)}">${esc(c.cta)}</a> <a class="btn ghost" href="${esc(c.designs)}">Five designs</a></p></div></article>`).join('')}</div>
+<p class="oc-credit">Photos from ${COACHES.map((c) => esc(c.photo_credit.replace(/^Photo(:| from)\s*/, '').replace(/\.$/, ''))).join('; ')}.</p>`;
 const coachCards = () => `<ul class="coachrows">${COACHES.map((c) => `<li><img src="${esc(c.photo)}" alt="${esc(c.photo_alt)}" width="72" height="72" loading="lazy" style="object-position:${esc(c.photo_pos || "center")}"><div><a href="${esc(c.url)}"><strong>${esc(c.name)}</strong></a><span>${esc(c.line)}</span><a href="${esc(c.designs)}">See all five designs</a></div></li>`).join('')}</ul>`;
 // Our coaches (Dinis, 4 December 2026: "a big section there, like for Richard, and for each one"; "the fab design should always be visible").
 const ourCoaches = (h = 'h2') => `<section class="ourcoaches" aria-labelledby="h-our"><${h} id="h-our">Our coaches</${h}>
 <p class="lead">Real padel coaches, each with a site of their own that they own. Every site comes in five designs, to show what is possible.</p>
-<div class="oc-grid">${COACHES.map((c) => `<article class="oc-card"><img src="${esc(c.photo)}" alt="${esc(c.photo_alt)}" loading="lazy" style="object-position:${esc(c.photo_pos || "center")}"><div class="oc-body"><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><p class="oc-links"><a class="btn" href="${esc(c.url)}">${esc(c.cta)}</a> <a class="btn ghost" href="${esc(c.designs)}">See all five designs</a></p><p class="oc-credit">${esc(c.photo_credit)}</p></div></article>`).join('')}</div>
-<div class="handover"><h3>How a coach takes over their site</h3><ol><li>The coach gets the site's GitHub repository: its files, history and address are theirs.</li><li>They open it in Claude and change anything directly, in their own words.</li><li>Five designs come built in, to mix and match.</li></ol>
-<p>See what a coach's site can hold: ${coaches.coaches.filter((c) => !c.not_listed && !c.coach).map((c) => `<a href="${esc(c.url)}">${esc(c.id === 'template' ? 'a made-up example coach' : 'the Studio\'s template')}</a>`).join(' and ')}. <a href="/coaches/">All coaches</a></p></div></section>`;
+${ocCards()}
+<details class="playfold handover"><summary>How a coach takes over their site</summary><ol><li>The coach gets the site's GitHub repository: its files, history and address are theirs.</li><li>They open it in Claude and change anything directly, in their own words.</li><li>Five designs come built in, to mix and match.</li></ol>
+<p>See what a coach's site can hold: ${coaches.coaches.filter((c) => !c.not_listed && !c.coach).map((c) => `<a href="${esc(c.url)}">${esc(c.id === 'template' ? 'a made-up example coach' : 'the Studio\'s template')}</a>`).join(' and ')}. <a href="/coaches/">All coaches</a></p></details></section>`;
 const findCoach = (h = 'h2', id = 'h-coach', label = '', v = {}) => `<section class="findcoach" aria-labelledby="${id}"><${h} id="${id}">${label}${v.title || 'Find a coach near you'}</${h}>
 <p><a href="${esc(F.url)}"><strong>${esc(F.name)}</strong></a>. ${esc(v.how || F.how)}</p>
-<p>${esc(v.juniors || F.juniors)}</p>
-${!v.kind || v.kind === 'card' ? '' : false ? `<ul>${coaches.coaches.filter((c) => c.not_listed).map((c) => `<li><a href="${esc(c.url)}">${esc(c.name)}</a>: ${esc(v[c.id] || `${c.line} ${c.not_listed}`)}</li>`).join('')}</ul>` : coachCards()}
-${coachHelp(v.kind)}
+${v.kind === 'brief' ? `<p>${esc(v.juniors || F.juniors)}</p>` : ''}
+${!v.kind || v.kind === 'card' ? '' : false ? `<ul>${coaches.coaches.filter((c) => c.not_listed).map((c) => `<li><a href="${esc(c.url)}">${esc(c.name)}</a>: ${esc(v[c.id] || `${c.line} ${c.not_listed}`)}</li>`).join('')}</ul>` : ocCards()}
+${coachHelp(v.kind, v.juniors || F.juniors)}
 <p class="meta"><small>Read ${day(F.read)}. <a href="/coaches/">All coaches on the hub</a></small></p></section>`;
 // This week in UK padel (design.b round 2, fix 2): a reason to come back each week. Only dated, sourced things:
 // events just played (linked to the organiser's page, or named as a preview when that is all the source is), headlines this week that report a
@@ -397,10 +402,11 @@ ${coaches.tools && existsSync('site/studio/index.html') ? `<h2>Tools you can use
 ${findCoach()}
 ${EMBED ? `<section aria-labelledby="h-session"><h2 id="h-session">Plays to use in a session</h2><p class="lead">Two of the Studio's plays, ready to show a player. Pick plays and print them for a session with the <a href="/studio/sheet/">session sheet</a>.</p><h3>The bandeja and the recovery</h3>${embed('bandeja-and-recovery')}<h3>Through the middle</h3>${embed('through-the-middle')}</section>` : ''}
 <section id="yours" aria-labelledby="h-yours"><h2 id="h-yours">How a coach gets their own site</h2>
+<details class="playfold coachfold"><summary>The steps, and what stays yours</summary>
 <ol class="lead">
 ${coaches.steps.map((s) => `<li>${esc(s)}</li>`).join('\n')}
 </ol>
-<div class="note"><p><strong>Nothing about you goes on this hub without your say.</strong> Your card here uses your own site's words. Ask for your site through the <a href="https://sovereignwebsite.ai/">Sovereign Website</a> team.</p></div></section>` }));
+<div class="note"><p><strong>Nothing about you goes on this hub without your say.</strong> Your card here uses your own site's words. Ask for your site through the <a href="https://sovereignwebsite.ai/">Sovereign Website</a> team.</p></div></details></section>` }));
 
 // Sources
 write('/sources/', page({ path: '/sources/', title: 'Sources and feeds', desc: 'Every source the padel hub reads or cites, with its link and the date read, and the hub\'s own news feeds to follow.',
@@ -460,7 +466,7 @@ ${weekBlock('h2', 'h-week', '', 'board')}
 </div>
 ${findCoach('h2', 'h-coach', '', { kind: 'sides', title: 'Your side of the net: a coach', how: 'Every point starts on your side of the net, and a coach helps you hold it. The LTA\'s finder lists coaches near you: filter by Qualification, then Padel, then Level 2.', juniors: 'Ask the coach about session times and prices; the hub lists none it has not read.', oscar: 'a padel coach and personal trainer with 10+ years of coaching. His site does not yet give an area or prices; message him to ask.' })}
 ${weekBlock('h2', 'h-week', '', 'sides')}
-<section class="cp-news" aria-labelledby="h-in"><h2 id="h-in">${courtNews.length ? `The ${courtNews.length} new-court headline${courtNews.length > 1 ? 's' : ''} first, then the rest of the week` : 'This week\'s UK headlines'}</h2><ul class="news">${[...courtNews, ...ukWeek.filter((i) => !courtNews.includes(i))].slice(0, 7).map(hl).join('')}</ul><p><a href="/news/">All the news</a></p></section>`);
+<section class="cp-news" aria-labelledby="h-in"><h2 id="h-in">${courtNews.length ? `The ${courtNews.length} new-court headline${courtNews.length > 1 ? 's' : ''} first, then the rest of the week` : 'This week\'s UK headlines'}</h2><ul class="news">${[...courtNews, ...ukWeek.filter((i) => !courtNews.includes(i))].slice(0, 4).map(hl).join('')}</ul><p><a href="/news/">All the news</a></p></section>`);
 
   // 4. Order of Play: a tournament programme. This week, then the news, then player notes.
   designPage(4, `<header class="op-cover" aria-labelledby="h1"><p class="op-kicker">A programme for UK padel</p><h1 id="h1">Order of Play</h1><p class="op-sub">Everything padel, in one place: fixtures, the news and the notes every player should read.</p><p class="op-date">Updated ${day(news.read)}</p><p><a class="btn" href="/learn/">New to padel? Start here</a></p></header>
