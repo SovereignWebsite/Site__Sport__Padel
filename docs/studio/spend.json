@@ -95,7 +95,9 @@
    "what": "One 30 s instrumental take of the Richard reel music, same cue sheet as the Suno takes (docs/studio/productions/richard-reel/sound/music.md), to compare with Suno take 089af09a. Flow 5EOOVj3bym6601wkYz5B. Run from this session.",
    "quote_usd": 0.15,
    "quote_credits": 829,
-   "approved": "Dinis in this session, 4 Dec: \"Can you make one with 11 labs?\""
+   "approved": "Dinis in this session, 4 Dec: \"Can you make one with 11 labs?\"",
+   "actual_credits": 452,
+   "actual_usd": 0.08
   }
  ]
 }

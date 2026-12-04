@@ -38,3 +38,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 4 Dec 2026, 22:36 UTC
 
 - Director chose 089af09a. Asked Dinis (through the conductor and cl-8.suno) for exactly one download of that take. Edit plan in [music.md](music.md#chosen-take).
+
+## 4 Dec 2026, 22:57 UTC
+
+- One ElevenLabs Music take at Dinis's ask (452 credits). Measured: 117.5 bpm, hit at 0.3 s, no drop, no final hit; does not follow the cue sheet. Suno 089af09a still the pick.

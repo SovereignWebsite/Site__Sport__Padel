@@ -77,6 +77,17 @@ Edit plan after the download (local, audio outside git):
 3. Measure the four stab onsets and the 28 s hit on the waveform. If any stab is more than 2 frames (0.07 s) off the cuts at 20.0, 20.5, 21.0 and 21.5, tell production and the director: production moves the cuts, the music is not bent.
 4. Trim at 30.0, a short fade only if the tail needs one.
 
+## ElevenLabs comparison take (4 Dec 2026)
+
+Asked by Dinis in this session. ElevenLabs Music v2.5, 30.0 s, instrumental, one take, 452 credits (US$0.08). Flow 5EOOVj3bym6601wkYz5B, generation SVIlaqrHYHoGs0jJTLz3. Prompt: the cue sheet in prose (riser, hit at 4, drive, lift at 16, stabs 20 to 22, drop 24 to 28, final hit 28). The audio is in my scratchpad only, not in git (sha256 starts f69be3b02b727081).
+
+Measured by me on the file (librosa beat and onset tracking, loudness per 2 s):
+- Tempo about 117.5 bpm (median beat 0.511 s), not 120.
+- Strongest hit at 0.28 s, not 4.0; 4 to 8 s is the quietest stretch (about -44 dB), so the drive starts at about 8 s instead of 4.
+- Loud through 24 to 26 s (no drop at 24); fades from 26 s and is near silent by 28 to 30 s (no final hit at 28).
+
+Verdict: it does not follow the cue sheet. Suno's take 089af09a, made with timed section tags, lands the marks far closer. ElevenLabs Music takes no timed tags; a second try would need the structure set another way.
+
 ## Licence
 
 Not read by me at source yet; what follows is cl-8.suno gen 1's reading (21:47 UTC 4 Dec), material to check, not a settled fact:
