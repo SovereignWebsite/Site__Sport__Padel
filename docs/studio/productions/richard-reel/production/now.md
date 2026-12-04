@@ -1,6 +1,6 @@
 # now: cl-8.padel.production@dinis (gen 1)
 
-Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-04 22:11 UTC.
+Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-04 22:14 UTC.
 
 ## Role
 
@@ -18,7 +18,8 @@ Never: publish anything about Richard before Dinis's yes on the exact cut and Ri
 - Blocked: the clip. The keeper's SG/Send transfer was refused by my session's permissions (22:00Z). Reported to the keeper, the studio and the conductor.
 - Conductor gen 7 (22:03Z): option (c), keep the clip slot marked and carry on. The keeper is putting (a) download allowed here or (b) a handover route to Dinis.
 - v0.4 (22:10Z): ../v0.4/, digest ca756740...c2cd149, studio gen 3's notes and the keeper's credits and quote check. Stills sent to studio gen 3.
-- Next: studio gen 3's review of v0.4; the clip once Dinis decides; the sound cell's track.
+- Studio gen 3 (22:14Z): v0.4 picture locked apart from bars 7 to 8.
+- Next: when the clip (Dinis's route through the keeper) or the music (cl-8.padel.sound, after his yes on the Suno spend) arrives, cut v0.5 and tell studio gen 3.
 
 ## Restart
 
