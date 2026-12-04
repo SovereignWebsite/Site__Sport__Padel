@@ -65,3 +65,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 - No Suno delete tool: after the download cl-8.suno moves the seven other reel takes to a workspace "Not picked (cl-8)" for Dinis to bin on suno.com.
 - Production may be refused reading a vault; then the downloader or I mux against its render.
 - Still waiting: Dinis naming which session makes the one download (asked in cl-8.suno's session).
+
+## 4 Dec 2026, 23:17 UTC
+
+- Moved the seven unchosen reel takes into Suno workspace "Not picked (cl-8)" at Dinis's word. Dinis is adding the SoundCloud credential; upload waits on it and on the one download.
