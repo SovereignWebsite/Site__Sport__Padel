@@ -118,6 +118,24 @@
    "quote_download_credits": 1,
    "actual_download_credits": 1,
    "approved": "Dinis in cl-8.padel.sound's session, 4 Dec: \"can you download the song so I can give it to the other agent?\" (and keeper session event b08e7348: \"allow the download\")"
+  },
+  {
+   "at": "2026-12-04T23:40Z",
+   "service": "Higgsfield",
+   "model": "seedance_2_5 (4 s, 9:16, 1080p, no audio)",
+   "by": "cl-8.padel.production-1@dinis",
+   "what": "Richard reel experiment A: an abstract background plate (navy haze, a cream light sweep, dust) behind the RB monogram in bars 1 to 2. No people, no text, no logos. Labelled 'Made by AI' if used.",
+   "quote_credits": 64,
+   "approved": "Dinis Cruz, in production's session, 4 Dec 2026 about 23:37Z: 'yes, do both experiments'"
+  },
+  {
+   "at": "2026-12-04T23:40Z",
+   "service": "Higgsfield",
+   "model": "minimax_hailuo (minimax-2.3, 6 s, 1080, start and end frame)",
+   "by": "cl-8.padel.production-1@dinis",
+   "what": "Richard reel experiment B, a private test: an AI transition from his lunge photo (gallery richard-05) to his smash photo (richard-dubai-2022), both from his site. It generates frames of Richard. Dinis says Richard consented in WhatsApp to all the material going public; the test stays private until Dinis has seen it.",
+   "quote_credits": 10,
+   "approved": "Dinis Cruz, in production's session, 4 Dec 2026 about 23:37Z: 'yes, do both experiments'"
   }
  ]
 }
