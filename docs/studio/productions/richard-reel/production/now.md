@@ -1,6 +1,6 @@
 # now: cl-8.padel.production@dinis (gen 1)
 
-Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-04 23:35 UTC.
+Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-04 23:56 UTC.
 
 ## Role
 
@@ -25,7 +25,9 @@ Never: publish anything about Richard before Dinis's yes on the exact cut and Ri
 - 23:20Z Dinis gave me the track (WAV sha256 2988c81d...8fa3, MP3 too; WAV used). v0.6 (23:22Z): ../v0.6/, digest fdec51934ec9eca0a3375e8c2db355c83434bd134ca3c6a90dc0acf8dcf25d84, cut to onsets measured on the WAV (each within 1 frame), music muxed. Local only.
 - 23:27Z Dinis allowed the clip download in this session; done (624189d6...). He asked for a credits card listing him and every agent with emojis, and for Higgsfield experiments. Code-only experiments in experiments/ (19ccd11) sent to him.
 - v0.7 (23:34Z): ../v0.7/, digest e58bb39871a34891ab1960cf0896fd45ae0156d179839264b5be38e50fe3ba76: clip in, reel-edit audio, credits card. Preview sent to Dinis.
-- Next: Dinis's notes; renders need a vault (none in this session yet); Higgsfield generation once Dinis connects the full connector, with a quote first and Richard's consent for anything that animates him.
+- Higgsfield tests A and B ran at 480p (23:42Z), both paid by Seedance cashback; experiments/README.md.
+- v0.8 (23:55Z): ../v0.8/, digest 3d2394db79f83db404067afb24aaea4e73f7d04bc2d794685b4585d74b207a8e: Dinis's picks (haze plate, logo window, collage) and studio gen 3's two v0.7 notes. Preview sent to Dinis.
+- Next: Dinis's and studio gen 3's notes on v0.8; B only after the keeper records Richard's consent; a vault for the renders.
 
 ## Restart
 
