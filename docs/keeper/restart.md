@@ -32,22 +32,31 @@ Only the public halves are in the repository. Never print, read or commit a priv
 
 ## Work in hand at hand-over
 
-1. **design.b's hub round 2 on 84f102f.** It is queued with design.b.rounds, after Oscar's round 3 and Dima's round 2. Hold pushes until it is captured, then make its fixes together with the two below.
-2. **"Choose a design" label.** The picker button now says "5 designs", which fails design.b's chooser-check. Change it back: `picker()` in tools/hub/make.mjs.
-3. **Picker position.** On phones, make the picker a sticky top bar, as on Oscar's site, and keep the floating button for wide screens only. The floating button covered controls mid-page on Richard's and Oscar's sites. See site/assets/picker.css, the "coach round 1, fix 3" block.
-4. **Page heights.** Keep every page under 8,000 px at 390 px wide. design.b measures 56 to 94 px higher than a local networkidle measure. Mine at hand-over:
+design.b's hub coach round 2 is recorded on 84f102f. It keeps the rating at 4. The full list is in Site__Agent__Design, docs/reviews/padel-coaches/2026-12-04-hub-round-2.md (commit 45e2ce0). When you start, message design.b (session_01Kw9UwDmfLmMC1vktxw9rF1), and it will send you the list directly. Its ranked fixes, all due before round 3:
 
-   | Page | Height |
-   |---|---|
-   | Court | 7,678 |
-   | Scoreboard | 7,414 |
-   | Court Plan | 7,777 |
-   | Order of Play | 7,617 |
-   | Brief | 5,089 |
-   | /coaches/ | 7,662 |
+1. **Dinis's test 6 (first).** A design chosen on the hub is not kept on internal pages. From /designs/2/ to /designs/5/, every internal link ("/", /learn/, /try/, /news/, /watch/, /events/, /products/, /coaches/, /sources/, /admin/research/ and so on) opens without that design's stylesheet. Two ways to fix it:
+   - Carry the choice in the URL, as /d/N/ on Oscar's site or /designs/N/ on Dima's. In make.mjs, `page()` would write each page once per design with that design's CSS, and nav links would keep the prefix.
+   - Or store the choice and apply it on every page. The site's rule is no cookies and no tracking, so look at how Oscar's and Dima's keepers did it before choosing.
+2. **/coaches/ has no picker.** Pass `design` to its `page()` call, or the default.
+3. **The floating "5 designs" button covers controls on a phone.** Examples: design 4's first-screen play button, and news links and "How to choose a coach" on the home page. On phones, make the picker a sticky top bar, as on Oscar's site, and keep the floating button for wide screens only. See site/assets/picker.css, the "coach round 1, fix 3" block.
+4. **The button label must be "Choose a design"** (design.b's chooser-check). It is `picker()` in tools/hub/make.mjs.
+5. **/coaches/ should lead with the coaches' faces on the first screen.** Today the photos start at 788 px, after the AI hero picture. On design 4, bring "Our coaches" up from 5,164 px.
+6. **Studio player (b.padel.studio's code).** The A1 and A2 tags float above the net by the far figures, not over the red A players. Pass this to the Studio's keeper; do not edit site/studio/.
 
-   Court Plan is the tightest.
-5. **Old workaround to remove.** The DEAD list and `unlinkDead()` in make.mjs no longer match anything, since the study was fixed in f4581a9. Remove them when convenient.
+Also:
+- **Page heights.** Keep every page under 8,000 px at 390 px wide. design.b measures 56 to 94 px higher than a local networkidle measure, and it had /coaches/ at 7,812. Mine at hand-over:
+
+  | Page | Height |
+  |---|---|
+  | Court | 7,678 |
+  | Scoreboard | 7,414 |
+  | Court Plan | 7,777 |
+  | Order of Play | 7,617 |
+  | Brief | 5,089 |
+  | /coaches/ | 7,662 |
+
+  A sticky top bar adds to each phone page, so re-measure.
+- **Old workaround to remove.** The DEAD list and `unlinkDead()` in make.mjs no longer match anything, since the study was fixed in f4581a9.
 
 ## Open questions for Dinis
 
