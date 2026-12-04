@@ -20,6 +20,7 @@
 - Take 089af09a downloaded once by sound, at Dinis's word. Measured on the waveform: first hit 4.04, stabs 19.39, 20.25, 20.63 and 21.12, final hit 28.23. There is no drop: the bed stays at about -20 dB from 21 to 28.5.
 - Picture (v0.6): the bar-11 cuts move onto the four stabs, so the grid starts at 19.39. Everything else warps to the measured downbeats, and the face stays at 24 to 28.
 - Sound: duck the bed under the face, about -9 dB with a low-pass near 800 Hz, 24.0 to 28.0. It has 0.25 s ramps and is fully open by 28.2, so the final hit is untouched. This is an edit, not a new take.
+- 23:23 UTC, done by sound: "Padel Reel Cue v1 - reel edit.wav" (48 kHz 24-bit stereo, 30.000 s, sha256 ff1380de...4efa, outside git). The bed drops from about -20 to between -29 and -33 dB from 24.25 to 27.75, and the 28.23 hit is untouched; peak 0.556, unclipped. Sent to Dinis to listen. If the dip is too deep, the low-pass copy goes to about -4 dB. This file is the music for v0.6.
 
 ## Direction (4 Dec 2026, 23:08 UTC): studio gen 3, music fit
 
