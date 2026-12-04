@@ -47,17 +47,24 @@
   // button is moved inward, beside the button, or else below it (design.b round 17)
   proto.drawPlayer = function (v, p) {
     this._min = this._name || 20; const c = this.ctx, box = toggleBox(this), own = Object.getOwnPropertyDescriptor(c, 'fillText');
-    if (box) c.fillText = function (t, x, y) {
+    const behind = v.name !== 'top', placed = this._placed || (this._placed = []), T = this.th, halo = Array.isArray(T.bg) ? T.bg[0] : (T.surround || '#000');
+    if (box || behind) c.fillText = function (t, x, y) {
       const m = this.measureText(t), w = m.width, a = (m.actualBoundingBoxAscent || 0) + (m.actualBoundingBoxDescent || 0);
       const left = this.textAlign === 'center' ? x - w / 2 : this.textAlign === 'right' || this.textAlign === 'end' ? x - w : x;
       const top = this.textBaseline === 'bottom' ? y - a : this.textBaseline === 'middle' ? y - a / 2 : y;
-      if (left < box[2] && left + w > box[0] && top < box[3] && top + a > box[1]) {
+      if (box && left < box[2] && left + w > box[0] && top < box[3] && top + a > box[1]) {
         const dx = box[0] - (left + w); // move left until clear of the button
         if (left + dx >= 2) x += dx; else y += box[3] - top + 2;
       }
+      if (behind) { // in the 3D views two names can meet: lift a name clear of any drawn before it, and outline it (design.b, hub round 1)
+        const g = 3; let L = this.textAlign === 'center' ? x - w / 2 : x, Tp = this.textBaseline === 'bottom' ? y - a : y;
+        for (let n = 0; n < 4; n++) { const hit = placed.find((q) => L < q[2] + g && L + w + g > q[0] && Tp < q[3] + g && Tp + a + g > q[1]); if (!hit) break; const dy = Tp + a + g - hit[1]; y -= dy; Tp -= dy; }
+        placed.push([L, Tp, L + w, Tp + a]);
+        this.save(); this.lineJoin = 'round'; this.lineWidth = Math.max(3, a * 0.28); this.strokeStyle = halo; this.globalAlpha *= 0.85; this.strokeText(t, x, y); this.restore();
+      }
       return CanvasRenderingContext2D.prototype.fillText.call(this, t, x, y);
     };
-    try { return drawPlayer.call(this, v, p); } finally { this._min = MIN; if (box) { if (own) Object.defineProperty(c, 'fillText', own); else delete c.fillText; } }
+    try { return drawPlayer.call(this, v, p); } finally { this._min = MIN; if (box || behind) { if (own) Object.defineProperty(c, 'fillText', own); else delete c.fillText; } }
   };
 
   // design.b's held notes, made once the hub pause lifted (4 Dec): Arcade's yellow caption becomes white for low-vision
@@ -67,7 +74,7 @@
   if (TH.print) { TH.print.team.A.trail = 'rgba(228,0,43,.85)'; TH.print.team.B.trail = 'rgba(17,17,17,.8)'; TH.print.ballPath = 'rgba(17,17,17,.6)'; } /* print trails were faint grey on cream (design.b, Richard round 1) */
   if (TH.chalk) { TH.chalk.team.A.trail = 'rgba(255,224,138,.9)'; TH.chalk.team.B.trail = 'rgba(247,247,239,.85)'; TH.chalk.ballPath = 'rgba(255,179,199,.9)'; }
   const draw = proto.draw;
-  proto.draw = function (t) { this._k = scale(this); this._name = nameMin(this); this._large = isLarge(this); this._t = t; floorFonts(this); return draw.call(this, t); };
+  proto.draw = function (t) { this._placed = []; this._k = scale(this); this._name = nameMin(this); this._large = isLarge(this); this._t = t; floorFonts(this); return draw.call(this, t); };
 
   proto.drawEvent = function (v, e) {
     const c = this.ctx, T = this.th, k = this._k || 1, q = v.p(e.x, e.y, e.z), a = 1 - Math.min(1, Math.abs(e.age) / 0.3);
