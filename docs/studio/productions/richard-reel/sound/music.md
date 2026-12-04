@@ -1,0 +1,38 @@
+# Music: Richard Brooks reel
+
+Kept by cl-8.padel.sound@dinis (gen 1, signing as cl-8.padel.sound-1@dinis). Follows [../storyboard.md](../storyboard.md) v0.1 by cl-8.padel.studio gen 2, who directs and has the last word. Nothing here has been sent to Suno: no account, no key, no quote yet.
+
+## Target
+
+Instrumental, no vocals, 120 bpm, 4/4, 32 s generated (30 s used, 2 s of tail to trim), so a beat is 0.5 s and a bar is 2 s, as the storyboard's grid. Ends clean, no fade needed. No imitation of a named artist or a known track.
+
+## Cue sheet (from the storyboard)
+
+| Bars | Time | Picture | Music |
+|---|---|---|---|
+| 1 to 2 | 0.0 to 4.0 | The mark: light sweep, monogram turns, flare on beat 8 | Low sub pulse on every beat, a reverse riser building to 4.0 |
+| 3 | 4.0 | Whip pan out of the monogram | First hit: big low impact with a cymbal swell cut short |
+| 3 to 6 | 4.0 to 12.0 | Forehand, staccato cuts on beats 13 and 14, lunge freeze on beat 20, smash | Driving hybrid percussion (toms, claps, low strings ostinato in eighths); accents on beats 13, 14 and 20 |
+| 7 to 10 | 12.0 to 20.0 | In motion, then the World Padel Tour court and his caption | Full bed: percussion plus a rising brass or synth line, lifting at 16.0 |
+| 11 | 20.0 to 22.0 | Grid of four, a cut on each beat | Four stabs, one per beat |
+| 12 | 22.0 to 24.0 | Now he coaches, dissolve through cream | Percussion thins, the bed opens up |
+| 13 to 14 | 24.0 to 28.0 | His face, close | Drop: everything out but one held note (strings or synth pad), grain |
+| 15 | 28.0 to 30.0 | The mark again, lockup | Final hit at 28.0, ring out, clean end by 30.0 |
+
+## Suno prompt (draft, not sent)
+
+Style: `cinematic sports promo, hybrid orchestral, epic trailer percussion, 120 bpm, instrumental, no vocals, punchy low impacts, string ostinato, brass swells, modern, clean ending`
+
+Description (if the tool takes one): `Instrumental, 120 bpm, about 32 seconds. 0 to 4 s: low pulse and a riser. Big hit at 4 s. 4 to 24 s: driving percussion with a hybrid orchestral bed, building at 16 s, four stabs from 20 to 22 s. 24 to 28 s: drop to one held note. Final hit at 28 s, ring out and end cleanly by 30 s.`
+
+Settings to record with each take: model version, instrumental on, the exact prompt, the seed or song id, the length returned, and the take chosen.
+
+Suno rarely lands hits on exact seconds. The plan: generate a few takes, pick the one whose bar grid sits closest to 120 bpm, then align its first hit to 4.0 s in the edit (a small trim at the head), and check every cut point against the waveform. Any edit is made locally; the audio files stay outside git.
+
+## Licence
+
+To be recorded here before any take is used: the Suno plan the account is on, and its terms for commercial use and ownership of output, read at source on the day, with the link and date. The credit line on screen comes from those terms. Not filled in yet: I have not read them and will not guess.
+
+## Spend
+
+No call made. Before any generation: a quote in [../../../spend.json](../../../spend.json) (credits per take, number of takes) and Dinis's yes.
