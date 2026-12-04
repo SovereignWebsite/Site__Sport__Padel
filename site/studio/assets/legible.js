@@ -58,7 +58,9 @@
       }
       if (behind) { // in the 3D views two names can meet: lift a name clear of any drawn before it, and outline it (design.b, hub round 1)
         const g = 3; let L = this.textAlign === 'center' ? x - w / 2 : x, Tp = this.textBaseline === 'bottom' ? y - a : y;
-        for (let n = 0; n < 4; n++) { const hit = placed.find((q) => L < q[2] + g && L + w + g > q[0] && Tp < q[3] + g && Tp + a + g > q[1]); if (!hit) break; const dy = Tp + a + g - hit[1]; y -= dy; Tp -= dy; }
+        const clash = () => placed.find((q) => L < q[2] + g && L + w + g > q[0] && Tp < q[3] + g && Tp + a + g > q[1]);
+        let hit = clash(); if (hit) { const dy = Math.min(a * 0.9, Tp + a + g - hit[1]); y -= dy; Tp -= dy; hit = clash(); } /* a small lift only, so a name stays by its own player */
+        if (hit) { const dx = (L + w / 2 < (hit[0] + hit[2]) / 2 ? -1 : 1) * (Math.min(L + w, hit[2]) - Math.max(L, hit[0]) + g); x += dx; L += dx; } /* then step aside */
         placed.push([L, Tp, L + w, Tp + a]);
         this.save(); this.lineJoin = 'round'; this.lineWidth = Math.max(3, a * 0.28); this.strokeStyle = halo; this.globalAlpha *= 0.85; this.strokeText(t, x, y); this.restore();
       }
