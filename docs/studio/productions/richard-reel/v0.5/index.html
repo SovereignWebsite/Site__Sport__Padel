@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Richard Brooks reel v0.5</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(assets/inter-light.otf);font-weight:300}
+@font-face{font-family:Inter;src:url(assets/inter-medium.otf);font-weight:500}
+@font-face{font-family:Inter;src:url(assets/inter-semibold.otf);font-weight:600}
+@font-face{font-family:Cinzel;src:url(assets/cinzel-latin-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:CinzelExt;src:url(assets/cinzel-latin-ext-600.woff2) format("woff2");font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block;height:100vh;width:auto;margin:0 auto}#gl{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/three/build/three.module.js","three/addons/":"./assets/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="out" width="1080" height="1920"></canvas><canvas id="gl" width="1080" height="1920"></canvas>
+<script type="module">
+// Richard Brooks, cinematic reel, v0.5: v0.4's locked picture, cut to the measured downbeats of Suno "Padel Reel Cue v1" (Dinis, 23:01Z).
+// The shots are written on the 120 bpm grid (bar k starts at 2k s); warp(t) maps real time onto that grid through the track's downbeats. Video as code: go(t) draws any frame, the same every time.
+// Cut from storyboard v0.1 (cl-8.padel.studio gen 2): 1080x1920, 30 s, 30 fps, 120 bpm (beat 0.5 s, bar 2 s).
+// Words on screen only as the Richard keeper gave them (status.md c2bdcc7). Name and lines in Cinzel (SIL OFL); small print in Inter.
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const W = 1080, H = 1920, FPS = 30, TOTAL = 30, BEAT = 0.5;
+const NAVY = '#002439', CREAM = '#ECDFAF', BALL = '#DDE84A', INK = '#F6F1E1';
+// Bar 12: the words on his site (keeper gen 5, 21:56Z); "WTA" stands as a separate label above, as on the site's card.
+const COACH_LINE = ['Coach to Jelena Janković', 'and Tamira Paszek'];
+const PF = { x: 0.535, y: 0.2, k0: 2.5, k1: 2.6, dy: -H * 0.14 }; // portrait: at most 2.6x cover, sharp beats big (director, v0.3 notes)
+const SAFE = { x0: 65, x1: 1015, y0: 270, y1: 1500 };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const outExpo = (x) => { x = clamp(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+const inOut = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const mix = (a, b, k) => a + (b - a) * k;
+
+// ---------- assets ----------
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('missing ' + src)); i.src = src; });
+const PH = ['richard-01', 'richard-02', 'richard-03', 'richard-05', 'richard-dubai-2022', 'richard-wpt-madrid', 'richard-09', 'richard-10', 'richard-13', 'richard-15', 'richard-17', 'richard-08'];
+const img = {}; await Promise.all(PH.map(async (p) => (img[p] = await load(`assets/${p}.webp`))));
+const word = await load('assets/rb-wordmark-cream.svg');
+const monoSvg = await (await fetch('assets/rb-monogram-cream.svg')).text();
+// The clip is optional: assemble.sh copies it in only when the vault file is present locally (never in git).
+let clip = null;
+try { const r = await fetch('assets/clip.mp4', { method: 'HEAD' }); if (r.ok) { clip = document.createElement('video'); clip.src = 'assets/clip.mp4'; clip.muted = true; clip.preload = 'auto'; await new Promise((ok, no) => { clip.onloadeddata = ok; clip.onerror = no; }); } } catch { clip = null; }
+const CLIP_IN = Number(new URLSearchParams(location.search).get('clipin') || 0); // the keeper gives the "pro padel player" range (ask 3)
+await document.fonts.load('600 40px Cinzel'); await document.fonts.load('600 40px CinzelExt', '\u0107'); await document.fonts.load('600 40px Inter'); await document.fonts.load('500 40px Inter'); await document.fonts.load('300 40px Inter'); await document.fonts.ready;
+
+// ---------- three.js: the RB monogram, extruded ----------
+const gl = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true, alpha: true });
+gl.setSize(W, H, false); gl.setClearColor(0x000000, 0); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 100);
+const svg = new SVGLoader().parse(monoSvg); const shapes = svg.paths.flatMap((p) => SVGLoader.createShapes(p));
+const vb = monoSvg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number); // x y w h
+const depth = vb[2] * 0.08; // extruded about 8% of its width (storyboard)
+const geo = new THREE.ExtrudeGeometry(shapes, { depth, bevelEnabled: true, bevelThickness: depth * 0.18, bevelSize: vb[2] * 0.004, bevelSegments: 4, curveSegments: 24 });
+geo.translate(-(vb[0] + vb[2] / 2), -(vb[1] + vb[3] / 2), -depth / 2);
+const metal = new THREE.MeshStandardMaterial({ color: new THREE.Color(CREAM), metalness: 0.92, roughness: 0.32, envMapIntensity: 0.35, side: THREE.DoubleSide });
+const mono = new THREE.Mesh(geo, metal); const S3 = 2.15 / vb[2]; mono.scale.set(S3, -S3, S3); // SVG y points down
+const pivot = new THREE.Group(); pivot.add(mono); scene.add(pivot);
+const sweep = new THREE.PointLight(0xfff3d6, 0, 30, 1.6); scene.add(sweep);
+const key = new THREE.DirectionalLight(0xfff3d6, 0); key.position.set(-2, 3, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fc4e0, 0.6); rim.position.set(3, -2, -4); scene.add(rim);
+function drawMono(c, { rot, camZ, y = 0, sweepX, sweepI, keyI, env }) {
+  pivot.rotation.set(0.04, rot, 0); pivot.position.y = y;
+  cam.position.set(0, 0.1, camZ); cam.lookAt(0, y * 0.4, 0);
+  sweep.position.set(sweepX, 0.6, 2.6); sweep.intensity = sweepI; key.intensity = keyI; metal.envMapIntensity = env;
+  gl.render(scene, cam); c.drawImage(gl.domElement, 0, 0);
+}
+
+// ---------- 2D helpers ----------
+const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d'); };
+const A = mk(), B = mk(), C = mk();
+function cover(c, im, fx, fy, k = 1, dx = 0, dy = 0, rot = 0) {
+  const s = Math.max(W / im.width, H / im.height) * k, w = im.width * s, h = im.height * s;
+  let x = W / 2 - fx * w + dx, y = H / 2 - fy * h + dy;
+  if (!rot) { x = Math.min(0, Math.max(W - w, x)); y = Math.min(0, Math.max(H - h, y)); }
+  c.save(); if (rot) { c.translate(W / 2, H / 2); c.rotate(rot); c.translate(-W / 2, -H / 2); } c.drawImage(im, x, y, w, h); c.restore();
+}
+function grade(c, a = 1) { // shadows towards navy, highlights towards cream
+  c.save(); c.globalCompositeOperation = 'soft-light'; c.globalAlpha = 0.55 * a; c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
+  c.globalCompositeOperation = 'multiply'; c.globalAlpha = 0.18 * a; c.fillStyle = '#1b4a66'; c.fillRect(0, 0, W, H);
+  c.globalCompositeOperation = 'screen'; c.globalAlpha = 0.07 * a; c.fillStyle = CREAM; c.fillRect(0, 0, W, H); c.restore();
+}
+function shade(c, a = 0.7, top = 0.25) { // legibility: dark at the foot, a touch at the top
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(0,20,32,${top})`); g.addColorStop(0.35, 'rgba(0,20,32,0)'); g.addColorStop(0.6, 'rgba(0,20,32,0)'); g.addColorStop(1, `rgba(0,20,32,${a})`);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+}
+function text(c, s, x, y, { size = 48, weight = 600, color = INK, alpha = 1, ls = 0, align = 'center', font = 'Inter' } = {}) {
+  c.save(); c.globalAlpha = alpha; c.fillStyle = color; c.font = `${weight} ${size}px ${font === 'Cinzel' ? 'Cinzel, CinzelExt' : font}`; c.letterSpacing = ls + 'px'; c.textAlign = align; c.textBaseline = 'alphabetic'; c.fillText(s, x, y); c.restore();
+}
+function lines(c, ls, y, { size = 54, gap = 1.3, alpha = 1, color = INK } = {}) { // Cinzel lines, shrunk to fit the safe width
+  c.save(); c.font = `600 ${size}px Cinzel, CinzelExt`; c.letterSpacing = '2px'; const wmax = Math.max(...ls.map((l) => c.measureText(l).width)); c.restore();
+  const k = Math.min(1, (SAFE.x1 - SAFE.x0 - 40) / wmax), sz = Math.floor(size * k);
+  ls.forEach((l, i) => text(c, l, W / 2, y + i * sz * gap, { size: sz, weight: 600, color, alpha, ls: 2, font: 'Cinzel' })); return sz;
+}
+function slot(c, label, y, alpha = 1) { // a marked gap for words the keeper must confirm: never invented
+  c.save(); c.globalAlpha = alpha; c.setLineDash([14, 10]); c.strokeStyle = BALL; c.lineWidth = 3; c.strokeRect(SAFE.x0 + 20, y - 62, SAFE.x1 - SAFE.x0 - 40, 96); c.restore();
+  text(c, label, W / 2, y, { size: 30, weight: 500, color: BALL, alpha, ls: 2 });
+}
+function leak(c, t, a) { // light leak: warm blooms drifting from the top
+  if (a <= 0) return; c.save(); c.globalCompositeOperation = 'screen';
+  for (const [k, col] of [[0, '255,170,80'], [1, '255,220,150'], [2, '236,223,175']]) {
+    const x = W * (0.2 + 0.6 * ((Math.sin(t * 1.3 + k * 2.1) + 1) / 2)), y = -120 + 160 * Math.sin(t * 0.9 + k), r = 700 + 200 * k;
+    const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${0.75 * a})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  } c.restore();
+}
+function streak(c, x, y, a, len = 1400) { // anamorphic flare
+  if (a <= 0) return; c.save(); c.globalCompositeOperation = 'lighter';
+  const g = c.createLinearGradient(x - len / 2, 0, x + len / 2, 0); g.addColorStop(0, 'rgba(236,223,175,0)'); g.addColorStop(0.5, `rgba(255,248,225,${a})`); g.addColorStop(1, 'rgba(236,223,175,0)');
+  c.fillStyle = g; c.fillRect(x - len / 2, y - 3, len, 6); c.globalAlpha = a * 0.5; c.fillRect(x - len / 4, y - 14, len / 2, 28);
+  const r = c.createRadialGradient(x, y, 0, x, y, 260); r.addColorStop(0, `rgba(255,246,220,${a * 0.8})`); r.addColorStop(1, 'rgba(255,246,220,0)'); c.globalAlpha = 1; c.fillStyle = r; c.fillRect(x - 260, y - 260, 520, 520); c.restore();
+}
+function blurDraw(c, src, dx, dy, n = 10) { // motion blur along (dx, dy): equal-weight average of n shifted copies
+  for (let i = 0; i < n; i++) { const k = n === 1 ? 0 : i / (n - 1) - 0.5; c.globalAlpha = 1 / (i + 1); c.drawImage(src.canvas, dx * k, dy * k); } c.globalAlpha = 1;
+}
+// grain: four fixed noise tiles, picked by frame, so a frame is the same every render
+const grainTiles = [1, 2, 3, 4].map((s) => { const g = document.createElement('canvas'); g.width = 540; g.height = 960; const x = g.getContext('2d'), d = x.createImageData(540, 960); let q = s * 9301;
+  for (let i = 0; i < d.data.length; i += 4) { q = (q * 16807) % 2147483647; const v = (q / 2147483647) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return g; });
+function grain(c, t, a) { c.save(); c.globalCompositeOperation = 'overlay'; c.globalAlpha = a; c.imageSmoothingEnabled = false; c.drawImage(grainTiles[Math.floor(t * FPS) % 4], 0, 0, W, H); c.restore(); }
+function vignette(c, a = 0.65) { const g = c.createRadialGradient(W / 2, H * 0.48, H * 0.28, W / 2, H * 0.5, H * 0.75); g.addColorStop(0, 'rgba(0,12,20,0)'); g.addColorStop(1, `rgba(0,12,20,${a})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+const punch = (lt, at = 0) => 1 + 0.02 * Math.exp(-Math.max(0, lt - at) / 0.09) * (lt >= at ? 1 : 0);
+
+// ---------- the shots (storyboard v0.1, one row each) ----------
+const SHOTS = [
+  { id: 'mark', t0: 0, t1: 4, draw(c, lt) {
+      c.fillStyle = '#000a12'; c.fillRect(0, 0, W, H);
+      const bg = c.createRadialGradient(W / 2, H * 0.46, 0, W / 2, H * 0.46, H * 0.6); bg.addColorStop(0, `rgba(0,36,57,${0.25 + 0.75 * ease(lt / 2.5)})`); bg.addColorStop(1, 'rgba(0,36,57,0)'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      const turn = inOut(clamp((lt - 0.4) / 2.9));
+      drawMono(c, { rot: mix(-1.42, 0, turn) + 0.05 * Math.sin(lt * 0.8) * turn, camZ: mix(12.5, 9.2, ease(lt / 4)), sweepX: mix(-5, 5, ease((lt - 0.2) / 2.6)), sweepI: 60 * Math.sin(Math.PI * clamp((lt - 0.2) / 2.8)), keyI: 1.4 * ease((lt - 2.2) / 1.2), env: 0.1 + 0.35 * ease((lt - 2) / 1.5) });
+      // the thin cream light that sweeps left to right before the turn
+      const sx = mix(-200, W + 200, ease(lt / 2.4)), la = Math.sin(Math.PI * clamp(lt / 2.4));
+      c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(sx - 90, 0, sx + 90, 0); g.addColorStop(0, 'rgba(236,223,175,0)'); g.addColorStop(0.5, `rgba(236,223,175,${0.22 * la})`); g.addColorStop(1, 'rgba(236,223,175,0)');
+      c.fillStyle = g; c.fillRect(sx - 90, 0, 180, H); c.restore();
+      streak(c, W / 2, H * 0.47, Math.exp(-Math.max(0, lt - 3.5) / 0.14) * clamp((lt - 3.42) / 0.08), 1700); // flare on beat 8
+      vignette(c, 0.8);
+  } },
+  { id: 'forehand', t0: 4, t1: 6, draw(c, lt) {
+      cover(c, img['richard-01'], 0.56, 0.38, mix(1.08, 1.2, ease(lt / 2))); grade(c); shade(c, 0.6, 0.15);
+      const name = 'RICHARD BROOKS', n = Math.min(name.length, Math.floor((lt - 0.25) / 0.125) + 1); // one letter on each eighth from the first downbeat
+      if (lt >= 0.25) text(c, name.slice(0, n), W / 2, 1380, { size: 84, weight: 600, ls: 8, color: INK, font: 'Cinzel' });
+      if (lt > 0.25 + 13 * 0.125) { const k = ease((lt - 1.9) / 0.1); c.fillStyle = CREAM; c.globalAlpha = k; c.fillRect(W / 2 - 60, 1415, 120, 3); c.globalAlpha = 1; }
+  } },
+  { id: 'staccato', t0: 6, t1: 8, draw(c, lt) {
+      const second = lt >= 0.5, k = second ? punch(lt, 0.5) * mix(1.06, 1.12, ease((lt - 0.5) / 1.5)) : punch(lt, 0) * 1.06;
+      cover(c, img[second ? 'richard-03' : 'richard-02'], 0.55, second ? 0.45 : 0.4, k); grade(c); shade(c, 0.4, 0.1);
+  } },
+  { id: 'lunge', t0: 8, t1: 10, draw(c, lt) {
+      // speed ramp: a fast push, then a freeze on beat 20 (9.5 s); the last frames spin into the match cut
+      const ramp = lt < 1.5 ? outExpo(lt / 1.5) : 1, k = mix(1.0, 1.16, ramp), spin = lt > 1.85 ? (lt - 1.85) / 0.15 * 0.07 : 0;
+      cover(c, img['richard-05'], 0.5, 0.3, k, 0, 0, spin); grade(c);
+      if (lt >= 1.5) { c.save(); c.globalCompositeOperation = 'saturation'; c.globalAlpha = 0.6; c.fillStyle = '#808080'; c.fillRect(0, 0, W, H); c.restore();
+        const f = Math.exp(-(lt - 1.5) / 0.06); c.fillStyle = `rgba(255,250,235,${0.7 * f})`; c.fillRect(0, 0, W, H); }
+      shade(c, 0.45, 0.1);
+  } },
+  { id: 'smash', t0: 10, t1: 12, draw(c, lt) {
+      const spin = lt < 0.15 ? -(1 - lt / 0.15) * 0.07 : 0;
+      cover(c, img['richard-dubai-2022'], 0.5, 0.45, mix(1.12, 1.24, ease(lt / 2)), 0, 0, spin); grade(c, 0.8);
+      leak(c, 10 + lt, 0.3 * Math.sin(Math.PI * clamp(lt / 2)) + 0.3 * Math.exp(-lt / 0.2)); shade(c, 0.7, 0.1);
+      const ta = ease((lt - 0.3) / 0.35), ty0 = 1160, tbh = 300; // same navy band as the coaching line, one family
+      c.save(); c.globalAlpha = 0.86 * ta; c.fillStyle = NAVY; c.fillRect(0, ty0, W * ease((lt - 0.2) / 0.4), tbh); c.restore();
+      lines(c, ['From Wimbledon Junior', 'to the World Padel Tour:', 'a life in racket sports'], ty0 + 95, { size: 62, gap: 1.32, alpha: ta });
+  } },
+  { id: 'motion', t0: 12, t1: 16, async draw(c, lt) {
+      c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
+      const inK = outExpo(lt / 0.5), bx = mix(-W, 0, inK), m = 70, fw = W - 2 * m, fh = fw * 16 / 9 > H - 2 * 240 ? H - 2 * 240 : fw * 16 / 9;
+      const fy = (H - fh) / 2;
+      c.save(); c.translate(bx, 0);
+      if (clip) { clip.currentTime = CLIP_IN + lt; await new Promise((ok) => (clip.onseeked = ok)); const s = Math.max(fw / clip.videoWidth, fh / clip.videoHeight), w = clip.videoWidth * s, h = clip.videoHeight * s;
+        c.save(); c.beginPath(); c.rect(m, fy, fw, fh); c.clip(); c.drawImage(clip, m + (fw - w) / 2, fy + (fh - h) / 2, w, h); c.restore(); }
+      else { c.fillStyle = '#00121f'; c.fillRect(m, fy, fw, fh); text(c, 'CLIP SLOT', W / 2, H / 2 - 30, { size: 44, color: BALL, ls: 6 }); text(c, 'richard-tennis-vs-padel.mp4', W / 2, H / 2 + 30, { size: 30, weight: 500, color: CREAM });
+        text(c, 'the pro padel player half (range: ask 3)', W / 2, H / 2 + 80, { size: 28, weight: 300, color: CREAM }); }
+      c.strokeStyle = CREAM; c.lineWidth = 4; c.strokeRect(m, fy, fw, fh); c.restore();
+      c.save(); c.globalAlpha = 0.9 * ease((lt - 0.4) / 0.4); c.fillStyle = CREAM; c.fillRect(m, fy - 40, 160 * ease((lt - 0.4) / 0.6), 3); c.restore();
+  } },
+  { id: 'stage', t0: 16, t1: 20, draw(c, lt) {
+      cover(c, img['richard-wpt-madrid'], 0.43, 0.55, mix(1.0, 1.14, ease(lt / 4)), mix(-20, 20, lt / 4)); grade(c, 0.6); shade(c, 0.8, 0.15);
+      const q = '“Focus on where you want to go,', q2 = 'not on what you fear.”', per = 0.045, s0 = 0.5;
+      const n1 = clamp(Math.floor((lt - s0) / per), 0, q.length), n2 = clamp(Math.floor((lt - s0 - q.length * per - 0.15) / per), 0, q2.length);
+      text(c, q.slice(0, n1), W / 2, 1300, { size: 46, weight: 600, color: INK, font: 'Cinzel' }); text(c, q2.slice(0, n2), W / 2, 1370, { size: 46, weight: 600, color: INK, font: 'Cinzel' });
+      text(c, '@richardbrooks_', W / 2, 1450, { size: 30, weight: 300, color: CREAM, alpha: ease((lt - 3.2) / 0.4), ls: 2 });
+  } },
+  { id: 'work', t0: 20, t1: 22, draw(c, lt) {
+      // a grid of four, one more frame on each beat, collapsing to one on beat 4
+      const F = [['richard-09', 0.5, 0.45], ['richard-10', 0.5, 0.5], ['richard-13', 0.42, 0.45], ['richard-15', 0.5, 0.58]];
+      c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
+      const col = ease((lt - 1.5) / 0.3), g = 8 * (1 - col), cw = (W - g) / 2, ch = (H - g) / 2;
+      F.forEach(([p, fx, fy], i) => {
+        const on = lt >= i * BEAT * 0.75; if (!on) return;
+        let x = (i % 2) * (cw + g), y = Math.floor(i / 2) * (ch + g), w = cw, h = ch;
+        if (i === 3) { x = mix(x, 0, col); y = mix(y, 0, col); w = mix(w, W, col); h = mix(h, H, col); } else if (col > 0) { c.globalAlpha = 1 - col; }
+        const im = img[p], s = Math.max(w / im.width, h / im.height) * punch(lt, i * BEAT * 0.75), iw = im.width * s, ih = im.height * s;
+        c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.drawImage(im, x + w / 2 - fx * iw, y + h / 2 - fy * ih, iw, ih); c.restore(); c.globalAlpha = 1;
+      });
+      grade(c, 0.8);
+  } },
+  { id: 'coach', t0: 22, t1: 24, draw(c, lt) {
+      // full bleed (the 720 px source is soft at this size); the words on a navy band low in the safe zone
+      cover(c, img['richard-17'], 0.4, 0.55, mix(1.0, 1.06, ease(lt / 2))); grade(c); shade(c, 0.35, 0.1);
+      const a = ease((lt - 0.3) / 0.35), y0 = 1210, bh = 260;
+      c.save(); c.globalAlpha = 0.86 * a; c.fillStyle = NAVY; c.fillRect(0, y0, W * ease((lt - 0.2) / 0.4), bh); c.restore();
+      text(c, 'WTA', W / 2, y0 + 62, { size: 30, weight: 600, color: CREAM, alpha: a, ls: 8 });
+      lines(c, COACH_LINE, y0 + 145, { size: 56, gap: 1.32, alpha: a });
+  } },
+  { id: 'man', t0: 24, t1: 28, draw(c, lt) {
+      // his face, close: gallery richard-08 (cleared by the keeper), a strong crop and a very slow push; no face changes
+      cover(c, img['richard-08'], PF.x, PF.y, mix(PF.k0, PF.k1, lt / 4), 0, PF.dy); grade(c, 0.7); vignette(c, 0.7); grain(c, 24 + lt, 0.22);
+  } },
+  { id: 'end', t0: 28, t1: 30, draw(c, lt) {
+      c.fillStyle = '#000a12'; c.fillRect(0, 0, W, H);
+      const bg = c.createRadialGradient(W / 2, H * 0.36, 0, W / 2, H * 0.36, H * 0.6); bg.addColorStop(0, 'rgba(0,36,57,1)'); bg.addColorStop(1, 'rgba(0,36,57,0)'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      const turn = outExpo(lt / 1.1);
+      drawMono(c, { rot: mix(1.3, 0, turn), camZ: 10.5, y: 1.9, sweepX: mix(-5, 5, clamp((lt - 1.45) / 0.5)), sweepI: 70 * Math.sin(Math.PI * clamp((lt - 1.45) / 0.5)), keyI: 1.3, env: 0.4 });
+      const wh = 330, ww = wh * word.width / word.height, wa = ease((lt - 0.5) / 0.5), wy = 880, ty = wy + wh;
+      c.globalAlpha = wa; c.drawImage(word, (W - ww) / 2, wy + 20 * (1 - wa), ww, wh); c.globalAlpha = 1;
+      text(c, '@richardbrooks_', W / 2, ty + 110, { size: 40, weight: 500, color: INK, alpha: ease((lt - 0.8) / 0.4), ls: 2 });
+      text(c, 'richard.padel.sport.sovereignweb.site', W / 2, ty + 170, { size: 32, weight: 300, color: CREAM, alpha: ease((lt - 0.9) / 0.4), ls: 1 });
+      const ca = ease(lt / 0.4) * 0.85; // credit line, small, the last 2 s (clip and music credits join it when they exist)
+      // credits as the site gives them (keeper gen 5, 22:07Z); "and video" only once his clip is in the cut
+      text(c, 'Photos: Richard Brooks', W / 2, 1440, { size: 24, weight: 300, color: CREAM, alpha: ca, ls: 1 });
+      text(c, (clip ? 'Photos and video' : 'Photos') + ": Richard\u2019s Instagram, @richardbrooks_", W / 2, 1476, { size: 24, weight: 300, color: CREAM, alpha: ca, ls: 1 });
+      streak(c, W / 2, H * 0.3, Math.sin(Math.PI * clamp((lt - 1.45) / 0.5)) * 0.9, 1800);
+      const out = ease((lt - 1.8) / 0.2); c.fillStyle = `rgba(0,10,18,${out})`; c.fillRect(0, 0, W, H);
+  } },
+];
+// transitions at a cut: whip (motion blur, 6 frames), dissolve through cream, spin (the match cut), or a plain cut
+const TRANS = [{ at: 4, type: 'whip', d: 0.1 }, { at: 22, type: 'cream', d: 0.1 }, { at: 24, type: 'cream', d: 0.1 }];
+const shotAt = (t) => SHOTS.find((s) => t < s.t1) || SHOTS[SHOTS.length - 1];
+
+// Suno's analysis, relayed by the Richard keeper (23:02Z): downbeats of bars 1 to 15, then the end of bar 15 at 29.69 s.
+const DOWNBEATS = [0.03, 2.03, 4.03, 6.03, 8.02, 10.01, 11.99, 13.96, 15.94, 17.91, 19.88, 21.85, 23.81, 25.77, 27.73, 29.69];
+function warp(t) { // real seconds to grid seconds, piecewise linear between measured downbeats
+  if (t <= DOWNBEATS[0]) return 0;
+  for (let k = 1; k < DOWNBEATS.length; k++) if (t < DOWNBEATS[k]) return 2 * (k - 1) + 2 * (t - DOWNBEATS[k - 1]) / (DOWNBEATS[k] - DOWNBEATS[k - 1]);
+  return TOTAL; // after 29.69 s: the end card's fade has finished, black to 30 s
+}
+async function go(tReal) {
+  const t = clamp(warp(clamp(tReal, 0, TOTAL)), 0, TOTAL - 1e-6);
+  const out = document.getElementById('out').getContext('2d');
+  const tr = TRANS.find((x) => Math.abs(t - x.at) < x.d);
+  if (!tr) { const s = shotAt(t); await s.draw(out, t - s.t0); }
+  else {
+    const p = (t - (tr.at - tr.d)) / (2 * tr.d), a = shotAt(tr.at - 1e-4), b = shotAt(tr.at + 1e-4);
+    if (tr.type === 'whip') {
+      // both shots move left together; the blur peaks at the cut
+      const sp = W * 1.4 * Math.sin(Math.PI * p);
+      if (p < 0.5) { await a.draw(A, t - a.t0); out.fillStyle = '#000'; out.fillRect(0, 0, W, H); blurDraw(out, A, -sp, 0, 14); }
+      else { await b.draw(B, t - b.t0); out.fillStyle = '#000'; out.fillRect(0, 0, W, H); blurDraw(out, B, sp, 0, 14); }
+    } else if (tr.type === 'cream') {
+      if (p < 0.5) await a.draw(out, t - a.t0); else await b.draw(out, Math.max(0, t - b.t0));
+      out.fillStyle = CREAM; out.globalAlpha = Math.sin(Math.PI * p) ** 1.5; out.fillRect(0, 0, W, H); out.globalAlpha = 1;
+    }
+  }
+  const s = shotAt(t); if (s.id !== 'man') grain(out, t, 0.08);
+}
+window.__reel = { go, total: TOTAL, fps: FPS, w: W, h: H, shots: SHOTS.map(({ id, t0, t1 }) => ({ id, t0, t1 })) };
+await go(Number(new URLSearchParams(location.search).get('t') || 0)); document.body.dataset.ready = '1';
+</script></body></html>

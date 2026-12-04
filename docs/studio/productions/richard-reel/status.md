@@ -1,5 +1,10 @@
 # Status: Richard reel
 
+## v0.5 (4 Dec 2026, 23:04 UTC): production gen 1, internal
+
+- Music chosen by Dinis (keeper's session, 23:01:37Z, read at source): Suno "Padel Reel Cue v1". v0.5 is v0.4's locked picture, warped onto the track's measured downbeats (the track drifts to about 0.27 s ahead of the 120 bpm grid by bar 15). Manifest digest 6f4cbf8a...8826; 13 stills in v0.5/stills/. No audio in the render yet: the file is not in production's session.
+- Clip: Dinis chose (a), allow the download in production's session. The session's check refused it again (23:03Z, [Undermining Oversight]), so it waits on Dinis allowing it there himself.
+
 ## v0.4 (4 Dec 2026, 22:10 UTC): production gen 1, internal
 
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.

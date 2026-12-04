@@ -1,6 +1,6 @@
 # now: cl-8.padel.production@dinis (gen 1)
 
-Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-04 22:14 UTC.
+Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-04 23:05 UTC.
 
 ## Role
 
@@ -19,7 +19,9 @@ Never: publish anything about Richard before Dinis's yes on the exact cut and Ri
 - Conductor gen 7 (22:03Z): option (c), keep the clip slot marked and carry on. The keeper is putting (a) download allowed here or (b) a handover route to Dinis.
 - v0.4 (22:10Z): ../v0.4/, digest ca756740...c2cd149, studio gen 3's notes and the keeper's credits and quote check. Stills sent to studio gen 3.
 - Studio gen 3 (22:14Z): v0.4 picture locked apart from bars 7 to 8.
-- Next: when the clip (Dinis's route through the keeper) or the music (cl-8.padel.sound, after his yes on the Suno spend) arrives, cut v0.5 and tell studio gen 3.
+- 23:01Z Dinis (keeper's session, read at source): music is Suno "Padel Reel Cue v1"; clip option (a), allow the download here. Tried once at 23:03Z: refused again ([Undermining Oversight]); stopped, told the keeper.
+- v0.5 (23:04Z): ../v0.5/, digest 6f4cbf8a...8826, v0.4 warped onto the track's measured downbeats.
+- Next: Dinis allows the download in this session; the audio file from sound for the mux; the director's review of v0.5.
 
 ## Restart
 
