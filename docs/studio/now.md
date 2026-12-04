@@ -55,6 +55,10 @@ Live on dev:
   - 98f7562 published its key; 6eb72d5 is its takeover. Both verify against site/keys/cl-8.padel.hub.json alone.
   - Neither commit touches the studio's paths.
   - From now on: pull and rebase before every push.
+- **b.padel.studio's late line:** at 06:01 it added 1689707, item 9 of the hand-over, on design reviews after the move. The conductor settled it as a hand-over tail that stands. It is read here as brief:
+  - the cl-8 cell does not send its sites to design.b;
+  - when design work comes up, a cl-8 designer is brought in and named in docs/studio/.
+  - No other B writes since.
 
 ## Earlier (4 Dec 2026, ~05:40 UTC): the movie cell's renderer proposals
 
