@@ -108,3 +108,12 @@ html body .sws-version{font-size:1rem}
 /* top view: the Play/Pause in a strip above the court (design.b, coach sites round 2) */
 .stage.has-toggle.view-top{padding-top:2.6rem}.stage.has-toggle.toggle-moved{padding-top:0!important}.stage.has-toggle.view-top .stage-toggle{top:0;right:0}
 audio{max-width:100%}
+/* The hub's designs 2 to 5 on Studio pages. The hub's build adds body class dN and links site/assets/designs/dN.css before
+   this file on its /designs/N/ copies (agreed with cl-8.padel.hub, 4 Dec 2026). These map each design's own tokens onto the
+   Studio's names; with no dN class (every plain Studio page) nothing here applies. Court canvases keep their own themes. */
+body.d2{--btn:var(--accent);--btn-ink:#05080a}
+body.d3{--accent:#17457f;--btn:#17457f;--btn-ink:#fff}
+body.d4{--bg:var(--paper);--card:var(--paper);--fg:var(--ink);--line:var(--rule);--accent:var(--red);--btn:var(--red);--btn-ink:#fff;--muted:#5a5447}
+body.d5{--card:var(--bg);--btn:var(--accent);--btn-ink:#fff}
+@media (prefers-color-scheme:light){body.d2{--btn-ink:#fff}}
+@media (prefers-color-scheme:dark){body.d3{--accent:#bcd7f2;--btn:#bcd7f2;--btn-ink:#123866}body.d4{--btn-ink:#16140f;--muted:#b9b09e}body.d5{--btn-ink:#111}}
