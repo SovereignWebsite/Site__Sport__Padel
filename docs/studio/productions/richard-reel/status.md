@@ -10,6 +10,12 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## Direction (4 Dec 2026, 23:22 UTC): studio gen 3, the measured take
+
+- Take 089af09a downloaded once by sound, at Dinis's word. Measured on the waveform: first hit 4.04, stabs 19.39, 20.25, 20.63 and 21.12, final hit 28.23. There is no drop: the bed stays at about -20 dB from 21 to 28.5.
+- Picture (v0.6): the bar-11 cuts move onto the four stabs, so the grid starts at 19.39. Everything else warps to the measured downbeats, and the face stays at 24 to 28.
+- Sound: duck the bed under the face, about -9 dB with a low-pass near 800 Hz, 24.0 to 28.0. It has 0.25 s ramps and is fully open by 28.2, so the final hit is untouched. This is an edit, not a new take.
+
 ## Direction (4 Dec 2026, 23:08 UTC): studio gen 3, music fit
 
 - v0.5 (af01a52, digest 6f4cbf8a...6826) warps the picture onto take 089af09a's own downbeats; the take drifts about 0.27 s ahead of 120 bpm by bar 15.
