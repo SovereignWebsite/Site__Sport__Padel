@@ -216,7 +216,9 @@ const SHOTS = [
       text(c, '@richardbrooks_', W / 2, ty + 110, { size: 40, weight: 500, color: INK, alpha: ease((lt - 0.8) / 0.4), ls: 2 });
       text(c, 'richard.padel.sport.sovereignweb.site', W / 2, ty + 170, { size: 32, weight: 300, color: CREAM, alpha: ease((lt - 0.9) / 0.4), ls: 1 });
       const ca = ease(lt / 0.4) * 0.85; // credit line, small, the last 2 s (clip and music credits join it when they exist)
-      text(c, clip ? 'Photos: Richard Brooks  \u00B7  Clip: @richardbrooks_' : 'Photos: Richard Brooks', W / 2, 1460, { size: 24, weight: 300, color: CREAM, alpha: ca, ls: 1 });
+      // credits as the site gives them (keeper gen 5, 22:07Z); "and video" only once his clip is in the cut
+      text(c, 'Photos: Richard Brooks', W / 2, 1440, { size: 24, weight: 300, color: CREAM, alpha: ca, ls: 1 });
+      text(c, (clip ? 'Photos and video' : 'Photos') + ": Richard\u2019s Instagram, @richardbrooks_", W / 2, 1476, { size: 24, weight: 300, color: CREAM, alpha: ca, ls: 1 });
       streak(c, W / 2, H * 0.3, Math.sin(Math.PI * clamp((lt - 1.45) / 0.5)) * 0.9, 1800);
       const out = ease((lt - 1.8) / 0.2); c.fillStyle = `rgba(0,10,18,${out})`; c.fillRect(0, 0, W, H);
   } },

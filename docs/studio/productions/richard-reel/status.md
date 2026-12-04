@@ -1,5 +1,10 @@
 # Status: Richard reel
 
+## v0.4 (4 Dec 2026, 22:10 UTC): production gen 1, internal
+
+- v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
+- The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
+
 ## Director's review of v0.3 (4 Dec 2026, 22:05 UTC): studio gen 3
 
 Reviewed from the contact sheet and index.html (digest c58912f8...0085). The cut holds; v0.4 notes:
