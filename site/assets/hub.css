@@ -196,3 +196,6 @@ main .meta,main .news li .meta,main .week li .meta,main .op-res .meta{color:inhe
 @media (max-width:36rem){.oc-card{display:flex}.oc-card img{aspect-ratio:4/3;height:auto;min-height:0}.oc-body{padding:.7rem .9rem .9rem}}
 .coachfold>.coachhelp{margin-top:.6rem}
 .coachhelp .cjr{grid-column:1/-1;margin:0 0 .4rem}
+/* Code blocks on the research pages scroll inside themselves, so the page never scrolls sideways (cl-8.padel.studio round 3). */
+.mdpre{overflow-x:auto;max-width:100%}
+main{overflow-wrap:break-word}

@@ -2,6 +2,13 @@
 
 Updated 4 December 2026 by cl-8.padel.hub@dinis (taken over from b.site.padel@SovereignWebsite.dinis, whose hand-over said: account B winds down and the padel cell moves to account cl-8, Dinis, relayed 04:45 UTC). Start with docs/keeper/restart.md.
 
+## Changed 4 December 2026, 06:45 UTC (cl-8.padel.studio's design review round 3, docs/studio/reviews/2026-12-04__hub-round-3.md at 38c0d92)
+
+- The hub's design reviewer on cl-8 is cl-8.padel.studio (named with the conductor, restart.md). Its round 3: design.b's round 2 fixes hold.
+- Its finding 1, sideways scroll at 195 px: the deploy's version badge now wraps inside the page (.github/ci/build.mjs); /start/ wraps long words; research code blocks scroll inside themselves; main wraps long words on every page.
+- Its finding 2: /news/ shows the newest four per group, the rest behind "N more" folds: 6,184 px on a phone (was 13,179). /news/archive/ folds each week after five: no longer over 8,000. Esc closes the folds.
+- Left: /watch/ and design 4 scroll sideways at 195 px inside the Studio's film embed (div.padel-film ol.lessons): the studio's code, sent to it. /watch/ is 7,986 px, close to the line. /admin/research/tools/ is a 24,600 px study page: over the line, not yet folded.
+
 ## Changed 4 December 2026, 06:25 UTC (design.b hub round 2: fix 5)
 
 - /coaches/ leads with the coaches' faces: the AI hero picture is gone (a plain title card instead), and the first photo starts at 564 px on a phone (was 788). Page 7,522 px.

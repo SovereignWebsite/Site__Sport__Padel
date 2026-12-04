@@ -265,13 +265,15 @@ const failed = news.report.filter((r) => !r.ok);
 const NATIONS = ['Across the UK', 'New clubs', 'London', 'Scotland', 'Wales', 'Northern Ireland'];
 const nationOf = (i) => srcOf(i.source).nation;
 const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-');
+// /news/ under 8,000 px on a phone (design.b's rule; cl-8.padel.studio round 3): the newest few per group, the rest folded.
+const newsFold = (l, label, k = 4) => l.length <= k + 1 ? newsList(l) : `${newsList(l.slice(0, k))}\n<details class="playfold newsfold"><summary>${esc(label)}: ${l.length - k} more</summary>${newsList(l.slice(k))}</details>`;
 const perNation = NATIONS.map((n) => [n, ukItems.filter((i) => nationOf(i) === n)]).filter(([, l]) => l.length);
 write('/news/', page({ path: '/news/', title: 'Padel news', desc: 'The latest padel headlines, UK first: across the UK, new clubs, London, Scotland, Wales and Northern Ireland, then the pro tours. Each links to its publisher.',
   body: `${hero('news', `<div class="in"><span class="tag">News</span><h1 id="h1">Padel news, UK first</h1><p>${news.items.length} headlines from ${news.report.filter((r) => r.items && srcOf(r.source).type !== 'video').length} sources, read ${day(news.read)}. We keep the headline, the publisher and the date; the story is on the publisher's site.</p><div class="btns"><a class="btn" href="/feeds/news.xml">RSS feed</a><a class="btn ghost" href="/feeds/news.json">JSON Feed</a></div></div>`)}
 <p><a class="btn ghost" href="/news/archive/">Week by week: the archive</a></p>\n<ul class="toc">${perNation.map(([n, l]) => `<li><a href="#${slug(n)}">${esc(n)} (${l.length})</a></li>`).join('')}<li><a href="#pro-tours">The pro tours</a></li></ul>
-${perNation.map(([n, l]) => `<section aria-labelledby="h-${slug(n)}" id="${slug(n)}"><h2 id="h-${slug(n)}">${esc(n)}</h2>\n${newsList(l)}</section>`).join('\n')}
+${perNation.map(([n, l]) => `<section aria-labelledby="h-${slug(n)}" id="${slug(n)}"><h2 id="h-${slug(n)}">${esc(n)}</h2>\n${newsFold(l, n)}</section>`).join('\n')}
 <section aria-labelledby="h-pro" id="pro-tours"><h2 id="h-pro">The pro tours</h2>
-${newsList(news.items.filter((i) => !ukItems.includes(i)))}</section>
+${newsFold(news.items.filter((i) => !ukItems.includes(i)), 'The pro tours')}</section>
 <div class="note"><p><strong>Where these come from.</strong> ${news.report.filter((r) => srcOf(r.source).type !== 'video').map((r) => `<a href="${esc(srcOf(r.source).url)}">${esc(srcOf(r.source).name)}</a> (${r.items})`).join(', ')}. A story found by two searches is shown once. The full list is on <a href="/sources/">Sources</a>.${failed.length ? ` Not read this time: ${failed.map((r) => esc(r.source)).join(', ')}; their last good headlines are kept.` : ''}</p></div>` }));
 
 // News archive: the last 8 weeks, by week (Monday to Sunday, UK time), newest first.
@@ -282,7 +284,7 @@ const wk = [...weeks.entries()].sort((a, b) => b[0].localeCompare(a[0]));
 write('/news/archive/', page({ path: '/news/archive/', title: 'News archive', desc: 'Every UK padel headline the hub has read, week by week, with links to the publishers.',
   body: `<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">News archive</span><h1 id="h1">UK padel, week by week</h1><p>Every headline the hub has read in the last eight weeks: ${wk.reduce((t, [, l]) => t + l.length, 0)} so far, kept as they come in. The full record (${archive.items.length} headlines, 180 days) is open as <a href="/data/news-archive.json">news-archive.json</a>.</p></div></section>
 <ul class="toc">${wk.map(([w, l]) => `<li><a href="#w-${w}">Week of ${day(w)} (${l.length})</a></li>`).join('')}</ul>
-${wk.map(([w, l]) => `<section aria-labelledby="h-${w}" id="w-${w}"><h2 id="h-${w}">Week of ${day(w)}</h2>\n${newsList(l)}</section>`).join('\n')}` }));
+${wk.map(([w, l]) => `<section aria-labelledby="h-${w}" id="w-${w}"><h2 id="h-${w}">Week of ${day(w)}</h2>\n${newsFold(l, `Week of ${day(w)}`, 5)}</section>`).join('\n')}` }));
 
 // Watch: videos from public channels, as links only (an embed would bring another site's cookies).
 const ytId = (u) => (u.match(/[?&]v=([A-Za-z0-9_-]{6,20})/) || u.match(/\/shorts\/([A-Za-z0-9_-]{6,20})/) || [])[1];

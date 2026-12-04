@@ -1,4 +1,4 @@
-// Esc closes an open menu ("5 designs", "Sovereign Website", the phone "Menu") or the coach help, and puts focus back on its button.
+// Esc closes an open menu ("Choose a design", "Sovereign Website", the phone "Menu"), the coach help or a news fold, and puts focus back on its button.
 // A tap outside closes the menus too. The pattern of Oscar's and Dima's sites. No cookies, no storage, no requests.
 // The phone menu (design.b coach round 1, fix 5): without this script the links simply stay visible.
 'use strict';
@@ -14,7 +14,7 @@
   const menus = () => document.querySelectorAll('details.picker[open], details.family-credit[open]');
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    for (const d of [...menus(), ...document.querySelectorAll('details.coachfold[open], details.handover[open]')]) {
+    for (const d of [...menus(), ...document.querySelectorAll('details.coachfold[open], details.handover[open], details.newsfold[open]')]) {
       const inside = d.contains(document.activeElement);
       d.open = false;
       const s = d.querySelector('summary');
