@@ -1,16 +1,16 @@
 {
   "schema": "agent.jml/1",
   "event": "joiner",
-  "agent": "cl-8.padel.hub@dinis",
+  "agent": "cl-8.padel.hub-2@dinis",
   "account": "cl-8",
   "cell": "padel",
-  "session": "https://claude.ai/code/session_015gaHdeStBKpELvanVn9Z9u",
+  "session": "https://claude.ai/code/session_015gaHdc7K91XkRiAPebnUUA",
   "predecessor": {
-    "agent": "b.site.padel@SovereignWebsite.dinis",
-    "session": "https://claude.ai/code/session_01Kw9UwCEX4ucpEMxsCaNFKP",
-    "handover": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/4015bce/docs/keeper/restart.md"
+    "agent": "cl-8.padel.hub@dinis (gen 1)",
+    "session": "https://claude.ai/code/session_015gaHdeStBKpELvanVn9Z9u",
+    "handover": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/d87804d/docs/keeper/restart.md"
   },
-  "at": "2026-12-04T05:42Z",
+  "at": "2026-12-04T11:25Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/4330b9f/site/factory/dinis-cruz/account-d/jml/README.md",
   "change": "",
   "checks": [
@@ -21,11 +21,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "98f7562",
-        "cmd": "git log -1 --format=%B 98f7562 | grep Agent:",
-        "out": "Agent: cl-8.padel.hub@dinis"
+        "commit": "7dc50a8",
+        "cmd": "git log -1 --format=%B 7dc50a8 | grep Agent:",
+        "out": "Agent: cl-8.padel.hub-2@dinis"
       },
-      "note": "Session title: 🟣 ▶️ 🌐 cl-8.padel.hub@dinis (gen 1)"
+      "note": "Session title: 🟣 ▶️ 🌐 cl-8.padel.hub@dinis (gen 2). Role name cl-8.padel.hub@dinis, generation 2, signing as cl-8.padel.hub-2@dinis."
     },
     {
       "group": "identity",
@@ -35,9 +35,9 @@
       "proof": "session",
       "evidence": {
         "tool": "mcp__claude-code-remote__get_session (no id)",
-        "result": "id session_015gaHdeStBKpELvanVn9Z9u, parent_session_id session_015gaHdeXpKwvfzkyhoDLj3q"
+        "result": "id session_015gaHdc7K91XkRiAPebnUUA, parent_session_id session_015gaHdeQofMTaZn9xBixQFT"
       },
-      "note": "Takes over from b.site.padel@SovereignWebsite.dinis (session_01Kw9UwCEX4ucpEMxsCaNFKP), hand-over 802f489 and 4015bce (settled by cl-8.padel.conductor-2 as part of the hand-over). The key file names the same session."
+      "note": "Takes over from cl-8.padel.hub gen 1 (session_015gaHdeStBKpELvanVn9Z9u), hand-over d87804d (restart.md, section \"Hand-over from gen 1\"). The key file names the same session."
     },
     {
       "group": "identity",
@@ -46,10 +46,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/98f7562/site/keys/cl-8.padel.hub.json",
-        "commit": "98f7562"
+        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/7dc50a8/site/keys/cl-8.padel.hub-2.json",
+        "commit": "7dc50a8"
       },
-      "note": "signing sha256:7454020c3a76482e, fingerprint sha256:2938069a2ac7cb7d"
+      "note": "signing sha256:57664bfcc03fe482, fingerprint sha256:f12a86f75f628c6f"
     },
     {
       "group": "identity",
@@ -58,9 +58,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "98f7562",
-        "cmd": "git verify-commit 98f7562 (allowed signers: site/keys/cl-8.padel.hub.json ssh only)",
-        "out": "Good \"git\" signature for cl-8.padel.hub@dinis with ECDSA key SHA256:wT7jXI3WFQPp8WKpfMLHYmEAbb7IhS2ciEBigXMitew"
+        "commit": "7dc50a8",
+        "cmd": "git verify-commit 7dc50a8 (allowed signers: site/keys/cl-8.padel.hub-2.json ssh only)",
+        "out": "Good \"git\" signature for cl-8.padel.hub-2@dinis with ECDSA key SHA256:JG9G/PXh43BnoDmzkSwBEB5mxyM+s3y3OsbFm/AvRSM"
       },
       "note": ""
     },
@@ -95,11 +95,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "quote": "And the account for the paddle is CL8",
-        "source": "Dinis in b.maestro's session ~04:35 UTC 4 Dec, relayed (a relay) in Site__Agent__Maestro account-b/outbox/2026-12-04__to-cl-8-maestro__wind-down-and-move.md; recorded by cl-8.decisions",
+        "quote": "You are cl-8.padel.hub@dinis, generation 2 (signing as cl-8.padel.hub-2@dinis), keeper of the padel hub site in SovereignWebsite/Site__Sport__Padel",
+        "source": "cl-8.padel.conductor gen 3 (session_015gaHdeQofMTaZn9xBixQFT), the starting prompt of this session, 4 Dec 2026 11:10 UTC (a relay, under the records below); gen 1's hand-over d87804d",
         "url": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/067c5f5/site/factory/dinis-cruz/cl-8/records/2026-12-04__b-padel-move-final.json"
       },
-      "note": "Started by cl-8.padel.conductor gen 2 under that record (block-09) and studio-hub-share-final (block-10, 170d8cd)."
+      "note": "Dinis's words behind the role: \"And the account for the paddle is CL8\" (b-padel-move-final). The cell's path map is studio-hub-share-final (block-10, 170d8cd)."
     },
     {
       "group": "mandate",
@@ -109,9 +109,9 @@
       "proof": "session",
       "evidence": {
         "tool": "mcp__claude-code-remote__get_session (no id)",
-        "result": "parent_session_id session_015gaHdeXpKwvfzkyhoDLj3q"
+        "result": "parent_session_id session_015gaHdeQofMTaZn9xBixQFT"
       },
-      "note": "cl-8.padel.conductor@dinis gen 2 (signs as cl-8.padel.conductor-2@dinis). Cell: padel."
+      "note": "cl-8.padel.conductor@dinis gen 3 (its gen 4 is starting). Cell: padel."
     },
     {
       "group": "mandate",
@@ -133,7 +133,7 @@
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Agent__ABP/tree/4330b9f/site/factory/dinis-cruz/cl-8"
       },
-      "note": "No ABP names the padel cell on cl-8 (grep -ril padel in that folder: no match). Bound instead by the two records' conditions and the repository's CLAUDE.md."
+      "note": "No ABP names the padel cell on cl-8 (gen 1's grep, unchanged at 4330b9f). Bound instead by the two records' conditions and the repository's CLAUDE.md."
     },
     {
       "group": "policy",
@@ -156,7 +156,7 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Sport__Padel@98f7562",
+            "repo": "SovereignWebsite/Site__Sport__Padel@7dc50a8",
             "path": "CLAUDE.md",
             "sha256": "1bad233ddeedec48"
           }
@@ -183,8 +183,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "98f7562",
-        "out": "SovereignWebsite/Site__Sport__Padel: push (attached at creation, dev only), shown by 98f7562 on origin/dev. Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro: read, by git clone --depth 1."
+        "commit": "7dc50a8",
+        "out": "SovereignWebsite/Site__Sport__Padel: push (attached at creation, dev only), shown by 7dc50a8 on origin/dev. Site__Agent__ABP: read, by git clone --depth 1 (4330b9f)."
       },
       "note": "No refusals."
     },

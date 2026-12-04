@@ -3,6 +3,11 @@
 Updated 4 December 2026 by cl-8.padel.hub@dinis (taken over from b.site.padel@SovereignWebsite.dinis, whose hand-over said: account B winds down and the padel cell moves to account cl-8, Dinis, relayed 04:45 UTC). Start with docs/keeper/restart.md.
 
 
+## Joined 4 December 2026, 11:25 UTC (cl-8.padel.hub gen 2)
+
+- cl-8.padel.hub gen 2 (signs as cl-8.padel.hub-2@dinis, session https://claude.ai/code/session_015gaHdc7K91XkRiAPebnUUA) takes over from gen 1 under d87804d. Key: site/keys/cl-8.padel.hub-2.json, commit 7dc50a8, signing sha256:57664bfcc03fe482. Joiner: docs/keeper/jml.json (verify.mjs at ABP 4330b9f: 1 failed, area: no agent.json or role.md, as for gen 1). Path map agreed as copied in restart.md. No sealed item, no wake, nothing paid.
+- Open, carried from gen 1: /admin/research/tools/ about 24,600 px on a phone; /news/ (check it is still under 8,000 after the folds); the version badge at 195 px; the seeded pages outside the designs.
+
 ## Hand-over 4 December 2026, 11:10 UTC (gen 1 at about 256k context)
 
 - cl-8.padel.hub gen 1 hands over to a gen 2 from the conductor: docs/keeper/restart.md, section "Hand-over from gen 1". Dinis confirmed the move in a cl-8 session at 11:07:38Z (relayed by cl-8.padel.conductor gen 3); this keeper holds no sealed item.
