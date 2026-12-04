@@ -8,6 +8,7 @@
    data-render="3d" draws the play on a 3D court with WebGL (court3d.js): drag to turn it; data-camera orbit (default), behind, side or top;
    data-spin="off" stops the slow turn; data-background="transparent" lets the page show through; data-theme="night" for a floodlit look.
    With reduced motion it shows one still moment and does not play by itself. Without WebGL it falls back to the 2D court.
+   data-render="heat" draws a still heat map from above: where each pair stood during the play, with the ball's path.
    data-size="large" makes the controls larger (1.15rem text, 48 px buttons) for readers who need it.
    data-controls="off" hides the buttons; data-autoplay="on" plays it in a loop (not when the visitor prefers reduced motion).
    No cookies, no tracking: the script loads the studio's own files from the same place it came from. Made by b.padel.studio. */
@@ -32,6 +33,7 @@
     if (!window.Padel || !window.Padel.Renderer) { await load(base + 'assets/padel.js'); await load(new URL('../tactics/plays.js', base).href); await load(base + 'assets/ui.js'); }
     if (!window.Padel.LIBRARY.some((p) => p.id === 'vibora')) await load(new URL('../tactics/plays-more.js', base).href); // plays added after the films pinned plays.js
     if (els.some((e) => e.dataset.render === '3d') && !window.Padel.Court3D) await load(base + 'assets/court3d.js');
+    if (els.some((e) => e.dataset.render === 'heat') && !window.Padel.Heat) await load(base + 'assets/heat.js');
     if (els.some((e) => e.dataset.figures === 'on') && !window.Padel.Renderer.prototype._figures) await load(base + 'assets/figures.js');
     if (!window.Padel.Renderer.prototype._legible) await load(base + 'assets/legible.js'); // words on the court stay 1rem or more on phones (design.b round 9)
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
@@ -43,6 +45,12 @@
       // on a small embed the play's title is shown above the court, where it can wrap, instead of on the drawing (design.b round 12)
       el.append(Object.assign(document.createElement('p'), { className: 'play-title', textContent: play.title || 'Untitled play' }));
       const stage = document.createElement('div'); stage.className = 'stage'; el.append(stage);
+      if (el.dataset.render === 'heat' && window.Padel.Heat) { // a still heat map of the play, from above
+        Padel.Heat(stage, play, { theme: ['print', 'night'].includes(el.dataset.theme) ? el.dataset.theme : 'studio' }); stage.style.cssText = 'background:transparent;box-shadow:none;border:0;aspect-ratio:auto';
+        el.append(Object.assign(document.createElement('p'), { className: 'caption', textContent: 'Where each pair stood during the play: the stronger the colour, the longer they were there. A1 and A2 share one colour, B1 and B2 the other. The dashed line is the ball; the circles show where each player ended.' }));
+        el.append(Object.assign(document.createElement('p'), { className: 'credit', innerHTML: `Drawn with the <a href="${play.id ? `${base}play/?id=${encodeURIComponent(play.id)}` : base}">Padel Studio</a>. ${play.id ? 'General coaching knowledge, not a claim about a real player.' : ''}` }));
+        continue;
+      }
       if (el.dataset.render === '3d' && window.Padel.Court3D) { // a 3D court with WebGL; the 2D court below if WebGL is missing
         if (el.dataset.background === 'transparent') stage.style.cssText = 'background:transparent;box-shadow:none;border:0';
         const cap = Object.assign(document.createElement('p'), { className: 'caption' }); cap.setAttribute('aria-live', 'off');
