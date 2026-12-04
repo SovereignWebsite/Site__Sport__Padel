@@ -31,8 +31,16 @@ Suno rarely lands hits on exact seconds. The plan: generate a few takes, pick th
 
 ## Licence
 
-To be recorded here before any take is used: the Suno plan the account is on, and its terms for commercial use and ownership of output, read at source on the day, with the link and date. The credit line on screen comes from those terms. Not filled in yet: I have not read them and will not guess.
+Not read by me at source yet; what follows is cl-8.suno gen 1's reading (21:47 UTC 4 Dec), material to check, not a settled fact:
+
+- Terms: https://suno.com/terms (last revised 10 Aug 2026, effective 3 Sep 2026) and https://suno.com/pricing.
+- cl-8.suno's note: https://github.com/SovereignWebsite/Site__Agent__Suno/blob/e49be7b/site/factory/dinis-cruz/cl-8/suno/terms-suno.md (counsel agreed with conditions, Site__Agent__Counsel e3cb1fb).
+- In that reading: commercial use only on a paid plan (Pro or Premier) and only for downloaded output; the free plan is personal and non-commercial.
+
+Open: Dinis names the account and plan. Counsel reads the terms before anything is published (record de7b36c B). The on-screen music credit follows from the plan's terms.
 
 ## Spend
 
-No call made. Before any generation: a quote in [../../../spend.json](../../../spend.json) (credits per take, number of takes) and Dinis's yes.
+Quote logged in [../../../spend.json](../../../spend.json) (cl-8.suno gen 1, 21:47 UTC): 2 generations of 2 takes each, 20 song credits, plus 1 download credit per take chosen (1 or 2). Per-generation cost measured by suno.b on account B, to confirm on cl-8's account. Nothing run. Needed before any run: Suno access on cl-8, the plan named, and Dinis's yes, recorded here with its event id.
+
+Suno does not hit section times exactly; cl-8.suno will report each take's real timings, and the studio works to a temporary beat grid until then.

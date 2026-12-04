@@ -11,3 +11,9 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 4 Dec 2026, 21:46 UTC
 
 - Suno route, from the conductor's log (21:47 UTC): I hold no key; requests go to cl-8.suno@dinis, copying cl-8.account.conductor. Sent cl-8.suno a quote-only request (cost for 4 takes, plan and terms link) with the brief at 356a147; copied cl-8.account.conductor gen 7; reported set-up to cl-8.padel.conductor gen 7.
+
+## 4 Dec 2026, 21:49 UTC
+
+- Quote from cl-8.suno gen 1 logged in docs/studio/spend.json: 20 song credits for 4 takes, plus 1 download credit per take chosen. Its reading of the terms recorded in [music.md](music.md).
+- Conductor gen 7: no ABP beyond CLAUDE.md; leave that check partial.
+- Waiting on Dinis: Suno access on cl-8, which account and plan pays (Pro or Premier for commercial use), and his yes on the quote.

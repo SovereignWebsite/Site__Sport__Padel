@@ -75,6 +75,16 @@
    "quoted_by": "elevenlabs.b",
    "actual_usd": 0.014,
    "actual_credits": 79
+  },
+  {
+   "at": "2026-12-04T21:49Z",
+   "service": "Suno",
+   "model": "to confirm on cl-8's account",
+   "what": "Music for the Richard Brooks reel: 2 generations (4 takes) of an instrumental, about 32 s, 120 bpm, brief in docs/studio/productions/richard-reel/sound/music.md. Private drafts only. Run by cl-8.suno, not by the studio.",
+   "quote_credits": 20,
+   "quote_download_credits": "1 or 2 (one per take chosen; commercial use only for downloaded output)",
+   "quoted_by": "cl-8.suno gen 1 (21:47Z 4 Dec; 10 credits per generation as measured by suno.b on account B, to confirm on cl-8's account)",
+   "status": "quote only: waits on Dinis naming the account and plan (Pro or Premier for commercial use) and his yes. Nothing run."
   }
  ]
 }
