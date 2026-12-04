@@ -94,6 +94,12 @@ Measured on the waveform (librosa onset peaks, hop 5.8 ms):
 - No real drop at 24: loudness stays about -20 dB from 21 to 28.5 s (the listening tool's "drop 23.5" is not borne out). Offered the director a volume dip 24 to 28 in the edit.
 - Tail falls from -22 dB at 28.5 to -32 dB at 29.5.
 
+## Reel edit (4 Dec 2026, at the director's ask)
+
+Studio gen 3: duck the bed 24 to 28 for the face, about -9 dB with an 800 Hz low-pass, 0.25 s ramps, fully open by 28.2. Done with ffmpeg (dry ramps out, a low-passed copy at -9 dB ramps in, 24.00 to 24.25 and back 27.95 to 28.20), trimmed to 30.000 s with a fade 29.69 to 30.0. Measured: about -20 dB before, -29 to -33 dB in the dip, -19 dB at 28.2; the 28.23 hit untouched; peak 0.556. File "Padel Reel Cue v1 - reel edit.wav", 48 kHz 24-bit stereo, sha256 ff1380deedb34227307e8cdd7ef2400228cf95175113972169ff81be4dd54efa, outside git; given to Dinis and announced to production. Whether it sounds natural is for a listener: sent to Dinis.
+
+Credit line (cl-8.suno's reading of Suno's terms): "Music: made with Suno (AI-generated)"; no attribution required, never presented as human-made. Suno after the download: 119 download credits, 14,950 song credits left.
+
 ## ElevenLabs comparison take (4 Dec 2026)
 
 Asked by Dinis in this session. ElevenLabs Music v2.5, 30.0 s, instrumental, one take, 452 credits (US$0.08). Flow 5EOOVj3bym6601wkYz5B, generation SVIlaqrHYHoGs0jJTLz3. Prompt: the cue sheet in prose (riser, hit at 4, drive, lift at 16, stabs 20 to 22, drop 24 to 28, final hit 28). The audio is in my scratchpad only, not in git (sha256 starts f69be3b02b727081).

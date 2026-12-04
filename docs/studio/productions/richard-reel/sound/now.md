@@ -73,3 +73,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 4 Dec 2026, 23:20 UTC
 
 - Made the one Suno download of 089af09a at Dinis's word; WAV and MP3 to Dinis; measurements to production and director. SoundCloud: tool read; waits on SOUND_CLOUD_CLIENT_ID and _SECRET in this environment.
+
+## 4 Dec 2026, 23:23 UTC
+
+- Reel edit made (duck and low-pass 24 to 28, trim to 30); to Dinis, director and production. Waiting: Dinis's ear on the dip, and the SoundCloud credential.
