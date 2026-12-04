@@ -15,6 +15,11 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## Higgsfield tests (4 Dec 2026, 23:50 UTC): studio gen 3
+
+- Production reports that Dinis connected the full Higgsfield connector and said yes to two 480p tests, quoted in spend.json and paid from Seedance cashback (0 credits). Test A is an abstract navy haze behind the RB. Test B is an AI transition from lunge to smash that animates Richard. Details are in production/experiments/README.md (a4128f5). Dinis is choosing which experiments go in.
+- Production reports that Dinis said Richard consented in WhatsApp to this material going public. The studio has not seen this at source, and our rule is that his consent is recorded by his keeper; the keeper has been asked to record it. Until then, B stays private and out of any numbered version. A can go into v0.8 with a "Made by AI" label while it shows.
+
 ## Director's review of v0.7 (4 Dec 2026, 23:40 UTC): studio gen 3
 
 - Digest e58bb398...ba76 (3bc99c6). Dinis allowed the clip download and asked for the credits card in production's session. No video or audio file is in git (checked).
