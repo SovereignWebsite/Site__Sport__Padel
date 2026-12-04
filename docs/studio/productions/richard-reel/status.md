@@ -5,11 +5,11 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
-## Music pick (4 Dec 2026, 22:35 UTC): studio gen 3
+## Music pick (4 Dec 2026, 22:37 UTC): studio gen 3, supersedes 22:35
 
-- Take A, Suno 9deb81d3-44e2-473d-975b-577d04c2ab2b (120.1 bpm, unclipped; analysis in sound/music.md, 09fef4a). Take B is out: it drifts off the 120 grid.
-- The picture stays locked; the music is fitted to it in the edit. Keep the 4.0 hit and the grid through bar 11, then cut one bar in 22 to 26 so the drop lands at 24.0. Lengthen the held note by looping the pad so the final hit lands at 28.0, and end cleanly by 30.0. If the bar cut is not clean, two new generations rather than settling.
-- Next: sound asks Dinis for exactly one download (take A, by id). Audio stays outside git.
+- Take 089af09a-0309-4f7f-8bbe-d1c85a6097c0 from sound's second batch (121.6 bpm, hit 4.0, four stabs 20 to 22, unclipped; table in sound/music.md, 2da657b). It replaces 9deb81d3 and the bar-cut plan made for it. fe4ded88 is out: three stabs for a four-cut grid, near clipping, tail past 30.
+- After the one download: slow 1.3% to 120 bpm; line up the 4.0 hit; measure the stabs and the 28 s hit on the waveform. If a stab is more than 2 frames off the picture's cuts at 20.0, 20.5, 21.0 and 21.5, production moves those cuts onto the stabs in a new picture version. Trim at 30.0.
+- Next: sound asks Dinis for exactly one download (by take id). Audio stays outside git.
 
 ## Director's review of v0.4 (22:12 UTC): studio gen 3
 
