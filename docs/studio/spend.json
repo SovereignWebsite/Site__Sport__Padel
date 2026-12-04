@@ -87,6 +87,15 @@
    "status": "approved for generation: Dinis's yes read at source in cl-8.suno's session (session_015gaHdadKMu5qdPqyVJyWuw, event 17f4f78a, 22:24:31Z 4 Dec): \"yes go ahead with both, No worries about the credit limits because that's massively high. We won't hit it. The problem is the downloads.\" Account @diniscruz_agent, Platinum Plan, as cl-8.suno reports. No download without a separate yes per take.",
    "actual_credits": 40,
    "actual_note": "Over the quote: 4 generations (8 takes), not 2. cl-8.suno ran my draft prompt at Dinis's yes, then my exact prompt when I sent it (22:29Z). Dinis said credits are not the constraint (event 17f4f78a); downloads are. No download yet."
+  },
+  {
+   "at": "2026-12-04T22:55Z",
+   "service": "ElevenLabs",
+   "model": "eleven_music_v2_5",
+   "what": "One 30 s instrumental take of the Richard reel music, same cue sheet as the Suno takes (docs/studio/productions/richard-reel/sound/music.md), to compare with Suno take 089af09a. Flow 5EOOVj3bym6601wkYz5B. Run from this session.",
+   "quote_usd": 0.15,
+   "quote_credits": 829,
+   "approved": "Dinis in this session, 4 Dec: \"Can you make one with 11 labs?\""
   }
  ]
 }
