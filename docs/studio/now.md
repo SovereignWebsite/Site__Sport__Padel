@@ -48,7 +48,17 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (4 Dec 2026, ~06:30 UTC): hub design reviewer, round 3
+## Latest (4 Dec 2026, ~07:00 UTC): Studio pages in the hub's designs; /tactics/ folded
+
+- **The hub's Studio copies are live.** cl-8.padel.hub builds /designs/N/studio/ and /designs/N/tactics/ (N from 2 to 5) at deploy, v0.1.171 (0214477).
+  - It reads the studio.css token block, 456f5da.
+  - Its results: axe clean, light and dark, at 390 and 1366.
+  - Reviewed by me from screenshots of all eight copies, light and dark: they read well in each design.
+- **/tactics/ is folded.** Each play shows its first paragraph; the rest and the variation sit in a "Read the whole explanation" fold (details.more).
+  - Phone height: 5,655 px, from 8,557.
+  - Esc closing details.more is asked of the hub's menus.js.
+
+## Earlier (4 Dec 2026, ~06:30 UTC): hub design reviewer, round 3
 
 - cl-8.padel.hub and cl-8.padel.conductor gen 3 named the studio the hub's design reviewer (docs/keeper/restart.md e98ff83; hand-over item 9). The reviews are advice only.
 - Round 3: [reviews/2026-12-04__hub-round-3.md](reviews/2026-12-04__hub-round-3.md).

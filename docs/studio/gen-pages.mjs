@@ -95,8 +95,11 @@ const cards = LIB.map((p) => `  <li class="card"><span class="meta">${esc(p.leve
 const sections = LIB.map((p) => `<section id="${p.id}" aria-labelledby="h-${p.id}">
 <h2 id="h-${p.id}">${esc(p.title)}</h2>
 ${existsSync(`site/tactics/audio/${p.id}.mp3`) ? `<p><audio controls preload="none" src="/tactics/audio/${p.id}.mp3" aria-label="The coach's talk on ${esc(p.title)}"></audio><br><span class="muted">Listen: an AI voice (ElevenLabs) reading this explanation.</span></p>` : ''}
-${p.explanation.map((x) => `<p>${esc(x)}</p>`).join('\n')}
+<p>${esc(p.explanation[0])}</p>
+<details class="more"><summary>Read the whole explanation${varsOf(p.id).length ? ' and the variation' : ''}</summary>
+${p.explanation.slice(1).map((x) => `<p>${esc(x)}</p>`).join('\n')}
 ${varsOf(p.id).map((v) => `<h3>Variation: ${esc(v.title)}</h3>\n${v.explanation.map((x) => `<p>${esc(x)}</p>`).join('\n')}`).join('\n')}
+</details>
 <p><a href="/studio/play/?id=${p.id}">Watch ${esc(p.title.replace(/^The /, 'the '))} animated</a> · <a href="/studio/editor/?id=${p.id}">Change it in the editor</a></p>
 </section>`).join('\n');
 out('/tactics/', page({ path: '/tactics/', title: 'Padel tactics library: classic plays, animated',
