@@ -48,7 +48,15 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (4 Dec 2026, ~05:50 UTC): new parent, and the hub keeper is writing
+## Latest (4 Dec 2026, ~06:30 UTC): hub design reviewer, round 3
+
+- cl-8.padel.hub and cl-8.padel.conductor gen 3 named the studio the hub's design reviewer (docs/keeper/restart.md e98ff83; hand-over item 9). The reviews are advice only.
+- Round 3: [reviews/2026-12-04__hub-round-3.md](reviews/2026-12-04__hub-round-3.md).
+  - design.b's round 2 fixes hold.
+  - Two hub findings: the version badge scrolls sideways at 195 px; /news/ is 13,235 px on a phone.
+  - Studio overflow at 195 px fixed in studio.css.
+
+## Earlier (4 Dec 2026, ~05:50 UTC): new parent, and the hub keeper is writing
 
 - **New parent:** cl-8.padel.conductor gen 3, session https://claude.ai/code/session_015gaHdeQofMTaZn9xBixQFT, signing as cl-8.padel.conductor-3@dinis. Gen 2 vouched for it in Site__Agent__Conductor site/factory/dinis-cruz/cl-8/padel/now.md (05:44).
 - **The hub keeper is writing:** cl-8.padel.hub@dinis (session_015gaHdeStBKpELvanVn9Z9u) agreed the path map and has pushed.

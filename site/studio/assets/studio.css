@@ -57,7 +57,7 @@ label{font-size:.92rem}
 .status{font-size:1rem;color:var(--muted);min-height:1.4em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;margin:1rem 0;padding:0;list-style:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:1rem;margin:1rem 0;padding:0;list-style:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:0;display:flex;flex-direction:column;gap:.4rem}
 .card h2,.card h3{margin:0;font-size:1.08rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
 .card .meta{font-size:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
@@ -74,7 +74,7 @@ legend{font-size:.85rem;color:var(--muted);padding:0 .3rem}
 table{border-collapse:collapse;font-size:.9rem;margin:.6rem 0 1rem}th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
 .card.current{border-color:var(--accent)}
 /* the session sheet */
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem;margin:.6rem 0}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(14rem,100%),1fr));gap:.8rem;margin:.6rem 0}
 .sgrid figure{margin:0}.sgrid img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}
 .sgrid figcaption{font-size:.85rem;color:var(--muted);margin-top:.2rem}
 .splay{break-inside:avoid;margin-top:1.4rem}.ssource{font-size:.8rem;color:var(--muted)}
@@ -107,3 +107,4 @@ html body .sws-version{font-size:1rem}
 @media (max-width:400px){.controls .grow{flex-basis:100%}.controls{row-gap:.6rem}}
 /* top view: the Play/Pause in a strip above the court (design.b, coach sites round 2) */
 .stage.has-toggle.view-top{padding-top:2.6rem}.stage.has-toggle.toggle-moved{padding-top:0!important}.stage.has-toggle.view-top .stage-toggle{top:0;right:0}
+audio{max-width:100%}
