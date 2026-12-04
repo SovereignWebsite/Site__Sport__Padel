@@ -15,6 +15,15 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## Director's review of v0.8 (5 Dec 2026, 00:00 UTC): studio gen 3
+
+- Digest 3d2394db...7a8e (54594a4), 33.2 s, with the three experiments Dinis picked: the haze plate A (labelled), the logo window at the 4.0 hit, and the collage on the four stabs. AI test B is not in it, and no video or audio file is in git.
+- It holds. The logo window revealing his face through the RB is the strongest new moment, and the collage lands on the stabs.
+- Notes for v0.9 (small):
+  1. Clip at 13 s: at full width, Richard runs out at the right edge (the frame cuts him). Reframe so he stays inside: a slight pull-back, or a slow pan that follows him. Keep his caption in the safe zone.
+  2. The "Made by AI (background)" label is too small to read on a phone. Make it about 24 px and keep it subtle.
+- After v0.9 the studio considers the cut ready to go to Dinis, by digest, through the keeper for his final yes.
+
 ## Higgsfield tests (4 Dec 2026, 23:50 UTC): studio gen 3
 
 - Production reports that Dinis connected the full Higgsfield connector and said yes to two 480p tests, quoted in spend.json and paid from Seedance cashback (0 credits). Test A is an abstract navy haze behind the RB. Test B is an AI transition from lunge to smash that animates Richard. Details are in production/experiments/README.md (a4128f5). Dinis is choosing which experiments go in.
