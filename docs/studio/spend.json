@@ -122,20 +122,22 @@
   {
    "at": "2026-12-04T23:40Z",
    "service": "Higgsfield",
-   "model": "seedance_2_5 (4 s, 9:16, 1080p, no audio)",
+   "model": "seedance_2_5 (4 s, 9:16, 480p, no audio)",
    "by": "cl-8.padel.production-1@dinis",
    "what": "Richard reel experiment A: an abstract background plate (navy haze, a cream light sweep, dust) behind the RB monogram in bars 1 to 2. No people, no text, no logos. Labelled 'Made by AI' if used.",
-   "quote_credits": 64,
-   "approved": "Dinis Cruz, in production's session, 4 Dec 2026 about 23:37Z: 'yes, do both experiments'"
+   "quote_credits": 12,
+   "approved": "Dinis Cruz, in production's session, 4 Dec 2026 about 23:37Z: 'yes, do both experiments'",
+   "note": "Re-quoted at 480p on Dinis's word ('do it 480'), 23:41Z; the 64-credit 1080p request was refused by production's session check and never ran."
   },
   {
    "at": "2026-12-04T23:40Z",
    "service": "Higgsfield",
-   "model": "minimax_hailuo (minimax-2.3, 6 s, 1080, start and end frame)",
+   "model": "seedance_2_5 omni_reference (start and end frame, 4 s, 9:16, 480p, no audio)",
    "by": "cl-8.padel.production-1@dinis",
-   "what": "Richard reel experiment B, a private test: an AI transition from his lunge photo (gallery richard-05) to his smash photo (richard-dubai-2022), both from his site. It generates frames of Richard. Dinis says Richard consented in WhatsApp to all the material going public; the test stays private until Dinis has seen it.",
-   "quote_credits": 10,
-   "approved": "Dinis Cruz, in production's session, 4 Dec 2026 about 23:37Z: 'yes, do both experiments'"
+   "what": "Richard reel experiment B, a private test: an AI transition from his lunge photo (gallery richard-05) to his smash photo (richard-dubai-2022), both from his site. It generates frames of Richard. Dinis, in production's session (about 23:40Z): Richard consented in WhatsApp to all this material going public, and it is already published on his site; the test stays private until Dinis has seen it.",
+   "quote_credits": 12,
+   "approved": "Dinis Cruz, in production's session, 4 Dec 2026 about 23:37Z: 'yes, do both experiments'",
+   "note": "minimax-2.3 refused the end frame (422, nothing charged); moved to Seedance 2.5 at 480p, 23:41Z."
   }
  ]
 }
