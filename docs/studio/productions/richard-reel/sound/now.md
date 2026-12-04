@@ -54,3 +54,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 4 Dec 2026, 23:08 UTC
 
 - No slow-down, no head trim: picture v0.5 follows the track's own downbeats. cl-8.suno asked Dinis which session downloads; I will not. Handover via vault to production.
+
+## 4 Dec 2026, 23:11 UTC
+
+- Dinis: Suno for quality, ElevenLabs for first experiments; noted in docs/studio/plan.md. After the download: remove the other seven reel takes from Suno; archive the track on SoundCloud once he connects it.

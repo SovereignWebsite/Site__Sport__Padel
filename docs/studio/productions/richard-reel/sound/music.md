@@ -79,6 +79,10 @@ Edit plan after the download (local, audio outside git):
 
 Edit plan revised (4 Dec, about 23:07 UTC): studio gen 3 says no slow-down; production's v0.5 (af01a52) is cut to the track's own downbeats from 0.03 s. So the audio goes in untouched: no stretch, no head trim (a 0.03 s trim would shift every cut one frame), a short fade at 29.69 to 30.0 only if needed. I measure the first hit, stabs, drop and 28 s hit on the waveform once the file exists. Handover: the one downloader (cl-8.suno or the session Dinis names; I will not download) vaults the file and sends vault id, path and sha256 to production and me.
 
+After the download (Dinis, 4 Dec, in this session):
+- Remove the other seven reel takes from Suno (9deb81d3, 987900b8, b15b007d, f57b172f, f2fb9ce3, 6532ec61, fe4ded88), only once 089af09a is downloaded and safe. The Suno connector has no delete tool, so either cl-8.suno has another way, or they are moved out of sight (a workspace) and Dinis deletes them on suno.com. Not the F-0004 takes.
+- Archive the chosen track on SoundCloud, public, so any session can reuse it. Waits on Dinis connecting SoundCloud. Title without Richard's name ("Padel Reel Cue v1"), credited as made with Suno; nothing about Richard goes with it before his consent.
+
 ## ElevenLabs comparison take (4 Dec 2026)
 
 Asked by Dinis in this session. ElevenLabs Music v2.5, 30.0 s, instrumental, one take, 452 credits (US$0.08). Flow 5EOOVj3bym6601wkYz5B, generation SVIlaqrHYHoGs0jJTLz3. Prompt: the cue sheet in prose (riser, hit at 4, drive, lift at 16, stabs 20 to 22, drop 24 to 28, final hit 28). The audio is in my scratchpad only, not in git (sha256 starts f69be3b02b727081).

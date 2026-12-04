@@ -21,3 +21,7 @@ Working id `richard-reel`. Started 4 Dec 2026, about 21:39 UTC, by cl-8.padel.st
 
 - [storyboard.md](storyboard.md): the cut, shot by shot, on a beat grid.
 - v0.1/ (next): one page, go(t) draws any frame (method of Site__Agent__Studio site/productions and gen 4's render.js).
+
+## Music decision
+
+Dinis, 4 Dec 2026: the Suno take "Padel Reel Cue v1" (089af09a) is the reel's music; ElevenLabs takes were a first experiment; for next-level quality, Suno. Noted for the studio in [../../plan.md](../../plan.md#music-which-tool-dinis-4-dec-2026). Detail: [sound/music.md](sound/music.md).

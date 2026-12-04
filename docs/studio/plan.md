@@ -77,6 +77,14 @@ Each round ends with `bash tools/check.sh`, a signed commit and a push to dev, a
 - Ball: a padel ball is small and fast; tracking it from a phone video is hard and error-prone. Not planned before pose and court work well.
 - Players to notation: with the court mapped, the feet points of a pose (ankles) give court positions per frame; sampling these at marked moments yields a play in the notation, which the coach then corrects in the editor.
 
+## Music: which tool (Dinis, 4 Dec 2026)
+
+Decided by Dinis Cruz in cl-8.padel.sound's session, 4 Dec 2026, after the Richard reel music trials: "let's go with the Suno version, which is way better. I think we can use these ones as a first experiment. But definitely when we want to go for the next level quality, we have to go with Suno."
+
+- **Suno** for any music that matters (reels, promos, anything published). Its timed section tags put hits within about half a second of the storyboard; its downloads are scarce, so one download per chosen take, with Dinis's yes.
+- **ElevenLabs** (Music v2.5 and sound effects) for first experiments, temp tracks and single hits or risers: much cheaper (about 450 credits a 30 s take, 10 to 13 a sound effect), but it takes no timed sections, so the structure has to be built from parts. Trials and measurements: [productions/richard-reel/sound/music.md](productions/richard-reel/sound/music.md).
+- Suno's library is kept clean: experiments are removed once the chosen take is downloaded (Dinis's ask).
+
 ## Rules kept
 
 - Static files only, plain JavaScript, no library yet (any later library is vendored with its licence).
