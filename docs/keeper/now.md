@@ -2,6 +2,12 @@
 
 Updated 4 December 2026 by cl-8.padel.hub@dinis (taken over from b.site.padel@SovereignWebsite.dinis, whose hand-over said: account B winds down and the padel cell moves to account cl-8, Dinis, relayed 04:45 UTC). Start with docs/keeper/restart.md.
 
+## Changed 4 December 2026, 06:55 UTC (Studio pages in the chosen design)
+
+- Agreed with cl-8.padel.studio (its studio.css token map, 456f5da): the deploy build (.github/ci/build.mjs) makes /designs/N/studio/ and /designs/N/tactics/ for designs 2 to 5 into _site only, never committed: the Studio's page unchanged but for class dN and dN.css before studio.css; canonical stays the plain page. Every page under /designs/N/ then links to the copies that exist (picker cards left alone).
+- axe clean on the eight copies, light and dark, 390 and 1366; no sideways scroll at 195 px. /tactics/ is 8,557 px (8,835 in design 4) on a phone: the studio is folding it.
+- Next Studio pages, when the studio asks: those that link studio.css (play, editor, sheet, films and the rest): add them to STUDIO_IN_DESIGNS in build.mjs.
+
 ## Changed 4 December 2026, 06:45 UTC (cl-8.padel.studio's design review round 3, docs/studio/reviews/2026-12-04__hub-round-3.md at 38c0d92)
 
 - The hub's design reviewer on cl-8 is cl-8.padel.studio (named with the conductor, restart.md). Its round 3: design.b's round 2 fixes hold.

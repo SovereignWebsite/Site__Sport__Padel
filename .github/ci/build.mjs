@@ -31,6 +31,27 @@ const versioned = (s, page) => s.replace(/<link\b[^>]*>/gi, (tag) => {
     try { return `href=${q}${href}?v=${hash(f)}${q}`; } catch { return m; } // a missing file: quality.mjs reports it
   });
 });
+// Studio pages in the chosen design (Dinis's test 6; agreed with cl-8.padel.studio, its studio.css maps the tokens, 456f5da).
+// Made here, into _site only and never committed, so each copy is always the Studio's latest page: /designs/N/<page>
+// for N 2 to 5, the page unchanged but for the design's class and stylesheet. Then every page under /designs/N/
+// links to the copies that exist (the design picker's own cards are left alone). Canonical stays the plain page.
+{
+  const STUDIO_IN_DESIGNS = ['/studio/', '/tactics/'];
+  const exists = (f) => { try { readFileSync(f); return true; } catch { return false; } };
+  for (const P of STUDIO_IN_DESIGNS) { const src = join('_site', P, 'index.html'); if (!exists(src)) continue;
+    const html = readFileSync(src, 'utf8');
+    for (const N of [2, 3, 4, 5]) {
+      let c = html.replace(/<body\b([^>]*)>/i, (m, a) => /\bclass="/.test(a) ? `<body${a.replace(/\bclass="/, `class="d${N} `)}>` : `<body${a} class="d${N}">`);
+      c = c.replace(/<link rel="stylesheet" href="\/studio\/assets\/studio\.css">/, (m) => `<link rel="stylesheet" href="/assets/designs/d${N}.css">\n${m}`);
+      mkdirSync(join('_site', 'designs', String(N), P), { recursive: true }); writeFileSync(join('_site', 'designs', String(N), P, 'index.html'), c);
+    }
+  }
+  const keepIn = (h, N) => h.replace(/href="(\/[^"#?]*)([#?][^"]*)?"/g, (m, path, rest = '') => !path.startsWith('/designs/') && path.endsWith('/') && exists(join('_site', 'designs', String(N), path, 'index.html')) ? `href="/designs/${N}${path}${rest}"` : m);
+  const inDesign = (d, N) => { for (const x of readdirSync(d, { withFileTypes: true })) { const f = join(d, x.name); if (x.isDirectory()) inDesign(f, N); else if (x.name === 'index.html') {
+    const h = readFileSync(f, 'utf8'), i = h.indexOf('<aside class="pbar"'), j = h.indexOf('</aside>', i);
+    writeFileSync(f, i < 0 ? keepIn(h, N) : keepIn(h.slice(0, i), N) + h.slice(i, j) + keepIn(h.slice(j), N)); } } };
+  for (const N of [2, 3, 4, 5]) if (exists(join('_site', 'designs', String(N), 'index.html'))) inDesign(join('_site', 'designs', String(N)), N);
+}
 let n = 0;
 const walk = (d) => { for (const x of readdirSync(d, { withFileTypes: true })) { const p = join(d, x.name); if (x.isDirectory()) walk(p); else if (x.name.endsWith('.html')) {
   let s = readFileSync(p, 'utf8');
