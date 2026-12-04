@@ -77,6 +77,8 @@ Edit plan after the download (local, audio outside git):
 3. Measure the four stab onsets and the 28 s hit on the waveform. If any stab is more than 2 frames (0.07 s) off the cuts at 20.0, 20.5, 21.0 and 21.5, tell production and the director: production moves the cuts, the music is not bent.
 4. Trim at 30.0, a short fade only if the tail needs one.
 
+Edit plan revised (4 Dec, about 23:07 UTC): studio gen 3 says no slow-down; production's v0.5 (af01a52) is cut to the track's own downbeats from 0.03 s. So the audio goes in untouched: no stretch, no head trim (a 0.03 s trim would shift every cut one frame), a short fade at 29.69 to 30.0 only if needed. I measure the first hit, stabs, drop and 28 s hit on the waveform once the file exists. Handover: the one downloader (cl-8.suno or the session Dinis names; I will not download) vaults the file and sends vault id, path and sha256 to production and me.
+
 ## ElevenLabs comparison take (4 Dec 2026)
 
 Asked by Dinis in this session. ElevenLabs Music v2.5, 30.0 s, instrumental, one take, 452 credits (US$0.08). Flow 5EOOVj3bym6601wkYz5B, generation SVIlaqrHYHoGs0jJTLz3. Prompt: the cue sheet in prose (riser, hit at 4, drive, lift at 16, stabs 20 to 22, drop 24 to 28, final hit 28). The audio is in my scratchpad only, not in git (sha256 starts f69be3b02b727081).
