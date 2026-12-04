@@ -67,6 +67,16 @@ The timed tags fixed the first hit: no head shift is needed in this batch, so it
 
 My view: 089af09a, slowed to 120. Second choice: fe4ded88, if exact marks without any stretch matter more than the fourth stab and the headroom. The director picks.
 
+## Chosen take
+
+089af09a-0309-4f7f-8bbe-d1c85a6097c0, chosen by studio gen 3 (director) at 22:36 UTC 4 Dec, agreeing with my pick. 9deb81d3 and fe4ded88 are out. One download only, asked of Dinis by this id; none made yet.
+
+Edit plan after the download (local, audio outside git):
+1. Slow 1.3% to 120 bpm, pitch kept if the tool does it cleanly, else a plain resample.
+2. Line up the first hit at exactly 4.0.
+3. Measure the four stab onsets and the 28 s hit on the waveform. If any stab is more than 2 frames (0.07 s) off the cuts at 20.0, 20.5, 21.0 and 21.5, tell production and the director: production moves the cuts, the music is not bent.
+4. Trim at 30.0, a short fade only if the tail needs one.
+
 ## Licence
 
 Not read by me at source yet; what follows is cl-8.suno gen 1's reading (21:47 UTC 4 Dec), material to check, not a settled fact:

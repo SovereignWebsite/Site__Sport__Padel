@@ -34,3 +34,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 4 Dec 2026, 22:33 UTC
 
 - Second batch of 4 takes from the exact prompt; 8 takes and 40 credits in all, twice the quote (logged in spend.json; Dinis: credits are not the constraint). My view now: 089af09a slowed 1.3% to 120 bpm; second fe4ded88. Sent both to studio gen 3. No download.
+
+## 4 Dec 2026, 22:36 UTC
+
+- Director chose 089af09a. Asked Dinis (through the conductor and cl-8.suno) for exactly one download of that take. Edit plan in [music.md](music.md#chosen-take).
