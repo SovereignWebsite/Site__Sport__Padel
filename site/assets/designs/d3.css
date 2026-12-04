@@ -40,3 +40,5 @@ body.d3{--turf:#17457f;--turf2:#123866;--glass:#bcd7f2}
 /* design.b round 19: intro in body ink; thicker Pace and Height bars. */
 .d3 .cp-head p{color:var(--fg)}
 .d3 .pcl .bar{height:1rem}
+/* Every other page in this design (Dinis's test 6): links in the title card take its own light ink, not the blue link colour. */
+.d3 .hero a:not(.btn){color:inherit}

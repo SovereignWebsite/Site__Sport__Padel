@@ -30,3 +30,14 @@
 .ppanel{left:auto;right:0;top:auto;bottom:calc(100% + 10px);width:min(52rem,calc(100vw - 24px));max-height:min(75vh,40rem);border:1px solid var(--line,#dde2dc);border-radius:14px}
 body{padding-bottom:5rem}
 @media (max-width:260px){.pbar{right:6px;bottom:6px}.picker>summary{padding:0 .7rem}}
+/* design.b hub round 2, fix 3: on a phone the floating button covered controls (design 4's play button, news links,
+   "How to choose a coach"). Below 720 px the picker is a sticky bar across the top instead, its panel opening down;
+   the floating button stays for wide screens. */
+@media (max-width:720px){
+  .pbar{position:sticky;top:0;left:0;right:0;bottom:auto;width:auto;background:var(--card,#fff);color:var(--fg,#14201c);border-bottom:1px solid var(--line,#dde2dc);padding:4px max(12px,env(safe-area-inset-left))}
+  .picker>summary{min-height:44px;width:100%;justify-content:center;box-shadow:none}
+  .picker>summary::after{transform:rotate(45deg) translateY(-2px)}
+  .picker[open]>summary::after{transform:rotate(225deg)}
+  .ppanel{left:0;right:0;top:100%;bottom:auto;width:auto;max-height:calc(100vh - 60px);border-radius:0 0 14px 14px}
+  body{padding-bottom:0}
+}

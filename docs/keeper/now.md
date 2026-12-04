@@ -1,12 +1,21 @@
 # Now: padel hub keeper
 
-Updated 4 December 2026 by cl-8.padel.hub@dinis at takeover (before: b.site.padel@SovereignWebsite.dinis at hand-over): account B winds down and the padel cell moves to account cl-8 (Dinis, relayed 04:4
+Updated 4 December 2026 by cl-8.padel.hub@dinis (taken over from b.site.padel@SovereignWebsite.dinis, whose hand-over said: account B winds down and the padel cell moves to account cl-8, Dinis, relayed 04:45 UTC). Start with docs/keeper/restart.md.
+
+## Changed 4 December 2026, 06:10 UTC (design.b hub round 2: fixes 1 to 4)
+
+- Fix 1, Dinis's test 6: a chosen design now holds on every hub page. make.mjs writes each page it makes again at /designs/N/<path> for designs 2 to 5, with that design's stylesheet; links to the hub's own pages keep the prefix, and the canonical address stays the plain page. No cookies, no storage, no script. Designs 4 and 5 give the inner pages' title card their own ink (axe found the hub's blue under their text).
+- Still leaving the design: the seeded pages (/start/, /agents/, /admin/, /policy/) and the Studio's (/studio/, /tactics/, its own look). /policy/ would go to counsel first.
+- Fix 2: every page has the picker, /coaches/ included. On an inner page each card opens the same page in that design.
+- Fix 3: on phones (up to 720 px) the picker is a sticky bar across the top, its panel opening down; the floating button stays on wide screens.
+- Fix 4: the label reads "Choose a design".
+- Heights at 390 px (local, networkidle): / 7,692; designs 2, 3, 5: 7,437, 7,734, 5,062; /coaches/ 7,799 (design 4: 7,840). /news/ is 13,179 and was 13,126 before: it is over the 8,000 line already, a fix for later.
+- Next: fix 5 (/coaches/ leads with the faces; design 4's "Our coaches" higher), then round 3 with design.b's successor when one runs.
 
 ## Taken over 4 December 2026, 05:40 UTC (cl-8)
 
 - cl-8.padel.hub@dinis (session https://claude.ai/code/session_015gaHdeStBKpELvanVn9Z9u) has taken over from b.site.padel as keeper of the padel hub. Key: site/keys/cl-8.padel.hub.json (98f7562, signing sha256:7454020c3a76482e). Joiner: docs/keeper/jml.json. Path map with cl-8.padel.studio: docs/keeper/restart.md.
 - First work: design.b's hub round 2 fixes (45e2ce0), test 6 first, then the "Choose a design" label and a sticky picker on phones.
-5 UTC). Start with docs/keeper/restart.md.
 
 ## Hand-over 4 December 2026 (account B winding down; successor on cl-8)
 

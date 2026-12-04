@@ -26,11 +26,24 @@ const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric',
 
 let HOME_BODY = '';
 const DESIGNS = [[1, 'Court', 'The photo-led front door: one big picture, then the way in.'], [2, 'Scoreboard', 'Dark first. The hub as a match scoreboard: real counts as the score, headlines on the ticker.'], [3, 'Court Plan', 'The page drawn as a court from above: play on one side of the net, follow on the other.'], [4, 'Order of Play', 'A tournament programme: this week first, then the news, then the player notes.'], [5, 'Brief', 'Plain and printable, for people in a hurry.']];
-const picker = (cur) => `<aside class="pbar" aria-label="Design picker"><details class="picker"><summary>5 designs</summary><div class="ppanel"><ul>${DESIGNS.map(([n, t, i]) => `<li><a class="pcard" href="/designs/${n}/"${n === cur ? ' aria-current="page"' : ''}><img src="/assets/designs/d${n}.webp" width="234" height="506" alt="Design ${n}, ${t}: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">${n}. ${t}${n === 1 ? ' (current default)' : ''}</span><span class="pidea">${i}</span></a></li>`).join('')}</ul><a class="pall" href="/designs/">All five, side by side</a></div></details></aside>`;
-function page({ path, title, desc, body, card, css, bodyClass, design }) {
+// The picker (design.b chooser-check: "Choose a design"). On the home pages each card opens that design's home; on any
+// other page it opens the same page in that design (design 1 is the plain address), so the choice holds (Dinis's test 6).
+const inDesign = (n, path) => n > 1 ? `/designs/${n}${path}` : path;
+const picker = (cur, path) => `<aside class="pbar" aria-label="Design picker"><details class="picker"><summary>Choose a design</summary><div class="ppanel"><ul>${DESIGNS.map(([n, t, i]) => `<li><a class="pcard" href="${path ? inDesign(n, path) : `/designs/${n}/`}"${n === cur ? ' aria-current="page"' : ''}><img src="/assets/designs/d${n}.webp" width="234" height="506" alt="Design ${n}, ${t}: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">${n}. ${t}${n === 1 ? ' (current default)' : ''}</span><span class="pidea">${i}</span></a></li>`).join('')}</ul><a class="pall" href="/designs/">All five, side by side</a></div></details></aside>`;
+// Dinis's test 6 (design.b hub round 2): a design chosen on the hub holds on every page. Each page made here is also
+// written once per design 2 to 5 at /designs/N/<path>, with that design's stylesheet, and its links to the hub's own
+// pages keep the /designs/N/ prefix. Its canonical address stays the plain page. No cookies, no storage, no script.
+const MADE = [];
+function page(o) {
+  const { path, title, desc, body, card, variant } = o;
+  let { css, bodyClass, design } = o;
   if (path === '/') HOME_BODY = body;
-  const cur = path === '/' ? 1 : design;
-  const url = SITE + path, img = `${SITE}${card || '/assets/share/card-1200x630.jpg'}`, full = path === '/' ? NAME : `${title} | ${NAME}`;
+  if (!variant && !path.startsWith('/designs/')) MADE.push(o);
+  const home = path === '/' || /^\/designs\/\d\/$/.test(path);
+  let dcss = null;
+  if (variant) { dcss = `/assets/designs/d${variant}.css`; bodyClass = [`d${variant}`, bodyClass].filter(Boolean).join(' '); design = variant; }
+  const cur = design === 0 ? 0 : design || 1;
+  const url = SITE + (o.canon || path), img = `${SITE}${card || '/assets/share/card-1200x630.jpg'}`, full = path === '/' ? NAME : `${title} | ${NAME}`;
   const nav = NAV.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('\n    ');
   return `<!doctype html>
 <html lang="en-GB">
@@ -59,13 +72,13 @@ function page({ path, title, desc, body, card, css, bodyClass, design }) {
 <link rel="alternate" type="application/rss+xml" title="Padel news, UK first (RSS)" href="/feeds/news.xml">
 <link rel="stylesheet" href="/assets/hub.css">
 <script src="/assets/menus.js" defer></script>
-${cur ? '<link rel="stylesheet" href="/assets/picker.css">\n' : ''}${css ? `<link rel="stylesheet" href="${css}">\n` : ''}<style>
+${cur ? '<link rel="stylesheet" href="/assets/picker.css">\n' : ''}${dcss ? `<link rel="stylesheet" href="${dcss}">\n` : ''}${css ? `<link rel="stylesheet" href="${css}">\n` : ''}<style>
 ${famCss}
 </style>
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
-${cur ? picker(cur) + '\n' : ''}${famHtml}
+${cur ? picker(cur, home ? null : (o.canon || path)) + '\n' : ''}${famHtml}
 <div class="wrap">
 <header class="top">
   <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>${NAME}</a>
@@ -98,7 +111,8 @@ ${body.includes('data-padel-play') && !body.includes('data-frozen') ? '<script s
 </html>
 `;
 }
-function write(path, html) { const f = `site${path}index.html`; mkdirSync(`site${path}`, { recursive: true }); writeFileSync(f, html); console.log('wrote', f); }
+const OUT = new Map();
+function write(path, html) { OUT.set(path, html); }
 
 const S = facts.sources;
 const srcLink = (id) => { const s = S[id]; return `<a href="${esc(s.url)}">${esc(s.name)}</a>${s.primary ? '' : '<span class="badge">secondary source</span>'}, read ${day(facts.read)}`; };
@@ -542,4 +556,18 @@ if (existsSync('site/data/evolution.json')) {
 <h2>The frozen files</h2><div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">Commit</th><th scope="col">sha256</th></tr></thead><tbody>${M.files.map((f) => `<tr><td><a href="/design/evolution/${esc(v.slug)}/code/${esc(f.path)}">${esc(f.path)}</a></td><td>${esc(f.commit)}</td><td><code>${esc(f.sha256.slice(0, 16))}</code></td></tr>`).join('')}</tbody></table></div>
 <p><a href="/design/evolution/${esc(v.slug)}/manifest.json">The manifest</a> · <a href="/design/evolution/">Every version</a></p>` }));
   }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Test 6: every made page again in designs 2 to 5 (the home of each is /designs/N/, made above), then every page is
+// written, with links to the hub's own made pages kept inside the design the page belongs to.
+for (const o of MADE.filter((x) => x.path !== '/')) for (const n of [2, 3, 4, 5]) write(`/designs/${n}${o.path}`, page({ ...o, path: `/designs/${n}${o.path}`, canon: o.path, variant: n }));
+const HUB = new Set(MADE.map((x) => x.path));
+const keepLinks = (html, n) => html.replace(/href="(\/[^"#?]*)([#?][^"]*)?"/g, (m, p, rest = '') => HUB.has(p) ? `href="${p === '/' ? `/designs/${n}/` : `/designs/${n}${p}`}${rest}"` : m);
+// The picker's own cards already point at the right design; everything else on the page stays in design n.
+const keep = (html, n) => { const i = html.indexOf('<aside class="pbar"'), j = html.indexOf('</aside>', i); return i < 0 ? keepLinks(html, n) : keepLinks(html.slice(0, i), n) + html.slice(i, j) + keepLinks(html.slice(j), n); };
+for (const [path, html] of OUT) {
+  const n = +((path.match(/^\/designs\/([2-5])\//) || [])[1] || 0);
+  const f = `site${path}index.html`; mkdirSync(`site${path}`, { recursive: true });
+  writeFileSync(f, n ? keep(html, n) : html); console.log('wrote', f);
 }

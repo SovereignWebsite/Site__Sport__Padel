@@ -9,3 +9,7 @@ body.d5{--bg:#fff;--fg:#111;--muted:#444;--accent:#0645ad;--line:#ccc;background
 /* The brief stays plain all the way down: no cards. */
 .d5 .findcoach,.d5 .week{background:none;border:0;border-radius:0;padding:0;margin:1.4rem 0}
 .d5 .findcoach h2{font-size:1.25rem}
+/* Every other page in this design (Dinis's test 6): the title stays plain text, no coloured card. */
+.d5 .hero,.d5 .hero.plain,.d5 .hero .in{background:var(--bg);color:var(--fg);border-radius:0}
+.d5 .hero .in{padding:0}
+.d5 .hero a:not(.btn){color:var(--accent)}

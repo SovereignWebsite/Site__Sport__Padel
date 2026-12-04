@@ -78,3 +78,6 @@ body.d4{color-scheme:light}
 .d4 .op-when,.d4 .op-date{color:var(--red);font-weight:600}
 .d4 main{font-size:1.2rem}
 .d4 .btn.ghost{color:var(--ink,var(--fg))}
+/* Every other page in this design (Dinis's test 6): the title card printed in the programme's own ink, not the hub's blue. */
+.d4 .hero,.d4 .hero.plain,.d4 .hero .in{background:var(--ink);color:var(--paper)}
+.d4 .hero p,.d4 .hero a:not(.btn),.d4 .hero .btn.ghost{color:var(--paper)}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it yourself | Padel UK hub</title>
+<meta name="description" content="Padel tools you can use now: find your level, watch four shots in the court lab, draw your own play, map a rally on video, and build a session sheet.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Padel UK hub">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://padel.sport.sovereignweb.site/try/">
+<meta property="og:title" content="Try it yourself | Padel UK hub">
+<meta property="og:description" content="Padel tools you can use now: find your level, watch four shots in the court lab, draw your own play, map a rally on video, and build a session sheet.">
+<meta property="og:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Padel UK hub: Try it yourself">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Try it yourself | Padel UK hub">
+<meta name="twitter:description" content="Padel tools you can use now: find your level, watch four shots in the court lab, draw your own play, map a rally on video, and build a session sheet.">
+<meta name="twitter:image" content="https://padel.sport.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://padel.sport.sovereignweb.site/try/">
+<link rel="alternate" type="application/feed+json" title="Padel news, UK first (JSON Feed)" href="/feeds/news.json">
+<link rel="alternate" type="application/rss+xml" title="Padel news, UK first (RSS)" href="/feeds/news.xml">
+<link rel="stylesheet" href="/assets/hub.css">
+<script src="/assets/menus.js" defer></script>
+<link rel="stylesheet" href="/assets/picker.css">
+<link rel="stylesheet" href="/assets/designs/d3.css">
+<style>
+/* The Sovereign Website credit on a customer's site: one small, muted control at the far top right that opens a
+   pop-up menu of the family links. Not a strip and not a menu bar: the site is about its owner (Dinis, 20 November
+   2026: "It needs to fundamentally be about the site and who is it about ... top right pop-up menu").
+   CSS only (details/summary), so no script and no CSP issue. It sits in the page's corner, above the owner's header;
+   a site whose own header uses that corner moves it with --family-top / --family-right.
+   To remove it, the owner sets one attribute: <html data-family-credit="off">. */
+.family-credit{--fam-fg:var(--family-fg,#5a5a5a);--fam-strong:var(--family-fg-strong,#111);--fam-bg:var(--family-bg,#fff);
+  position:absolute;top:var(--family-top,.4rem);right:var(--family-right,.75rem);z-index:50;font-size:.75rem;line-height:1.4}
+@media (prefers-color-scheme:dark){.family-credit{--fam-fg:var(--family-fg,#b5b5b5);--fam-strong:var(--family-fg-strong,#fff);--fam-bg:var(--family-bg,#1c1c1c)}}
+.family-credit summary{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;color:var(--fam-fg);list-style:none;min-height:24px;padding:.15rem .3rem;border-radius:4px}
+.family-credit summary::-webkit-details-marker{display:none}
+.family-credit summary::after{content:"";width:.35rem;height:.35rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
+.family-credit summary:hover,.family-credit summary:focus-visible,.family-credit[open] summary{color:var(--fam-strong)}
+.family-credit ul{position:absolute;right:0;top:100%;margin:.25rem 0 0;padding:.35rem 0;list-style:none;min-width:11rem;
+  background:var(--fam-bg);border:1px solid rgba(127,127,127,.3);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.family-credit a{display:block;padding:.3rem .8rem;min-height:24px;color:var(--fam-fg);text-decoration:none}
+.family-credit a:hover,.family-credit a:focus-visible{color:var(--fam-strong);background:rgba(127,127,127,.1)}
+.family-credit .family-gap{border-bottom:1px solid rgba(127,127,127,.25);padding-bottom:.3rem;margin-bottom:.3rem}
+[data-family-credit="off"] .family-credit{display:none}
+@media print{.family-credit{display:none}}
+</style>
+</head>
+<body class="d3">
+<a class="skip" href="#main">Skip to content</a>
+<aside class="pbar" aria-label="Design picker"><details class="picker"><summary>Choose a design</summary><div class="ppanel"><ul><li><a class="pcard" href="/try/"><img src="/assets/designs/d1.webp" width="234" height="506" alt="Design 1, Court: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">1. Court (current default)</span><span class="pidea">The photo-led front door: one big picture, then the way in.</span></a></li><li><a class="pcard" href="/designs/2/try/"><img src="/assets/designs/d2.webp" width="234" height="506" alt="Design 2, Scoreboard: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">2. Scoreboard</span><span class="pidea">Dark first. The hub as a match scoreboard: real counts as the score, headlines on the ticker.</span></a></li><li><a class="pcard" href="/designs/3/try/" aria-current="page"><img src="/assets/designs/d3.webp" width="234" height="506" alt="Design 3, Court Plan: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">3. Court Plan</span><span class="pidea">The page drawn as a court from above: play on one side of the net, follow on the other.</span></a></li><li><a class="pcard" href="/designs/4/try/"><img src="/assets/designs/d4.webp" width="234" height="506" alt="Design 4, Order of Play: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">4. Order of Play</span><span class="pidea">A tournament programme: this week first, then the news, then the player notes.</span></a></li><li><a class="pcard" href="/designs/5/try/"><img src="/assets/designs/d5.webp" width="234" height="506" alt="Design 5, Brief: a screenshot of its first screen on a phone" loading="lazy"><span class="pname">5. Brief</span><span class="pidea">Plain and printable, for people in a hurry.</span></a></li></ul><a class="pall" href="/designs/">All five, side by side</a></div></details></aside>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/designs/3/"><span class="dot" aria-hidden="true"></span>Padel UK hub</a>
+  <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav" hidden>Menu</button>
+  <nav class="nav" id="mainnav" aria-label="Main">
+    <a href="/designs/3/">Home</a>
+    <a href="/designs/3/learn/">Learn</a>
+    <a href="/designs/3/try/">Try it</a>
+    <a href="/designs/3/news/">News</a>
+    <a href="/designs/3/watch/">Watch</a>
+    <a href="/designs/3/events/">What's on</a>
+    <a href="/designs/3/products/">Products</a>
+    <a href="/designs/3/coaches/">Coaches</a>
+    <a href="/tactics/">Tactics</a>
+    <a href="/studio/">Studio</a>
+    <a href="/designs/3/sources/">Sources</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero plain" aria-labelledby="h1"><div class="in"><span class="tag">Try it</span><h1 id="h1">Try it yourself</h1><p>Tools for players and coaches, free in your browser: no account, no cookies, nothing stored about you. Nothing moves until you press play.</p></div></section>
+<ul class="toc"><li><a href="#level">Find your level</a></li><li><a href="#court-lab">Court lab</a></li><li><a href="#studio">Draw, map and plan</a></li><li><a href="#yours">On your own site</a></li></ul>
+<section id="level" aria-label="Find your level"><div data-padel-levels data-heading="2" data-next="/coaches/"></div></section>
+<section id="court-lab" aria-label="Court lab"><div data-padel-shots data-heading="2"></div></section>
+<section id="studio" aria-labelledby="h-studio"><h2 id="h-studio">Draw, map and plan, with the Padel Studio</h2>
+<div class="grid">
+<div class="card ball"><span class="kicker">Editor</span><h3>Draw your own play</h3><p>Place the four players, add the ball's path, step through it, and share it as a link.</p><a class="go" href="/studio/editor/">Open the editor</a></div>
+<div class="card ball"><span class="kicker">Video desk</span><h3>Map a rally on video</h3><p>Map the court in a video, place the players at each moment, and send them to the editor. Try it first on the AI-made demo rally (made with Higgsfield, labelled).</p><a class="go" href="/studio/video/">Open the video desk</a></div>
+<div class="card court"><span class="kicker">Session sheet</span><h3>Plan a session</h3><p>Pick plays, add notes, and print a sheet for your session.</p><a class="go" href="/studio/sheet/">Build a sheet</a></div>
+<div class="card court"><span class="kicker">Plays</span><h3>Six plays, step by step</h3><p>The serve, the lob, the bandeja, the chiquita, the back glass and through the middle, with their variations.</p><a class="go" href="/tactics/">See the plays</a></div>
+</div></section>
+<section id="yours" aria-labelledby="h-yours"><h2 id="h-yours">On your own site</h2><p class="lead">Every tool here is one tag and one script, served from the hub, so a coach's or club's site can show them too.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Add this</th></tr></thead><tbody>
+<tr><td>Level finder</td><td><code>&lt;div data-padel-levels&gt;&lt;/div&gt;</code> and <code>&lt;script src="https://padel.sport.sovereignweb.site/lib/level-finder.js" defer&gt;&lt;/script&gt;</code></td></tr>
+<tr><td>Court lab</td><td><code>&lt;div data-padel-shots&gt;&lt;/div&gt;</code> and <code>&lt;script src="https://padel.sport.sovereignweb.site/lib/court-lab.js" defer&gt;&lt;/script&gt;</code></td></tr>
+<tr><td>An animated play</td><td><code>&lt;div data-padel-play="chiquita" data-figures="on"&gt;&lt;/div&gt;</code> and <code>&lt;script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer&gt;&lt;/script&gt;</code></td></tr>
+</tbody></table></div>
+<p>Both new tools take <code>data-lang="pt"</code> for Portuguese. The levels and shots come from the padel coach template as general coaching guidance (<a href="/data/levels.json">levels</a>, <a href="/data/shots.json">shots</a>).</p></section>
+</main>
+<footer class="site">
+<nav aria-label="About this site">
+  <a href="/designs/3/sources/">Sources and feeds</a>
+  <a href="/designs/">Five designs</a>
+  <a href="/designs/3/design/maturity/">Design maturity</a>
+  <a href="/designs/3/design/evolution/">How the plays have evolved</a>
+  <a href="/start/">Start here (for the owner)</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+  <a href="/designs/3/admin/research/">Research</a>
+</nav>
+<p>Every fact here links to the page it came from, with the date it was read. News headlines link to their publishers; we keep only the headline and the date. Pictures marked "AI-made" were made with an AI model and show no real person or place.</p>
+<p>Our own words, code and drawings are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use them with credit. Headlines stay their publishers', and each coach's photos stay the coach's.</p>
+<p>A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a> and kept by its own agent. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel">github.com/SovereignWebsite/Site__Sport__Padel</a>.</p>
+</footer>
+</div>
+<script src="/studio/embed.js" defer></script>
+<script src="/lib/level-finder.js" defer></script>
+<script src="/lib/court-lab.js" defer></script>
+</body>
+</html>
