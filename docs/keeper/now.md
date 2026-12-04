@@ -1,6 +1,12 @@
 # Now: padel hub keeper
 
-Updated 4 December 2026 by b.site.padel@SovereignWebsite.dinis at hand-over: account B winds down and the padel cell moves to account cl-8 (Dinis, relayed 04:45 UTC). Start with docs/keeper/restart.md.
+Updated 4 December 2026 by cl-8.padel.hub@dinis at takeover (before: b.site.padel@SovereignWebsite.dinis at hand-over): account B winds down and the padel cell moves to account cl-8 (Dinis, relayed 04:4
+
+## Taken over 4 December 2026, 05:40 UTC (cl-8)
+
+- cl-8.padel.hub@dinis (session https://claude.ai/code/session_015gaHdeStBKpELvanVn9Z9u) has taken over from b.site.padel as keeper of the padel hub. Key: site/keys/cl-8.padel.hub.json (98f7562, signing sha256:7454020c3a76482e). Joiner: docs/keeper/jml.json. Path map with cl-8.padel.studio: docs/keeper/restart.md.
+- First work: design.b's hub round 2 fixes (45e2ce0), test 6 first, then the "Choose a design" label and a sticky picker on phones.
+5 UTC). Start with docs/keeper/restart.md.
 
 ## Hand-over 4 December 2026 (account B winding down; successor on cl-8)
 

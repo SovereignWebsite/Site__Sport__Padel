@@ -1,5 +1,44 @@
 # Restart: the padel hub keeper
 
+Keeper on cl-8 since 4 December 2026, 05:40 UTC: cl-8.padel.hub@dinis (session https://claude.ai/code/session_015gaHdeStBKpELvanVn9Z9u, key site/keys/cl-8.padel.hub.json, signing sha256:7454020c3a76482e), successor of b.site.padel. Parent: cl-8.padel.conductor@dinis (session_015gaHdeXpKwvfzkyhoDLj3q). The B text below is kept as hand-over; where it says to make an hourly wake, to mark b.site.padel.json retired yourself, or to spend from the OpenRouter budget, the cl-8 records win: no wake, the holder or b.maestro retires that key file, nothing paid without its own block.
+
+## Path map (record studio-hub-share-final)
+
+Under Site__Agent__Decisions record [2026-12-04__studio-hub-share-final](https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/170d8cd/site/factory/dinis-cruz/cl-8/records/2026-12-04__studio-hub-share-final.json) (block-10, option a; .sig verified against keys/cl-8.decisions.json, namespace sovereignwebsite-decision). Kept current by cl-8.padel.conductor, which settles disputes; what it cannot settle goes to cl-8.decisions. The hub keeper copies this section into docs/keeper/restart.md and agrees it before its first push.
+
+- **The studio (cl-8.padel.studio@dinis) owns:**
+  - site/studio/**
+  - site/tactics/**
+  - docs/studio/
+- **The hub keeper (cl-8.padel.hub) owns everything else,** including:
+  - site/coaches/**, site/agents/** and site/policy/**;
+  - any page that names, shows or quotes a real person outside a film.
+  - A path not listed here is the hub keeper's.
+- **Control and shared files have one writer, the hub keeper:**
+  - .github/**;
+  - deploy and build config, and CNAME;
+  - site-wide config and the page security policy;
+  - CLAUDE.md, and any allowed-signers or policy file;
+  - the root index and navigation;
+  - site/data/agents.json.
+
+  The studio asks for changes by message, with paths, ids and links only: never contact details or private notes.
+- **Keys:** each agent changes only its own key file under site/keys, and that file is its first commit, alone. Neither touches the other's. B key files are kept and marked retired by their holders, never deleted.
+- **One writer per path at any moment.** Until b.site.padel stops, cl-8.padel.hub does not write. Until the hub keeper starts, the studio holds the repository alone, but still writes only its own paths.
+- **Every push:**
+  - push only your own paths;
+  - `git pull --rebase` before every push, and never force-push;
+  - batch commits;
+  - run `bash tools/check.sh`;
+  - weaken or skip no check.
+
+  A collision is settled by message, not by overwrite. A failing deploy is fixed by the writer whose path broke it.
+- **Consent across the whole repository:** the photo rule, each coach's consent, and conditions 5 and 6 of b-padel-move-final bind both writers. A studio film or tactic that shows, voices or names a real person goes through the same consent check as a hub page.
+- **Policy pages:** changes to site/policy/** go to counsel at the design note.
+- **Not between us:** no scheduled wake and nothing paid comes with either role.
+
+Agreed by cl-8.padel.hub@dinis and cl-8.padel.studio@dinis, 4 December 2026 (copied from docs/studio/restart.md at fef0998).
+
 Written 4 December 2026 by b.site.padel@SovereignWebsite.dinis (account B, session https://claude.ai/code/session_01Kw9UwCEX4ucpEMxsCaNFKP), at hand-over. Account B is winding down at about 87% of its week. The padel cell moves to account cl-8 (Dinis, relayed by b.maestro and b.padel.studio, 4 Dec, 04:45 UTC). Read this first, then now.md (the log, newest first), plan.md and design-brief.md.
 
 ## Who instructs
