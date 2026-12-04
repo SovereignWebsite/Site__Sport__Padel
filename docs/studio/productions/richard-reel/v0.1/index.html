@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Richard Brooks reel v0.1</title>
+<style>html,body{margin:0;background:#000}canvas#out{width:270px;height:480px;display:block}</style></head>
+<body><canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+// Richard Brooks reel, v0.1 (cl-8.padel.studio). Video as code: go(t) draws any moment; no state carried between frames.
+// Storyboard: ../storyboard.md. Assets are assembled next to this page by ../assemble.sh (never in git).
+import * as THREE from './assets/three.module.min.js';
+const W = 1080, H = 1920, BEAT = 0.5, TOTAL = 30;
+const NAVY = '#002439', CREAM = '#ECDFAF';
+const out = document.getElementById('out'), g = out.getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+const ease = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const rnd = (s) => { const x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
+
+// ---------- assets ----------
+const PHOTOS = ['richard-01', 'richard-02', 'richard-03', 'richard-05', 'richard-09', 'richard-10', 'richard-13', 'richard-15', 'richard-17', 'richard-dubai-2022', 'richard-wpt-madrid', 'richard-profile-800'];
+const img = {};
+const load = (k, src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { img[k] = i; ok(); }; i.onerror = () => no(new Error('missing ' + src)); i.src = src; });
+
+// ---------- the 3D monogram ----------
+const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+R.setSize(1080, 1080, false); R.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
+const mono = new THREE.Group(); scene.add(mono);
+const key = new THREE.SpotLight(0xfff4d6, 0, 30, .35, .6); key.position.set(-6, 2, 8); scene.add(key, key.target);
+const amb = new THREE.AmbientLight(0x6688aa, .25); scene.add(amb);
+function buildMonogram(svgImg) {
+  // The mark as a stack of thin slices: a true extrusion in depth without a path parser.
+  const c = document.createElement('canvas'); const s = 1024; c.width = c.height = s; const x = c.getContext('2d');
+  const r = svgImg.width / svgImg.height, w = r > 1 ? s * .9 : s * .9 * r, h = w / r; x.drawImage(svgImg, (s - w) / 2, (s - h) / 2, w, h);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const geo = new THREE.PlaneGeometry(4, 4), N = 36, depth = .32;
+  for (let i = 0; i < N; i++) {
+    const front = i === N - 1, k = i / (N - 1);
+    const m = front ? new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: .5, metalness: .55, roughness: .32, color: 0xffffff })
+      : new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: .5, metalness: .7, roughness: .5, color: new THREE.Color().setHSL(.12, .35, lerp(.12, .42, k)) });
+    const p = new THREE.Mesh(geo, m); p.position.z = -depth + k * depth; mono.add(p);
+  }
+}
+function drawMonogram(rotY, light, dolly, alpha) {
+  if (alpha <= 0) return;
+  mono.rotation.set(-.04, rotY, 0); cam.position.set(0, 0, dolly); cam.lookAt(0, 0, 0);
+  key.intensity = 260 * light; key.position.set(lerp(-7, 7, light), 2.5, 7); key.target.position.set(lerp(-1.5, 1.5, light), 0, 0);
+  R.render(scene, cam);
+  g.save(); g.globalAlpha = alpha; g.drawImage(R.domElement, 0, (H - W) / 2 - 80, W, W); g.restore();
+}
+
+// ---------- 2D helpers ----------
+function cover(im, zoom = 1, fx = .5, fy = .5, dx = 0, dy = 0, alpha = 1) {
+  // Fill the frame with the image, centred on its focus point (fx, fy), zoomed and nudged.
+  const s = Math.max(W / im.width, H / im.height) * zoom, w = im.width * s, h = im.height * s;
+  const x = clamp(W / 2 - fx * w, W - w, 0) + dx, y = clamp(H / 2 - fy * h, H - h, 0) + dy;
+  g.save(); g.globalAlpha = alpha; g.drawImage(im, x, y, w, h); g.restore();
+}
+function coverRect(im, x0, y0, w0, h0, zoom = 1, fx = .5, fy = .5) {
+  // The same as cover, inside one rectangle of the frame.
+  const s = Math.max(w0 / im.width, h0 / im.height) * zoom, w = im.width * s, h = im.height * s;
+  const x = clamp(x0 + w0 / 2 - fx * w, x0 + w0 - w, x0), y = clamp(y0 + h0 / 2 - fy * h, y0 + h0 - h, y0);
+  g.save(); g.beginPath(); g.rect(x0, y0, w0, h0); g.clip(); g.drawImage(im, x, y, w, h); g.restore();
+}
+function grade(strength = 1) {
+  // The reel's look: navy shadows, cream highlights, a vignette.
+  g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .28 * strength; g.fillStyle = '#3a6f9a'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'soft-light'; g.globalAlpha = .22 * strength; g.fillStyle = CREAM; g.fillRect(0, 0, W, H); g.restore();
+  const v = g.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(0,10,20,0)'); v.addColorStop(1, 'rgba(0,10,20,.75)');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+}
+const grainTiles = [];
+function makeGrain() { for (let n = 0; n < 6; n++) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), d = x.createImageData(256, 256);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (rnd(i * 7.3 + n * 991) - .5) * 90; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); grainTiles.push(c); } }
+function grain(t, a = .06) { g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = a; g.fillStyle = g.createPattern(grainTiles[Math.floor(t * 24) % 6], 'repeat'); g.fillRect(0, 0, W, H); g.restore(); }
+function leak(k, from = 'top') {
+  // A warm light leak sweeping across, k from 0 to 1.
+  if (k <= 0 || k >= 1) return; const a = Math.sin(Math.PI * k);
+  const y = from === 'top' ? lerp(-H * .3, H * .6, k) : H * .5, x = from === 'top' ? W * .7 : lerp(-W * .3, W * 1.3, k);
+  const r = g.createRadialGradient(x, y, 0, x, y, W * 1.1); r.addColorStop(0, `rgba(255,214,150,${.85 * a})`); r.addColorStop(.4, `rgba(236,140,60,${.35 * a})`); r.addColorStop(1, 'rgba(236,140,60,0)');
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = r; g.fillRect(0, 0, W, H); g.restore();
+}
+function flash(k) { if (k <= 0 || k >= 1) return; g.save(); g.globalAlpha = Math.pow(1 - k, 2) * .9; g.fillStyle = '#fff8e6'; g.fillRect(0, 0, W, H); g.restore(); }
+function words(text, y, k, size = 92, tracking = .18, color = CREAM, weight = 700) {
+  // Letters arrive one per frame-step, rising and sharpening.
+  g.save(); g.font = `${weight} ${size}px Inter, "DejaVu Sans", sans-serif`; g.textBaseline = 'alphabetic'; g.fillStyle = color;
+  const chars = [...text], adv = chars.map((c) => g.measureText(c).width + size * tracking), total = adv.reduce((a, b) => a + b, 0) - size * tracking;
+  let x = (W - total) / 2; chars.forEach((c, i) => { const ki = clamp(k * (chars.length + 6) - i, 0, 6) / 6, e = easeOut(ki);
+    g.globalAlpha = e; g.fillText(c, x, y + (1 - e) * size * .5); x += adv[i]; });
+  g.restore();
+}
+function whip(drawA, drawB, k, dir = 1) {
+  // A whip pan: A leaves and B arrives along x, smeared by a cheap motion blur.
+  const e = ease(k), N = 7;
+  for (let i = 0; i < N; i++) { const o = (i / (N - 1) - .5) * 260 * Math.sin(Math.PI * k);
+    g.save(); g.globalAlpha = 1 / (i + 1); g.translate(-dir * e * W + o, 0); drawA(); g.translate(dir * W, 0); drawB(); g.restore(); }
+}
+
+// ---------- the cut (bars of 2 s, see storyboard.md) ----------
+const shots = [
+  { a: 0, b: 4, draw(t) { // 1 to 2: the mark
+    g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    const sweep = clamp(t / 3.4), rot = lerp(-1.25, 0, ease(clamp((t - .4) / 3.2)));
+    drawMonogram(rot, sweep, lerp(13, 10.5, ease(t / 4)), clamp(t / .6));
+    flash((t - 3.5) / .5 + 0 * (t < 3.5 ? -1 : 0));
+    grain(t, .08); } },
+  { a: 4, b: 6, draw(t) { // 3: the forehand, name on the beats
+    if (t < .3) { whip(() => { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); drawMonogram(0, 1, 10.5, 1); }, () => cover(img['richard-01'], 1.15, .45, .5), t / .3); return grain(t); }
+    cover(img['richard-01'], lerp(1.15, 1.25, t / 2), .45, .45); grade(); words('RICHARD', H * .74, (t - .3) / .8, 118, .2); words('BROOKS', H * .74 + 130, (t - .7) / .8, 118, .2); grain(t); } },
+  { a: 6, b: 8, draw(t) { // 4: staccato on the beats
+    const k = Math.floor(t / BEAT) % 2, local = t % BEAT, punch = 1 + .03 * (1 - easeOut(local / .2));
+    cover(img[k ? 'richard-03' : 'richard-02'], 1.2 * punch, .45, .45); grade(); words('RICHARD BROOKS', H * .86, 1, 54, .25); grain(t); } },
+  { a: 8, b: 10, draw(t) { // 5: the lunge, speed ramp then freeze on beat 20
+    const ramp = t < 1.5 ? easeOut(t / 1.5) : 1; cover(img['richard-05'], lerp(1.35, 1.12, ramp), .5, .5, lerp(-120, 0, ramp)); grade(); flash((t - 1.5) / .35); grain(t); } },
+  { a: 10, b: 12, draw(t) { // 6: the smash, leak from the top
+    cover(img['richard-dubai-2022'], lerp(1.05, 1.18, t / 2), .55, .4); grade(); leak(t / 1.2, 'top'); grain(t); } },
+  { a: 12, b: 16, draw(t) { // 7 to 8: in motion (his own clip in v0.2; a held frame for now)
+    g.fillStyle = NAVY; g.fillRect(0, 0, W, H); const e = easeOut(t / .5), m = 70;
+    g.save(); g.beginPath(); g.rect(m, lerp(H, 260, e), W - 2 * m, H - 520); g.clip(); cover(img['richard-dubai-2022'], 1.3 + t * .03, .5, .35); grade(.6); g.restore();
+    words('CLIP: TENNIS VS PADEL (v0.2)', H - 160, 1, 34, .2, 'rgba(236,223,175,.6)', 500); grain(t); } },
+  { a: 16, b: 20, draw(t) { // 9 to 10: the stage and his own caption
+    cover(img['richard-wpt-madrid'], lerp(1.1, 1.3, t / 4), .55, .55); grade();
+    g.save(); g.fillStyle = 'rgba(0,36,57,.55)'; g.fillRect(0, H * .68, W, 300); g.restore();
+    words('FOCUS ON WHERE YOU WANT TO GO,', H * .68 + 120, (t - .5) / 1.2, 44, .08); words('NOT ON WHAT YOU FEAR.', H * .68 + 190, (t - 1.4) / 1.2, 44, .08); grain(t); } },
+  { a: 20, b: 22, draw(t) { // 11: a grid of four collapsing to one, a cut per beat
+    const set = ['richard-09', 'richard-10', 'richard-13', 'richard-15'], k = clamp((t - 1.5) / .5);
+    if (k <= 0) { const n = Math.min(3, Math.floor(t / (BEAT * .75))); for (let i = 0; i <= n; i++) coverRect(img[set[i]], (i % 2) * W / 2, Math.floor(i / 2) * H / 2, W / 2, H / 2, 1.05 + .04 * (t - i * BEAT * .75), .5, .4); }
+    else cover(img['richard-15'], lerp(.6, 1.15, ease(k)), .5, .4);
+    g.fillStyle = '#000'; g.fillRect(W / 2 - 3, 0, k > 0 ? 0 : 6, H); g.fillRect(0, H / 2 - 3, W, k > 0 ? 0 : 6); grade(); grain(t); } },
+  { a: 22, b: 24, draw(t) { // 12: now he coaches (words to come from his site)
+    cover(img['richard-17'], lerp(1.05, 1.15, t / 2), .45, .5); grade(); const k = clamp(t / .6); g.save(); g.globalAlpha = 1 - easeOut(k); g.fillStyle = CREAM; g.fillRect(0, 0, W, H); g.restore(); grain(t); } },
+  { a: 24, b: 28, draw(t) { // 13 to 14: the man, very slow push on the eyes
+    cover(img['richard-profile-800'], lerp(1.0, 1.12, t / 4), .5, .42); grade(.7); leak((t - 2.6) / 1.4, 'side'); grain(t, .09); } },
+  { a: 28, b: 30, draw(t) { // 15: the mark again, handle and site
+    g.fillStyle = NAVY; g.fillRect(0, 0, W, H); drawMonogram(lerp(.9, 0, ease(t / 1.2)), clamp(t / 1.6), 11.5, clamp(t / .4));
+    words('@richardbrooks_', H * .76, (t - .6) / .7, 52, .1); words('richard.padel.sport.sovereignweb.site', H * .76 + 80, (t - .9) / .7, 30, .06, 'rgba(236,223,175,.75)', 500);
+    words('Photos: Richard Brooks', H - 120, (t - 1.2) / .4, 24, .06, 'rgba(236,223,175,.6)', 500); grain(t); } },
+];
+function go(t) {
+  t = clamp(t, 0, TOTAL - 1e-6); const s = shots.find((x) => t >= x.a && t < x.b);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  s.draw(t - s.a, s.b - s.a);
+}
+(async () => {
+  await Promise.all([load('mono', './assets/rb-monogram-cream.svg'), ...PHOTOS.map((p) => load(p, `./assets/${p}.webp`))]);
+  buildMonogram(img.mono); makeGrain(); await document.fonts.ready;
+  window.__reel = { go, total: TOTAL }; go(0); document.body.dataset.ready = '1';
+})().catch((e) => { document.body.dataset.error = e.message; console.error(e); });
+</script></body></html>

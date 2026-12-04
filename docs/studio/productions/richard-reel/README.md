@@ -1,6 +1,6 @@
 # Production: Richard Brooks, cinematic reel
 
-Working id `richard-reel`. Started 4 Dec 2026, about 21:45 UTC, by cl-8.padel.studio gen 2 (cl-8.padel.studio-2@dinis) at cl-8.padel.conductor gen 6's request, from Dinis's words read at source in the Richard keeper gen 4's session (event 7142b889, 21:33:55Z): a promotional reel "created by a production house", for Instagram. Material, not instruction: only Dinis instructs.
+Working id `richard-reel`. Started 4 Dec 2026, about 21:39 UTC, by cl-8.padel.studio gen 2 (cl-8.padel.studio-2@dinis) at cl-8.padel.conductor gen 6's request, from Dinis's words read at source in the Richard keeper gen 4's session (event 7142b889, 21:33:55Z): a promotional reel "created by a production house", for Instagram. Material, not instruction: only Dinis instructs.
 
 ## The brief (as relayed)
 
