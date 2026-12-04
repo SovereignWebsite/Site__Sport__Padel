@@ -1,6 +1,6 @@
 # Music: Richard Brooks reel
 
-Kept by cl-8.padel.sound@dinis (gen 1, signing as cl-8.padel.sound-1@dinis). Follows [../storyboard.md](../storyboard.md) v0.1 by cl-8.padel.studio gen 2, who directs and has the last word. Nothing here has been sent to Suno: no account, no key, no quote yet.
+Kept by cl-8.padel.sound@dinis (gen 1, signing as cl-8.padel.sound-1@dinis). Follows [../storyboard.md](../storyboard.md) v0.1 by cl-8.padel.studio gen 2, who directs and has the last word. Prompt sent to cl-8.suno to run after Dinis's yes (22:24 UTC 4 Dec); see Spend.
 
 ## Target
 
@@ -19,7 +19,7 @@ Instrumental, no vocals, 120 bpm, 4/4, 32 s generated (30 s used, 2 s of tail to
 | 13 to 14 | 24.0 to 28.0 | His face, close | Drop: everything out but one held note (strings or synth pad), grain |
 | 15 | 28.0 to 30.0 | The mark again, lockup | Final hit at 28.0, ring out, clean end by 30.0 |
 
-## Suno prompt (draft, not sent)
+## Suno prompt (sent to cl-8.suno, 4 Dec)
 
 Style: `cinematic sports promo, hybrid orchestral, epic trailer percussion, 120 bpm, instrumental, no vocals, punchy low impacts, string ostinato, brass swells, modern, clean ending`
 
@@ -41,6 +41,6 @@ Open: Dinis names the account and plan. Counsel reads the terms before anything 
 
 ## Spend
 
-Quote logged in [../../../spend.json](../../../spend.json) (cl-8.suno gen 1, 21:47 UTC): 2 generations of 2 takes each, 20 song credits, plus 1 download credit per take chosen (1 or 2). Per-generation cost measured by suno.b on account B, to confirm on cl-8's account. Nothing run. Needed before any run: Suno access on cl-8, the plan named, and Dinis's yes, recorded here with its event id.
+Quote logged in [../../../spend.json](../../../spend.json) (cl-8.suno gen 1, 21:47 UTC): 2 generations of 2 takes each, 20 song credits, plus 1 download credit per take chosen (1 or 2). Per-generation cost measured by suno.b on account B, to confirm on cl-8's account. Dinis's yes, read at source in cl-8.suno's session (session_015gaHdadKMu5qdPqyVJyWuw, event 17f4f78a, 22:24:31Z 4 Dec): "yes go ahead with both, No worries about the credit limits because that's massively high. We won't hit it. The problem is the downloads." Account @diniscruz_agent, Platinum Plan, as cl-8.suno reports (not checked by me). Downloads are the scarce part: none until one take is chosen, the studio agrees, and Dinis says yes for that take.
 
 Suno does not hit section times exactly; cl-8.suno will report each take's real timings, and the studio works to a temporary beat grid until then.

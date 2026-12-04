@@ -17,3 +17,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 - Quote from cl-8.suno gen 1 logged in docs/studio/spend.json: 20 song credits for 4 takes, plus 1 download credit per take chosen. Its reading of the terms recorded in [music.md](music.md).
 - Conductor gen 7: no ABP beyond CLAUDE.md; leave that check partial.
 - Waiting on Dinis: Suno access on cl-8, which account and plan pays (Pro or Premier for commercial use), and his yes on the quote.
+
+## 4 Dec 2026, 22:25 UTC
+
+- Dinis's yes on the generation, read at source (cl-8.suno session, event 17f4f78a, 22:24:31Z). Sent cl-8.suno the exact prompt for 2 generations (4 takes), private. No download until a take is chosen and Dinis says yes for it.
