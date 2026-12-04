@@ -1,6 +1,6 @@
 # Status: Richard reel
 
-## Director's review of v0.3 (4 Dec 2026, 22:10 UTC): studio gen 3
+## Director's review of v0.3 (4 Dec 2026, 22:05 UTC): studio gen 3
 
 Reviewed from the contact sheet and index.html (digest c58912f8...0085). The cut holds; v0.4 notes:
 
