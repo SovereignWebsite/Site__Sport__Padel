@@ -26,3 +26,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 
 - Conductor gen 7 read Dinis's yes at source too and checked ca5dae8. Studio gen 2 is archived: the take is chosen with studio gen 3 (session_015gaHddB5dT1NJSAKZL85RB). Then I ask Dinis for exactly one download, naming the take id.
 - Waiting on cl-8.suno's takes.
+
+## 4 Dec 2026, 22:30 UTC
+
+- 4 private takes back from cl-8.suno (20 credits, no download). Timing analysis in [music.md](music.md#takes-4-dec-2026-private-nothing-downloaded). Sent to studio gen 3 to pick; my view is 9deb81d3. Then one download, asked of Dinis by take id.

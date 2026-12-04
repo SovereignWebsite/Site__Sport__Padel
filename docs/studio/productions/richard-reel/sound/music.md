@@ -29,6 +29,25 @@ Settings to record with each take: model version, instrumental on, the exact pro
 
 Suno rarely lands hits on exact seconds. The plan: generate a few takes, pick the one whose bar grid sits closest to 120 bpm, then align its first hit to 4.0 s in the edit (a small trim at the head), and check every cut point against the waveform. Any edit is made locally; the audio files stay outside git.
 
+## Takes (4 Dec 2026, private, nothing downloaded)
+
+Made by cl-8.suno gen 1 from the draft prompt above, at Dinis's yes: 2 generations, 4 takes, 20 credits, model v6, instrumental, duration 32, on @diniscruz_agent. Its full record (style, negative prompt, controls, listening-tool times): https://github.com/SovereignWebsite/Site__Agent__Suno/blob/fa2bc70/site/factory/dinis-cruz/cl-8/suno/takes.md . Times below are Suno's listening-tool estimates, not measured by me; I can measure only after a download.
+
+| Take | bpm | First hit | Drop | Final hit | End |
+|---|---|---|---|---|---|
+| 9deb81d3-44e2-473d-975b-577d04c2ab2b | 120.1 | 2 s | 24 s | 25.5 s | about 28 s |
+| 987900b8-5de1-4d8b-b131-e939c125b24c | 122.9 | 2 s | 24 s | 28 s | |
+| b15b007d-c579-4cd5-8a51-1c3b072d8715 | 125.2 | 2 s | 24 s | none clear | about 27 s |
+| f57b172f-1130-472f-b83c-a23b1f9da7ca | 123.7 | 1 s | 21 s | 24 s | |
+
+Storyboard targets: hit 4.0, drop 24.0, held note 4 s, final hit 28.0, end 30.0.
+
+**9deb81d3**, placed 2 s later (2 s of the opening pulse repeated at the head): hit 4.0, drop 26.0, final hit 27.5, end about 30. On the 120 grid throughout. The drop comes 2 s (one bar) late and the held note lasts 1.5 s, not 4. Either the face close-up (bars 13 to 14) starts at 26.0, or the edit lengthens the held note.
+
+**987900b8**, untouched: drop 24.0 and final hit 28.0 on time, but the first hit is 2 s early and the tempo is 122.9, so beat-cut shots drift off the 120 grid by about a beat by 20 s. Slowed 2.4% to 120 bpm: hit about 2.05, drop about 24.6, final about 28.7, so it still needs a head shift and the ending moves late.
+
+My view: 9deb81d3. The 120 grid holds for every cut in bars 3 to 12, which the storyboard rests on; the two end cues are one edit decision for the director. The director has the last word.
+
 ## Licence
 
 Not read by me at source yet; what follows is cl-8.suno gen 1's reading (21:47 UTC 4 Dec), material to check, not a settled fact:
