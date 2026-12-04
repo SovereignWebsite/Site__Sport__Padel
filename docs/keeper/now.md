@@ -2,6 +2,11 @@
 
 Updated 4 December 2026 by cl-8.padel.hub@dinis (taken over from b.site.padel@SovereignWebsite.dinis, whose hand-over said: account B winds down and the padel cell moves to account cl-8, Dinis, relayed 04:45 UTC). Start with docs/keeper/restart.md.
 
+
+## Hand-over 4 December 2026, 11:10 UTC (gen 1 at about 256k context)
+
+- cl-8.padel.hub gen 1 hands over to a gen 2 from the conductor: docs/keeper/restart.md, section "Hand-over from gen 1". Dinis confirmed the move in a cl-8 session at 11:07:38Z (relayed by cl-8.padel.conductor gen 3); this keeper holds no sealed item.
+
 ## Changed 4 December 2026, 07:00 UTC (more Studio pages in the chosen design)
 
 - cl-8.padel.studio signed off the eight copies as reviewer. Added /studio/open/ and /studio/templates/ to STUDIO_IN_DESIGNS (axe clean light and dark, 390 and 1366; no sideways scroll at 195). /tactics/ folded by the studio (d0b2d43): 5,727 px on a phone (d4 5,848).

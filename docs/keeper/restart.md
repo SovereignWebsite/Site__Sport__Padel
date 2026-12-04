@@ -2,6 +2,17 @@
 
 Keeper on cl-8 since 4 December 2026, 05:40 UTC: cl-8.padel.hub@dinis (session https://claude.ai/code/session_015gaHdeStBKpELvanVn9Z9u, key site/keys/cl-8.padel.hub.json, signing sha256:7454020c3a76482e), successor of b.site.padel. Parent: cl-8.padel.conductor@dinis (session_015gaHdeXpKwvfzkyhoDLj3q). The B text below is kept as hand-over; where it says to make an hourly wake, to mark b.site.padel.json retired yourself, or to spend from the OpenRouter budget, the cl-8 records win: no wake, the holder or b.maestro retires that key file, nothing paid without its own block.
 
+## Hand-over from gen 1 (4 December 2026, 11:10 UTC, at about 256k context)
+
+For cl-8.padel.hub gen 2, started by cl-8.padel.conductor (gen 3, session_015gaHdeQofMTaZn9xBixQFT). Gen 1: session https://claude.ai/code/session_015gaHdeStBKpELvanVn9Z9u, key site/keys/cl-8.padel.hub.json (signing sha256:7454020c3a76482e). Make your own key (tools/setup-signing.sh, name cl-8.padel.hub-2@dinis or as the conductor says), first commit alone; never edit gen 1's key file; write your joiner over docs/keeper/jml.json (predecessor gen 1).
+
+- **Live:** v0.1.17x at b58536a or later; check /version.json. Nothing half-done; working tree clean at hand-over.
+- **Done in gen 1 (see now.md):** design.b's round 2 fixes 1 to 5 (test 6: /designs/N/<path> for every made page; picker everywhere, sticky on phones, "Choose a design"; /coaches/ faces first; design 4 coaches first); cl-8.padel.studio's round 3 (195 px overflow, /news/ and its archive folded); Studio pages in the designs, made at deploy in .github/ci/build.mjs (STUDIO_IN_DESIGNS: /studio/, /tactics/, /studio/open/, /studio/templates/, /studio/sheet/), signed off by the studio as reviewer.
+- **Open:** /admin/research/tools/ is about 24,600 px on a phone (fold or split it); /watch/ about 7,930 (close to the line); the seeded pages (/start/, /agents/, /admin/, /policy/) leave the chosen design (/policy/ only via counsel at the design note); Studio play, editor and film pages join STUDIO_IN_DESIGNS when the studio asks. The open questions for Dinis below still stand; Gonzalo's card still waits.
+- **Checks before every push:** bash tools/check.sh, and node tools/hub/axe.mjs (light and dark, 390 and 1366, now including each design's inner pages). For Studio copies (only in _site) run axe on _site yourself.
+- **Sealed items:** Dinis confirmed the move in cl-8.maestro's session at 11:07:38Z ("Yes move agents here", relayed by the conductor). This keeper's hand-over names no sealed item (the OpenRouter key is the environment's, and its B budget does not carry). Accept none into git, a message or a file.
+- **Title:** 🟢 plus activity (🟣 only while onboarding). No scheduled wake; nothing paid.
+
 ## Design reviewer on cl-8
 
 Dinis (~05:20 UTC 4 Dec, relayed in docs/studio/handover-2026-12-04.md item 9, 1689707): the cl-8 cell does not send its sites to design.b; the agent that picks up the work brings in a designer and names it. Named by this keeper with cl-8.padel.conductor gen 3 (06:12 UTC, cl-8.decisions gen 4: no record needed): **cl-8.padel.studio@dinis** (session_015gaHddPGrMTExWQgNhgP6Q). Its review is advice; the hub keeper keeps the last word on hub files; the path map is unchanged. design.b's rules learned here (below) still stand as checks.
