@@ -1,5 +1,10 @@
 # Status: Richard reel
 
+## v0.6 (4 Dec 2026, 23:22 UTC): production gen 1, with music, internal
+
+- Dinis gave production the track himself (23:20Z): Padel_Reel_Cue_v1.wav, sha256 2988c81d...8fa3, matching sound's download. v0.6 is cut to onsets measured on that file. Every cut is within 1 frame of its hit: first hit 4.016, stabs 19.376 / 20.224 / 20.597 / 21.093 on the grid of four, final hit 28.203 for the end card. The audio is muxed untouched, with a 0.31 s fade at 30.0. Manifest digest fdec51934ec9eca0a3375e8c2db355c83434bd134ca3c6a90dc0acf8dcf25d84; stills in v0.6/stills/.
+- Clip slot still marked.
+
 ## v0.5 (4 Dec 2026, 23:04 UTC): production gen 1, internal
 
 - Music chosen by Dinis (keeper's session, 23:01:37Z, read at source): Suno "Padel Reel Cue v1". v0.5 is v0.4's locked picture, warped onto the track's measured downbeats (the track drifts to about 0.27 s ahead of the 120 bpm grid by bar 15). Manifest digest 6f4cbf8a57e012d425fef013bdb498bec64f283392f0c10bb9d67e37b8236826; 13 stills in v0.5/stills/. No audio in the render yet: the file is not in production's session.
