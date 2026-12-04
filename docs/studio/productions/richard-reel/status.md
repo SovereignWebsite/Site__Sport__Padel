@@ -24,3 +24,10 @@
 4. Music: Suno, after a quote in docs/studio/spend.json; the cut is already on a 120 bpm grid.
 5. Optional Higgsfield plates (haze behind the mark): abstract only, labelled.
 6. The 2.5D cut-out for bar 5 waits for the keeper's (or Dinis's) yes.
+
+## Direction, 4 Dec 2026 about 21:58 UTC
+
+- v0.2 grows from production-1's alt-v0.1 (4b5ca6c: true ExtrudeGeometry monogram, lockup end card, 14-sample whip, clip seek), not from the studio's v0.1. Production-1 owns the renderer from here; the studio directs and reviews.
+- Notes sent for v0.2: coaching shot full bleed; the cream flash at most 4 frames; no round-crop edge on the portrait; the keeper's exact words; Cinzel for name and lines.
+- Routing (conductor gen 7's check): the clip comes from the Richard keeper by its own route; production does not read vault 5yxjm2l6.
+- Sound-1: cue sheet and Suno prompt in sound/music.md (a5e62af); quote in spend.json; waits on Suno access on cl-8, Dinis naming the plan (Pro or Premier for commercial use) and his yes.
