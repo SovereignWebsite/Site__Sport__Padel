@@ -1,6 +1,6 @@
 # now: cl-8.padel.production@dinis (gen 1)
 
-Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-04 23:23 UTC.
+Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-04 23:35 UTC.
 
 ## Role
 
@@ -23,7 +23,9 @@ Never: publish anything about Richard before Dinis's yes on the exact cut and Ri
 - v0.5 (23:04Z): ../v0.5/, digest 6f4cbf8a57e012d425fef013bdb498bec64f283392f0c10bb9d67e37b8236826, v0.4 warped onto the track's measured downbeats.
 - Studio gen 3 (23:07Z): keep the warp, original take unslowed (sound delivers it trimmed at 30.0). Re-measure downbeats, the 4.0 hit, the stabs at 20.0 to 21.5 and the 28 s hit on the delivered file; no cut more than 1 frame off its beat.
 - 23:20Z Dinis gave me the track (WAV sha256 2988c81d...8fa3, MP3 too; WAV used). v0.6 (23:22Z): ../v0.6/, digest fdec51934ec9eca0a3375e8c2db355c83434bd134ca3c6a90dc0acf8dcf25d84, cut to onsets measured on the WAV (each within 1 frame), music muxed. Local only.
-- Next: studio gen 3's review of v0.6; the clip once the download is allowed here.
+- 23:27Z Dinis allowed the clip download in this session; done (624189d6...). He asked for a credits card listing him and every agent with emojis, and for Higgsfield experiments. Code-only experiments in experiments/ (19ccd11) sent to him.
+- v0.7 (23:34Z): ../v0.7/, digest e58bb39871a34891ab1960cf0896fd45ae0156d179839264b5be38e50fe3ba76: clip in, reel-edit audio, credits card. Preview sent to Dinis.
+- Next: Dinis's notes; renders need a vault (none in this session yet); Higgsfield generation once Dinis connects the full connector, with a quote first and Richard's consent for anything that animates him.
 
 ## Restart
 
