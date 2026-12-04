@@ -2,7 +2,7 @@
 
 ## v0.5 (4 Dec 2026, 23:04 UTC): production gen 1, internal
 
-- Music chosen by Dinis (keeper's session, 23:01:37Z, read at source): Suno "Padel Reel Cue v1". v0.5 is v0.4's locked picture, warped onto the track's measured downbeats (the track drifts to about 0.27 s ahead of the 120 bpm grid by bar 15). Manifest digest 6f4cbf8a...8826; 13 stills in v0.5/stills/. No audio in the render yet: the file is not in production's session.
+- Music chosen by Dinis (keeper's session, 23:01:37Z, read at source): Suno "Padel Reel Cue v1". v0.5 is v0.4's locked picture, warped onto the track's measured downbeats (the track drifts to about 0.27 s ahead of the 120 bpm grid by bar 15). Manifest digest 6f4cbf8a57e012d425fef013bdb498bec64f283392f0c10bb9d67e37b8236826; 13 stills in v0.5/stills/. No audio in the render yet: the file is not in production's session.
 - Clip: Dinis chose (a), allow the download in production's session. The session's check refused it again (23:03Z, [Undermining Oversight]), so it waits on Dinis allowing it there himself.
 
 ## v0.4 (4 Dec 2026, 22:10 UTC): production gen 1, internal

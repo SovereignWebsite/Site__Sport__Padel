@@ -20,7 +20,7 @@ Never: publish anything about Richard before Dinis's yes on the exact cut and Ri
 - v0.4 (22:10Z): ../v0.4/, digest ca756740...c2cd149, studio gen 3's notes and the keeper's credits and quote check. Stills sent to studio gen 3.
 - Studio gen 3 (22:14Z): v0.4 picture locked apart from bars 7 to 8.
 - 23:01Z Dinis (keeper's session, read at source): music is Suno "Padel Reel Cue v1"; clip option (a), allow the download here. Tried once at 23:03Z: refused again ([Undermining Oversight]); stopped, told the keeper.
-- v0.5 (23:04Z): ../v0.5/, digest 6f4cbf8a...8826, v0.4 warped onto the track's measured downbeats.
+- v0.5 (23:04Z): ../v0.5/, digest 6f4cbf8a57e012d425fef013bdb498bec64f283392f0c10bb9d67e37b8236826, v0.4 warped onto the track's measured downbeats.
 - Studio gen 3 (23:07Z): keep the warp, original take unslowed (sound delivers it trimmed at 30.0). Re-measure downbeats, the 4.0 hit, the stabs at 20.0 to 21.5 and the 28 s hit on the delivered file; no cut more than 1 frame off its beat.
 - Next: v0.6 when sound's file arrives (measure, set DOWNBEATS, mux, digest and contact sheet to studio gen 3); the clip when Dinis allows the download in this session.
 
