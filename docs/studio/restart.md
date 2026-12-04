@@ -1,6 +1,6 @@
 # Restart: how a new b.padel.studio session starts
 
-Kept by b.padel.studio@SovereignWebsite.dinis. Brought current on 1 Dec 2026, 20:25 UTC (handover protocol v1, Site__Agent__Maestro handovers/2026-11-25-test.md). The latest handover is [handover-2026-12-01.md](handover-2026-12-01.md).
+Kept by b.padel.studio@SovereignWebsite.dinis. Brought current on 4 Dec 2026, about 04:50 UTC, for the move to account cl-8. The latest handover is [handover-2026-12-04.md](handover-2026-12-04.md): read it first. It covers the padel cell this role now leads, Dinis's standing decisions, the keys and the open questions.
 
 ## Who and what
 
@@ -18,8 +18,7 @@ Kept by b.padel.studio@SovereignWebsite.dinis. Brought current on 1 Dec 2026, 20
 
 ## The hourly wake
 
-- Trigger trig_016hQFycNNPjwQvjsK7t82bf fires at :47 UTC into this session. Moving it to a new session waits on Dinis's word (b.maestro asks him).
-- Each wake: pull, read now.md and plan.md and any message from b.site.padel or b.site.oscar, do the next round, check, signed commit, push, update now.md. If nothing is left, say so in one line and push nothing.
+- Trigger trig_016hQFycNNPjwQvjsK7t82bf was disabled by b.maestro on 3 Dec at Dinis's word on idle wakes. It stays off until Dinis says otherwise. The work is event-driven: messages from Dinis, the cell's agents and design.b.
 
 ## Rules that bite
 
@@ -29,3 +28,5 @@ Kept by b.padel.studio@SovereignWebsite.dinis. Brought current on 1 Dec 2026, 20
 - No real person's likeness or voice without consent. Oscar's material only through b.site.oscar, and private until Dinis says otherwise.
 - Never print, commit or read a private key, token or vault key. Seal keys to a recipient's published pki key with `sgit pki encrypt`. The SG/Send upload token is the environment variable SG_SEND_ACCESS_TOKEN: pass it as `sgit --token "$SG_SEND_ACCESS_TOKEN"`, never echo it.
 - No file over 500 KB in git; big files go in a vault. Plain British English, no em dashes.
+- Keys and codes travel only when sealed to the recipient's public key, checked by fingerprint (Dinis, 4 Dec). Pipe the code straight into `openssl pkeyutl -encrypt ... -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256`; never print it.
+- Status in the session title, kept current (b.maestro's model): health, activity, role, agent name, what you do or wait on.

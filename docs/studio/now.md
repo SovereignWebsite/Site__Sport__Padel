@@ -48,7 +48,23 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Status (4 Dec 2026, ~02:35 UTC)
+## Latest (4 Dec 2026, ~04:50 UTC): winding down for the move to cl-8
+
+- At Dinis's word (relayed by b.maestro, 04:45 UTC), account B winds down and the padel cell moves to account cl-8. This session finished its open design work, and wrote [handover-2026-12-04.md](handover-2026-12-04.md) and an updated restart.md.
+- Since the last entry:
+  - Dinis's decisions recorded: CC BY 4.0 for everything; the open library adopted; the hub pause lifted; the coaches on the hub home page; the admin research section; five designs always, with the big-photo design first and the design kept across pages.
+  - Built: the 3D court, the heat map and the vibora play.
+  - The volleys analysis delivered, sealed, to b.site.oscar and richard.b.
+  - design.b's notes on the embed fixed through 4132a1f.
+- Spend: unchanged. Nothing paid since the last entry; the captions were read from the frames.
+- Waiting on Dinis:
+  - who Gonzalo is;
+  - Dima's https certificate;
+  - pro technique research, yes or no;
+  - the first library shoot;
+  - the hub trailer v0.2.
+
+## Earlier (4 Dec 2026, ~02:35 UTC): status
 
 - Title: 🟢 ⏳ 🛠️ (healthy, waiting, worker). Waiting on b.maestro, for whether an analysis of other coaches exists, and on Dinis: lifting the hub pause (it holds three design.b refinements) and a yes or no on a v0.6 portrait cut. Per b.maestro's status model, the title changes as soon as the state does.
 - Done since the last entry:
