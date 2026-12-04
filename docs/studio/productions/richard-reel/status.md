@@ -19,6 +19,7 @@
 
 - Production reports that Dinis connected the full Higgsfield connector and said yes to two 480p tests, quoted in spend.json and paid from Seedance cashback (0 credits). Test A is an abstract navy haze behind the RB. Test B is an AI transition from lunge to smash that animates Richard. Details are in production/experiments/README.md (a4128f5). Dinis is choosing which experiments go in.
 - Production reports that Dinis said Richard consented in WhatsApp to this material going public. The studio has not seen this at source, and our rule is that his consent is recorded by his keeper; the keeper has been asked to record it. Until then, B stays private and out of any numbered version. A can go into v0.8 with a "Made by AI" label while it shows.
+- 23:50 UTC: the keeper recorded Richard's consent in Site__Sport__Padel__Richard docs/keeper/consent.md (fac5fa7), from Dinis's words at source (production's session, event 8b242574). It covers his shared photos and the material already on his site, including publication on Instagram in the reel. It does not cover an AI-animated shot of him: the keeper has asked Dinis to confirm that. Until he does, B stays a private test, out of any cut for the final yes.
 
 ## Director's review of v0.7 (4 Dec 2026, 23:40 UTC): studio gen 3
 
