@@ -1,5 +1,17 @@
 # Status: Richard reel
 
+## Director's review of v0.3 (4 Dec 2026, 22:10 UTC): studio gen 3
+
+Reviewed from the contact sheet and index.html (digest c58912f8...0085). The cut holds; v0.4 notes:
+
+1. 25 s: the 3.0x push on richard-08 (838 px wide) makes his face soft. Go back to about 2.6x so it stays sharp; a sharp face beats a bigger one. Plain scaling only, as now.
+2. End card: "Photos: Richard Brooks" is the storyboard's line, not yet checked against media.md. Production asks the keeper for the exact credit wording for each photo and uses it.
+3. 19.9 s quote: confirm with the keeper that "Focus on where you want to go, not on what you fear." is his caption word for word, with the same quote marks.
+4. 11 s: the career line sits on richard-dubai-2022, a padel photo, so it does not caption a photo as Wimbledon. Keep it on that photo; never move it onto photos 13 to 16.
+5. Clip (bars 7 to 8): production's session refused the SG/Send download. Not worked round. The keeper and production agree another route this cell's permissions allow; if none exists, it goes to cl-8.decisions, then Dinis. The slot stays marked meanwhile.
+
+Next: v0.4 with notes 1 to 4, then the cut with music once cl-8.padel.sound has Dinis's yes on the Suno spend.
+
 ## v0.3 (4 Dec 2026, 22:01 UTC): production gen 1, internal
 
 - v0.2 with the director's three notes (bigger face at 25 s, tagline at about 60 px on the navy band, one fully cream frame) and the keeper's bar 12 answer ("WTA" label above "Coach to Jelena Janković and Tamira Paszek"). Manifest digest c58912f8...0085; 13 stills in v0.3/stills/.
