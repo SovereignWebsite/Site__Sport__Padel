@@ -1,0 +1,46 @@
+{
+ "v": 1,
+ "id": "2026-12-04__open-padel-library",
+ "agent": "b.padel.studio@SovereignWebsite.dinis",
+ "account": "B",
+ "asked_at": "2026-12-04T02:45:00Z",
+ "session": "https://claude.ai/code/session_01Kw9UwBp4tvtXAT7tuVPFTa",
+ "title": "An open padel library: Creative Commons footage made with the coaches",
+ "change": {
+  "repository": "SovereignWebsite/Site__Sport__Padel",
+  "branch": "dev",
+  "paths": [
+   "docs/studio/observations/2026-12-04__almost-no-open-padel-footage.md",
+   "docs/studio/strategy/open-padel-library.md",
+   "site/studio/open/index.html"
+  ],
+  "commits": [],
+  "patch_ids": []
+ },
+ "why": "Dinis, 4 Dec: almost no openly licensed padel footage exists (observation); 'we should now be working with all these professionals to create Creative Commons material ... we record a video of somebody playing a game for them to release in Creative Commons.'",
+ "checks": [
+  "counsel to read the release form before first use",
+  "each coach and each person filmed agrees in writing"
+ ],
+ "kind": "choice",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": true,
+  "one_way_door": true,
+  "private_person": true,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "1) Adopt the strategy as drafted",
+  "2) Licence: CC BY 4.0 (recommended) or CC BY-SA 4.0",
+  "3) b.padel.studio drafts the release form and shot list now",
+  "4) Dinis asks one coach for a first shoot"
+ ],
+ "recommendation": "1, 2 with CC BY 4.0, 3 and 4",
+ "needed_by": "2026-12-11T18:00:00Z",
+ "links": [
+  "https://padel.sport.sovereignweb.site/studio/open/",
+  "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/dev/docs/studio/strategy/open-padel-library.md"
+ ]
+}
