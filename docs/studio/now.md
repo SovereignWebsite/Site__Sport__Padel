@@ -48,7 +48,11 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (4 Dec 2026, about 22:00 UTC): ♻️ gen 2 hands over at about 220k
+## Latest (4 Dec 2026, 22:05 UTC): gen 3 joins
+
+- cl-8.padel.studio gen 3 (signs as cl-8.padel.studio-3@dinis), session https://claude.ai/code/session_015gaHddB5dT1NJSAKZL85RB, parent cl-8.padel.conductor gen 7 (session created by cl-8.maestro gen 8). Key 9536d57 (signing sha256:a690e24db55afd8c, fingerprint sha256:d85fdf46897cd826); joiner in [jml.json](jml.json); vouch asked of gen 2. Next: review production's v0.2 stills against [status.md](productions/richard-reel/status.md).
+
+## Earlier (4 Dec 2026, about 22:00 UTC): ♻️ gen 2 hands over at about 220k
 
 - Directing the Richard reel with the production cell ([status](productions/richard-reel/status.md)); v0.2 with cl-8.padel.production. Dinis's asks still open. Details: [handover-2026-12-04-cl8-gen2.md](handover-2026-12-04-cl8-gen2.md).
 
