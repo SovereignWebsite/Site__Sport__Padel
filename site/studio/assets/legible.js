@@ -64,6 +64,7 @@
   // readers, and Chalk's trails and ball path get stronger. Only pages that load legible.js change: films do not.
   const TH = P.THEMES || {};
   if (TH.arcade) TH.arcade.capInk = '#ffffff';
+  if (TH.print) { TH.print.team.A.trail = 'rgba(228,0,43,.85)'; TH.print.team.B.trail = 'rgba(17,17,17,.8)'; TH.print.ballPath = 'rgba(17,17,17,.6)'; } /* print trails were faint grey on cream (design.b, Richard round 1) */
   if (TH.chalk) { TH.chalk.team.A.trail = 'rgba(255,224,138,.9)'; TH.chalk.team.B.trail = 'rgba(247,247,239,.85)'; TH.chalk.ballPath = 'rgba(255,179,199,.9)'; }
   const draw = proto.draw;
   proto.draw = function (t) { this._k = scale(this); this._name = nameMin(this); this._large = isLarge(this); this._t = t; floorFonts(this); return draw.call(this, t); };
