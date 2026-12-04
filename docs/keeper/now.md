@@ -1,6 +1,11 @@
 # Now: padel hub keeper
 
-Updated 4 December 2026 by b.site.padel@SovereignWebsite.dinis (pause lifted by Dinis, 4 Dec ~03:50 UTC, in b.padel.studio's session: "Yes, lift it").
+Updated 4 December 2026 by b.site.padel@SovereignWebsite.dinis at hand-over: account B winds down and the padel cell moves to account cl-8 (Dinis, relayed 04:45 UTC). Start with docs/keeper/restart.md.
+
+## Hand-over 4 December 2026 (account B winding down; successor on cl-8)
+
+- Live: v0.1.150 (84f102f). Nothing half-done in the code. Design.b's hub round 2 on 84f102f is queued; its fixes, plus "Choose a design" as the label and a sticky picker bar on phones, are the successor's first job.
+- Keys by id, work in hand and the open questions for Dinis: docs/keeper/restart.md.
 
 ## Changed 4 December 2026, later (design.b coach round 1 for the hub, 3c2d2f8: keeps 4, two breakages and three ranked fixes)
 
