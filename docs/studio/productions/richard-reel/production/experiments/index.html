@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Richard reel experiments</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(assets/inter-semibold.otf);font-weight:600}
+@font-face{font-family:Cinzel;src:url(assets/cinzel-latin-600.woff2) format("woff2");font-weight:600}
+html,body{margin:0;background:#000}canvas{display:block;height:100vh;width:auto;margin:0 auto}#gl{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/three/build/three.module.js","three/addons/":"./assets/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="out" width="1080" height="1920"></canvas><canvas id="gl" width="1080" height="1920"></canvas>
+<script type="module">
+// Three free, code-only transition experiments for Richard's reel (production gen 1, 4 Dec 2026). ?x=1|2|3, go(t) for t in 0..4.
+// Each sits on a slice of "Padel Reel Cue v1"; the hits named are measured on the delivered WAV. Only his own photos; no AI.
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+const W = 1080, H = 1920, NAVY = '#002439', CREAM = '#ECDFAF';
+const X = Number(new URLSearchParams(location.search).get('x') || 1);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const outExpo = (x) => { x = clamp(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); }, inOut = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const mix = (a, b, k) => a + (b - a) * k;
+// slice of the track each experiment sits on, and its hits (seconds within the slice)
+const SLICE = { 1: { from: 19.0, hits: [0.376, 1.224, 1.597, 2.093] }, 2: { from: 2.5, hits: [1.516] }, 3: { from: 7.5, hits: [0.5, 2.51] } }[X];
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src; });
+const names = ['richard-09', 'richard-10', 'richard-13', 'richard-15', 'richard-01', 'richard-02', 'richard-03', 'richard-05', 'richard-dubai-2022', 'richard-wpt-madrid'];
+const img = {}; await Promise.all(names.map(async (n) => (img[n] = await load(`assets/${n}.webp`))));
+await document.fonts.load('600 40px Cinzel'); await document.fonts.load('600 40px Inter');
+const out = document.getElementById('out').getContext('2d');
+function cover(c, im, fx, fy, k = 1, dx = 0, dy = 0, w0 = W, h0 = H, x0 = 0, y0 = 0) {
+  const s = Math.max(w0 / im.width, h0 / im.height) * k, w = im.width * s, h = im.height * s;
+  let x = x0 + w0 / 2 - fx * w + dx, y = y0 + h0 / 2 - fy * h + dy; x = Math.min(x0, Math.max(x0 + w0 - w, x)); y = Math.min(y0, Math.max(y0 + h0 - h, y));
+  c.drawImage(im, x, y, w, h);
+}
+function grade(c, a = 1) { c.save(); c.globalCompositeOperation = 'soft-light'; c.globalAlpha = 0.5 * a; c.fillStyle = NAVY; c.fillRect(0, 0, W, H); c.restore(); }
+const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+
+// ---------- 1. Collage: cards fly in on the four stabs and stack; the camera dives into the last card ----------
+let ex1;
+if (X === 1) {
+  const gl = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+  gl.setSize(W, H, false); gl.setClearColor(NAVY); gl.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
+  const cards = ['richard-09', 'richard-10', 'richard-13', 'richard-15'].map((n, i) => {
+    const im = img[n], t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true;
+    const h = 3.2, w = h * im.width / im.height, g = new THREE.Group();
+    const border = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.16, h + 0.16), new THREE.MeshBasicMaterial({ color: CREAM }));
+    const ph = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t })); ph.position.z = 0.002;
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.5, h + 0.5), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 })); sh.position.set(0.12, -0.15, -0.01);
+    g.add(sh, border, ph); scene.add(g);
+    const rest = [[-0.9, 1.9, -0.09], [0.95, 1.1, 0.07], [-0.8, -1.2, 0.05], [0.25, -0.4, -0.02]][i]; // where each lands (x, y, roll)
+    const from = [[-7, 6, 1.2], [7, 5, -1.1], [-6, -7, -0.9], [0, -9, 0.6]][i];
+    return { g, rest, from, w, h };
+  });
+  ex1 = (t) => {
+    const hits = SLICE.hits;
+    cards.forEach((c, i) => {
+      const k = outExpo((t - hits[i] + 0.12) / 0.35); // lands on its stab (a 0.12 s flight ends on the hit)
+      c.g.visible = t >= hits[i] - 0.12;
+      c.g.position.set(mix(c.from[0], c.rest[0], k), mix(c.from[1], c.rest[1], k), i * 0.02 + (1 - k) * 2);
+      c.g.rotation.set((1 - k) * 0.6, (1 - k) * -0.8, mix(c.from[2], c.rest[2], k));
+    });
+    // the dive: from 2.6 s the camera flies into the last card until it fills the frame
+    const d = inOut((t - 2.6) / 1.1), last = cards[3];
+    cam.position.set(mix(0, last.rest[0], d), mix(0.2, last.rest[1], d), mix(11, 4.75, d) + 0.25 * Math.sin(t * 0.8) * (1 - d));
+    cam.rotation.set(0, 0, mix(0, -last.rest[2], d) + 0.02 * Math.sin(t) * (1 - d));
+    gl.render(scene, cam); out.drawImage(gl.domElement, 0, 0); grade(out, 0.6);
+  };
+}
+
+// ---------- 2. The monogram as a window: his photo seen through the RB, which grows until the photo fills the frame ----------
+let ex2;
+if (X === 2) {
+  const svgText = await (await fetch('assets/rb-monogram-cream.svg')).text();
+  const vb = svgText.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  const paths = new SVGLoader().parse(svgText).paths.map((p) => { const d = p.userData.node.getAttribute('d'); return new Path2D(d); });
+  ex2 = (t) => {
+    const hit = SLICE.hits[0];
+    out.fillStyle = NAVY; out.fillRect(0, 0, W, H);
+    // before the hit: a cream monogram; at the hit it becomes a window onto the photo and grows past the frame
+    const g = t < hit ? 0 : inOut((t - hit) / 1.3), s0 = 760 / vb[2], s = s0 * Math.pow(48, g), cx = W / 2, cy = H / 2 + mix(0, 220, g);
+    const ox = 0.47, oy = 0.6; // the point of the RB the zoom heads into (inside the R's bowl)
+    const tx = cx - (vb[0] + vb[2] * ox) * s, ty = cy - (vb[1] + vb[3] * oy) * s;
+    out.save(); out.setTransform(s, 0, 0, s, tx, ty);
+    if (t < hit) { out.fillStyle = CREAM; const glow = Math.exp(-Math.max(0, hit - t) / 0.25); out.shadowColor = 'rgba(236,223,175,' + 0.9 * glow + ')'; out.shadowBlur = 60 / s * glow; paths.forEach((p) => out.fill(p)); out.restore(); }
+    else {
+      const win = new Path2D(); paths.forEach((p) => win.addPath(p)); out.clip(win); out.setTransform(1, 0, 0, 1, 0, 0); // one window: the union of the letters
+      cover(out, img['richard-01'], 0.56, 0.38, mix(1.35, 1.08, g)); grade(out, 0.8); out.restore();
+      // the cream rim of the letters, fading as they open
+      out.save(); out.setTransform(s, 0, 0, s, tx, ty); out.strokeStyle = CREAM; out.globalAlpha = 1 - ease(g * 1.6); out.lineWidth = 3 / s; paths.forEach((p) => out.stroke(p)); out.restore();
+      const f = Math.exp(-(t - hit) / 0.08); out.fillStyle = `rgba(255,248,230,${0.6 * f})`; out.fillRect(0, 0, W, H);
+    }
+    if (t > hit + 1.4) { const a = ease((t - hit - 1.4) / 0.3); out.save(); out.globalAlpha = a; out.fillStyle = '#F6F1E1'; out.font = '600 84px Cinzel'; out.letterSpacing = '8px'; out.textAlign = 'center'; out.fillText('RICHARD BROOKS', W / 2, 1380); out.restore(); }
+  };
+}
+
+// ---------- 3. Shutter: photo A breaks into strips that slide away on the downbeat, revealing B; then an RGB-split whip into C ----------
+let ex3;
+if (X === 3) {
+  const A = mk(), B = mk(), C = mk(), a = A.getContext('2d'), b = B.getContext('2d'), c = C.getContext('2d');
+  const shot = (ctx, n, fx, fy, k) => { cover(ctx, img[n], fx, fy, k); grade(ctx, 0.7); };
+  ex3 = (t) => {
+    const [h1, h2] = SLICE.hits, N = 9, sw = W / N;
+    shot(a, 'richard-02', 0.55, 0.4, mix(1.06, 1.12, t / 2)); shot(b, 'richard-05', 0.5, 0.3, mix(1.18, 1.04, outExpo((t - h1) / 1.6))); shot(c, 'richard-dubai-2022', 0.5, 0.45, mix(1.25, 1.12, ease((t - h2) / 1.5)));
+    if (t < h2 - 0.07) {
+      out.drawImage(B, 0, 0);
+      for (let i = 0; i < N; i++) { // strips leave one after another, alternately up and down, from the centre outwards
+        const order = Math.abs(i - (N - 1) / 2), k = inOut((t - h1 + 0.04 - order * 0.035) / 0.42), dir = i % 2 ? -1 : 1;
+        out.drawImage(A, i * sw, 0, sw, H, i * sw, dir * k * H * 1.05, sw + 1, H);
+        if (k > 0 && k < 1) { out.fillStyle = `rgba(236,223,175,${0.7 * Math.sin(Math.PI * k)})`; out.fillRect(i * sw + sw - 2, dir * k * H * 1.05, 3, H); }
+      }
+    } else {
+      // whip with an RGB split: B leaves left, C arrives from the right, the channels pulled apart at the peak
+      const p = clamp((t - (h2 - 0.07)) / 0.14), src = p < 0.5 ? B : C, off = (p < 0.5 ? -1 : 1) * W * 1.2 * Math.sin(Math.PI * p), split = 40 * Math.sin(Math.PI * p);
+      out.fillStyle = '#000'; out.fillRect(0, 0, W, H);
+      out.save(); out.globalCompositeOperation = 'lighter';
+      for (const [col, dx] of [['#ff0000', -split], ['#00ff00', 0], ['#0000ff', split]]) {
+        const tmp = mk(), tc = tmp.getContext('2d'); tc.drawImage(src, 0, 0); tc.globalCompositeOperation = 'multiply'; tc.fillStyle = col; tc.fillRect(0, 0, W, H);
+        for (let s = 0; s < 6; s++) { out.globalAlpha = 1 / 6; out.drawImage(tmp, off + dx + (s - 2.5) * Math.abs(off) * 0.05, 0); }
+      }
+      out.restore(); out.globalAlpha = 1;
+      if (p >= 1) { out.drawImage(C, 0, 0); }
+    }
+  };
+}
+
+async function go(t) { ({ 1: ex1, 2: ex2, 3: ex3 })[X](clamp(t, 0, 4)); }
+window.__reel = { go, total: 4, fps: 30, w: W, h: H, slice: SLICE };
+await go(Number(new URLSearchParams(location.search).get('t') || 0)); document.body.dataset.ready = '1';
+</script></body></html>
