@@ -13,6 +13,8 @@
     const onStage = el('button', { type: 'button', class: 'stage-toggle', 'aria-label': 'Play the animation' }, '▶ Play');
     stage.append(onStage); stage.classList.add('has-toggle');
     const renderer = new Padel.Renderer(canvas, { view: opts.view || 'behind', theme: opts.theme });
+    // in the top view the court fills the frame, so the Play/Pause sits in a strip above it, not over a player (design.b)
+    stage.classList.toggle('view-top', renderer.view === 'top');
     const playBtn = el('button', { type: 'button', class: 'primary', 'aria-label': 'Play' }, 'Play');
     const prev = el('button', { type: 'button', 'aria-label': 'Step back to the previous moment' }, '◀ Step');
     const next = el('button', { type: 'button', 'aria-label': 'Step on to the next moment' }, 'Step ▶');
@@ -46,7 +48,7 @@
     prev.addEventListener('click', () => ctrl.prev()); next.addEventListener('click', () => ctrl.next());
     scrub.addEventListener('input', () => { ctrl.pause(); ctrl.seek((Number(scrub.value) / 1000) * ctrl.duration); });
     speed.addEventListener('change', () => { ctrl.speed = Number(speed.value); });
-    view.addEventListener('change', () => { renderer.view = view.value; ctrl.render(); if (opts.onView) opts.onView(view.value); });
+    view.addEventListener('change', () => { renderer.view = view.value; stage.classList.toggle('view-top', view.value === 'top'); ctrl.render(); if (opts.onView) opts.onView(view.value); });
     trails.addEventListener('change', () => { renderer.trails = trails.checked; ctrl.render(); });
     canvas.addEventListener('keydown', (e) => { if (opts.keys === false) return; if (e.key === ' ') { e.preventDefault(); ctrl.toggle(); } });
     const setStatus = (s) => { status.textContent = s; };

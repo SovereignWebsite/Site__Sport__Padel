@@ -105,3 +105,5 @@ html body .sws-version{font-size:1rem}
 /* the on-drawing Play/Pause keeps one width when it switches, and on a phone the time line gets a row of its own (design.b round 18) */
 .stage.has-toggle .stage-toggle{min-width:6.8em;text-align:center;white-space:nowrap}
 @media (max-width:400px){.controls .grow{flex-basis:100%}.controls{row-gap:.6rem}}
+/* top view: the Play/Pause in a strip above the court (design.b, coach sites round 2) */
+.stage.has-toggle.view-top{padding-top:2.9rem}.stage.has-toggle.view-top .stage-toggle{top:0;right:0}
