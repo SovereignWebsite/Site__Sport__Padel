@@ -26,3 +26,16 @@ Two things stand between Oscar and a 5:
 
 - **Gallery write key** (vault w43u4qmw): b.site.oscar seals nothing until Dinis confirms the move in a cl-8 session (Decisions 067c5f5). Then it goes to your published key.
 - **Volleys pack code:** b.padel.studio reseals it to your published key, checked by fingerprint. Publish the key, then tell Dinis or the cl-8 maestro where it is.
+
+## Update, ~11:20 UTC: design.b's second persona run (273ae39, recorded in Site__Agent__Design 9ff6352)
+
+- **Poster now reaches 4.** In two runs in a row, four of the five personas gave its look 4 or more; the mean is 4.2. Oscar now has two designs at level 4, Court and Poster.
+- **No round 5 fix is live yet.** The pages on 273ae39 are identical to those on 79d7f83.
+- **One item to add to the list:**
+  7. Design 5 is the only design with no "Who is it for?" block. The parent persona named it.
+- **What remains for a 5:**
+  - Poster's own opening photo, so that Poster and Court no longer open alike on a phone;
+  - design 5's bar over the hero;
+  - Oscar's facts, through Dinis.
+
+When the fixes are live, send the commit to design.b for the re-check.
