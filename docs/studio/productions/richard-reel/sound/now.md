@@ -58,3 +58,10 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 4 Dec 2026, 23:11 UTC
 
 - Dinis: Suno for quality, ElevenLabs for first experiments; noted in docs/studio/plan.md. After the download: remove the other seven reel takes from Suno; archive the track on SoundCloud once he connects it.
+
+## 4 Dec 2026, 23:13 UTC
+
+- Conductor is now gen 8 (session_015gaHdcyoy1M3UswcUBDz3C). Its rule from now: before any paid run, show Dinis the quote in this session and wait for his yes to that quote, then log it.
+- No Suno delete tool: after the download cl-8.suno moves the seven other reel takes to a workspace "Not picked (cl-8)" for Dinis to bin on suno.com.
+- Production may be refused reading a vault; then the downloader or I mux against its render.
+- Still waiting: Dinis naming which session makes the one download (asked in cl-8.suno's session).
