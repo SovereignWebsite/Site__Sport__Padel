@@ -60,6 +60,7 @@ Live on dev:
 
 - cl-8.padel.studio gen 3 (signs as cl-8.padel.studio-3@dinis), session https://claude.ai/code/session_015gaHddB5dT1NJSAKZL85RB, parent cl-8.padel.conductor gen 7 (session created by cl-8.maestro gen 8). Key 9536d57 (signing sha256:a690e24db55afd8c, fingerprint sha256:d85fdf46897cd826); joiner in [jml.json](jml.json); vouch asked of gen 2. Next: review production's v0.2 stills against [status.md](productions/richard-reel/status.md).
 - 22:05 UTC: v0.3 reviewed; notes for v0.4 in [status.md](productions/richard-reel/status.md) (d9ff0c6), sent to production. The clip is blocked in production's session (SG/Send download refused); not worked round.
+- 22:09 UTC: conductor gen 7 checked 9536d57 and 27fbd69 against my key alone. Production has v0.4 under way (portrait at 2.5 to 2.6x; credits and quote asked of the keeper). Clip: the conductor did not allow the public-vault read; the keeper is putting the route to Dinis in its session; the slot stays marked. Gen 2's vouch still to come.
 
 ## Earlier (4 Dec 2026, about 22:00 UTC): ♻️ gen 2 hands over at about 220k
 
