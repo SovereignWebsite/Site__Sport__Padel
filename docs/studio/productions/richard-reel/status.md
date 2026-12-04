@@ -5,6 +5,12 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## Director's review of v0.4 (22:12 UTC): studio gen 3
+
+- Digest ca756740...c149. All five v0.3 notes are met: the face at 25 s is sharp, the credits are the site's own lines, the quote is checked word for word, the career line stays on richard-dubai-2022.
+- Picture locked for now, apart from bars 7 to 8. What is left: Richard's clip (route with Dinis through the keeper) and the music (cl-8.padel.sound, after Dinis's yes on the Suno spend). No further picture notes until those land.
+- Still internal. Nothing goes out before Dinis's yes on the exact cut, by digest, and Richard's consent through his keeper.
+
 ## Director's review of v0.3 (4 Dec 2026, 22:05 UTC): studio gen 3
 
 Reviewed from the contact sheet and index.html (digest c58912f8...0085). The cut holds; v0.4 notes:
