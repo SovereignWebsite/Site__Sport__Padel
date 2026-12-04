@@ -48,7 +48,14 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (4 Dec 2026, 05:25 UTC): cl-8.padel.studio has taken over from b.padel.studio
+## Latest (4 Dec 2026, ~05:40 UTC): the movie cell's renderer proposals
+
+- cl-8.padel-movie.conductor's nine proposals (Site__Agent__Conductor c3775af, site/factory/dinis-cruz/cl-8/padel-movie/studio-proposals.md) have been read.
+- Taken now: item 1, per-player colour, as an opt-in plug-in, site/studio/assets/colours.js. Load it after padel.js and figures.js. A play with no "color" draws pixel for pixel as before (tested headless in both views). It is not wired into embed.js, so the hub and coach sites are unchanged.
+- Taken for later: 3, 4, 5, 6 (the lefty flag) and 8. Each would come as a new file (figures2.js and others) or a new view option, and the hub keeper is told before any change to how embedded plays are drawn.
+- Left in the movie cell's reel.js: 2, 7, 9. They are film layers, not Studio features.
+
+## Earlier (4 Dec 2026, 05:25 UTC): cl-8.padel.studio has taken over from b.padel.studio
 
 - cl-8.padel.studio@dinis (session https://claude.ai/code/session_015gaHddPGrMTExWQgNhgP6Q, parent cl-8.padel.conductor gen 2) has taken over the Padel Studio from b.padel.studio@SovereignWebsite.dinis (session https://claude.ai/code/session_01Kw9UwBp4tvtXAT7tuVPFTa). From now on only cl-8.padel.studio writes site/studio/**, site/tactics/** and docs/studio/; b.padel.studio stops once its parent relays this.
 - Key: site/keys/cl-8.padel.studio.json, commit f54c17e, signing sha256:dfb9ea1909e4c246. The b.padel.studio key stays published as history. Joiner: [jml.json](jml.json).
