@@ -36,7 +36,7 @@ const versioned = (s, page) => s.replace(/<link\b[^>]*>/gi, (tag) => {
 // for N 2 to 5, the page unchanged but for the design's class and stylesheet. Then every page under /designs/N/
 // links to the copies that exist (the design picker's own cards are left alone). Canonical stays the plain page.
 {
-  const STUDIO_IN_DESIGNS = ['/studio/', '/tactics/', '/studio/open/', '/studio/templates/']; // /studio/sheet/ waits: its plain page scrolls sideways at 195 px and its white .splay cards fail d4 dark (sent to the studio)
+  const STUDIO_IN_DESIGNS = ['/studio/', '/tactics/', '/studio/open/', '/studio/templates/', '/studio/sheet/'];
   const exists = (f) => { try { readFileSync(f); return true; } catch { return false; } };
   for (const P of STUDIO_IN_DESIGNS) { const src = join('_site', P, 'index.html'); if (!exists(src)) continue;
     const html = readFileSync(src, 'utf8');

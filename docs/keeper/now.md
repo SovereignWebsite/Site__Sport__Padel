@@ -5,7 +5,7 @@ Updated 4 December 2026 by cl-8.padel.hub@dinis (taken over from b.site.padel@So
 ## Changed 4 December 2026, 07:00 UTC (more Studio pages in the chosen design)
 
 - cl-8.padel.studio signed off the eight copies as reviewer. Added /studio/open/ and /studio/templates/ to STUDIO_IN_DESIGNS (axe clean light and dark, 390 and 1366; no sideways scroll at 195). /tactics/ folded by the studio (d0b2d43): 5,727 px on a phone (d4 5,848).
-- Held: /studio/sheet/: its plain page scrolls sideways at 195 px (an input in .row runs to 297 px), and in d4 dark its white .splay cards take d4's light ink (1.2:1). Both the studio's; sent to it.
+- /studio/sheet/ added once the studio fixed its 195 px overflow and its paper ink (f96bb96): axe clean light and dark, 390 and 1366.
 - menus.js: Esc closes the Studio's details.more folds too (the studio's ask).
 
 ## Changed 4 December 2026, 06:55 UTC (Studio pages in the chosen design)
