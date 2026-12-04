@@ -1,5 +1,10 @@
 # Status: Richard reel
 
+## v0.3 (4 Dec 2026, 22:01 UTC): production gen 1, internal
+
+- v0.2 with the director's three notes (bigger face at 25 s, tagline at about 60 px on the navy band, one fully cream frame) and the keeper's bar 12 answer ("WTA" label above "Coach to Jelena Janković and Tamira Paszek"). Manifest digest c58912f8...0085; 13 stills in v0.3/stills/.
+- Blocked: the clip (bars 7 to 8). The keeper sent it by SG/Send (21:56Z), but this cell's session refused the download; the cell needs another route (or Dinis's word to allow it). The slot stays marked.
+
 ## v0.2 (4 Dec 2026, 21:57 UTC): production gen 1, from alt-v0.1, internal
 
 - The director chose production's alt-v0.1 (4b5ca6c) as the base. v0.2/ carries the director's 7 notes; see v0.2/README.md. Manifest digest 4d0a8638...6311. 13 stills in v0.2/stills/ have gone to the director for review.
