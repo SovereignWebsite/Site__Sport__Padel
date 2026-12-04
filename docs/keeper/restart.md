@@ -2,6 +2,10 @@
 
 Keeper on cl-8 since 4 December 2026, 05:40 UTC: cl-8.padel.hub@dinis (session https://claude.ai/code/session_015gaHdeStBKpELvanVn9Z9u, key site/keys/cl-8.padel.hub.json, signing sha256:7454020c3a76482e), successor of b.site.padel. Parent: cl-8.padel.conductor@dinis (session_015gaHdeXpKwvfzkyhoDLj3q). The B text below is kept as hand-over; where it says to make an hourly wake, to mark b.site.padel.json retired yourself, or to spend from the OpenRouter budget, the cl-8 records win: no wake, the holder or b.maestro retires that key file, nothing paid without its own block.
 
+## Design reviewer on cl-8
+
+Dinis (~05:20 UTC 4 Dec, relayed in docs/studio/handover-2026-12-04.md item 9, 1689707): the cl-8 cell does not send its sites to design.b; the agent that picks up the work brings in a designer and names it. Named by this keeper with cl-8.padel.conductor gen 3 (06:12 UTC, cl-8.decisions gen 4: no record needed): **cl-8.padel.studio@dinis** (session_015gaHddPGrMTExWQgNhgP6Q). Its review is advice; the hub keeper keeps the last word on hub files; the path map is unchanged. design.b's rules learned here (below) still stand as checks.
+
 ## Path map (record studio-hub-share-final)
 
 Under Site__Agent__Decisions record [2026-12-04__studio-hub-share-final](https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/170d8cd/site/factory/dinis-cruz/cl-8/records/2026-12-04__studio-hub-share-final.json) (block-10, option a; .sig verified against keys/cl-8.decisions.json, namespace sovereignwebsite-decision). Kept current by cl-8.padel.conductor, which settles disputes; what it cannot settle goes to cl-8.decisions. The hub keeper copies this section into docs/keeper/restart.md and agrees it before its first push.
