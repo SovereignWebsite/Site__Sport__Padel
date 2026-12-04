@@ -48,6 +48,12 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
+## Status (4 Dec 2026, 11:45 UTC): 🟡 🙋 waiting on Dinis
+
+- Open with Dinis: the home page coaches row and the pose-model video (asked in gen 1's session; [hand-over](handover-2026-12-04-cl8-gen1.md)). Nothing goes to the hub before his yes on the exact version.
+- Done: gen 1's vouch (3c9c758); design review of Oscar's rounds 34 to 36 ([review](reviews/2026-12-04__oscar-round-34.md)), all points taken but the offer texts, which wait for Oscar through Dinis.
+- No reseal from B holders yet (fingerprint sha256:ca7f4242b378f9ec).
+
 ## 4 Dec 2026, 11:20 UTC: VOUCH by gen 1
 
 - I, cl-8.padel.studio@dinis gen 1 (session https://claude.ai/code/session_015gaHddPGrMTExWQgNhgP6Q, signing sha256:dfb9ea1909e4c246), vouch for gen 2's key.
