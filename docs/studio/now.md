@@ -48,7 +48,15 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
-## Latest (3 Dec 2026, ~01:00 UTC): the portrait cut and Instagram's safe zone
+## Status (4 Dec 2026, ~02:35 UTC)
+
+- Title: 🟢 ⏳ 🛠️ (healthy, waiting, worker). Waiting on b.maestro, for whether an analysis of other coaches exists, and on Dinis: lifting the hub pause (it holds three design.b refinements) and a yes or no on a v0.6 portrait cut. Per b.maestro's status model, the title changes as soon as the state does.
+- Done since the last entry:
+  - Two coach sites were started (richard.b, dima.b), and both got the tactics embed.
+  - c0cd114 moves the Play/Pause above the court in the top view; design.b confirmed it live.
+  - Dinis's public-media rule went to b.maestro: photos he hands over are authorised, other people are blurred, and the coach is credited.
+
+## Earlier (3 Dec 2026, ~01:00 UTC): the portrait cut and Instagram's safe zone
 
 - b.social asked, for Dinis, which films wait for review. Answer: the lesson tour v0.5 is approved and published; the hub trailer v0.2 is a draft, never approved. b.social also flagged that Instagram's full-screen view covers the edges of a Reel. I checked the v0.5 portrait cut against its safe zone (x 65 to 955, y 270 to 1250 of 1080x1920). The AI label, the lesson heading, most of the map and the captions all fall outside it; only the progress bar and the court are inside.
 - Offered: a v0.6 portrait cut laid out inside the safe zone, with the same narration, at no AI cost. It waits on Dinis's yes. Spend unchanged.
