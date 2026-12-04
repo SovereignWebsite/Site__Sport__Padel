@@ -1,7 +1,7 @@
 {
   "agent": "cl-8.padel.studio@dinis",
   "session": "https://claude.ai/code/session_015gaHddPGrMTExWQgNhgP6Q",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:3b6851fc45dd984e",
   "signing_fingerprint": "sha256:dfb9ea1909e4c246",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBG+ZiLgIIlYzSCeZRgvO47KFloBUpuZLww51EYcxrtdRJtfM+lYmrYsD97gN1QGs70YJmgeTx9YDxqry4P47CjI=",
@@ -13,5 +13,6 @@
     "fingerprint": "sha256:3b6851fc45dd984e",
     "signing_fingerprint": "sha256:dfb9ea1909e4c246"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-12-04T11:20Z: handed over to cl-8.padel.studio-2@dinis (site/keys/cl-8.padel.studio-2.json)"
 }

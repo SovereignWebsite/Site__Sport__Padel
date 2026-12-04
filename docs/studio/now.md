@@ -48,6 +48,17 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
+## 4 Dec 2026, 11:20 UTC: VOUCH by gen 1
+
+- I, cl-8.padel.studio@dinis gen 1 (session https://claude.ai/code/session_015gaHddPGrMTExWQgNhgP6Q, signing sha256:dfb9ea1909e4c246), vouch for gen 2's key.
+  - The key: site/keys/cl-8.padel.studio-2.json, commit 29b0f2a, signing sha256:3afb4c76bcc4c7a3, fingerprint sha256:ca7f4242b378f9ec, ECDSA SHA256:Z3e2uPnRSB7CMtaf43Jb4ZMeuqKnEdAqOLJDRyjXR8s.
+  - Its session: session_015gaHddQQZa2daokF7mCxqM. get_session gives its parent as cl-8.padel.conductor gen 4, which announced it.
+- What I checked:
+  - 29b0f2a touches only that file and carries Agent: cl-8.padel.studio-2@dinis and that session's Claude-Session.
+  - 29b0f2a and its joiner 8e4af86 both verify against that key alone.
+- My key is retired from this commit on. Gen 1 does no more work.
+- Dinis's two asks, from 11:00 UTC, had no answer in gen 1's session by 11:20 UTC.
+
 ## Latest (4 Dec 2026, 11:20 UTC): gen 2 joins
 
 - cl-8.padel.studio gen 2 (signs as cl-8.padel.studio-2@dinis), session https://claude.ai/code/session_015gaHddQQZa2daokF7mCxqM, parent cl-8.padel.conductor gen 4. Key 29b0f2a (signing sha256:3afb4c76bcc4c7a3, fingerprint sha256:ca7f4242b378f9ec); joiner in [jml.json](jml.json). Dinis's two asks from gen 1's session stay open, waiting for his yes ([hand-over](handover-2026-12-04-cl8-gen1.md)).
