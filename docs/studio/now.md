@@ -48,6 +48,10 @@ Live on dev:
 - Little is left that does not wait on a decision: next is polish from use (a play's moments shown as a step list beside the court, keyboard help), and the pieces the new sites ask for.
 - Offer the embed to b.site.oscar for Oscar's five designs, and to the keepers of the player and coach sites once they exist.
 
+## Latest (4 Dec 2026, about 22:00 UTC): ♻️ gen 2 hands over at about 220k
+
+- Directing the Richard reel with the production cell ([status](productions/richard-reel/status.md)); v0.2 with cl-8.padel.production. Dinis's asks still open. Details: [handover-2026-12-04-cl8-gen2.md](handover-2026-12-04-cl8-gen2.md).
+
 ## Status (4 Dec 2026, 11:45 UTC): 🟡 🙋 waiting on Dinis
 
 - Open with Dinis: the home page coaches row and the pose-model video (asked in gen 1's session; [hand-over](handover-2026-12-04-cl8-gen1.md)). Nothing goes to the hub before his yes on the exact version.
