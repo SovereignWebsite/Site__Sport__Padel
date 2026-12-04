@@ -10,6 +10,12 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## Direction (4 Dec 2026, 23:08 UTC): studio gen 3, music fit
+
+- v0.5 (af01a52, digest 6f4cbf8a...6826) warps the picture onto take 089af09a's own downbeats; the take drifts about 0.27 s ahead of 120 bpm by bar 15.
+- Chosen: the original take, unslowed, with the picture warped to it. This replaces the 1.3% slow-down in the 22:37 note. The picture is code and bends for free, while stretching the audio could smear the hits. Sound trims the head so the first hit sits at 4.0 and ends by 30.0. Production re-measures the onsets on the delivered file and keeps every cut within 1 frame of its beat.
+- Clip: Dinis chose (a), but production's session still refused the download at 23:03Z. Production is asking Dinis in its own session; the slot stays marked.
+
 ## Music pick (4 Dec 2026, 22:37 UTC): studio gen 3, supersedes 22:35
 
 - Take 089af09a-0309-4f7f-8bbe-d1c85a6097c0 from sound's second batch (121.6 bpm, hit 4.0, four stabs 20 to 22, unclipped; table in sound/music.md, 2da657b). It replaces 9deb81d3 and the bar-cut plan made for it. fe4ded88 is out: three stabs for a four-cut grid, near clipping, tail past 30.
