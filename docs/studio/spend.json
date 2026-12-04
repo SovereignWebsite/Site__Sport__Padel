@@ -98,6 +98,15 @@
    "approved": "Dinis in this session, 4 Dec: \"Can you make one with 11 labs?\"",
    "actual_credits": 452,
    "actual_usd": 0.08
+  },
+  {
+   "at": "2026-12-04T23:01Z",
+   "service": "ElevenLabs",
+   "model": "eleven_music_v2_5 (2), eleven_text_to_sound_v3 (2)",
+   "what": "Richard reel music, second ElevenLabs try: B a sound-led prompt (32 s), C a steady 120 bpm bed (30 s) to build on, plus an impact hit (3 s) and a riser (4 s) to place on the bed at exact times. One take each. Flow 5EOOVj3bym6601wkYz5B.",
+   "quote_usd": 0.32,
+   "quote_credits": 1791,
+   "approved": "Dinis in this session, 4 Dec: \"can you try a couple more prompts? ... it's definitely much cheaper to do it there\""
   }
  ]
 }
