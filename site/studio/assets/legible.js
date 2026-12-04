@@ -60,6 +60,11 @@
     try { return drawPlayer.call(this, v, p); } finally { this._min = MIN; if (box) { if (own) Object.defineProperty(c, 'fillText', own); else delete c.fillText; } }
   };
 
+  // design.b's held notes, made once the hub pause lifted (4 Dec): Arcade's yellow caption becomes white for low-vision
+  // readers, and Chalk's trails and ball path get stronger. Only pages that load legible.js change: films do not.
+  const TH = P.THEMES || {};
+  if (TH.arcade) TH.arcade.capInk = '#ffffff';
+  if (TH.chalk) { TH.chalk.team.A.trail = 'rgba(255,224,138,.9)'; TH.chalk.team.B.trail = 'rgba(247,247,239,.85)'; TH.chalk.ballPath = 'rgba(255,179,199,.9)'; }
   const draw = proto.draw;
   proto.draw = function (t) { this._k = scale(this); this._name = nameMin(this); this._large = isLarge(this); this._t = t; floorFonts(this); return draw.call(this, t); };
 
@@ -72,7 +77,7 @@
     // put the label where it covers no player (their name, head, body or disc): try beside the ball on each side, then above and below
     const W = this.canvas.width, H = this.canvas.height, st = P.sample && this.play ? P.sample(this.play, this._t || 0) : null, boxes = [];
     if (st) for (const p of Object.values(st.players || {})) {
-      if (v.name === 'top') { const pq = v.p(p.x, p.y, 0), R = Math.max(10, v.s * 0.42, (this._name || 20) * k * 0.9) + 4; boxes.push([pq[0] - R, pq[1] - R, pq[0] + R, pq[1] + R]); }
+      if (v.name === 'top') { const pq = v.p(p.x, p.y, 0), R = Math.max(10, v.s * 0.42, (this._name || 20) * k * 0.9) + Math.max(6, 8 * k); /* a clear gap, not just no overlap (design.b, Richard round 3) */ boxes.push([pq[0] - R, pq[1] - R, pq[0] + R, pq[1] + R]); }
       else { const f = v.p(p.x, p.y, 0), hd = v.p(p.x, p.y, 1.75), r = Math.max(5, v.r(p.x, p.y, 1.75) * 0.24), half = Math.max((this._name || 20) * k * 0.75, r * 2.2); boxes.push([hd[0] - half, hd[1] - r - 4 - (this._name || 20) * k * 1.2, hd[0] + half, f[1] + 4]); }
     }
     // and keep clear of the Play/Pause button drawn over the court (design.b round 14)

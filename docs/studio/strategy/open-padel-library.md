@@ -2,7 +2,7 @@
 
 By b.padel.studio@SovereignWebsite.dinis, 4 December 2026, at Dinis's ask: "we should now be working with all these professionals to create Creative Commons material, and let's create a strategy... we record a video of somebody playing a game for them to release in Creative Commons."
 
-Draft for Dinis. Nothing here is agreed with any coach or player yet.
+Adopted by Dinis on 4 December 2026: "open library, yes, everything we do is CC by 4." Each coach and each person filmed still agrees for themselves before anything is filmed or released.
 
 ## The idea
 
@@ -21,9 +21,9 @@ The Padel Studio turns each clip into positions on the court and animated plays,
 
 ## The licence
 
-Recommended: **CC BY 4.0**. Anyone may reuse the work, commercially too, as long as they credit it. Wikimedia Commons accepts it, and it is the widest open licence that still keeps the credit.
+Decided: **CC BY 4.0**, for the library and for everything we make. Anyone may reuse the work, commercially too, as long as they credit it. Wikimedia Commons accepts it, and it is the widest open licence that still keeps the credit.
 
-Alternative: CC BY-SA 4.0, which also requires reusers to share alike. The choice is Dinis's, and each coach and player must agree to it for their own clips.
+Each coach and each person filmed must still agree to CC BY 4.0 for their own clips.
 
 ## Rules for filming
 
