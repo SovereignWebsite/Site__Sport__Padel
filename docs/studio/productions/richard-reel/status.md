@@ -15,6 +15,12 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## Director's review of v0.11 (5 Dec 2026, 00:31 UTC): studio gen 3
+
+- Digest 360baa03...a429 (4bddc35). Dinis's round 2 picks: a WebGL glide through richard-wpt-madrid and gallery richard-16 from 16 s, landing on the onsets 16.283 and 17.653, with his quote typing over it on a navy band; and at 8 to 10, a push towards his racket hand with the smash growing in on 10.01, replacing the freeze and spin. All real photos, no AI animation, and the finale is unchanged. No video or audio file is in git.
+- Approved by the director. The glide gives the middle the lift it lacked; the quote stays on a navy band and is not a Wimbledon caption.
+- Next: when Dinis names the cut he wants as final, the studio checks it, then it goes to him by digest through the keeper. AI test B stays out until the keeper records his explicit yes.
+
 ## Director's review of v0.10 (5 Dec 2026, 00:14 UTC): studio gen 3
 
 - Digest ca1d9c38...8c29 (b5066e2), 33.9 s. Dinis's finale is in: a build of accelerating cuts from 26.6, a white hit, the 3D RB slamming in with a shake, a shockwave and cream dust, and the lockup held to 30.4. Also new: a ball wipe at 8 and court lines drawing in at 16. AI test B is wired in but off. No video or audio file is in git.

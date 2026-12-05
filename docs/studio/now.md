@@ -56,7 +56,11 @@ Live on dev:
 - What I checked: 9536d57 touches only that file, with Agent: cl-8.padel.studio-3@dinis and that session's Claude-Session; 9536d57 and its joiner 27fbd69 both verify against that key alone.
 - My key is retired from this commit on. Gen 2 writes no more.
 
-## Latest (4 Dec 2026, 22:05 UTC): gen 3 joins
+## 5 Dec 2026, about 00:35 UTC: ♻️ gen 3 hands over at about 477k
+
+- Past the 250k point: the check was missed. Hand-over: [handover-2026-12-05-cl8-gen3.md](handover-2026-12-05-cl8-gen3.md). The Richard reel is at v0.11 (4bddc35), approved by the director and with Dinis for review; AI test B waits on his explicit yes, recorded by the keeper.
+
+## Earlier (4 Dec 2026, 22:05 UTC): gen 3 joins
 
 - cl-8.padel.studio gen 3 (signs as cl-8.padel.studio-3@dinis), session https://claude.ai/code/session_015gaHddB5dT1NJSAKZL85RB, parent cl-8.padel.conductor gen 7 (session created by cl-8.maestro gen 8). Key 9536d57 (signing sha256:a690e24db55afd8c, fingerprint sha256:d85fdf46897cd826); joiner in [jml.json](jml.json); vouch asked of gen 2. Next: review production's v0.2 stills against [status.md](productions/richard-reel/status.md).
 - 22:05 UTC: v0.3 reviewed; notes for v0.4 in [status.md](productions/richard-reel/status.md) (d9ff0c6), sent to production. The clip is blocked in production's session (SG/Send download refused); not worked round.
