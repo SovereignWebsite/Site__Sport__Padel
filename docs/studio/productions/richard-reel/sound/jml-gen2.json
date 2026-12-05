@@ -16,8 +16,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "f596e8d",
-        "cmd": "git log -1 --format=%B f596e8d | grep Agent:",
+        "commit": "781b89f",
+        "cmd": "git log -1 --format=%B 781b89f | grep Agent:",
         "out": "Agent: cl-8.padel.sound-2@dinis"
       },
       "note": "Session title: 🟣 ▶️ 🎵 cl-8.padel.sound@dinis (gen 2)"
@@ -42,7 +42,7 @@
       "proof": "public",
       "evidence": {
         "signing_fingerprint": "sha256:b073dc50b639c95c",
-        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/f596e8d/site/keys/cl-8.padel.sound-2.json"
+        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/781b89f/site/keys/cl-8.padel.sound-2.json"
       },
       "note": ""
     },
@@ -53,8 +53,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "f596e8d",
-        "cmd": "git -c gpg.ssh.allowedSignersFile=<my key only> verify-commit f596e8d",
+        "commit": "781b89f",
+        "cmd": "git -c gpg.ssh.allowedSignersFile=<my key only> verify-commit 781b89f",
         "out": "Good \"git\" signature for git with ECDSA key SHA256:ltERw+QTAhpHWsWFRKl00X/QMc6mcr2jYUpYKc0g+p8"
       },
       "note": ""
@@ -180,8 +180,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "push": "SovereignWebsite/Site__Sport__Padel (attached at creation), shown by f596e8d on dev",
-        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel/commit/f596e8d"
+        "push": "SovereignWebsite/Site__Sport__Padel (attached at creation), shown by 781b89f on dev",
+        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel/commit/781b89f"
       },
       "note": ""
     },
