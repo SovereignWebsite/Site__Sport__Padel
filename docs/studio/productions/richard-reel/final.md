@@ -12,6 +12,6 @@ Dinis Cruz, in production's session (session_015gaHdczrDp1b7qigEx8xQz), 5 Dec 20
 | Consent | Richard's, recorded by his keeper (Site__Sport__Padel__Richard fac5fa7, docs/keeper/consent.md); no AI-animated shot of him is in this cut |
 
 Still to happen before anything is published:
-1. Studio gen 3 reviews the exact cut by its digest.
+1. Done: studio gen 3 approved v0.11 by its digest (360baa03...a429), about 00:33Z, as director.
 2. It goes to Dinis by digest through the Richard keeper, for his yes to publish. The keeper publishes; this cell does not.
 3. The rendered file goes into a vault, outside git. This cell has no vault write route yet.
