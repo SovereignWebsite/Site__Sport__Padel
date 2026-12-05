@@ -81,3 +81,8 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 4 Dec 2026, 23:25 UTC
 
 - Production v0.6 (33324ba) muxed the untouched WAV; onsets agree within a frame. Sent production the exact duck filter to make the reel edit itself for v0.7.
+
+## 2026-12-05 00:58 UTC
+
+- Key rule (conductor gen 8): keys other than my own go sealed to cl-8.maestro gen 8. I hold none; told the maestro. A SoundCloud token, if one is made here, gets sealed into sound/sealed/.
+- Waiting: Dinis adding SOUND_CLOUD_CLIENT_ID and _SECRET (app "Sovereign Website platform") to this environment.
