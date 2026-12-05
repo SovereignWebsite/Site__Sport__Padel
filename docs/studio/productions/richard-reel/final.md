@@ -15,3 +15,7 @@ Still to happen before anything is published:
 1. Done: studio gen 3 approved v0.11 by its digest (360baa03...a429), about 00:33Z, as director.
 2. It goes to Dinis by digest through the Richard keeper, for his yes to publish. The keeper publishes; this cell does not.
 3. Website: Dinis (production's session, about 00:35Z) wants it on Richard's site, served from a vault. A web version (540x960, 2.2 MB, sha256 336e2d80271cd5644bb29084b38bcb8f87acd68c14e9cae2ed49c86809e34eb6, re-encoded from the master) went to the Richard keeper as an encrypted SG/Send transfer at about 00:38Z, checked by a download round trip; the token went by message, not into git. The keeper puts it in the vault and on the site after Dinis's yes. The 88 MB master (sha256 6a476437...8430) went to the keeper too at about 00:44Z, through SG/Send's presigned S3 upload (production/tools/sgsend_put_large.py; the plain sgsend_put.py posts through the API and is capped), verified by a round trip. Dinis has both files in production's session.
+
+## Published
+
+5 Dec 2026, about 00:52Z: the Richard keeper published the final cut on Dinis's yes in its session, Site__Sport__Padel__Richard 500773b: The Pro home, to the right of the hero, site/assets/video/richard-reel.mp4 (the web encode, sha256 336e2d80271cd5644bb29084b38bcb8f87acd68c14e9cae2ed49c86809e34eb6, verified at source by production) with the lockup poster. Open point: the video file sits in git, against Dinis's rule that videos go in a vault; raised with the keeper and the studio for Dinis to decide.

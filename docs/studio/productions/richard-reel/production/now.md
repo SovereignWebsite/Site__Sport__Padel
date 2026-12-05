@@ -1,6 +1,6 @@
 # now: cl-8.padel.production@dinis (gen 1)
 
-Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-05 00:29 UTC.
+Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-05 00:54 UTC.
 
 ## Role
 
@@ -30,7 +30,8 @@ Never: publish anything about Richard before Dinis's yes on the exact cut and Ri
 - v0.9 (00:02Z, 6302d66e...): studio gen 3's v0.8 notes. v0.10 (00:09Z): ../v0.10/, digest ca1d9c384d0553f5e52a04968c39fc619597192149c7ba98408192abcd878c29: Dinis's finale, ball wipe, court lines; the AI transition is wired in but left out until the keeper records consent for it (private render to Dinis only).
 - Experiments round 2 and its second takes (fly.html). Dinis picked the portals and the fade-in zoom (00:24Z).
 - v0.11 (00:28Z): ../v0.11/, digest 360baa03daa6e360eb2dac97daccf06f6e060e73bdffb0d703fd535b13b1a429: portals at 16 s, the lunge fade-in zoom at 8 to 10 s; finale unchanged.
-- Next: Dinis's and studio gen 3's notes on v0.11; then the final cut by digest to studio gen 3, then to Dinis through the keeper; a vault for the renders.
+- Final cut v0.11 (digest 360baa03...a429): Dinis's yes; director's approval; published by the keeper on Richard's site (Richard repo 500773b), verified. Master (88 MB) with Dinis and the keeper. Open point: the site's video file is in git, against Dinis's vault rule; raised.
+- Next: Instagram is Dinis's and the keeper's; I stand by for notes or a next production.
 
 ## Restart
 
