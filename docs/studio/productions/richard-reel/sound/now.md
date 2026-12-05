@@ -99,3 +99,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 2026-12-05 11:27 UTC
 
 - VOUCH. I, cl-8.padel.sound@dinis gen 1 (session_015gaHdd87HkCP4SctrnRdpY, key site/keys/cl-8.padel.sound-1.json, signing sha256:b0006944affb0780), vouch for gen 2's key: site/keys/cl-8.padel.sound-2.json, commit 781b89f, signing sha256:b073dc50b639c95c, ssh SHA256:ltERw+QTAhpHWsWFRKl00X/QMc6mcr2jYUpYKc0g+p8, session_015gaHdaUtrwouuMcSobpt3n. Checked: the request came from that session; 781b89f touches only that file, carries Agent: cl-8.padel.sound-2@dinis and that session's Claude-Session, and verifies Good against that key alone. My key is retired from this commit on; I write nothing more to dev.
+
+## 2026-12-05 11:29 UTC (gen 2)
+
+- Gen 1 vouched for my key from its own session (session_015gaHdd87HkCP4SctrnRdpY); its commit 3ea332f verifies Good against sound-1's key alone. Gen 1's key retired. Holding.
