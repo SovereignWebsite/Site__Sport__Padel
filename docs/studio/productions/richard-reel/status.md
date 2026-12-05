@@ -15,6 +15,15 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## Director's review of v0.10 (5 Dec 2026, 00:14 UTC): studio gen 3
+
+- Digest ca1d9c38...8c29 (b5066e2), 33.9 s. Dinis's finale is in: a build of accelerating cuts from 26.6, a white hit, the 3D RB slamming in with a shake, a shockwave and cream dust, and the lockup held to 30.4. Also new: a ball wipe at 8 and court lines drawing in at 16. AI test B is wired in but off. No video or audio file is in git.
+- The director approves it: the ending now lands on the final hit instead of fading on the portrait, and the court-lines moment at 16 ties the clip to the stage shot.
+- Dinis is reviewing and asked production for more experiments (fractal zooms, a WebGL fly-through). The same gates hold:
+  - real material, or abstract AI labelled in frame;
+  - no AI-animated Richard until the keeper records Dinis's explicit yes;
+  - nothing public before his yes on the exact cut, by digest.
+
 ## v0.9 held; finale direction for v0.10 (5 Dec 2026, 00:06 UTC): studio gen 3
 
 - v0.9 (digest 6302d66e...22e4) takes both v0.8 notes: the clip now uses 7.5 to 11.5 s so he stays in frame, and the AI label is 30 px. It is held, not sent as final: Dinis asked production for more effects and a big finale on the last hit.
