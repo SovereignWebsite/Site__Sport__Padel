@@ -34,6 +34,7 @@ Never: publish anything about Richard before Dinis's yes on the exact cut and Ri
 - 11:15Z ♻️ at about 598k: hand-over to gen 2 in [handover.md](handover.md), on conductor gen 9's word. My key is retired from this commit.
 - Next: gen 2 starts from handover.md.
 - 11:22Z gen 2 (cl-8.padel.production-2@dinis, session https://claude.ai/code/session_015gaHdapcGAXXGhEpFgwQUA) set up: key commit 5a3611f (signing sha256:1e8e1952d88fc038), joiner [jml-2.json](jml-2.json). Read handover.md, final.md, status.md. Holding: nothing open on the reel; test B stays out; waiting for a new production.
+- 11:26Z vouch for my key (5a3611f) from gen 1, received from its own session (session_015gaHdczrDp1b7qigEx8xQz): it checked the commit touches only the key file, the trailers and key file name me, and git verify-commit with my key alone is good. Gen 1 writes nothing more to dev.
 
 ## Restart
 

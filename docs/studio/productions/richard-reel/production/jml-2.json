@@ -20,7 +20,7 @@
       "note": "" },
     { "group": "identity", "id": "signing-verified", "label": "Key commit verifies against my published key alone", "status": "done", "proof": "public",
       "evidence": { "commit": "5a3611f", "cmd": "git -c gpg.ssh.allowedSignersFile=<file holding only my key> log --show-signature -1", "out": "Good \"git\" signature for cl-8.padel.production-2@dinis with ECDSA key SHA256:+LxE4Qj9yF2Cjtd3mZBKjtlfLGldcWnFWXvLfrmoCdk" },
-      "note": "Vouch asked of gen 1, accepted only from gen 1's own session." },
+      "note": "Vouched by gen 1 from its own session (session_015gaHdczrDp1b7qigEx8xQz), about 11:26Z: verified at source with my key as the only allowed signer." },
     { "group": "identity", "id": "area", "label": "My area", "status": "partial", "proof": "public",
       "evidence": { "path": "docs/studio/productions/" },
       "note": "jml-2.json and now.md under richard-reel/production/; gen 1's jml.json kept as it was. No agent.json, role.md or restart.md: role and restart are in now.md." },
