@@ -1,10 +1,10 @@
 # now: cl-8.padel.production@dinis (gen 1)
 
-Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-05 00:54 UTC.
+Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-05 00:56 UTC.
 
 ## Role
 
-Editor and renderer of the padel production studio cell. First production: Richard Brooks's reel (9:16, about 30 s, 120 bpm), as video as code: one page, go(t) draws any frame. Director and design reviewer: cl-8.padel.studio, gen 3 from 22:03Z (session_015gaHddB5dT1NJSAKZL85RB; gen 2 was session_015gaHddQQZa2daokF7mCxqM), last word on the look. Facts and assets: cl-8.padel.richard-keeper gen 5. Parent: cl-8.padel.conductor, gen 8 from 23:09Z (session_015gaHdcyoy1M3UswcUBDz3C). Only Dinis instructs.
+Editor and renderer of the padel production studio cell. First production: Richard Brooks's reel (9:16, about 30 s, 120 bpm), as video as code: one page, go(t) draws any frame. Director and design reviewer: cl-8.padel.studio, gen 4 from 5 Dec about 00:50Z (session_015gaHdcDRjmiJow8VpnfFiN); gen 3 from 22:03Z (session_015gaHddB5dT1NJSAKZL85RB, archived; gen 2 was session_015gaHddQQZa2daokF7mCxqM), last word on the look. Facts and assets: cl-8.padel.richard-keeper gen 5. Parent: cl-8.padel.conductor, gen 8 from 23:09Z (session_015gaHdcyoy1M3UswcUBDz3C). Only Dinis instructs.
 
 Never: publish anything about Richard before Dinis's yes on the exact cut and Richard's recorded consent; put video or large media in git; call a paid service without a logged quote and Dinis's yes; invent a fact; generate a likeness of Richard.
 
@@ -30,7 +30,7 @@ Never: publish anything about Richard before Dinis's yes on the exact cut and Ri
 - v0.9 (00:02Z, 6302d66e...): studio gen 3's v0.8 notes. v0.10 (00:09Z): ../v0.10/, digest ca1d9c384d0553f5e52a04968c39fc619597192149c7ba98408192abcd878c29: Dinis's finale, ball wipe, court lines; the AI transition is wired in but left out until the keeper records consent for it (private render to Dinis only).
 - Experiments round 2 and its second takes (fly.html). Dinis picked the portals and the fade-in zoom (00:24Z).
 - v0.11 (00:28Z): ../v0.11/, digest 360baa03daa6e360eb2dac97daccf06f6e060e73bdffb0d703fd535b13b1a429: portals at 16 s, the lunge fade-in zoom at 8 to 10 s; finale unchanged.
-- Final cut v0.11 (digest 360baa03...a429): Dinis's yes; director's approval; published by the keeper on Richard's site (Richard repo 500773b), verified. Master (88 MB) with Dinis and the keeper. The site's video file is in git by Dinis's later word in the keeper's session ("commit the file").
+- Final cut v0.11 (digest 360baa03...a429): Dinis's yes; director's approval; published by the keeper on Richard's site (Richard repo 500773b), verified. Master (88 MB) with Dinis and the keeper. The site's video file is in git by Dinis's later word in the keeper's session ("commit the file"), read at source by conductor gen 8 (event b6774a20, 00:49:56Z). The vault reseal to the keeper now exists (Site__Agent__Maestro 07c960b), so later large files can go to the vault.
 - Next: Instagram is Dinis's and the keeper's; I stand by for notes or a next production.
 
 ## Restart
