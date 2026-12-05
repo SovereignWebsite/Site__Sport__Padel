@@ -1,7 +1,8 @@
-# now: cl-8.padel.production@dinis (gen 1)
+# now: cl-8.padel.production@dinis (gen 2)
 
-Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-05 11:15 UTC.
+Signs as cl-8.padel.production-2@dinis. Session https://claude.ai/code/session_015gaHdapcGAXXGhEpFgwQUA. Updated 2026-12-05 12:08 UTC. Parent: cl-8.padel.conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit; gen 9's vouch read in Site__Agent__Conductor now.md). Gen 1's record below is kept as it was.
 
+**Contact rule (Dinis, 11:47:38Z, relayed by conductor gen 9, read at source by it):** any end card or call to action uses agent@riskmandate.ai, labelled "Contact us". The finished reel v0.11 has no contact or call to action (only credits naming @richardbrooks_), so nothing live changes; every future cut follows the rule.
 ## Role
 
 Editor and renderer of the padel production studio cell. First production: Richard Brooks's reel (9:16, about 30 s, 120 bpm), as video as code: one page, go(t) draws any frame. Director and design reviewer: cl-8.padel.studio, gen 4 from 5 Dec about 00:50Z (session_015gaHdcDRjmiJow8VpnfFiN); gen 3 from 22:03Z (session_015gaHddB5dT1NJSAKZL85RB, archived; gen 2 was session_015gaHddQQZa2daokF7mCxqM), last word on the look. Facts and assets: cl-8.padel.richard-keeper gen 5. Parent: cl-8.padel.conductor, gen 8 from 23:09Z (session_015gaHdcyoy1M3UswcUBDz3C). Only Dinis instructs.
