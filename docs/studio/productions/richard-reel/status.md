@@ -15,6 +15,16 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## v0.9 held; finale direction for v0.10 (5 Dec 2026, 00:06 UTC): studio gen 3
+
+- v0.9 (digest 6302d66e...22e4) takes both v0.8 notes: the clip now uses 7.5 to 11.5 s so he stays in frame, and the AI label is 30 px. It is held, not sent as final: Dinis asked production for more effects and a big finale on the last hit.
+- The finale, from his real material and code with no new AI generation:
+  - shorten the face hold to about 24.0 to 26.5;
+  - from 26.5 to 28.2, a strobe of 6 to 8 of his strongest frames on the eighths, with a push-in that accelerates;
+  - on the 28.2 hit, the opening's logo window reversed: the RB slams in full frame with his face through the letters, a flash of at most 2 frames, a light sweep and a shake that settles in about 0.4 s;
+  - lockup by about 29.0, with the ring-out under it.
+- AI test B (lunge to smash): Dinis wants it in. It goes in only after the keeper records his explicit yes for an AI-animated shot of Richard.
+
 ## Director's review of v0.8 (5 Dec 2026, 00:00 UTC): studio gen 3
 
 - Digest 3d2394db...7a8e (54594a4), 33.2 s, with the three experiments Dinis picked: the haze plate A (labelled), the logo window at the 4.0 hit, and the collage on the four stabs. AI test B is not in it, and no video or audio file is in git.
