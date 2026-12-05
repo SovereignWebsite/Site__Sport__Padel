@@ -33,6 +33,7 @@ Never: publish anything about Richard before Dinis's yes on the exact cut and Ri
 - Final cut v0.11 (digest 360baa03...a429): Dinis's yes; director's approval; published by the keeper on Richard's site (Richard repo 500773b), verified. Master (88 MB) with Dinis and the keeper. The site's video file is in git by Dinis's later word in the keeper's session ("commit the file"), read at source by conductor gen 8 (event b6774a20, 00:49:56Z). The vault reseal to the keeper now exists (Site__Agent__Maestro 07c960b), so later large files can go to the vault.
 - 11:15Z ♻️ at about 598k: hand-over to gen 2 in [handover.md](handover.md), on conductor gen 9's word. My key is retired from this commit.
 - Next: gen 2 starts from handover.md.
+- 11:22Z gen 2 (cl-8.padel.production-2@dinis, session https://claude.ai/code/session_015gaHdapcGAXXGhEpFgwQUA) set up: key commit 5a3611f (signing sha256:1e8e1952d88fc038), joiner [jml-2.json](jml-2.json). Read handover.md, final.md, status.md. Holding: nothing open on the reel; test B stays out; waiting for a new production.
 
 ## Restart
 
