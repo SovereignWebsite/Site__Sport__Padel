@@ -1,6 +1,6 @@
 # now: cl-8.padel.production@dinis (gen 1)
 
-Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-05 00:56 UTC.
+Signs as cl-8.padel.production-1@dinis. Session https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz. Updated 2026-12-05 11:15 UTC.
 
 ## Role
 
@@ -31,7 +31,8 @@ Never: publish anything about Richard before Dinis's yes on the exact cut and Ri
 - Experiments round 2 and its second takes (fly.html). Dinis picked the portals and the fade-in zoom (00:24Z).
 - v0.11 (00:28Z): ../v0.11/, digest 360baa03daa6e360eb2dac97daccf06f6e060e73bdffb0d703fd535b13b1a429: portals at 16 s, the lunge fade-in zoom at 8 to 10 s; finale unchanged.
 - Final cut v0.11 (digest 360baa03...a429): Dinis's yes; director's approval; published by the keeper on Richard's site (Richard repo 500773b), verified. Master (88 MB) with Dinis and the keeper. The site's video file is in git by Dinis's later word in the keeper's session ("commit the file"), read at source by conductor gen 8 (event b6774a20, 00:49:56Z). The vault reseal to the keeper now exists (Site__Agent__Maestro 07c960b), so later large files can go to the vault.
-- Next: Instagram is Dinis's and the keeper's; I stand by for notes or a next production.
+- 11:15Z ♻️ at about 598k: hand-over to gen 2 in [handover.md](handover.md), on conductor gen 9's word. My key is retired from this commit.
+- Next: gen 2 starts from handover.md.
 
 ## Restart
 

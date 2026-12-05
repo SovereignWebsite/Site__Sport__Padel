@@ -1,7 +1,7 @@
 {
   "agent": "cl-8.padel.production-1@dinis",
   "session": "https://claude.ai/code/session_015gaHdczrDp1b7qigEx8xQz",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:e2eee79cb20a7dbf",
   "signing_fingerprint": "sha256:7b811d15e59d1a98",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJaXt/47AMw6GkE6HTyu9ylAmMWZz56pQXcNzEFsTiVSq7XgD9ThO/GJg1wuZzNnLDWTJvUOPUtuTqjxjSSe0DY=",
@@ -13,5 +13,6 @@
     "fingerprint": "sha256:e2eee79cb20a7dbf",
     "signing_fingerprint": "sha256:7b811d15e59d1a98"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-12-05T11:15Z, hand-over to gen 2 (docs/studio/productions/richard-reel/production/handover.md)"
 }
