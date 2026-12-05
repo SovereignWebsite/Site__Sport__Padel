@@ -28,3 +28,9 @@ Asked by Dinis: fractal zooms from photo to photo, and a WebGL fly-through that 
 6. Portals (15.9 to 21.9 s): his photos hang one behind another; the camera lingers on each, then dashes through it to frame the next on an accent (16.283, 17.157, 17.653, 19.376, 20.224, 20.597, 21.093 s).
 
 Dinis (about 00:12Z) loved the v0.10 ending, and asked for experiments only for now, not mixed into the cut.
+
+## Round 2, second takes (5 Dec, about 00:22Z), on Dinis's notes
+
+4. Fractal zoom: no window of the next photo in advance and nothing over his face; each photo zooms into a point away from his face (racket, ball, court) and the next fades in, growing towards us.
+5. Fly-through: the flight is smooth (a cruise that swells with the track's smoothed loudness; no flashes, no lens punch). What moves to the music is the world: light posts along the road rise and fall with the track's 16 bands, and a sound wave runs along the horizon. Loudness and bands measured per frame on the WAV (features.json, local, not in git).
+6. Portals: four stops instead of seven, a slow drift in then an eased glide through each card, no white flashes.

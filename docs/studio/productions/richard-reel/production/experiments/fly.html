@@ -14,6 +14,8 @@ const W = 1080, H = 1920, NAVY = '#002439', CREAM = '#ECDFAF';
 const X = Number(new URLSearchParams(location.search).get('x') || 4);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const inOut = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, mix = (a, b, k) => a + (b - a) * k;
+const FEAT = await (await fetch('assets/features.json')).json(); // per-frame loudness and 16 bands of the track, 30 fps
+const feat = (tt) => { const f = clamp(Math.round(tt * FEAT.fps), 0, FEAT.rms.length - 1); return { rms: FEAT.rms[f], bands: FEAT.bands[f] }; };
 const SLICE = { 4: { from: 8.0, len: 6 }, 5: { from: 12.0, len: 8 }, 6: { from: 15.9, len: 6 } }[X];
 const ONSETS = (await (await fetch('assets/onsets.json')).json()).map(([t, s]) => [t - SLICE.from, s]).filter(([t]) => t >= 0 && t <= SLICE.len);
 const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src; });
@@ -31,24 +33,18 @@ const out = document.getElementById('out').getContext('2d');
 // ---------- 4. Fractal zoom: each photo holds the next in a small framed window; we zoom into it at a steady (log) rate ----------
 let ex;
 if (X === 4) {
-  // the chain, and where in each photo the next one sits (screen fractions of the framed photo)
-  const CH = [['richard-05', 0.47, 0.24], ['richard-dubai-2022', 0.73, 0.2], ['richard-01', 0.55, 0.3], ['richard-15', 0.62, 0.62], ['richard-08', 0.5, 0.25]];
-  const F = CH.map(([n]) => framed(n)), r = 1 / 7; // the inner window is a seventh of the frame
-  const T = [0, 2.0, 3.96, 5.94]; // segment ends on the downbeats of the slice (8.0, 10.01, 11.96, 13.94 s in the track)
-  const inner = (c, i, cx, cy, S, depth) => { // photo i at screen centre (cx, cy), size S times the frame, with its own window inside
-    if (i >= F.length || S * W < 2) return;
-    const w = W * S, h = H * S; c.drawImage(F[i], cx - w / 2, cy - h / 2, w, h);
-    c.strokeStyle = CREAM; c.lineWidth = Math.max(1, 6 * S); c.strokeRect(cx - w / 2, cy - h / 2, w, h);
-    if (depth > 0 && i + 1 < F.length) { const [, ax, ay] = CH[i]; inner(c, i + 1, cx + (ax - 0.5) * w, cy + (ay - 0.5) * h, S * r, depth - 1); }
-  };
+  // v2 (Dinis's notes): no window of the next photo in advance, nothing over his face. Each photo zooms into a point away from his face
+  // (racket, ball, court); the next photo fades in as it grows towards us, so the move reads as one continuous forward push.
+  const CH = [['richard-05', 0.22, 0.78], ['richard-dubai-2022', 0.78, 0.2], ['richard-01', 0.14, 0.3], ['richard-15', 0.62, 0.66], ['richard-08', 0.5, 0.5]];
+  const F = CH.map(([n]) => framed(n)), T = [0, 2.0, 3.96, 5.94, 7.0], Z = 4.5; // segments end on the slice's downbeats
+  const zoomed = (i, S, ax, ay, a) => { out.save(); out.globalAlpha = a; out.translate(ax * W, ay * H); out.scale(S, S); out.translate(-ax * W, -ay * H); out.drawImage(F[i], 0, 0); out.restore(); };
   ex = (t) => {
-    let i = T.findIndex((e, k) => k > 0 && t < e); if (i < 0) i = T.length - 1; i -= 1; // current photo
-    const u = clamp((t - T[i]) / (T[i + 1] - T[i])), g = Math.pow(u, 1.6), S = Math.pow(1 / r, g); // log zoom, gathering speed into the beat
-    const [, ax, ay] = CH[i], f = (S - 1) / (1 / r - 1), px = mix(ax * W, W / 2, f), py = mix(ay * H, H / 2, f); // the window drifts to the centre as it grows
+    let i = T.findIndex((e, k) => k > 0 && t < e) - 1; if (i < 0) i = T.length - 2;
+    const u = clamp((t - T[i]) / (T[i + 1] - T[i])), [, ax, ay] = CH[i];
     out.fillStyle = NAVY; out.fillRect(0, 0, W, H);
-    out.save(); out.translate(px, py); out.scale(S, S); out.translate(-ax * W, -ay * H); out.drawImage(F[i], 0, 0); out.restore();
-    inner(out, i + 1, px, py, r * S, 2);
-    const fl = Math.exp(-Math.max(0, t - T[i]) / 0.06) * (i > 0 ? 0.5 : 0); out.fillStyle = `rgba(255,248,230,${fl})`; out.fillRect(0, 0, W, H);
+    zoomed(i, Math.pow(Z, Math.pow(u, 1.4)), ax, ay, 1); // into the point, gathering speed
+    const f = ease((u - 0.62) / 0.38); // the next photo arrives from small and soft, and is full and still at the downbeat
+    if (f > 0 && i + 1 < F.length) zoomed(i + 1, mix(0.55, 1, ease((u - 0.62) / 0.38)), 0.5, 0.5, f);
   };
 }
 
@@ -76,18 +72,29 @@ if (X === 5) {
   const N = 900, pos = new Float32Array(N * 3); let q = 5; const rnd = () => ((q = (q * 16807) % 2147483647) / 2147483647);
   for (let i = 0; i < N; i++) { pos[i * 3] = (rnd() - 0.5) * 40; pos[i * 3 + 1] = rnd() * 16; pos[i * 3 + 2] = -rnd() * 400; }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); scene.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: CREAM, size: 0.07, transparent: true, opacity: 0.8 })));
+  // v2 (Dinis's notes): the flight is smooth (a cruise that swells gently with the music's loudness, no flashes, no lens punch);
+  // what moves to the music is the world: light posts along the road rise and fall with the track's bands, and a sound wave runs along the horizon
+  const posts = [], postMat = Object.assign(new THREE.MeshBasicMaterial({ color: CREAM }), { toneMapped: false });
+  for (let k = 0; k < 140; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1, 0.35), postMat); m.position.set(k % 2 ? 4.6 : -4.6, 0, -4 - Math.floor(k / 2) * 6); scene.add(m); posts.push(m); }
+  const WN = 128, wpos = new Float32Array(WN * 3), wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(wpos, 3));
+  const wave = new THREE.Line(wg, new THREE.LineBasicMaterial({ color: CREAM, transparent: true, opacity: 0.9, fog: false })); wave.frustumCulled = false; cam.add(wave); scene.add(cam);
+  let ema = []; { let e = FEAT.rms[0]; ema = FEAT.rms.map((r) => (e += (r - e) * (1 / (0.5 * FEAT.fps)))); } // loudness, smoothed over about half a second
+  const cum = [0]; ema.forEach((v, i) => cum.push(cum[i] + v / FEAT.fps));
+  const travelled = (tt) => { const f = tt * FEAT.fps, i = Math.floor(f); return cum[i] + (cum[i + 1] - cum[i]) * (f - i); };
   ex = (t) => {
-    const z = -dist(t, 13, 70), s = surge(t), bank = ONSETS.reduce((a, [o, st], k) => a + (t >= o ? (k % 2 ? 1 : -1) * st * 0.08 * Math.exp(-(t - o) / 0.35) : 0), 0);
-    cam.position.set(Math.sin(t * 0.7) * 0.8, 2.6 + 0.3 * Math.sin(t * 1.3), z); cam.rotation.set(-0.04, Math.sin(t * 0.5) * 0.06, bank);
-    cam.fov = 55 + 14 * Math.min(1, s); cam.updateProjectionMatrix(); // the lens widens on each surge: the push of speed
+    const tt = SLICE.from + t, fe = feat(tt), z = -(11 * t + 9 * (travelled(tt) - travelled(SLICE.from)));
+    cam.position.set(Math.sin(t * 0.6) * 0.7, 2.6 + 0.25 * Math.sin(t * 1.1), z); cam.rotation.set(-0.04, Math.sin(t * 0.45) * 0.05, Math.sin(t * 0.8) * 0.025);
+    posts.forEach((m, k) => { const b = fe.bands[(Math.floor(k / 2)) % 16], h = 0.3 + 7 * b * b; m.scale.y = h; m.position.y = h / 2; });
+    for (let k = 0; k < WN; k++) { const x = (k / (WN - 1) - 0.5) * 70, b = fe.bands[Math.floor(k / WN * 16)], env = Math.sin(Math.PI * k / (WN - 1));
+      wpos[k * 3] = x * 0.5; wpos[k * 3 + 1] = 2.2 + env * (b * 3.2 + 0.5 * Math.sin(k * 0.9 + t * 9) * fe.rms); wpos[k * 3 + 2] = -30; }
+    wg.attributes.position.needsUpdate = true;
     gl.render(scene, cam); out.drawImage(gl.domElement, 0, 0);
-    out.save(); out.globalCompositeOperation = 'lighter'; out.fillStyle = `rgba(236,223,175,${0.12 * Math.min(1, s)})`; out.fillRect(0, 0, W, H); out.restore();
   };
 }
 
 if (X === 6) {
   // portals: his photos hang one behind another; we fly at each until it fills the frame, landing on an accent, and pass through it into the next
-  const HITS = [16.283, 17.157, 17.653, 19.376, 20.224, 20.597, 21.093].map((h) => h - SLICE.from);
+  const HITS = [16.283, 17.653, 19.376, 21.093].map((h) => h - SLICE.from); // v2: fewer stops, so each glide has room
   const names = ['richard-wpt-madrid', 'richard-01', 'richard-dubai-2022', 'richard-09', 'richard-10', 'richard-13', 'richard-15', 'richard-08'];
   const fov = 50, h = 2 * Math.tan((fov / 2) * Math.PI / 180) * 3, D = 14; // a card of height h fills the frame from 3 units away
   const cards = names.map((n, i) => { const c = card(n, h); c.position.set((i % 2 ? 1 : -1) * 0.6, (i % 3 - 1) * 0.4, -i * D); c.rotation.z = (i % 2 ? 1 : -1) * 0.06; scene.add(c); return c; });
@@ -98,8 +105,9 @@ if (X === 6) {
     const t0 = i === 0 ? 0 : HITS[i - 1], t1 = i < HITS.length ? HITS[i] : SLICE.len, u = clamp((t - t0) / (t1 - t0));
     const from = cards[Math.max(0, i - 1)].position, to = cards[Math.min(i, cards.length - 1)].position;
     // linger on the card just reached, drifting in until it overfills the frame, then dash through it to frame the next one on its accent
-    const k = i === 0 ? 0 : (u < 0.72 ? 0 : inOut((u - 0.72) / 0.28)), z = i === 0 ? 0 : (u < 0.72 ? mix(from.z + 3, from.z + 1.3, ease(u / 0.72)) : mix(from.z + 1.3, to.z + 3, k)), x = mix(from.x, to.x, k), y = mix(from.y, to.y, k);
-    const pass = i === 0 ? 0 : Math.exp(-(t - t0) / 0.08); // the burst of passing through the card just reached
+    // v2: one smooth glide per accent: a slow drift in, then an eased pass through the card into the next frame, no hard dash
+    const k = i === 0 ? 0 : ease((u - 0.35) / 0.65), z = i === 0 ? 0 : (u < 0.35 ? mix(from.z + 3, from.z + 2.2, ease(u / 0.35)) : mix(from.z + 2.2, to.z + 3, inOut((u - 0.35) / 0.65))), x = mix(from.x, to.x, k), y = mix(from.y, to.y, k);
+    const pass = 0; // v2: no white flashes // the burst of passing through the card just reached
     cam.position.set(x, y, (i === 0 ? cards[0].position.z + 3 + 4 * (1 - ease(t / Math.max(0.01, HITS[0]))) : z));
     cam.rotation.set(0, 0, mix(cards[Math.max(0, i - 1)].rotation.z, cards[Math.min(i, cards.length - 1)].rotation.z, k) * -1);
     cards.forEach((c, j) => (c.visible = c.position.z < cam.position.z - 0.05));
