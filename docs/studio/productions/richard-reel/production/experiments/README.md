@@ -18,3 +18,13 @@ Asked by Dinis in production's session (about 23:25Z): try transitions, collage 
 Not run: a 1080p request for A (refused by production's session check) and a minimax-2.3 request for B (the model rejects an end frame; nothing charged).
 
 B makes AI frames of Richard. Dinis said in production's session (about 23:40Z) that Richard consented in WhatsApp to all this material going public and that it is already on his site. B stays a private test until Dinis has looked at it.
+
+## Round 2 (5 Dec, about 00:15Z): [fly.html](fly.html), `?x=4|5|6`
+
+Asked by Dinis: fractal zooms from photo to photo, and a WebGL fly-through that hits the track's syncopations. Accents come from 119 onsets measured on the delivered WAV (onsets.json, made locally with the same spectral-flux method, not in git).
+
+4. Fractal zoom (track 8.0 to 14.0 s): each photo holds the next in a framed window a seventh of its size, two levels deep; a steady log-rate zoom lands each window full frame on a downbeat (10.01, 11.96, 13.94 s).
+5. Fly-through (12.0 to 20.0 s): a road of cream court lines through navy space, his photos standing left and right; speed is a cruise plus a surge on every onset (stronger onsets surge more), the camera banks on accents and the lens widens on each surge.
+6. Portals (15.9 to 21.9 s): his photos hang one behind another; the camera lingers on each, then dashes through it to frame the next on an accent (16.283, 17.157, 17.653, 19.376, 20.224, 20.597, 21.093 s).
+
+Dinis (about 00:12Z) loved the v0.10 ending, and asked for experiments only for now, not mixed into the cut.

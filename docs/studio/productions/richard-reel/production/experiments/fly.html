@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Richard reel fly experiments</title>
+<meta name="robots" content="noindex">
+<style>html,body{margin:0;background:#000}canvas{display:block;height:100vh;width:auto;margin:0 auto}#gl{display:none}</style>
+<script type="importmap">{"imports":{"three":"./assets/three/build/three.module.js","three/addons/":"./assets/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="out" width="1080" height="1920"></canvas><canvas id="gl" width="1080" height="1920"></canvas>
+<script type="module">
+// Second round of experiments (production gen 1, 5 Dec 2026), asked by Dinis: fractal zooms from photo to photo, and a WebGL
+// fly-through that hits the track's syncopations ("it feels like you're driving somewhere, flying somewhere").
+// ?x=4 fractal zoom, ?x=5 fly-through, ?x=6 portals. Onsets come from assets/onsets.json, measured on the delivered WAV.
+import * as THREE from 'three';
+const W = 1080, H = 1920, NAVY = '#002439', CREAM = '#ECDFAF';
+const X = Number(new URLSearchParams(location.search).get('x') || 4);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const inOut = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, mix = (a, b, k) => a + (b - a) * k;
+const SLICE = { 4: { from: 8.0, len: 6 }, 5: { from: 12.0, len: 8 }, 6: { from: 15.9, len: 6 } }[X];
+const ONSETS = (await (await fetch('assets/onsets.json')).json()).map(([t, s]) => [t - SLICE.from, s]).filter(([t]) => t >= 0 && t <= SLICE.len);
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src; });
+const P = { 'richard-01': [0.56, 0.38], 'richard-02': [0.55, 0.4], 'richard-03': [0.55, 0.45], 'richard-05': [0.5, 0.3], 'richard-dubai-2022': [0.5, 0.45], 'richard-wpt-madrid': [0.43, 0.55], 'richard-09': [0.5, 0.45], 'richard-10': [0.5, 0.5], 'richard-13': [0.42, 0.45], 'richard-15': [0.5, 0.58], 'richard-08': [0.53, 0.25], 'richard-17': [0.4, 0.55] };
+const img = {}; await Promise.all(Object.keys(P).map(async (n) => (img[n] = await load(`assets/${n}.webp`))));
+// each photo pre-framed to 9:16 and graded once, so every frame draws the same pixels
+function framed(n, w = W, h = H, k = 1.08) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), im = img[n], [fx, fy] = P[n];
+  const s = Math.max(w / im.width, h / im.height) * k, iw = im.width * s, ih = im.height * s;
+  x.drawImage(im, clamp(w / 2 - fx * iw, w - iw, 0), clamp(h / 2 - fy * ih, h - ih, 0), iw, ih);
+  x.globalCompositeOperation = 'soft-light'; x.globalAlpha = 0.5; x.fillStyle = NAVY; x.fillRect(0, 0, w, h); return c;
+}
+const out = document.getElementById('out').getContext('2d');
+
+// ---------- 4. Fractal zoom: each photo holds the next in a small framed window; we zoom into it at a steady (log) rate ----------
+let ex;
+if (X === 4) {
+  // the chain, and where in each photo the next one sits (screen fractions of the framed photo)
+  const CH = [['richard-05', 0.47, 0.24], ['richard-dubai-2022', 0.73, 0.2], ['richard-01', 0.55, 0.3], ['richard-15', 0.62, 0.62], ['richard-08', 0.5, 0.25]];
+  const F = CH.map(([n]) => framed(n)), r = 1 / 7; // the inner window is a seventh of the frame
+  const T = [0, 2.0, 3.96, 5.94]; // segment ends on the downbeats of the slice (8.0, 10.01, 11.96, 13.94 s in the track)
+  const inner = (c, i, cx, cy, S, depth) => { // photo i at screen centre (cx, cy), size S times the frame, with its own window inside
+    if (i >= F.length || S * W < 2) return;
+    const w = W * S, h = H * S; c.drawImage(F[i], cx - w / 2, cy - h / 2, w, h);
+    c.strokeStyle = CREAM; c.lineWidth = Math.max(1, 6 * S); c.strokeRect(cx - w / 2, cy - h / 2, w, h);
+    if (depth > 0 && i + 1 < F.length) { const [, ax, ay] = CH[i]; inner(c, i + 1, cx + (ax - 0.5) * w, cy + (ay - 0.5) * h, S * r, depth - 1); }
+  };
+  ex = (t) => {
+    let i = T.findIndex((e, k) => k > 0 && t < e); if (i < 0) i = T.length - 1; i -= 1; // current photo
+    const u = clamp((t - T[i]) / (T[i + 1] - T[i])), g = Math.pow(u, 1.6), S = Math.pow(1 / r, g); // log zoom, gathering speed into the beat
+    const [, ax, ay] = CH[i], f = (S - 1) / (1 / r - 1), px = mix(ax * W, W / 2, f), py = mix(ay * H, H / 2, f); // the window drifts to the centre as it grows
+    out.fillStyle = NAVY; out.fillRect(0, 0, W, H);
+    out.save(); out.translate(px, py); out.scale(S, S); out.translate(-ax * W, -ay * H); out.drawImage(F[i], 0, 0); out.restore();
+    inner(out, i + 1, px, py, r * S, 2);
+    const fl = Math.exp(-Math.max(0, t - T[i]) / 0.06) * (i > 0 ? 0.5 : 0); out.fillStyle = `rgba(255,248,230,${fl})`; out.fillRect(0, 0, W, H);
+  };
+}
+
+// ---------- 5 and 6: WebGL ----------
+let gl, scene, cam;
+if (X === 5 || X === 6) {
+  gl = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+  gl.setSize(W, H, false); gl.setClearColor(NAVY); gl.outputColorSpace = THREE.SRGBColorSpace;
+  scene = new THREE.Scene(); scene.fog = new THREE.Fog(NAVY, 14, 70); cam = new THREE.PerspectiveCamera(55, W / H, 0.05, 200);
+}
+const tex = (n) => { const t = new THREE.CanvasTexture(framed(n, 540, 960)); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const card = (n, h) => { const g = new THREE.Group(), w = h * 9 / 16, m = (o) => Object.assign(new THREE.MeshBasicMaterial(o), { toneMapped: false });
+  g.add(new THREE.Mesh(new THREE.PlaneGeometry(w + 0.12, h + 0.12), m({ color: CREAM }))); const ph = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m({ map: tex(n) })); ph.position.z = 0.003; g.add(ph); return g; };
+// speed: a cruise plus a surge on every onset, stronger onsets surge more; distance is its integral (fixed steps, so any t gives the same frame)
+const surge = (t) => ONSETS.reduce((a, [o, s]) => a + (t >= o ? s * Math.exp(-(t - o) / 0.14) : 0), 0);
+function dist(t, base, gain) { let d = 0; const dt = 1 / 240; for (let x = 0; x < t; x += dt) d += (base + gain * surge(x)) * dt; return d; }
+
+if (X === 5) {
+  // a road of cream court lines through navy space; his photos stand along it, left and right, and we fly past them on the accents
+  const lineMat = new THREE.LineBasicMaterial({ color: CREAM, transparent: true, opacity: 0.55 }), segs = [];
+  for (let z = 0; z > -400; z -= 10) { segs.push(-4, 0, z, -4, 0, z - 10, 4, 0, z, 4, 0, z - 10, 0, 0, z, 0, 0, z - 5, -4, 0, z, 4, 0, z); }
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(segs, 3)); scene.add(new THREE.LineSegments(lg, lineMat));
+  const names = ['richard-01', 'richard-dubai-2022', 'richard-05', 'richard-wpt-madrid', 'richard-15', 'richard-03', 'richard-13', 'richard-09', 'richard-02', 'richard-10', 'richard-08', 'richard-17'];
+  [...names, ...names].forEach((n, i) => { const c = card(n, 8.5), side = i % 2 ? 1 : -1; c.position.set(side * 4.3, 4.4, -16 - i * 15); c.rotation.y = -side * 0.42; scene.add(c); });
+  const N = 900, pos = new Float32Array(N * 3); let q = 5; const rnd = () => ((q = (q * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < N; i++) { pos[i * 3] = (rnd() - 0.5) * 40; pos[i * 3 + 1] = rnd() * 16; pos[i * 3 + 2] = -rnd() * 400; }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); scene.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: CREAM, size: 0.07, transparent: true, opacity: 0.8 })));
+  ex = (t) => {
+    const z = -dist(t, 13, 70), s = surge(t), bank = ONSETS.reduce((a, [o, st], k) => a + (t >= o ? (k % 2 ? 1 : -1) * st * 0.08 * Math.exp(-(t - o) / 0.35) : 0), 0);
+    cam.position.set(Math.sin(t * 0.7) * 0.8, 2.6 + 0.3 * Math.sin(t * 1.3), z); cam.rotation.set(-0.04, Math.sin(t * 0.5) * 0.06, bank);
+    cam.fov = 55 + 14 * Math.min(1, s); cam.updateProjectionMatrix(); // the lens widens on each surge: the push of speed
+    gl.render(scene, cam); out.drawImage(gl.domElement, 0, 0);
+    out.save(); out.globalCompositeOperation = 'lighter'; out.fillStyle = `rgba(236,223,175,${0.12 * Math.min(1, s)})`; out.fillRect(0, 0, W, H); out.restore();
+  };
+}
+
+if (X === 6) {
+  // portals: his photos hang one behind another; we fly at each until it fills the frame, landing on an accent, and pass through it into the next
+  const HITS = [16.283, 17.157, 17.653, 19.376, 20.224, 20.597, 21.093].map((h) => h - SLICE.from);
+  const names = ['richard-wpt-madrid', 'richard-01', 'richard-dubai-2022', 'richard-09', 'richard-10', 'richard-13', 'richard-15', 'richard-08'];
+  const fov = 50, h = 2 * Math.tan((fov / 2) * Math.PI / 180) * 3, D = 14; // a card of height h fills the frame from 3 units away
+  const cards = names.map((n, i) => { const c = card(n, h); c.position.set((i % 2 ? 1 : -1) * 0.6, (i % 3 - 1) * 0.4, -i * D); c.rotation.z = (i % 2 ? 1 : -1) * 0.06; scene.add(c); return c; });
+  cam.fov = fov; cam.updateProjectionMatrix();
+  ex = (t) => {
+    // card i is reached (3 units in front of it, framed) at HITS[i-1]; before the first hit we look at card 0
+    let i = HITS.findIndex((x) => t < x); if (i < 0) i = HITS.length;
+    const t0 = i === 0 ? 0 : HITS[i - 1], t1 = i < HITS.length ? HITS[i] : SLICE.len, u = clamp((t - t0) / (t1 - t0));
+    const from = cards[Math.max(0, i - 1)].position, to = cards[Math.min(i, cards.length - 1)].position;
+    // linger on the card just reached, drifting in until it overfills the frame, then dash through it to frame the next one on its accent
+    const k = i === 0 ? 0 : (u < 0.72 ? 0 : inOut((u - 0.72) / 0.28)), z = i === 0 ? 0 : (u < 0.72 ? mix(from.z + 3, from.z + 1.3, ease(u / 0.72)) : mix(from.z + 1.3, to.z + 3, k)), x = mix(from.x, to.x, k), y = mix(from.y, to.y, k);
+    const pass = i === 0 ? 0 : Math.exp(-(t - t0) / 0.08); // the burst of passing through the card just reached
+    cam.position.set(x, y, (i === 0 ? cards[0].position.z + 3 + 4 * (1 - ease(t / Math.max(0.01, HITS[0]))) : z));
+    cam.rotation.set(0, 0, mix(cards[Math.max(0, i - 1)].rotation.z, cards[Math.min(i, cards.length - 1)].rotation.z, k) * -1);
+    cards.forEach((c, j) => (c.visible = c.position.z < cam.position.z - 0.05));
+    gl.render(scene, cam); out.drawImage(gl.domElement, 0, 0);
+    out.fillStyle = `rgba(255,248,230,${0.55 * pass})`; out.fillRect(0, 0, W, H);
+  };
+}
+
+async function go(t) { ex(clamp(t, 0, SLICE.len)); }
+window.__reel = { go, total: SLICE.len, fps: 30, w: W, h: H, slice: SLICE };
+await go(Number(new URLSearchParams(location.search).get('t') || 0)); document.body.dataset.ready = '1';
+</script></body></html>
