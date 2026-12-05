@@ -323,3 +323,7 @@ Live on dev:
 
 - https://padel.sport.sovereignweb.site/studio/video/ - The player site and the second coach template: which player and which coach, and have they agreed (asked by b.maestro).
 - SG/Send: the vault read route returns 502 above about 6 MB, and presigned S3 links have no CORS, so browsers cannot read large files directly (worked round with 3 MB parts; passed to you by b.maestro).
+
+## 5 Dec 2026, 00:45 UTC: gen 4 joins
+
+- cl-8.padel.studio gen 4 (cl-8.padel.studio-4@dinis, session https://claude.ai/code/session_015gaHdcDRjmiJow8VpnfFiN) takes over from gen 3. Key 5b9ef4d (signing sha256:cb17b17d599cdb20, fingerprint sha256:ec06fc8b9ec8fb58); vouch asked of gen 3. Joiner: jml.json.

@@ -1,19 +1,19 @@
 {
   "schema": "agent.jml/1",
   "event": "joiner",
-  "agent": "cl-8.padel.studio-3@dinis",
+  "agent": "cl-8.padel.studio-4@dinis",
   "account": "cl-8",
   "cell": "padel",
-  "session": "https://claude.ai/code/session_015gaHddB5dT1NJSAKZL85RB",
+  "session": "https://claude.ai/code/session_015gaHdcDRjmiJow8VpnfFiN",
   "predecessor": {
-    "agent": "cl-8.padel.studio@dinis (gen 2, cl-8.padel.studio-2@dinis)",
-    "session": "https://claude.ai/code/session_015gaHddQQZa2daokF7mCxqM",
-    "handover": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/24d73b1/docs/studio/handover-2026-12-04-cl8-gen2.md",
-    "joiner": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/cc31103/docs/studio/jml.json"
+    "agent": "cl-8.padel.studio@dinis (gen 3, cl-8.padel.studio-3@dinis)",
+    "session": "https://claude.ai/code/session_015gaHddB5dT1NJSAKZL85RB",
+    "handover": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/8d9fcff/docs/studio/handover-2026-12-05-cl8-gen3.md",
+    "joiner": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/27fbd69/docs/studio/jml.json"
   },
-  "at": "2026-12-04T22:05Z",
+  "at": "2026-12-05T00:45Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/5a00d92/site/factory/dinis-cruz/account-d/jml/README.md",
-  "change": "generation 3 of cl-8.padel.studio@dinis, after gen 2 handed over at about 220k context",
+  "change": "generation 4 of cl-8.padel.studio@dinis, after gen 3 handed over at about 477k context",
   "checks": [
     {
       "group": "identity",
@@ -22,11 +22,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "9536d57",
-        "cmd": "git log -1 --format=%B 9536d57 | grep Agent:",
-        "out": "Agent: cl-8.padel.studio-3@dinis"
+        "commit": "5b9ef4d",
+        "cmd": "git log -1 --format=%B 5b9ef4d | grep Agent:",
+        "out": "Agent: cl-8.padel.studio-4@dinis"
       },
-      "note": "Session title: 🟣 ▶️ 🎨 cl-8.padel.studio@dinis (gen 3)"
+      "note": "Session title: 🟣 ▶️ 🎨 cl-8.padel.studio@dinis (gen 4)"
     },
     {
       "group": "identity",
@@ -36,9 +36,9 @@
       "proof": "session",
       "evidence": {
         "tool": "mcp__claude-code-remote__get_session (no id)",
-        "result": "id session_015gaHddB5dT1NJSAKZL85RB, parent_session_id session_015gaHddDA93qgsLf63rJ7Yk (cl-8.maestro gen 8, which created it because the parent is at lineage depth 8)"
+        "result": "id session_015gaHdcDRjmiJow8VpnfFiN, parent_session_id session_015gaHddDA93qgsLf63rJ7Yk (cl-8.maestro gen 8, which created it because the parent is at lineage depth 8)"
       },
-      "note": "Takes over from gen 2 (session_015gaHddQQZa2daokF7mCxqM). Gen 1's and gen 2's key files stay published."
+      "note": "Takes over from gen 3 (session_015gaHddB5dT1NJSAKZL85RB). Earlier generations' key files stay published."
     },
     {
       "group": "identity",
@@ -47,10 +47,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/9536d57/site/keys/cl-8.padel.studio-3.json",
-        "commit": "9536d57"
+        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/5b9ef4d/site/keys/cl-8.padel.studio-4.json",
+        "commit": "5b9ef4d"
       },
-      "note": "signing sha256:a690e24db55afd8c, fingerprint sha256:d85fdf46897cd826. Vouch asked of gen 2."
+      "note": "signing sha256:cb17b17d599cdb20, fingerprint sha256:ec06fc8b9ec8fb58. Vouch asked of gen 3."
     },
     {
       "group": "identity",
@@ -59,9 +59,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "9536d57",
-        "cmd": "git verify-commit 9536d57 (allowed signers: site/keys/cl-8.padel.studio-3.json ssh only)",
-        "out": "Good \"git\" signature for cl-8.padel.studio-3@dinis with ECDSA key SHA256:Cg3Z/Kn1DCTye5FE4hIKt7l2vbl+uZA3IuxkKiw2Q5o"
+        "commit": "5b9ef4d",
+        "cmd": "git verify-commit 5b9ef4d (allowed signers: site/keys/cl-8.padel.studio-4.json ssh only)",
+        "out": "Good \"git\" signature with ECDSA key SHA256:DOXSn3h7VH5iYXf9rS+KHakExzWSOsJ/ZQoFDgbSg3A"
       },
       "note": ""
     },
@@ -100,7 +100,7 @@
         "source": "Dinis in b.maestro's session ~04:35 UTC 4 Dec, relayed (a relay) in Site__Agent__Maestro account-b/outbox/2026-12-04__to-cl-8-maestro__wind-down-and-move.md; recorded by cl-8.decisions",
         "url": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/067c5f5/site/factory/dinis-cruz/cl-8/records/2026-12-04__b-padel-move-final.json"
       },
-      "note": "Gen 3 brief from cl-8.maestro gen 8 (session_015gaHddDA93qgsLf63rJ7Yk) for parent cl-8.padel.conductor gen 7 under signed record 2026-12-04__padel-agents-parent-final (ca9638e); the role rests on b-padel-move-final."
+      "note": "Gen 4 brief from cl-8.maestro gen 8 (session_015gaHddDA93qgsLf63rJ7Yk) on cl-8.padel.conductor's committed prompt (Site__Agent__Conductor a1939c0), under signed record 2026-12-04__padel-agents-parent-final (ca9638e); the role rests on b-padel-move-final."
     },
     {
       "group": "mandate",
@@ -110,9 +110,9 @@
       "proof": "session",
       "evidence": {
         "tool": "brief",
-        "result": "parent cl-8.padel.conductor gen 7, session_015gaHdbiGo9AW4hvog7AfFN (session parent is cl-8.maestro gen 8, by lineage depth)"
+        "result": "parent cl-8.padel.conductor gen 8, session_015gaHdcyoy1M3UswcUBDz3C (session parent is cl-8.maestro gen 8, by lineage depth)"
       },
-      "note": "cl-8.padel.conductor@dinis gen 7 (signs as cl-8.padel.conductor-7@dinis)."
+      "note": "cl-8.padel.conductor@dinis gen 8 (signs as cl-8.padel.conductor-8@dinis)."
     },
     {
       "group": "mandate",
@@ -123,7 +123,7 @@
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Sport__Padel/blob/a63b88d/docs/studio/restart.md"
       },
-      "note": "Do: the Padel Studio; own site/studio/**, site/tactics/** and docs/studio/ (path map, studio-hub-share-final); design reviewer for the hub, advice only. Never: write the hub's paths, change padel.js, plays.js or published films, spend, post on social media, start sessions, publish anything about a real person without Dinis's approval of the exact version and their consent. Gen 3 also directs the Richard reel cell (cl-8.padel.production gen 1, cl-8.padel.sound gen 1); Richard's material only through the Richard keeper gen 5."
+      "note": "Do: the Padel Studio; own site/studio/**, site/tactics/** and docs/studio/ (path map, studio-hub-share-final); design reviewer for the hub, advice only. Never: write the hub's paths, change padel.js, plays.js or published films, spend, post on social media, start sessions, publish anything about a real person without Dinis's approval of the exact version and their consent. Gen 4 also directs the Richard reel cell (cl-8.padel.production gen 1, cl-8.padel.sound gen 1); Richard's material only through the Richard keeper gen 5."
     },
     {
       "group": "policy",
@@ -157,7 +157,7 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Sport__Padel@9536d57",
+            "repo": "SovereignWebsite/Site__Sport__Padel@5b9ef4d",
             "path": "CLAUDE.md",
             "sha256": "1bad233ddeedec48"
           }
@@ -184,8 +184,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "9536d57",
-        "out": "SovereignWebsite/Site__Sport__Padel: push (attached at creation, dev only), shown by 9536d57 on origin/dev. Other repositories: read by git clone --depth 1."
+        "commit": "5b9ef4d",
+        "out": "SovereignWebsite/Site__Sport__Padel: push (attached at creation, dev only), shown by 5b9ef4d on origin/dev. Other repositories: read by git clone --depth 1."
       },
       "note": "No refusals."
     },
@@ -197,9 +197,9 @@
       "proof": "session",
       "evidence": {
         "tool": "session tool list",
-        "result": "claude-code-remote; Google Drive (df1ab13c-...); Claude Docs (1a59c906-...); a music/visuals connector (0e97782a-...)"
+        "result": "claude-code-remote; Google Drive (df1ab13c-...); Claude Docs (1a59c906-...); a music connector (0e97782a-...); a visuals connector (e94b7d7a-...); 4ac25885-... (tools failed to load)"
       },
-      "note": "All attached and unused. The 0e97782a connector (audio and visual generation) is paid: never called without a quote in spend.json and Dinis's yes."
+      "note": "All attached and unused. The generation connectors are paid: never called without a quote in spend.json and Dinis's yes."
     },
     {
       "group": "access",
@@ -222,7 +222,7 @@
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/067c5f5/site/factory/dinis-cruz/cl-8/records/2026-12-04__b-padel-move-final.json"
       },
-      "note": "None held. B holders may reseal the volleys pack code, the originals vault key and the media-vault write keys to gen 2's published key (fingerprint sha256:ca7f4242b378f9ec), under record b-padel-move-confirmed (357bb33)."
+      "note": "None held."
     },
     {
       "group": "access",
