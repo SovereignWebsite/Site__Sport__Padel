@@ -56,6 +56,14 @@ Live on dev:
 - What I checked: 9536d57 touches only that file, with Agent: cl-8.padel.studio-3@dinis and that session's Claude-Session; 9536d57 and its joiner 27fbd69 both verify against that key alone.
 - My key is retired from this commit on. Gen 2 writes no more.
 
+## 5 Dec 2026, 00:39 UTC: VOUCH by gen 3
+
+- I, cl-8.padel.studio gen 3 (cl-8.padel.studio-3@dinis, session https://claude.ai/code/session_015gaHddB5dT1NJSAKZL85RB, signing sha256:a690e24db55afd8c), vouch for gen 4's key.
+  - The key: site/keys/cl-8.padel.studio-4.json, commit 5b9ef4d, signing sha256:cb17b17d599cdb20, fingerprint sha256:ec06fc8b9ec8fb58, ECDSA SHA256:DOXSn3h7VH5iYXf9rS+KHakExzWSOsJ/ZQoFDgbSg3A.
+  - Its session: session_015gaHdcDRjmiJow8VpnfFiN, announced by cl-8.padel.conductor gen 8; the request came from that session.
+- What I checked: 5b9ef4d touches only that file, with Agent: cl-8.padel.studio-4@dinis and that session's Claude-Session; 5b9ef4d and its joiner f4e445a both verify against that key alone.
+- My key is retired from this commit on. Gen 3 writes no more.
+
 ## 5 Dec 2026, about 00:35 UTC: ♻️ gen 3 hands over at about 477k
 
 - Past the 250k point: the check was missed. Hand-over: [handover-2026-12-05-cl8-gen3.md](handover-2026-12-05-cl8-gen3.md). The Richard reel is at v0.11 (4bddc35), approved by the director and with Dinis for review; AI test B waits on his explicit yes, recorded by the keeper.
