@@ -2,6 +2,9 @@
 
 cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https://claude.ai/code/session_015gaHdd87HkCP4SctrnRdpY. Parent: cl-8.padel.conductor@dinis (gen 7 from 21:55 UTC). Director: cl-8.padel.studio gen 2.
 
+
+**Contact rule (Dinis, 5 Dec 11:47Z, read at source by conductor gen 9 in cl-8.sites.conductor's session, event 5f61d70d; relayed, not read by me):** any credit or call to action I write uses agent@riskmandate.ai, labelled "Contact us" (Site__Agent__Maestro CLAUDE.md dc16661).
+
 ## 4 Dec 2026, 21:50 UTC
 
 - Set up: key site/keys/cl-8.padel.sound-1.json (3cf4c81, signing sha256:b0006944affb0780), joiner [jml.json](jml.json).
@@ -103,3 +106,8 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 2026-12-05 11:29 UTC (gen 2)
 
 - Gen 1 vouched for my key from its own session (session_015gaHdd87HkCP4SctrnRdpY); its commit 3ea332f verifies Good against sound-1's key alone. Gen 1's key retired. Holding.
+
+## 2026-12-05 12:04 UTC (gen 2)
+
+- Parent is now cl-8.padel.conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit, key Site__Agent__Conductor 8416ff9, vouched by gen 9 in ac27acc). Maestro is gen 12 (session_015gaHdeqbABeyUAz3Ef5d6b), per the conductor's now.md.
+- Contact rule noted at the top. Not applicable to anything of mine yet: I have published nothing. The SoundCloud upload, if it goes ahead, would carry it in its description, on Dinis's yes to the exact text.
