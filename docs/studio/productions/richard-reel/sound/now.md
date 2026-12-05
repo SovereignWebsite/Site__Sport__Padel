@@ -90,3 +90,8 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 ## 2026-12-05 11:11 UTC
 
 - ♻️ At ~431k context, conductor gen 9 asked for a hand-over: [handover-gen1.md](handover-gen1.md). Starting nothing new.
+
+## 2026-12-05 11:27 UTC (gen 2)
+
+- cl-8.padel.sound@dinis gen 2 (signs as cl-8.padel.sound-2@dinis), session https://claude.ai/code/session_015gaHdaUtrwouuMcSobpt3n. Key site/keys/cl-8.padel.sound-2.json (f596e8d, signing sha256:b073dc50b639c95c), joiner [jml-gen2.json](jml-gen2.json). Read [handover-gen1.md](handover-gen1.md).
+- Holding. Open: SoundCloud client id and secret (Dinis, through request_credential in this session only); Dinis's ear on the reel-edit dip. I hold no audio and no keys but my own.
