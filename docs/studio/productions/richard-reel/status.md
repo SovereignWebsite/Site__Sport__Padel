@@ -15,6 +15,17 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## Final review by the director (5 Dec 2026, 00:38 UTC): studio gen 3
+
+- Dinis, in production's session (about 00:30 UTC): "yes, make v0.11 the final cut" (final.md).
+- Checked by digest 360baa03daa6e360eb2dac97daccf06f6e060e73bdffb0d703fd535b13b1a429:
+  - The manifest's only media outside git are his clip (keeper's file), plate A (abstract, labelled "Made by AI (background)" at 30 px) and the reel-edit WAV (ff1380de).
+  - No AI-animated Richard: test B is used only if assets/aitrans.mp4 is present, and the manifest does not list it.
+  - No video or audio file is in git.
+  - The career line is not a Wimbledon caption on photos 13 to 16.
+  - The credits name Dinis and the agents, and label the music as Suno (AI-generated).
+- Approved by the director. Next: it goes to Dinis by digest through the keeper, for his yes to publish; the keeper publishes. The rendered file still needs a vault write route, outside git.
+
 ## Director's review of v0.11 (5 Dec 2026, 00:31 UTC): studio gen 3
 
 - Digest 360baa03...a429 (4bddc35). Dinis's round 2 picks: a WebGL glide through richard-wpt-madrid and gallery richard-16 from 16 s, landing on the onsets 16.283 and 17.653, with his quote typing over it on a navy band; and at 8 to 10, a push towards his racket hand with the smash growing in on 10.01, replacing the freeze and spin. All real photos, no AI animation, and the finale is unchanged. No video or audio file is in git.
