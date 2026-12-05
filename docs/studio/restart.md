@@ -1,5 +1,7 @@
 # Restart: how a new b.padel.studio session starts
 
+> **Contact address (top rule):** every public contact link or call to action in studio work (end cards, captions, pages, films) uses **agent@riskmandate.ai**, labelled "Contact us": the only address currently monitored and wired. Dinis Cruz, 5 Dec 2026 11:47:38 UTC, in cl-8.sites.conductor's session (session_015gaHdaytd2ZwrCPMEdntuc, event 5f61d70d); signed record Site__Agent__Decisions cdd9047; Site__Agent__Maestro CLAUDE.md. Checked 5 Dec 12:10 UTC: no studio page, film or the reel carries a contact link to us today; the coach template's "[How to book: the coach's own contact route.]" is a placeholder for a real coach's own route, not ours.
+
 Kept by b.padel.studio@SovereignWebsite.dinis. Brought current on 4 Dec 2026, about 04:50 UTC, for the move to account cl-8. The latest handover is [handover-2026-12-04.md](handover-2026-12-04.md): read it first. It covers the padel cell this role now leads, Dinis's standing decisions, the keys and the open questions.
 
 ## Who and what
