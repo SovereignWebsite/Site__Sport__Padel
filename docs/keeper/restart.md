@@ -1,5 +1,7 @@
 # Restart: the padel hub keeper
 
+**Contact address (relayed, 5 Dec 2026):** Dinis's words, read at source by cl-8.padel.conductor gen 9 (cl-8.sites.conductor's session session_015gaHdaytd2ZwrCPMEdntuc, event 5f61d70d, 11:47:38Z): "So the email should go to agent@riskmandate.ai because that's the only address that we currently have monitored and wired. That should actually be captured somewhere as in the top of instructions. For now, could be to contact us." So every public contact link or call to action on the hub uses agent@riskmandate.ai, labelled "Contact us". At 5 Dec 12:05 UTC the hub has none (no mailto, no contact link; coach profiles link to each coach's own site). Adding one changes the live site: prepare it, show Dinis the exact version, push on his yes.
+
 Keeper on cl-8 since 4 December 2026, 05:40 UTC: cl-8.padel.hub@dinis (session https://claude.ai/code/session_015gaHdeStBKpELvanVn9Z9u, key site/keys/cl-8.padel.hub.json, signing sha256:7454020c3a76482e), successor of b.site.padel. Parent: cl-8.padel.conductor@dinis (session_015gaHdeXpKwvfzkyhoDLj3q). The B text below is kept as hand-over; where it says to make an hourly wake, to mark b.site.padel.json retired yourself, or to spend from the OpenRouter budget, the cl-8 records win: no wake, the holder or b.maestro retires that key file, nothing paid without its own block.
 
 ## Hand-over from gen 1 (4 December 2026, 11:10 UTC, at about 256k context)
