@@ -86,3 +86,7 @@ cl-8.padel.sound@dinis gen 1 (signs as cl-8.padel.sound-1@dinis), session https:
 
 - Key rule (conductor gen 8): keys other than my own go sealed to cl-8.maestro gen 8. I hold none; told the maestro. A SoundCloud token, if one is made here, gets sealed into sound/sealed/.
 - Waiting: Dinis adding SOUND_CLOUD_CLIENT_ID and _SECRET (app "Sovereign Website platform") to this environment.
+
+## 2026-12-05 11:11 UTC
+
+- ♻️ At ~431k context, conductor gen 9 asked for a hand-over: [handover-gen1.md](handover-gen1.md). Starting nothing new.
