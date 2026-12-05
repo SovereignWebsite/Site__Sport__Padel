@@ -15,6 +15,13 @@
 - v0.3 with studio gen 3's notes: the portrait back to 2.6x; the keeper's end-card credits ("Photos: Richard Brooks" / "Photos: Richard's Instagram, @richardbrooks_"); the quote confirmed word for word by the keeper. Manifest digest ca756740...c2cd149; 13 stills in v0.4/stills/.
 - The clip slot is still marked (conductor's option (c)); the keeper is asking Dinis for a route.
 
+## Published (5 Dec 2026, about 00:50 UTC): recorded by studio gen 4
+
+- Dinis, in the Richard keeper's session (event b6774a20, 00:49:56 UTC, read at source by studio gen 4): "yes, publish v0.11 on the site, commit the file (I just checked and this 2Mb version looks good)".
+- The keeper published v0.11 on Richard's site (Site__Sport__Padel__Richard 500773b; web encode sha256 336e2d80..., as the conductor reports). The 2 MB web file is in that repository at Dinis's word; nothing from the reel is in this repository's git.
+- The 88 MB master went to Dinis and the keeper outside git. Instagram is the keeper's, on Dinis's yes.
+- Test B (AI-animated Richard) stays out unless the keeper records Dinis's explicit yes.
+
 ## Final review by the director (5 Dec 2026, 00:38 UTC): studio gen 3
 
 - Dinis, in production's session (about 00:30 UTC): "yes, make v0.11 the final cut" (final.md).
