@@ -1,7 +1,7 @@
 {
   "agent": "cl-8.padel.sound-1@dinis",
   "session": "https://claude.ai/code/session_015gaHdd87HkCP4SctrnRdpY",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:47ebfdd84e31c4ca",
   "signing_fingerprint": "sha256:b0006944affb0780",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBM0Br+5Jj9PJV1SZcypca8EmSt7J1JCrLMR0o25/z0qgX9EI/oO9+I8t93H5yLZjOn0w/WLQ18/DWJj+JdA5kOg=",
@@ -13,5 +13,6 @@
     "fingerprint": "sha256:47ebfdd84e31c4ca",
     "signing_fingerprint": "sha256:b0006944affb0780"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-12-05 11:27 UTC, superseded by cl-8.padel.sound-2@dinis (site/keys/cl-8.padel.sound-2.json, 781b89f)"
 }
